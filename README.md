@@ -18,7 +18,7 @@ The production build also creates a [single-file offline office](https://studio.
 
 ## Access and walkthrough
 
-[Watch the narrated tour](https://studio.rultest5.com/#tour) with 24 chapters and [English captions](https://studio.rultest5.com/studio-tour.vtt). It shows a synthetic workspace. Admins can open [frontend settings](https://studio.rultest5.com/admin#site), [Cindy policy](https://studio.rultest5.com/admin#cindy), [connector drafts](https://studio.rultest5.com/admin#integrations), [audit history](https://studio.rultest5.com/admin#audit) and [activity](https://studio.rultest5.com/admin#reports). Connector drafts do not execute third-party operations.
+[Watch the narrated tour](https://studio.rultest5.com/#tour) with 28 chapters and [English captions](https://studio.rultest5.com/studio-tour.vtt). It shows a synthetic workspace. Admins can open [frontend settings](https://studio.rultest5.com/admin#site), [Cindy policy](https://studio.rultest5.com/admin#cindy), [connector drafts](https://studio.rultest5.com/admin#integrations), [audit history](https://studio.rultest5.com/admin#audit) and [activity](https://studio.rultest5.com/admin#reports). Connector drafts do not execute third-party operations.
 
 The owner can run `python3 docs/studio-access.py /path/outside/repository/owner-guide.html` on the original computer. The guide links to its private sign-in record without reading or embedding it. Keep the guide local.
 
@@ -81,3 +81,14 @@ Serve web/dist and pass only /api/ requests to Laravel on the same origin. Run t
 Use the waveform button in the header to pause the decorative background. The device’s reduced-motion preference takes priority. Pausing background motion does not change a project or its working-agent count.
 
 The directory view returns lightweight project summaries and one authorized project revision. Search and filter before paging. CSV exports include every matching row across pages and omit private briefs, vault data and account passwords. Administrator provider JSON imports stay in a local draft until settings are saved. See [browser verification](docs/03-production-report/responsive.html) and [test instructions](qa/README.md).
+
+
+## Engineering and service projects
+
+Try the [public service architecture lab](https://studio.rultest5.com/engineering), [offline editor](https://studio.rultest5.com/service-lab.html) or [example JSON](https://studio.rultest5.com/examples/fieldwork-blueprint.json). Edit a design, open Map preview, then export it locally. The public lab does not create a project or call a model. Use a private account to import the JSON alongside the brief or source under **New project**.
+
+The [contract](docs/engineering-blueprints.md) supports up to 40 services, 12 deployment targets and 100 event connections per design. Build waves describe startup prerequisites. Cyclic event flows prompt human review. The [catalog](harness/engineering/README.md) records planning guidance for 77 stacks and 28 targets, and eight additional engineering skills are checked and assigned for structured projects only. Custom combinations require implementation and test planning.
+
+Review the assignments and evidence checklist before approving scope. A separate owner confirmation creates a private, checksum-verified ZIP for this revision. Changing scope revokes the download. [Starter documentation](delivery/blueprints/README.md) lists the eight HTTP templates, unsupported combinations and how to review a generated project. [Local verification](delivery/blueprints/VERIFICATION.md) covers four example services running together on macOS. Design checks, test results and release authorizations have separate meanings.
+
+Run the [independent checks](qa/engineering/README.md) and the Laravel test suite with real Python 3 and PHP ZIP support in a separate testing environment. The starter job runs only the reviewed generator. It never executes generated application code. Use `python3 qa/service_lab.py https://studio.rultest5.com` for anonymous Chrome and WebKit checks.

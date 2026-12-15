@@ -10,7 +10,8 @@ parser.add_argument('--browser',choices=('chrome','webkit'),default='chrome')
 args=parser.parse_args()
 meta=json.loads((here/'web/src/tour-chapters.json').read_text())
 roles=json.loads((here/'web/src/catalog.json').read_text())['roles']
-assert len(meta)==24 and len({c['id'] for c in meta})==24
+scripts=json.loads((here/'docs/media/walkthrough.json').read_text())
+assert len(meta)>=24 and [c['id'] for c in meta]==[row[0] for row in scripts] and len({c['id'] for c in meta})==len(meta)
 assert all(x['end']==y['start'] for x,y in zip(meta,meta[1:]))
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader']) if args.browser=='chrome' else playwright.webkit.launch()
@@ -24,13 +25,13 @@ with sync_playwright() as playwright:
     expect(p.locator('[data-seat-id]')).to_have_count(len(roles),timeout=20000)
     expect(p.locator('.fo-badge')).to_have_count(len(roles),timeout=30000)
     p.locator('.fo-play').click()
-    p.locator('.fo-scope button').click()
+    p.get_by_role('button',name='Active only',exact=True).click()
     p.wait_for_function('''() => {const canvas=document.querySelector('.fo-stage canvas');
       const n=+document.querySelector('.fo-counts b').textContent;
       return n>0 && n<10 && +canvas?.dataset.people===n && n===document.querySelectorAll('.fo-badge').length}''')
     p.locator('.fo-play').click()
     expect(p.locator('.fo-wait')).to_contain_text('No active agents')
-    p.locator('.fo-scope button').click()
+    p.get_by_role('button',name='Show everyone',exact=True).click()
     expect(p.locator('.fo-badge')).to_have_count(len(roles),timeout=30000)
     seen=set()
     for i in range(25):

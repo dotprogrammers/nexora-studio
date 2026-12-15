@@ -183,13 +183,13 @@
     [
       "Menu-by-menu Studio walkthrough",
       "verified",
-      "The guided recording covers the public demo, private project and admin menus, API and progress. It has 24 chapter markers, local neural narration and English captions. The demonstration uses synthetic project data.",
+      "The 28-chapter screen recording includes the office walkthrough, service editor, private project approval, starter download, admin menus, API and reports. It uses synthetic data, local neural speech and 91 English caption cues.",
       ""
     ],
     [
       "Microservices planning and starter files",
       "verified",
-      "A six-service test produced four build waves and 52 proposed checks. The planner also handled 40 services, 12 targets and 100 events. A Laravel integration test verified ZIP contents, another member’s denial and revocation after a scope change.",
+      "A live six-service test produced four build waves, 52 proposed checks and a 37-file ZIP. The sample used 13 roles and 36 selected skills. An unrelated account received a 404. Adding FreeBSD invalidated the download and reopened approval. The planner also handled 40 services, 12 targets and 100 events in tests.",
       ""
     ],
     [
@@ -199,5 +199,5 @@
       "Run the remaining templates on supported runners. Validate each deployment target, device and operating system against a specific project."
     ]
   ],
-  "at": "2026-12-15T08:45:36.574002+00:00"
+  "at": "2026-12-15T08:50:45.904683+00:00"
 }

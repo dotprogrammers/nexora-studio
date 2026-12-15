@@ -12,134 +12,158 @@
     "Choose a numbered desk to see that person's department, reporting line, current task and skills. Zoom in for a closer look, or return to the full floor."
   ],
   [
-    "working",
+    "walk",
     "03",
+    "Walk through the departments",
+    "Use the camera controls to turn the floor, zoom in, or reset your view. Start the walkthrough to visit each department. Move between stops to see the people at their desks."
+  ],
+  [
+    "working",
+    "04",
     "Working view",
     "Switch to Working view to see just the active team. Choose a sample project. Follow the moving handoff, pause the simulation, or step through the next assignment."
   ],
   [
     "architecture",
-    "04",
+    "05",
     "Delivery architecture",
     "Architecture connects each review gate to the people, systems and permissions involved. Use the arrows to step through the map. The labels distinguish available features from planned automation."
   ],
   [
+    "lab",
+    "06",
+    "Service architecture lab",
+    "In the public lab, choose a stack for each service. Switch to the map to see which services can start together. The moving arrows distinguish build dependencies from events."
+  ],
+  [
     "plugins",
-    "05",
+    "07",
     "Lifecycle and connectors",
     "Open the lifecycle list to filter the steps for a particular type of work. The connector examples show what an agent requests, which permission it needs, and what evidence should come back."
   ],
   [
     "directory",
-    "06",
+    "08",
     "Agent directory",
     "Search the agent directory by name or skill. Open a role to read its responsibilities and handoff instructions. Use the department filter and page controls to narrow the list, or export matching rows."
   ],
   [
     "replays",
-    "07",
+    "09",
     "Recorded projects",
     "Project replays show three real tests with fictional briefs. Choose the procedure, statement of work, or product requirements. Download the original document, its outputs, or the narrated recording."
   ],
   [
     "login",
-    "08",
+    "10",
     "Private sign-in",
     "Sign in with your invitation to open a private workspace. Keep your sign-in details private. The public office never displays a member's private project files."
   ],
   [
     "profile",
-    "09",
+    "11",
     "Profile and models",
     "In Profile, update your display name and choose an available provider and model. Saving a preference does not activate a paid route. Change your password separately."
   ],
   [
     "intake",
-    "10",
+    "12",
     "Create a project",
     "Choose New project. Enter a name and describe the outcome. Attach a procedure, a statement of work, a product brief, or a design file. A design that cannot be read needs written feedback."
   ],
   [
     "private",
-    "11",
+    "13",
     "Project office",
     "The private office follows the current project. An empty desk means there is no active worker at that station. A proposed assignment alone never puts someone in a seat."
   ],
   [
     "plan",
-    "12",
+    "14",
     "Assignments and decisions",
     "Review the proposed assignments and skills. Check the provider, model, recorded work time and token usage. Hold a project if its scope needs more work. Approval currently permits only a role review."
   ],
   [
+    "blueprint",
+    "15",
+    "Review a project blueprint",
+    "This private fieldwork project has six services in four build waves. Select a service to examine its dependencies, then open the proposed checks. Each one needs evidence before it can pass."
+  ],
+  [
+    "starter",
+    "16",
+    "Prepare starter source",
+    "After scope approval, confirm the exact revision to prepare starter files. The private archive includes a manifest and checksums. Review which services contain source and which still need implementation."
+  ],
+  [
     "feedback",
-    "13",
+    "17",
     "Feedback and revision",
     "Request a change to revise the plan. The Connector routes the updated brief and retires the earlier approval. Review the resulting assignments before making a new decision."
   ],
   [
     "documents",
-    "14",
+    "18",
     "Documents and reports",
     "Project documents include a brief, API reference, user guide, quality and security report, slides and captions. A narrated briefing explains the plan. Evidence is still needed to verify completed software."
   ],
   [
     "admin",
-    "15",
+    "19",
     "Administrator access",
     "The administration area is restricted to authorized staff. This recording uses a demonstration account and hides private account details. The controls separate presentation, model policy and third-party connections."
   ],
   [
     "frontend",
-    "16",
+    "20",
     "Frontend settings",
     "Edit the brand label, office heading, introduction and accent. Choose the default office and the sections visitors can see. Review your changes before saving."
   ],
   [
     "cindy",
-    "17",
+    "21",
     "Cindy management",
     "Cindy review settings show whether the local service is available and whether a model is verified. The administrator can pause reviews. Enabling the policy cannot override provider access or budget limits."
   ],
   [
     "connectors",
-    "18",
+    "22",
     "Third-party services",
     "Search for an integration and check the approved account and scope. A saved secret is write-only. Setting an integration policy does not by itself authorize an external operation."
   ],
   [
     "stores",
-    "19",
+    "23",
     "Store publishing",
     "Google Play and App Store specialists prepare build checks, test distribution, metadata and release evidence. A real upload requires the correct store account, signed build and a separate approval."
   ],
   [
     "audit",
-    "20",
+    "24",
     "Change history",
     "Use the audit log to see which settings changed and when. The log excludes secret values. Review the saved configuration before authorizing further work."
   ],
   [
     "members",
-    "21",
+    "25",
     "Members and project settings",
     "Invite a member and share the initial sign-in details privately. Set the upload limit and provider list, or pause new intake. Use the member directory to manage access."
   ],
   [
     "activity",
-    "22",
+    "26",
     "Project reports",
     "Project activity summarizes ownership, stage, model and measured usage. Filter the rows, move between pages, and export the relevant results for review."
   ],
   [
     "swagger",
-    "23",
+    "27",
     "API documentation",
     "The Swagger explorer lists the Laravel API operations and their request formats. Protected operations require an authenticated session. Read the contract before connecting a client."
   ],
   [
     "progress",
-    "24",
+    "28",
     "Requirements and next steps",
     "Finally, open Progress. Select any status to see the evidence and remaining work. Automated builds and production releases are still planned. Download the checklist to share an offline copy."
   ]

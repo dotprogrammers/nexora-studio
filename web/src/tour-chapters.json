@@ -12,135 +12,159 @@
     "end": 22.7
   },
   {
+    "id": "walk",
+    "title": "Walk through the departments",
+    "start": 22.7,
+    "end": 34.921
+  },
+  {
     "id": "working",
     "title": "Working view",
-    "start": 22.7,
-    "end": 33.981
+    "start": 34.921,
+    "end": 46.202
   },
   {
     "id": "architecture",
     "title": "Delivery architecture",
-    "start": 33.981,
-    "end": 46.086
+    "start": 46.202,
+    "end": 58.307
+  },
+  {
+    "id": "lab",
+    "title": "Service architecture lab",
+    "start": 58.307,
+    "end": 69.971
   },
   {
     "id": "plugins",
     "title": "Lifecycle and connectors",
-    "start": 46.086,
-    "end": 58.423
+    "start": 69.971,
+    "end": 82.308
   },
   {
     "id": "directory",
     "title": "Agent directory",
-    "start": 58.423,
-    "end": 72.06
+    "start": 82.308,
+    "end": 95.945
   },
   {
     "id": "replays",
     "title": "Recorded projects",
-    "start": 72.06,
-    "end": 86.023
+    "start": 95.945,
+    "end": 109.908
   },
   {
     "id": "login",
     "title": "Private sign-in",
-    "start": 86.023,
-    "end": 96.758
+    "start": 109.908,
+    "end": 120.643
   },
   {
     "id": "profile",
     "title": "Profile and models",
-    "start": 96.758,
-    "end": 107.458
+    "start": 120.643,
+    "end": 131.343
   },
   {
     "id": "intake",
     "title": "Create a project",
-    "start": 107.458,
-    "end": 120.828
+    "start": 131.343,
+    "end": 144.713
   },
   {
     "id": "private",
     "title": "Project office",
-    "start": 120.828,
-    "end": 131.54
+    "start": 144.713,
+    "end": 155.425
   },
   {
     "id": "plan",
     "title": "Assignments and decisions",
-    "start": 131.54,
-    "end": 145.34
+    "start": 155.425,
+    "end": 169.225
+  },
+  {
+    "id": "blueprint",
+    "title": "Review a project blueprint",
+    "start": 169.225,
+    "end": 183.106
+  },
+  {
+    "id": "starter",
+    "title": "Prepare starter source",
+    "start": 183.106,
+    "end": 196.813
   },
   {
     "id": "feedback",
     "title": "Feedback and revision",
-    "start": 145.34,
-    "end": 156.017
+    "start": 196.813,
+    "end": 207.49
   },
   {
     "id": "documents",
     "title": "Documents and reports",
-    "start": 156.017,
-    "end": 171.524
+    "start": 207.49,
+    "end": 222.997
   },
   {
     "id": "admin",
     "title": "Administrator access",
-    "start": 171.524,
-    "end": 186.125
+    "start": 222.997,
+    "end": 237.598
   },
   {
     "id": "frontend",
     "title": "Frontend settings",
-    "start": 186.125,
-    "end": 196.465
+    "start": 237.598,
+    "end": 247.938
   },
   {
     "id": "cindy",
     "title": "Cindy management",
-    "start": 196.465,
-    "end": 209.986
+    "start": 247.938,
+    "end": 261.459
   },
   {
     "id": "connectors",
     "title": "Third-party services",
-    "start": 209.986,
-    "end": 222.521
+    "start": 261.459,
+    "end": 273.994
   },
   {
     "id": "stores",
     "title": "Store publishing",
-    "start": 222.521,
-    "end": 235.914
+    "start": 273.994,
+    "end": 287.387
   },
   {
     "id": "audit",
     "title": "Change history",
-    "start": 235.914,
-    "end": 247.311
+    "start": 287.387,
+    "end": 298.784
   },
   {
     "id": "members",
     "title": "Members and project settings",
-    "start": 247.311,
-    "end": 258.649
+    "start": 298.784,
+    "end": 310.122
   },
   {
     "id": "activity",
     "title": "Project reports",
-    "start": 258.649,
-    "end": 269.617
+    "start": 310.122,
+    "end": 321.09
   },
   {
     "id": "swagger",
     "title": "API documentation",
-    "start": 269.617,
-    "end": 282.081
+    "start": 321.09,
+    "end": 333.554
   },
   {
     "id": "progress",
     "title": "Requirements and next steps",
-    "start": 282.081,
-    "end": 294.813
+    "start": 333.554,
+    "end": 346.286
   }
 ]

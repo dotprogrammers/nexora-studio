@@ -17,12 +17,17 @@ function useCatalog() {
   const [catalog,setCatalog] = useState(fallbackCatalog);
   const [source,setSource] = useState('Loading capability directory…');
   useEffect(() => {
+    if (typeof __STUDIO_OFFLINE_CATALOG__ !== 'undefined') {
+      const reference = cleanCatalog(__STUDIO_OFFLINE_CATALOG__);
+      if (reference) { setCatalog(reference); setSource('Offline directory · planning coverage'); }
+      return;
+    }
     let alive = true;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     fetch('/engineering-catalog.json', {signal:controller.signal,credentials:'same-origin'})
       .then(response => { if (!response.ok) throw Error(); return response.json(); })
-      .then(data => { const clean = cleanCatalog(data); if (!clean) throw Error(); setCatalog(clean); setSource('Capability directory · planning coverage'); })
+      .then(data => { const clean = cleanCatalog(data); if (!clean) throw Error(); if (alive) { setCatalog(clean); setSource('Capability directory · planning coverage'); } })
       .catch(() => { if (alive) setSource('Built-in directory · planning coverage'); })
       .finally(() => clearTimeout(timer));
     return () => { alive = false; clearTimeout(timer); controller.abort(); };
@@ -152,7 +157,7 @@ export function BlueprintEditor({disabled = false, initialSpec = null, onChange}
         {!builderAvailable && <p>The service builder needs valid collection shapes. Correct the JSON here; then return to Service builder.</p>}
         <label htmlFor={uid + '-json'}>Blueprint JSON · maximum 64 KiB</label><textarea id={uid + '-json'} className="eng-json" spellCheck="false" value={value} onChange={event => { setValue(event.target.value); setNotice(''); setActionError(''); }} aria-invalid={!analysis.spec} aria-describedby={uid + '-json-help'}/>
         <p id={uid + '-json-help'}>Identifiers only. Commands, endpoints, packages, files and secrets are not accepted. Invalid text stays editable and is never silently replaced with an older design.</p>
-      </div> : view === 'map' && analysis.spec ? <ServiceMap spec={analysis.spec} waves={analysis.waves} catalog={catalog}/> : builderAvailable && <>
+      </div> : view === 'map' && analysis.spec ? <><ServiceMap spec={analysis.spec} waves={analysis.waves} catalog={catalog}/><ReviewNotes warnings={analysis.warnings} checks={analysis.checks}/></> : builderAvailable && <>
         <fieldset className="eng-targets"><legend>01 / Requested operating systems &amp; runtimes</legend><p>Targets apply to the whole project. Each combination still needs implementation and testing.</p><div className="eng-target-grid">{catalog.targets.map(target => <label key={target.id} className={input.targets.includes(target.id) ? 'is-selected' : ''}><input type="checkbox" checked={input.targets.includes(target.id)} onChange={event => update({...input,targets:event.target.checked ? [...input.targets,target.id] : input.targets.filter(id => id !== target.id)})}/>{target.name}</label>)}</div>
         {input.targets.filter(id => !catalog.targets.some(target => target.id === id)).map((id,index) => <div className="eng-custom-target" key={id + index}><span>{id} <span className="eng-badge">Custom implementation</span></span>{button('Remove',{onClick:() => update({...input,targets:input.targets.filter(target => target !== id)}),'aria-label':'Remove custom target ' + id})}</div>)}
         <div className="eng-inline"><label htmlFor={uid + '-target'}>Custom target<input id={uid + '-target'} value={customTarget} placeholder="e.g. freebsd" maxLength={40} onChange={event => setCustomTarget(event.target.value)}/></label>{button('Add target',{onClick:addTarget,disabled:input.targets.length >= 12})}</div></fieldset>
@@ -315,21 +320,26 @@ function StarterArchive({project,blueprint,api,refresh}) {
   </section>;
 }
 
+function ReviewNotes({warnings,checks}) {
+  return <><details className="eng-decisions" open><summary>Decision warnings <span className="eng-count">{warnings.length}</span></summary>{warnings.length ? <ul>{warnings.map((warning,index) => <li key={index}>{warning}</li>)}</ul> : <p>No additional decisions were supplied. This does not certify implementation or compatibility.</p>}</details>
+    <details className="eng-checks"><summary>Evidence checklist <span className="eng-count">{checks.length}</span><span className="eng-badge">Not execution results</span></summary><p>These are review tasks. No check is marked passed without a separate test receipt.</p><ul>{checks.map((check,index) => <li key={check.id + index}><span className="eng-check-icon" aria-hidden="true">○</span><div><strong>{check.title}</strong><p>{check.detail}</p><span className="eng-badge">{check.service || 'Project-wide'} · evidence required</span></div></li>)}</ul></details></>;
+}
+
 /** Mount in a project detail view: <BlueprintPanel project={p} api={api} refresh={refresh}/>. */
 export function BlueprintPanel({project,api,refresh}) {
   const {catalog,source} = useCatalog();
+  const [refreshError,setRefreshError] = useState('');
   const blueprint = project?.meta?.blueprint;
   const analysis = useMemo(() => blueprint?.spec ? analyzeBlueprint(blueprint.spec) : null,[blueprint?.spec]);
   if (!blueprint) return <section className="engineering eng-panel" aria-label="Project service blueprint"><div className="eng-heading"><div><span className="eng-kicker">Service architecture</span><h3>Regular project</h3><p>No service blueprint is attached. Your brief, assignments and existing source documents continue through the normal project workflow.</p></div><span className="eng-badge">Blueprint off</span></div></section>;
-  if (!analysis?.spec || !hashPattern.test(blueprint.digest || '')) return <section className="engineering eng-panel" aria-label="Project service blueprint"><h3>Blueprint preview unavailable</h3><p>The stored architecture is incomplete or invalid. Refresh the project or submit a corrected revision. No starter download is offered.</p>{button('Refresh project',{onClick:() => refresh?.()})}</section>;
+  if (!analysis?.spec || !hashPattern.test(blueprint.digest || '')) return <section className="engineering eng-panel" aria-label="Project service blueprint"><h3>Blueprint preview unavailable</h3><p>The stored architecture is incomplete or invalid. Refresh the project or submit a corrected revision. No starter download is offered.</p>{button('Refresh project',{disabled:typeof refresh !== 'function',onClick:async () => {setRefreshError('');try {await refresh();} catch {setRefreshError('The project could not be refreshed. Try again.');}}})}{refreshError && <p className="eng-field-error" role="alert">{refreshError}</p>}</section>;
   const warnings = Array.isArray(blueprint.warnings) ? blueprint.warnings.filter(w => typeof w === 'string') : [];
-  const checks = Array.isArray(blueprint.checks) ? blueprint.checks.filter(c => c && typeof c.id === 'string' && typeof c.title === 'string' && typeof c.detail === 'string') : [];
+  const checks = Array.isArray(blueprint.checks) ? blueprint.checks.filter(c => c && typeof c.id === 'string' && typeof c.title === 'string' && typeof c.detail === 'string' && (c.service === null || typeof c.service === 'string')) : [];
   // Draw from the validated spec. A malformed server wave list cannot break navigation.
   const waves = analysis.waves;
   return <section className="engineering eng-panel" aria-label="Project service blueprint"><div className="eng-heading"><div><span className="eng-kicker">Engineering blueprint · revision {project.meta.revision}</span><h3>A system you can inspect.</h3><p>{analysis.spec.services.length} services, {analysis.spec.targets.length} requested targets, one reviewable design.</p></div>{button(<><Icon name="download"/>Export design JSON</>,{onClick:() => downloadSpec(analysis.spec)})}</div>
     <ServiceMap spec={analysis.spec} waves={waves} catalog={catalog}/>
-    <details className="eng-decisions" open><summary>Decision warnings <span className="eng-count">{warnings.length}</span></summary>{warnings.length ? <ul>{warnings.map((warning,index) => <li key={index}>{warning}</li>)}</ul> : <p>No additional decisions were supplied. This does not certify implementation or compatibility.</p>}</details>
-    <details className="eng-checks"><summary>Evidence checklist <span className="eng-count">{checks.length}</span><span className="eng-badge">Not execution results</span></summary><p>These are review tasks. No check is marked passed without a separate test receipt.</p><ul>{checks.map((check,index) => <li key={check.id + index}><span className="eng-check-icon" aria-hidden="true">○</span><div><strong>{check.title}</strong><p>{check.detail}</p><span className="eng-badge">{check.service || 'Project-wide'} · evidence required</span></div></li>)}</ul></details>
+    <ReviewNotes warnings={warnings} checks={checks}/>
     <StarterArchive project={project} blueprint={blueprint} api={api} refresh={refresh}/>
     <div className="eng-footer"><span>{source}</span><code title={blueprint.digest}>Design {blueprint.digest.slice(0,16)}</code></div>
   </section>;
