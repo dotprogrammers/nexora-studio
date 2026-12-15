@@ -86,6 +86,7 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
     observer.observe(root.current.querySelector('.office-stage'))
     document.addEventListener('visibilitychange',update)
     q.addEventListener('change',onMotion)
+    onMotion()
     return ()=>{observer.disconnect();q.removeEventListener('change',onMotion);document.removeEventListener('visibilitychange',update)}
   },[])
   useEffect(()=>{

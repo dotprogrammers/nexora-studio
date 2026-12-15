@@ -40,6 +40,8 @@ function Replay({run}){
     const preference=matchMedia('(prefers-reduced-motion: reduce)')
     const change=()=>{if(preference.matches)play(false)}
     preference.addEventListener('change',change)
+    // A preference change can land between the first render and this subscription.
+    change()
     return ()=>preference.removeEventListener('change',change)
   },[])
   useEffect(()=>{
