@@ -49,7 +49,7 @@ function Transfer({points,source,target,clock,paused}) {
   </svg>
 }
 
-export default function TeamFloor({samples,project,stale,selected:choice,select,projects,onSwitch,onNew}) {
+export default function TeamFloor({samples,project,stale,selected:choice,select,projects,onSwitch,onNew,replay}) {
   const demo=!project
   const [sample,setSample]=useState(0),[step,setStep]=useState(0)
   const [reduce,setReduce]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -71,7 +71,7 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
   const showCourier=courierSelected&&walking
   const worker=showCourier?roster.at(-1):seating[selected]
   const working=roster.length
-  const paused=Boolean(reduce||!visible||staticView||still||(demo&&(mode!=='running'||finished))||stale)
+  const paused=Boolean(reduce||!visible||staticView||still||replay?.paused||(demo&&(mode!=='running'||finished))||stale)
   const inspect=i=>{ setCourierSelected(false);setFollow(false);select(i) }
   const chooseStep=(n,run=mode)=>{
     clock.current.fraction=0
@@ -126,12 +126,12 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
   return <section id="office" ref={root} className={'team-floor'+(focus?' floor-focus':'')+(demo?'':' private-floor')} aria-label="Interactive team floor" data-working={working} data-expanded={seating.length>6} data-motion={paused||!working?'still':'moving'}>
     <div className="floor-bar">
       <div className="floor-heading">
-        <h1>{demo?'Virtual':'Project'} <b>office</b></h1>
-        <span className="floor-source"><i/>{demo?'Simulation':stale?'Offline':'Project activity'}</span>
+        <h1>{replay?project.name:demo?'Virtual':'Project'} <b>office</b></h1>
+        <span className="floor-source"><i/>{replay?replay.label:demo?'Simulation':stale?'Offline':'Project activity'}</span>
         <span className="headcount" role="status"><UsersRound/>{stale?'Status unavailable':working+' '+(working===1?'agent':'agents')+' working'}</span>
       </div>
       <div className="floor-picker">
-        {demo?<label><span>Sample project</span><select aria-label="Sample project" value={sample} onChange={e=>{setSample(Number(e.target.value));chooseStep(0,reduce?'paused':'running')}}>{samples.map(([name],i)=><option key={name} value={i}>{name}</option>)}</select></label>:<><div className="active-picker"><select aria-label="Active project" title={project.name} value={project.id} onChange={e=>onSwitch(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
+        {replay?replay.controls:demo?<label><span>Sample project</span><select aria-label="Sample project" value={sample} onChange={e=>{setSample(Number(e.target.value));chooseStep(0,reduce?'paused':'running')}}>{samples.map(([name],i)=><option key={name} value={i}>{name}</option>)}</select></label>:<><div className="active-picker"><select aria-label="Active project" title={project.name} value={project.id} onChange={e=>onSwitch(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
           <button className="new-project" onClick={onNew}>New project</button></>}
         <button title={focus?'Exit full view':'Expand office'} aria-label={focus?'Exit full view':'Expand office'} onClick={()=>setFocus(!focus)}>{focus?<Minimize2/>:<Maximize2/>}</button>
       </div>
@@ -157,8 +157,9 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
       <div className="floor-rail">
         <div className="floor-now">
           <div className="rail-title"><small>{demo?'Current task':'Project status'}</small>{demo&&<span>{String(Math.min(step+1,route.length)).padStart(2,'0')} / 08</span>}</div>
-          <h2>{title}</h2>
-          {!demo&&<a className="project-link" href="#project-details" onClick={()=>setFocus(false)}>{project.stage==='scope_review'?'Review scope':'View project'} <ArrowRight/></a>}
+          <h2>{replay?.ready?'Briefing and captions ready':title}</h2>
+          {replay&&<a className="project-link" href="#run-film" onClick={()=>setFocus(false)}>Watch recording <ArrowRight/></a>}
+          {!demo&&!replay&&<a className="project-link" href="#project-details" onClick={()=>setFocus(false)}>{project.stage==='scope_review'?'Review scope':'View project'} <ArrowRight/></a>}
           <button className="follow-job" onClick={()=>{setCourierSelected(false);setFollow(true);select(current)}}><Focus/>{demo?stateLabel+' · ':''}{labels[current]}</button>
         </div>
         <div className="floor-detail">
@@ -181,9 +182,10 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
         <div className="floor-track">
           <div className="transfer-caption">
             <span className="transfer-icon"><ArrowRightLeft/></span>
-            <div>{data.recorded?<><strong>Feedback <ArrowRight/> Strategy</strong><p>Change request recorded</p></>:arrow?<><strong>{stations[current]} <ArrowRight/> {stations[next]}</strong><p>{artifact} · {mode==='paused'?'On hold':'Next handoff'}</p></>:<><strong>{demo?stateLabel:'Project update'}</strong><p>{demo&&mode==='stopped'?'Restart to begin a new run':title}</p></>}</div>
+            <div>{replay?<><strong>{replay.ready?'Briefing ready':working?'Rendering video':'Queued'}</strong><p>{replay.ready?'Worker finished':working?'Presentation & Creative':'Waiting for the media worker'}</p></>:data.recorded?<><strong>Feedback <ArrowRight/> Strategy</strong><p>Change request recorded</p></>:arrow?<><strong>{stations[current]} <ArrowRight/> {stations[next]}</strong><p>{artifact} · {mode==='paused'?'On hold':'Next handoff'}</p></>:<><strong>{demo?stateLabel:'Project update'}</strong><p>{demo&&mode==='stopped'?'Restart to begin a new run':title}</p></>}</div>
           </div>
-          {!demo&&<button className="freeze" onClick={()=>setStill(!still)} disabled={reduce}>{still||reduce?<Play/>:<Pause/>}{still?'Resume motion':'Pause motion'}</button>}
+          {replay?.track}
+          {!demo&&!replay&&<button className="freeze" onClick={()=>setStill(!still)} disabled={reduce}>{still||reduce?<Play/>:<Pause/>}{still?'Resume motion':'Pause motion'}</button>}
           {demo&&<div className="floor-buttons">
             <button aria-label={runLabel+' simulation'} title={runLabel} className="run" onClick={()=>finished||mode==='stopped'?chooseStep(0,'running'):setMode(mode==='running'?'paused':'running')}>{runLabel==='Pause'?<Pause/>:runLabel==='Replay'||runLabel==='Restart'?<RotateCcw/>:<Play/>}{runLabel}</button>
             <button title="Advance one handoff" aria-label="Next handoff" disabled={finished||mode==='stopped'} onClick={()=>chooseStep(step+1)}><SkipForward/></button>

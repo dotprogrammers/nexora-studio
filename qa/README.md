@@ -58,3 +58,9 @@ After building the web app, run `python3 qa/office_offline.py` to check the stan
 Build the production files from the web directory with `npm run build`. Run `python3 qa/responsive.py --browser chrome` from the repository root and repeat with `webkit` and `firefox`. Use the Chrome channel and matching Playwright browser binaries. The runner starts a loopback preview and uses synthetic private records. File bodies are checked at the receiving server. Screenshots and JSON go to `qa/artifacts/responsive`. An optional `--axe /path/to/axe.min.js` records automated accessibility findings alongside functional checks.
 
 To check public routes only, add `--origin https://studio.rultest5.com`. That mode uses a fresh browser context and does not submit any forms. WebKit engine testing and native Safari interaction are separate checks.
+
+### Three project replays
+
+Run `python3 qa/project_runs.py --browser chrome --origin https://studio.rultest5.com` and repeat with `--browser webkit`. For local work, run Vite on port 5217 and omit the origin. These read-only checks follow all three projects, pause and restart playback, seek to the beginning and end with the keyboard, toggle the desk camera when WebGL is available, and verify the assignments, video playback, English cues and asset hashes. They check document overflow at widths of 320, 390, 768, 1024 and 1440 pixels. Screenshots are written to `qa/artifacts/replays`.
+
+The fixture data in `web/src/projectRuns.json` contains sampled times when the presentation worker appeared and left the office, plus the final role plan and a small event history. No private workspace ID or account is needed. The video excerpts condense the captured frames. The animation uses the headcount changes at three times recorded speed, with two seconds of final state for review. Role assignments must never become active characters just because they are present in a plan.

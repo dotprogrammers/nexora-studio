@@ -1,0 +1,375 @@
+[
+  {
+    "name": "ShelfRelay",
+    "file": "ShelfRelay-SOP.pdf",
+    "summary": "Reconcile returns at closing time. Reject malformed rows and prevent duplicate check-ins when a clerk replays the same file.",
+    "phase": "scope_review",
+    "durationMs": 36430,
+    "revision": 3,
+    "events": [
+      {
+        "actor": "Connector",
+        "message": "Private workspace created. Intake queued.",
+        "created_at": "2026-12-15T07:29:06+00:00"
+      },
+      {
+        "actor": "Connector",
+        "message": "7 assignments drafted. Review scope before dispatch.",
+        "created_at": "2026-12-15T07:29:09+00:00"
+      },
+      {
+        "actor": "Owner",
+        "message": "Project placed on hold.",
+        "created_at": "2026-12-15T07:29:15+00:00"
+      },
+      {
+        "actor": "Owner",
+        "message": "Returned to scope review.",
+        "created_at": "2026-12-15T07:29:18+00:00"
+      },
+      {
+        "actor": "Presentation & Creative",
+        "message": "Narrated project briefing and synchronized captions are ready.",
+        "created_at": "2026-12-15T07:29:56+00:00"
+      }
+    ],
+    "key": "sop",
+    "title": "Reconcile every return",
+    "result": "We put the workflow on hold and resumed it. The seven proposed roles returned to scope review.",
+    "tasks": [
+      {
+        "name": "Software Architect",
+        "skills": [
+          "api-and-interface-design",
+          "documentation-and-adrs"
+        ],
+        "status": "planned",
+        "role": "software-architect-agent"
+      },
+      {
+        "name": "Database Management",
+        "skills": [
+          "database-migration",
+          "sql-query-reviewer"
+        ],
+        "status": "planned",
+        "role": "database-management-agent"
+      },
+      {
+        "name": "Software Engineer",
+        "skills": [
+          "incremental-implementation",
+          "bug-reproduction-brief"
+        ],
+        "status": "planned",
+        "role": "software-engineer-agent"
+      },
+      {
+        "name": "Cyber Security",
+        "skills": [
+          "secure-code-review",
+          "threat-mitigation-mapping"
+        ],
+        "status": "planned",
+        "role": "cyber-security-agent"
+      },
+      {
+        "name": "Security & Compliance",
+        "skills": [
+          "security-requirement-extraction",
+          "gdpr-data-handling"
+        ],
+        "status": "planned",
+        "role": "security-compliance-agent"
+      },
+      {
+        "name": "SQA",
+        "skills": [
+          "bug-reproduction-brief",
+          "verification-before-completion"
+        ],
+        "status": "planned",
+        "role": "sqa-agent"
+      },
+      {
+        "name": "Report & Documentation",
+        "skills": [
+          "documentation-writer",
+          "incident-runbook-templates"
+        ],
+        "status": "planned",
+        "role": "report-documentation-agent"
+      }
+    ],
+    "start": 3.065,
+    "stop": 36.025,
+    "worker": {
+      "role": "presentation-creative-agent",
+      "name": "Presentation & Creative",
+      "job": "briefing",
+      "detail": "Rendering the narrated briefing"
+    }
+  },
+  {
+    "name": "AtlasWalk",
+    "file": "AtlasWalk-SOW.docx",
+    "summary": "Help festival visitors find accessible walks. Filter twelve routes by walking time, surface and step-free access, then share the result.",
+    "phase": "scope_review",
+    "durationMs": 44362,
+    "revision": 2,
+    "events": [
+      {
+        "actor": "Connector",
+        "message": "Private workspace created. Intake queued.",
+        "created_at": "2026-12-15T07:31:11+00:00"
+      },
+      {
+        "actor": "Connector",
+        "message": "9 assignments drafted. Review scope before dispatch.",
+        "created_at": "2026-12-15T07:31:12+00:00"
+      },
+      {
+        "actor": "Feedback Agent",
+        "message": "Change request recorded. Prior approval superseded.",
+        "created_at": "2026-12-15T07:31:22+00:00"
+      },
+      {
+        "actor": "Connector",
+        "message": "10 assignments drafted. Review scope before dispatch.",
+        "created_at": "2026-12-15T07:31:22+00:00"
+      },
+      {
+        "actor": "Presentation & Creative",
+        "message": "Narrated project briefing and synchronized captions are ready.",
+        "created_at": "2026-12-15T07:32:13+00:00"
+      }
+    ],
+    "key": "sow",
+    "title": "Plan an accessible walking tour",
+    "result": "A request for a staging pipeline and rollback rehearsal added DevOps to the plan. The proposed team grew from nine roles to ten and needs fresh approval.",
+    "tasks": [
+      {
+        "name": "Software Architect",
+        "skills": [
+          "api-and-interface-design",
+          "documentation-and-adrs"
+        ],
+        "status": "planned",
+        "role": "software-architect-agent"
+      },
+      {
+        "name": "UI/UX",
+        "skills": [
+          "interaction-design",
+          "wcag-audit-patterns"
+        ],
+        "status": "planned",
+        "role": "uiux-agent"
+      },
+      {
+        "name": "Frontend",
+        "skills": [
+          "frontend-ui-engineering",
+          "responsive-design"
+        ],
+        "status": "planned",
+        "role": "frontend-agent"
+      },
+      {
+        "name": "Backend",
+        "skills": [
+          "api-and-interface-design",
+          "error-handling-patterns"
+        ],
+        "status": "planned",
+        "role": "backend-agent"
+      },
+      {
+        "name": "DevOps",
+        "skills": [
+          "ci-cd-and-automation",
+          "devops-rollout-plan"
+        ],
+        "status": "planned",
+        "role": "devops-agent"
+      },
+      {
+        "name": "Software Engineer",
+        "skills": [
+          "incremental-implementation",
+          "bug-reproduction-brief"
+        ],
+        "status": "planned",
+        "role": "software-engineer-agent"
+      },
+      {
+        "name": "Cyber Security",
+        "skills": [
+          "secure-code-review",
+          "threat-mitigation-mapping"
+        ],
+        "status": "planned",
+        "role": "cyber-security-agent"
+      },
+      {
+        "name": "Security & Compliance",
+        "skills": [
+          "security-requirement-extraction",
+          "gdpr-data-handling"
+        ],
+        "status": "planned",
+        "role": "security-compliance-agent"
+      },
+      {
+        "name": "SQA",
+        "skills": [
+          "bug-reproduction-brief",
+          "verification-before-completion"
+        ],
+        "status": "planned",
+        "role": "sqa-agent"
+      },
+      {
+        "name": "Report & Documentation",
+        "skills": [
+          "documentation-writer",
+          "incident-runbook-templates"
+        ],
+        "status": "planned",
+        "role": "report-documentation-agent"
+      }
+    ],
+    "start": 4.285,
+    "stop": 48.077,
+    "worker": {
+      "role": "presentation-creative-agent",
+      "name": "Presentation & Creative",
+      "job": "briefing",
+      "detail": "Rendering the narrated briefing"
+    }
+  },
+  {
+    "name": "Canopy Log",
+    "file": "Canopy-Log-PRD.md",
+    "summary": "Let orchard volunteers save a tree visit offline and reconnect without losing observations. Keep conflicting reports available for review.",
+    "phase": "awaiting_harness",
+    "durationMs": 44068,
+    "revision": 2,
+    "events": [
+      {
+        "actor": "Connector",
+        "message": "Private workspace created. Intake queued.",
+        "created_at": "2026-12-15T07:30:33+00:00"
+      },
+      {
+        "actor": "Connector",
+        "message": "9 assignments drafted. Review scope before dispatch.",
+        "created_at": "2026-12-15T07:30:34+00:00"
+      },
+      {
+        "actor": "Owner",
+        "message": "Scope approved. Only a role-level review may run. Project sources and deployment remain private.",
+        "created_at": "2026-12-15T07:30:40+00:00"
+      },
+      {
+        "actor": "Presentation & Creative",
+        "message": "Narrated project briefing and synchronized captions are ready.",
+        "created_at": "2026-12-15T07:31:25+00:00"
+      }
+    ],
+    "key": "prd",
+    "title": "Record field visits offline",
+    "result": "We approved the test scope. The next review stopped at the Cindy provider gate. No software build or deployment ran.",
+    "tasks": [
+      {
+        "name": "Software Architect",
+        "skills": [
+          "api-and-interface-design",
+          "documentation-and-adrs"
+        ],
+        "status": "planned",
+        "role": "software-architect-agent"
+      },
+      {
+        "name": "UI/UX",
+        "skills": [
+          "interaction-design",
+          "wcag-audit-patterns"
+        ],
+        "status": "planned",
+        "role": "uiux-agent"
+      },
+      {
+        "name": "Backend",
+        "skills": [
+          "api-and-interface-design",
+          "error-handling-patterns"
+        ],
+        "status": "planned",
+        "role": "backend-agent"
+      },
+      {
+        "name": "Mobile App Development",
+        "skills": [
+          "react-native-architecture",
+          "bug-reproduction-brief"
+        ],
+        "status": "planned",
+        "role": "mobile-app-development-agent"
+      },
+      {
+        "name": "Database Management",
+        "skills": [
+          "database-migration",
+          "sql-query-reviewer"
+        ],
+        "status": "planned",
+        "role": "database-management-agent"
+      },
+      {
+        "name": "Cyber Security",
+        "skills": [
+          "secure-code-review",
+          "threat-mitigation-mapping"
+        ],
+        "status": "planned",
+        "role": "cyber-security-agent"
+      },
+      {
+        "name": "Security & Compliance",
+        "skills": [
+          "security-requirement-extraction",
+          "gdpr-data-handling"
+        ],
+        "status": "planned",
+        "role": "security-compliance-agent"
+      },
+      {
+        "name": "SQA",
+        "skills": [
+          "bug-reproduction-brief",
+          "verification-before-completion"
+        ],
+        "status": "planned",
+        "role": "sqa-agent"
+      },
+      {
+        "name": "Report & Documentation",
+        "skills": [
+          "documentation-writer",
+          "incident-runbook-templates"
+        ],
+        "status": "planned",
+        "role": "report-documentation-agent"
+      }
+    ],
+    "start": 1.135,
+    "stop": 48.189,
+    "worker": {
+      "role": "presentation-creative-agent",
+      "name": "Presentation & Creative",
+      "job": "briefing",
+      "detail": "Rendering the narrated briefing"
+    }
+  }
+]

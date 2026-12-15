@@ -16,6 +16,11 @@
       "The animated office leads the homepage and private project view. 24 production browser checks passed. One real briefing showed 0 → 1 → 0 agents. Local tests covered up to 23 simultaneous people."
     ],
     [
+      "Three project tests",
+      "verified",
+      "ShelfRelay resumed after a hold, AtlasWalk added DevOps after feedback, and Canopy Log reached the Cindy provider gate. Each run produced nine files. Only the presentation worker occupied a desk during the recorded briefings."
+    ],
+    [
       "Sign-in & admin",
       "verified",
       "Private administrator, invitation provisioning and immediate member session revocation passed live tests."
@@ -71,5 +76,5 @@
       "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
     ]
   ],
-  "at": "2026-12-15T07:22:58.364781+00:00"
+  "at": "2026-12-15T07:38:26.929999+00:00"
 }

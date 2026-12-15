@@ -7,6 +7,7 @@ import './responsive.css'
 import {Directory,ProviderImport,SourceFile} from './Directory.jsx'
 import {providerOptions,validateSource} from './directory.mjs'
 import TeamFloor from './TeamFloor.jsx'
+import ProjectRuns from './ProjectRuns.jsx'
 
 const stages=[
  ['Inception','Shape the brief','Intake → Connector → Architect','React intake · Laravel queue','The owner supplies a PRD, SOP, SOW or design. The planner opens a private workspace, checks the source and proposes assignments. The owner can hold or approve the scope.','Workspace and proposed scope','Live planner'],
@@ -60,6 +61,7 @@ function Home(){
  const [i,choose]=useState(0)
  return <><Top/><main className="studio-home">
  <TeamFloor samples={samples} selected={i} select={choose}/>
+ <a className="case-launch" href="/project-runs"><MonitorPlay/><span><strong>Replay three recorded projects</strong><small>Follow a PDF procedure, a Word statement of work and a Markdown product brief through the office.</small></span><ArrowUpRight/></a>
  <div className="wrap">
  <Flow i={i} choose={choose}/><Team/>
  <section className="section video" id="tour"><div><div className="eyebrow"><MonitorPlay/>03 / Walkthrough</div><h2>See Studio in motion</h2><p>Tour a sample project, explore the engineering flow and check the delivery report. Captions are available in English.</p><a href="/progress" className="small">Track delivery <ArrowUpRight/></a></div><video controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4"><track kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/></video></section>
@@ -167,4 +169,4 @@ function Private(){const [session,update]=useState(),[error,err]=useState('');us
  if(!session)return <main className="wrap private">{error||'Opening Studio…'}</main>
  if(!session.user)return <Login admin={admin}/>
  return <><Top user={session.user}/><main className="wrap private">{admin?(session.user.admin?<Admin/>:<p>Administrator access required. <a href="/app">Open your projects</a></p>):path==='/profile'?<Profile session={session} update={update}/>:<Projects session={session}/>}</main></>}
-createRoot(document.getElementById('root')).render(['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>)
+createRoot(document.getElementById('root')).render(['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>)
