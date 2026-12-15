@@ -1,0 +1,1268 @@
+{
+  "schema": "studio.catalog/v1",
+  "stacks": [
+    {
+      "id": "node",
+      "name": "Node.js",
+      "family": "Backend",
+      "checks": [
+        "Pin Node and the lockfile. Rebuild native add-ons for each runtime ABI and OS.",
+        "Run the Node test runner against startup and graceful shutdown. Check both ESM and CommonJS consumers when exposed."
+      ],
+      "sources": [
+        "https://nodejs.org/api/test.html"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "family": "Backend",
+      "checks": [
+        "Build the wheel and source distribution from a pinned interpreter and build backend.",
+        "Install the wheel in a clean environment on each Python and OS pair. Check native wheel tags and run import and API tests."
+      ],
+      "sources": [
+        "https://packaging.python.org/en/latest/tutorials/packaging-projects/"
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "family": "Backend",
+      "checks": [
+        "Install the locked Composer graph and verify real PHP versions and extensions against platform requirements.",
+        "Run request and CLI worker tests under the intended PHP runtime. Check production autoloading and worker restart behavior."
+      ],
+      "sources": [
+        "https://getcomposer.org/doc/03-cli.md"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "family": "Backend",
+      "checks": [
+        "Record the Go toolchain, module checksums, GOOS, GOARCH and cgo requirements for each binary.",
+        "Run package tests on matching runners and smoke-test the deployed binary with its actual C library and certificate roots."
+      ],
+      "sources": [
+        "https://go.dev/doc/install/source"
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java and the JVM",
+      "family": "Backend",
+      "checks": [
+        "Pin a JDK toolchain and release level. Build the packaged JAR through the project verification phase.",
+        "Run unit and integration suites and start the packaged JAR on the lowest supported JVM. Exercise driver and timezone behavior."
+      ],
+      "sources": [
+        "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html"
+      ]
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET and C#",
+      "family": "Backend",
+      "checks": [
+        "Restore locked packages and publish for the intended target framework and runtime identifier.",
+        "Run tests for each framework. Launch the published artifact on its target OS and verify native libraries and runtime availability."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish"
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "family": "Backend",
+      "checks": [
+        "Resolve the locked Cargo graph and build the release profile for each target triple and intended feature set.",
+        "Run workspace and integration tests on compatible runners. Check C dependencies and GNU versus musl linkage in the final image."
+      ],
+      "sources": [
+        "https://doc.rust-lang.org/cargo/commands/cargo-build.html"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "family": "Backend",
+      "checks": [
+        "Check the Ruby version and Bundler lock platforms. Build any native gems against the target runtime.",
+        "Run the application suite on each interpreter and boot a production-mode worker. Verify TLS and native gem loading."
+      ],
+      "sources": [
+        "https://docs.ruby-lang.org/en/master/Bundler.html",
+        "https://github.com/ruby/rubygems"
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "family": "Language",
+      "checks": [
+        "Compile with the intended module resolution and emit target. Check declarations in the packaged output.",
+        "Load the package in every advertised consumer runtime. Exercise import paths, source maps and module-format boundaries."
+      ],
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/modules/reference.html"
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "family": "Language",
+      "checks": [
+        "Choose the actual browser or server module environment and build with its supported syntax baseline.",
+        "Load the production bundle in each declared runtime. Verify dynamic imports, missing modules and fallback behavior."
+      ],
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "family": "Backend",
+      "checks": [
+        "Package the service using the pinned Java toolchain and Spring dependency set.",
+        "Check request slices and full-context integration tests with the intended database driver. Verify profile-specific configuration at startup."
+      ],
+      "sources": [
+        "https://docs.spring.io/spring-boot/reference/testing/index.html"
+      ]
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus",
+      "family": "Backend",
+      "checks": [
+        "Package the JVM artifact and, when requested, produce a separate native build for the target runner.",
+        "Exercise integration tests against each packaged mode. Verify serialization, reflection and resource loading outside development mode."
+      ],
+      "sources": [
+        "https://quarkus.io/guides/getting-started-testing"
+      ]
+    },
+    {
+      "id": "aspnet-core",
+      "name": "ASP.NET Core",
+      "family": "Backend",
+      "checks": [
+        "Publish the web host for its framework and deployment architecture with the actual middleware order.",
+        "Use a test host for authenticated and denied requests. Check proxy path bases and forwarded headers on the intended server."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests"
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "family": "Full-stack",
+      "checks": [
+        "Prepare locked dependencies, collect static assets and examine the migration plan against a disposable database.",
+        "Run Django tests with the production database engine. Exercise CSRF, authentication, timezone storage and upgrade migrations."
+      ],
+      "sources": [
+        "https://docs.djangoproject.com/en/stable/topics/testing/overview/"
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "family": "Backend",
+      "checks": [
+        "Build the pinned ASGI application and snapshot its generated OpenAPI contract.",
+        "Exercise requests through TestClient and check async lifespan dependencies, schema validation and error envelopes on the target server."
+      ],
+      "sources": [
+        "https://fastapi.tiangolo.com/tutorial/testing/"
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "family": "Backend",
+      "checks": [
+        "Build the package and instantiate the application factory with a clean test configuration.",
+        "Use fixtures and the test client to verify contexts, sessions and error recovery. Smoke-test the intended WSGI entry point."
+      ],
+      "sources": [
+        "https://flask.palletsprojects.com/en/stable/testing/"
+      ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "family": "Full-stack",
+      "checks": [
+        "Build the locked Composer graph and production asset bundle. Verify config and route caching with test settings.",
+        "Exercise feature tests and queue jobs using isolated stores. Check migration order and worker compatibility across a rolling update."
+      ],
+      "sources": [
+        "https://laravel.com/docs/testing"
+      ]
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "family": "Backend",
+      "checks": [
+        "Build production dependencies and warm the intended environment cache with test configuration.",
+        "Exercise kernel and browser-level tests. Verify container bindings, locale behavior and database driver support."
+      ],
+      "sources": [
+        "https://symfony.com/doc/current/testing.html"
+      ]
+    },
+    {
+      "id": "rails",
+      "name": "Ruby on Rails",
+      "family": "Full-stack",
+      "checks": [
+        "Build the pinned Ruby and gem environment and precompile production assets.",
+        "Run model, request and system tests. Verify jobs queued by the prior release still deserialize after migration."
+      ],
+      "sources": [
+        "https://guides.rubyonrails.org/testing.html"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "family": "Backend",
+      "checks": [
+        "Build the locked Node service and record the supported Express major version and middleware order.",
+        "Exercise malformed requests, rejected async handlers and streaming errors. Check proxy settings and termination with requests in flight."
+      ],
+      "sources": [
+        "https://expressjs.com/en/guide/error-handling.html"
+      ]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "family": "Backend",
+      "checks": [
+        "Compile the dependency graph and production entry point against the chosen Node and HTTP adapter versions.",
+        "Use a testing module for providers and end-to-end tests for guards, validation and errors. Check the selected adapter's response semantics."
+      ],
+      "sources": [
+        "https://docs.nestjs.com/fundamentals/testing"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "family": "Language",
+      "checks": [
+        "Align the Kotlin plugin, Gradle wrapper and JVM bytecode target with the selected Java toolchain.",
+        "Run Kotlin and Java interop tests on the oldest supported runtime. Check coroutine cancellation across request boundaries."
+      ],
+      "sources": [
+        "https://kotlinlang.org/docs/gradle-configure-project.html"
+      ]
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "family": "Backend",
+      "checks": [
+        "Select Scala binary versions, JDK and sbt toolchain. Cross-build the published artifacts for supported lines.",
+        "Run each suite against matching dependencies. Resolve a sample downstream consumer to catch binary suffix or compatibility errors."
+      ],
+      "sources": [
+        "https://www.scala-sbt.org/1.x/docs/Cross-Build.html"
+      ]
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir and OTP",
+      "family": "Backend",
+      "checks": [
+        "Build a Mix release with compatible Elixir and Erlang/OTP versions on a matching OS and architecture.",
+        "Run tests and boot the assembled release in isolation. Check supervision restarts, runtime configuration and native extensions."
+      ],
+      "sources": [
+        "https://hexdocs.pm/mix/Mix.Tasks.Release.html"
+      ]
+    },
+    {
+      "id": "erlang",
+      "name": "Erlang and OTP",
+      "family": "Backend",
+      "checks": [
+        "Assemble an OTP release with pinned application versions and matching runtime libraries.",
+        "Boot the packaged node in isolation. Exercise supervisor recovery and verify message compatibility during mixed-version operation."
+      ],
+      "sources": [
+        "https://www.erlang.org/doc/system/release_structure.html"
+      ]
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "family": "Language",
+      "checks": [
+        "Resolve the Cabal project with the selected GHC and dependency constraints. Build libraries and executable components.",
+        "Run the test suites per compiler and load the binary on its target. Verify linked system libraries and input encodings."
+      ],
+      "sources": [
+        "https://cabal.readthedocs.io/en/stable/cabal-commands.html"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "family": "Frontend",
+      "checks": [
+        "Build a production bundle with one compatible React and renderer pair.",
+        "Exercise state updates and effects in component tests, then check keyboard input and hydration in the target browsers."
+      ],
+      "sources": [
+        "https://react.dev/reference/react/act"
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "family": "Frontend",
+      "checks": [
+        "Compile single-file components with matching compiler and runtime versions.",
+        "Run component tests and browser checks for navigation, form errors and async rendering using the production bundle."
+      ],
+      "sources": [
+        "https://vuejs.org/guide/scaling-up/testing.html"
+      ]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "family": "Frontend",
+      "checks": [
+        "Build the optimized application with a compatible CLI, Node and TypeScript combination.",
+        "Run component and router tests. Check lazy chunks and deep links under the deployment base path in supported browsers."
+      ],
+      "sources": [
+        "https://angular.dev/guide/testing"
+      ]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "family": "Frontend",
+      "checks": [
+        "Compile production components with the chosen compiler and bundler configuration.",
+        "Exercise reactive updates, event cleanup and browser rendering. Check hydration when server output is enabled."
+      ],
+      "sources": [
+        "https://svelte.dev/docs/svelte/testing"
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "family": "Full-stack",
+      "checks": [
+        "Produce a production build and identify each route's static, server or edge runtime.",
+        "Test navigation, refresh and hydration against the built application. Check cache invalidation and unavailable Node APIs at the edge."
+      ],
+      "sources": [
+        "https://nextjs.org/docs/app/guides/testing"
+      ]
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "family": "Full-stack",
+      "checks": [
+        "Build for the selected Nitro deployment preset and record public versus server-only configuration.",
+        "Run component and end-to-end tests. Verify SSR hydration, middleware redirects and server endpoints under the selected preset."
+      ],
+      "sources": [
+        "https://nuxt.com/docs/4.x/getting-started/testing"
+      ]
+    },
+    {
+      "id": "sveltekit",
+      "name": "SvelteKit",
+      "family": "Full-stack",
+      "checks": [
+        "Build with the selected hosting adapter and classify prerendered and dynamic routes.",
+        "Serve the produced output in its intended runtime. Test deep links, server actions and missing environment values."
+      ],
+      "sources": [
+        "https://svelte.dev/docs/kit/adapters"
+      ]
+    },
+    {
+      "id": "blazor",
+      "name": "Blazor",
+      "family": "Full-stack",
+      "checks": [
+        "Publish for the chosen server or WebAssembly render mode. Record the .NET and browser baseline.",
+        "Exercise component tests and browser interactions. Verify reconnection on server circuits or initial download and caching on WebAssembly."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/aspnet/core/blazor/test"
+      ]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "family": "Mobile",
+      "checks": [
+        "Produce a separate release artifact for each requested platform and confirm native plugin support.",
+        "Run unit, widget and integration suites. Exercise lifecycle, offline recovery and platform channels on each device class."
+      ],
+      "sources": [
+        "https://docs.flutter.dev/testing/overview"
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "family": "Language",
+      "checks": [
+        "Choose native executable, JavaScript or WebAssembly output and validate dependency support for the selected backend.",
+        "Run tests on each actual runtime. Check conditional imports, integer behavior and unavailable filesystem APIs."
+      ],
+      "sources": [
+        "https://dart.dev/tools/dart-compile"
+      ]
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "family": "Mobile",
+      "checks": [
+        "Build release variants using pinned JavaScript dependencies and native Android and Apple toolchains.",
+        "Run component tests and device journeys on each platform. Exercise native modules, permissions, backgrounding and reconnect behavior."
+      ],
+      "sources": [
+        "https://reactnative.dev/docs/testing-overview"
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "family": "Mobile",
+      "checks": [
+        "Build the package against its declared Swift tools version, platform minimums and target architecture.",
+        "Execute package tests on each intended runtime. Check Foundation behavior and isolate Apple-only framework dependencies."
+      ],
+      "sources": [
+        "https://github.com/swiftlang/swift-package-manager"
+      ]
+    },
+    {
+      "id": "swiftui",
+      "name": "SwiftUI",
+      "family": "Mobile",
+      "checks": [
+        "Build the app scheme for every supported Apple platform and minimum deployment version.",
+        "Run UI tests on the oldest supported OS and a current device. Verify navigation restoration, Dynamic Type and availability guards."
+      ],
+      "sources": [
+        "https://developer.apple.com/documentation/swiftui"
+      ]
+    },
+    {
+      "id": "jetpack-compose",
+      "name": "Jetpack Compose",
+      "family": "Mobile",
+      "checks": [
+        "Align the Android SDK, Kotlin and Compose compiler configuration. Assemble the selected app variant.",
+        "Exercise semantics through instrumented UI tests. Check recomposition, restored state and large text on different API levels."
+      ],
+      "sources": [
+        "https://developer.android.com/develop/ui/compose/testing"
+      ]
+    },
+    {
+      "id": "kotlin-multiplatform",
+      "name": "Kotlin Multiplatform",
+      "family": "Mobile",
+      "checks": [
+        "Declare the actual native, JVM and web targets and compile shared and platform-specific source sets.",
+        "Run common tests on each intended target and platform tests for persistence, networking and platform bridge behavior."
+      ],
+      "sources": [
+        "https://kotlinlang.org/docs/multiplatform/multiplatform-run-tests.html"
+      ]
+    },
+    {
+      "id": "dotnet-maui",
+      "name": ".NET MAUI",
+      "family": "Mobile",
+      "checks": [
+        "Check target frameworks, installed workloads and host requirements. Publish each requested platform artifact separately.",
+        "Test startup, permissions, deep links and suspend or resume on matching devices. Record OS minimums and native library availability."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/maui/supported-platforms"
+      ]
+    },
+    {
+      "id": "capacitor",
+      "name": "Capacitor",
+      "family": "Mobile",
+      "checks": [
+        "Compile web assets and synchronize the reviewed Android and iOS native projects for each release.",
+        "Verify the packaged WebView loads the intended assets. Test native bridge permissions, offline routing and deep links on devices."
+      ],
+      "sources": [
+        "https://capacitorjs.com/docs/basics/workflow"
+      ]
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "family": "Desktop",
+      "checks": [
+        "Package the main, preload and renderer outputs and rebuild native modules for the selected Electron ABI and architecture.",
+        "Launch an installed build as a standard user. Verify IPC isolation, update handling and uninstall behavior on each desktop OS."
+      ],
+      "sources": [
+        "https://www.electronjs.org/docs/latest/tutorial/application-distribution"
+      ]
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri",
+      "family": "Desktop",
+      "checks": [
+        "Build the Rust shell and frontend assets with the required platform webview and package format.",
+        "Install on a clean target and exercise webview compatibility, allowed bridge operations and application-data paths."
+      ],
+      "sources": [
+        "https://v2.tauri.app/distribute/"
+      ]
+    },
+    {
+      "id": "qt",
+      "name": "Qt and C++",
+      "family": "Desktop",
+      "checks": [
+        "Build with a compatible Qt kit and compiler ABI. Stage libraries, platform plugins and translations with the application.",
+        "Launch on a clean machine without the SDK. Test display scaling, input methods and plugin discovery under each window system."
+      ],
+      "sources": [
+        "https://doc.qt.io/qt-6/deployment.html"
+      ]
+    },
+    {
+      "id": "wpf",
+      "name": "WPF",
+      "family": "Desktop",
+      "checks": [
+        "Build for a Windows target framework and package the intended runtime and resource dictionaries.",
+        "On Windows, test UI automation, DPI changes and keyboard focus. Check 32-bit and 64-bit native dependencies where applicable."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/"
+      ]
+    },
+    {
+      "id": "avalonia",
+      "name": "Avalonia",
+      "family": "Desktop",
+      "checks": [
+        "Publish each desktop runtime identifier with its native rendering and font dependencies.",
+        "Exercise headless control tests and a real window on every claimed OS. Check rendering, clipboard, input and high-DPI behavior."
+      ],
+      "sources": [
+        "https://docs.avaloniaui.net/docs/overview/supported-platforms"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "family": "Systems",
+      "checks": [
+        "Configure the C standard, compiler, sysroot and target ABI in a clean toolchain build.",
+        "Run the compiled tests on each target or declared emulator. Verify integer widths, alignment, endianness and dynamic library loading."
+      ],
+      "sources": [
+        "https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html"
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "family": "Systems",
+      "checks": [
+        "Build each compiler and standard-library pair with the required language level, linkage and runtime flags.",
+        "Run the registered CTest suite for each configuration. Check exported ABI and allocator ownership across shared-library boundaries."
+      ],
+      "sources": [
+        "https://cmake.org/cmake/help/latest/manual/ctest.1.html"
+      ]
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "family": "Systems",
+      "checks": [
+        "Record the compiler release, target triple, optimization mode and libc choice in the build plan.",
+        "Run native tests and separate target smoke checks. Verify C interop layouts and allocator cleanup in error cases."
+      ],
+      "sources": [
+        "https://ziglang.org/learn/build-system/"
+      ]
+    },
+    {
+      "id": "objective-c",
+      "name": "Objective-C",
+      "family": "Legacy",
+      "checks": [
+        "Build the legacy target under its deployment minimum and check header visibility, modules and ARC settings.",
+        "Run mixed-language tests for nullability, delegate lifetime and Swift bridging on supported Apple runtimes."
+      ],
+      "sources": [
+        "https://developer.apple.com/documentation/swift/importing-objective-c-into-swift"
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "family": "Data",
+      "checks": [
+        "Identify the actual database dialect and engine versions. Apply ordered schema changes to an empty and a previous-version fixture.",
+        "Run engine-specific query tests for nulls, isolation, collation and query plans. Treat PostgreSQL regression guidance as an example for that engine only."
+      ],
+      "sources": [
+        "https://www.postgresql.org/docs/current/regress.html"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "family": "Data",
+      "checks": [
+        "Rehearse the schema and major-version upgrade against a disposable copy with matching extensions, encoding and collation.",
+        "Verify constraints, sequences, row counts, query plans and restored data under the intended server and client versions."
+      ],
+      "sources": [
+        "https://www.postgresql.org/docs/current/pgupgrade.html"
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "family": "Data",
+      "checks": [
+        "Prepare upgrade checks for the selected server path, storage engine, character sets and SQL modes.",
+        "Replay writes and read queries in a fixture. Compare indexes, collation, date handling and restore results across versions."
+      ],
+      "sources": [
+        "https://dev.mysql.com/doc/refman/8.4/en/upgrade-prerequisites.html"
+      ]
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "family": "Data",
+      "checks": [
+        "Build or identify the embedded library and record enabled extensions, compile options and file format expectations.",
+        "Test migrations, concurrent readers and interrupted writes on the intended filesystem. Check integrity after reopening a copied database."
+      ],
+      "sources": [
+        "https://www.sqlite.org/testing.html"
+      ]
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "family": "Data",
+      "checks": [
+        "Build the R package with declared system libraries and a reproducible dependency set.",
+        "Run package checks on each intended R and OS combination. Compare numerical tolerances, locale and missing-value results."
+      ],
+      "sources": [
+        "https://cran.r-project.org/doc/manuals/r-release/R-exts.html"
+      ]
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "family": "Data",
+      "checks": [
+        "Instantiate the declared Julia project and record the compatible package and native artifact versions.",
+        "Run package tests with the target BLAS backend and thread count. Check numerical tolerances and architecture-specific artifacts."
+      ],
+      "sources": [
+        "https://pkgdocs.julialang.org/v1/creating-packages/"
+      ]
+    },
+    {
+      "id": "spark",
+      "name": "Apache Spark",
+      "family": "Data",
+      "checks": [
+        "Package the job with driver and executor dependencies aligned to the cluster's Spark, JVM and Python versions.",
+        "Compare fixture DataFrames and schemas. Repeat with different partition counts and verify late records, retries and duplicate handling."
+      ],
+      "sources": [
+        "https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html"
+      ]
+    },
+    {
+      "id": "dbt",
+      "name": "dbt",
+      "family": "Data",
+      "checks": [
+        "Compile the model graph for the intended adapter and build it in an isolated schema.",
+        "Check uniqueness, relationships and accepted values. Compare incremental output with a full refresh after a late-arriving correction."
+      ],
+      "sources": [
+        "https://docs.getdbt.com/docs/build/data-tests"
+      ]
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "family": "Data",
+      "checks": [
+        "Resolve compatible Airflow and provider packages. Check DAG loading in an isolated scheduler environment.",
+        "Test reprocessing the same data interval and recovering a failed task. Verify scheduler and worker dependency parity."
+      ],
+      "sources": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+      ]
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform and HCL",
+      "family": "Infrastructure",
+      "checks": [
+        "Record CLI and provider constraints and inspect module inputs. Validate the configuration in an isolated workspace without a live backend.",
+        "Review a synthetic plan for replacements, provider aliases and regional assumptions. Keep apply and real state changes outside planning."
+      ],
+      "sources": [
+        "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      ]
+    },
+    {
+      "id": "opentofu",
+      "name": "OpenTofu",
+      "family": "Infrastructure",
+      "checks": [
+        "Resolve the intended OpenTofu version, modules and provider lock entries against a test configuration.",
+        "Inspect validation and fixture plans for unsupported arguments, resource address moves and compatibility with the intended state format."
+      ],
+      "sources": [
+        "https://opentofu.org/docs/cli/commands/validate/"
+      ]
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "family": "Infrastructure",
+      "checks": [
+        "Resolve collection versions and syntax-check playbooks with a synthetic inventory for each OS family.",
+        "Review check-mode gaps, then test idempotence in disposable hosts. Mark modules that cannot predict changes and compare second-run results."
+      ],
+      "sources": [
+        "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html"
+      ]
+    },
+    {
+      "id": "helm",
+      "name": "Helm",
+      "family": "Infrastructure",
+      "checks": [
+        "Lint the chart and render sanitized values for the intended Kubernetes version and API set.",
+        "Check required fields, namespaces and selectors. Review the upgrade diff for immutable fields and verify probes against a disposable cluster."
+      ],
+      "sources": [
+        "https://helm.sh/docs/helm/helm_lint/"
+      ]
+    },
+    {
+      "id": "bash",
+      "name": "Bash and shell scripts",
+      "family": "Infrastructure",
+      "checks": [
+        "Identify the interpreter and intended shell dialect. Review syntax and static diagnostics against the pinned shell version.",
+        "Test fixture paths containing spaces, failed pipelines, locale and line endings under each supported shell. Flag GNU versus BSD tool assumptions."
+      ],
+      "sources": [
+        "https://www.shellcheck.net/wiki/SC2148"
+      ]
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "family": "Infrastructure",
+      "checks": [
+        "Record PowerShell editions, module versions and minimum OS requirements. Parse scripts without invoking project operations.",
+        "Exercise mocked Pester tests for success and error paths. Verify path separators, encoding and platform-specific cmdlets on each runner."
+      ],
+      "sources": [
+        "https://pester.dev/docs/quick-start"
+      ]
+    },
+    {
+      "id": "zephyr",
+      "name": "Zephyr RTOS",
+      "family": "Embedded",
+      "checks": [
+        "Build the firmware for each board, toolchain, device-tree overlay and configuration. Compare flash and RAM budgets.",
+        "Run Twister cases on the documented simulator or board. Track hardware-only peripheral, sleep and watchdog checks separately."
+      ],
+      "sources": [
+        "https://github.com/zephyrproject-rtos/zephyr"
+      ]
+    },
+    {
+      "id": "freertos",
+      "name": "FreeRTOS",
+      "family": "Embedded",
+      "checks": [
+        "Select the kernel port, compiler, heap implementation and tick settings for the MCU. Inspect the linked memory map.",
+        "Test queue saturation, scheduling and tick rollover on a suitable target. Verify interrupt constraints and stack high-water marks on hardware."
+      ],
+      "sources": [
+        "https://github.com/FreeRTOS/FreeRTOS-Kernel"
+      ]
+    },
+    {
+      "id": "arduino",
+      "name": "Arduino",
+      "family": "Embedded",
+      "checks": [
+        "Pin the board identifier, core and libraries and compile the sketch for each MCU target.",
+        "Check flash and SRAM use, then exercise reset, serial communication and peripheral timing on the corresponding physical board."
+      ],
+      "sources": [
+        "https://github.com/arduino/arduino-cli"
+      ]
+    },
+    {
+      "id": "esp-idf",
+      "name": "ESP-IDF",
+      "family": "Embedded",
+      "checks": [
+        "Build the intended chip target with pinned SDK configuration and partition table. Compare image size with available partitions.",
+        "Run supported unit tests and device checks for brownout recovery, reconnect and interrupted updates. Distinguish host mocks from board evidence."
+      ],
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/unit-tests.html"
+      ]
+    },
+    {
+      "id": "cobol",
+      "name": "COBOL",
+      "family": "Legacy",
+      "checks": [
+        "Record the original compiler dialect, copybooks, record layouts and character set. Compile compatibility fixtures before porting.",
+        "Compare packed decimal rounding, fixed-width fields, file status and batch totals against golden output. A GnuCOBOL run cannot certify a mainframe."
+      ],
+      "sources": [
+        "https://gnucobol.sourceforge.io/doc/gnucobol.html"
+      ]
+    },
+    {
+      "id": "fortran",
+      "name": "Fortran",
+      "family": "Legacy",
+      "checks": [
+        "Build modules in dependency order using the intended compiler, precision, flags and numerical library ABI.",
+        "Run the package test suite on each target and compare tolerances, array bounds and binary file endianness with reference results."
+      ],
+      "sources": [
+        "https://fpm.fortran-lang.org/tutorial/hello-fpm.html"
+      ]
+    },
+    {
+      "id": "pascal",
+      "name": "Pascal and Object Pascal",
+      "family": "Legacy",
+      "checks": [
+        "Record language mode, compiler, unit search order and target pointer width. Compile the application and dependencies together.",
+        "Test string encodings, packed layouts and file interchange on each architecture. Validate compiler-specific components separately."
+      ],
+      "sources": [
+        "https://www.freepascal.org/docs-html/user/user.html"
+      ]
+    },
+    {
+      "id": "visual-basic",
+      "name": "Visual Basic .NET",
+      "family": "Legacy",
+      "checks": [
+        "Identify the .NET framework, compiler switches and COM dependencies. Build the intended platform configuration.",
+        "Test late binding, numeric conversions and interop on the intended Windows architecture. Keep classic VB6 migration as a separate assessment."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/visual-basic/reference/command-line-compiler/"
+      ]
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "family": "Legacy",
+      "checks": [
+        "Resolve module versions and rebuild XS dependencies for the selected Perl and OS ABI.",
+        "Run the TAP suite with prove. Compare Unicode handling, locale, record separators and legacy batch output on the target interpreter."
+      ],
+      "sources": [
+        "https://perldoc.perl.org/prove"
+      ]
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "family": "Language",
+      "checks": [
+        "Match the Lua language version and host C API, then build the host and native modules for each architecture.",
+        "Exercise module discovery, numeric behavior and error propagation inside the actual embedding host. Verify bytecode portability before distribution."
+      ],
+      "sources": [
+        "https://github.com/lua/lua"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "linux",
+      "name": "Linux",
+      "family": "Server and desktop",
+      "checks": [
+        "Identify distribution, kernel floor, CPU and C library. Compare the executable interpreter and required shared objects with the target root filesystem.",
+        "Start under the intended service user and exercise file permissions, case-sensitive paths, TLS trust, signal handling and restart."
+      ],
+      "sources": [
+        "https://man7.org/linux/man-pages/man8/ld.so.8.html"
+      ]
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "family": "Desktop",
+      "checks": [
+        "Choose the supported edition, build, processor and package format. Check path length, reserved names and native runtime linkage.",
+        "Install as a standard user and test paths with spaces, Unicode, case differences, file locks, upgrade and uninstall."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+      ]
+    },
+    {
+      "id": "macos",
+      "name": "macOS",
+      "family": "Desktop",
+      "checks": [
+        "Check minimum OS, architecture slices and linked frameworks. Inspect signing and notarization evidence for the intended channel.",
+        "Install on matching Apple silicon or Intel machines. Test launch outside the build tree, sandbox permissions and data migration after upgrade."
+      ],
+      "sources": [
+        "https://developer.apple.com/documentation/apple-silicon/building-a-universal-macos-binary"
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "family": "Mobile",
+      "checks": [
+        "Record minimum and target API levels, packaged ABIs, signing mode and release variant. Check install and upgrade eligibility.",
+        "Test runtime permission denial, process death, offline recovery and background restrictions on representative devices. Separate emulators from hardware evidence."
+      ],
+      "sources": [
+        "https://developer.android.com/training/testing/fundamentals"
+      ]
+    },
+    {
+      "id": "ios",
+      "name": "iOS",
+      "family": "Mobile",
+      "checks": [
+        "Match deployment minimum, bundle identity, entitlement set and supported device architectures to the intended build.",
+        "Run simulator checks and record separate physical-device results for camera, notifications, backgrounding and interrupted upgrades where applicable."
+      ],
+      "sources": [
+        "https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web browsers",
+      "family": "Web",
+      "checks": [
+        "Define minimum browsers and supported features. Inspect the production bundle's syntax, route base, security headers and cache policy.",
+        "Test Chromium, Firefox and WebKit journeys for input, keyboard access, offline recovery and deep links. Add real browser/device checks for hardware-specific features."
+      ],
+      "sources": [
+        "https://playwright.dev/docs/browsers"
+      ]
+    },
+    {
+      "id": "containers",
+      "name": "OCI containers",
+      "family": "Container",
+      "checks": [
+        "Resolve the image digest and inspect platform manifests, base libraries, non-root user and writable directory requirements.",
+        "Start a disposable instance on each intended architecture. Verify health, signal-based shutdown and restart with an ephemeral filesystem."
+      ],
+      "sources": [
+        "https://docs.docker.com/build/building/multi-platform/"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "family": "Orchestration",
+      "checks": [
+        "Check manifest API versions, selectors, resource limits, service accounts and secret references against the intended cluster version.",
+        "In an isolated namespace, distinguish startup, readiness and liveness failures. Rehearse a rolling update and recovery with unavailable dependencies."
+      ],
+      "sources": [
+        "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+      ]
+    },
+    {
+      "id": "windows-server",
+      "name": "Windows Server",
+      "family": "Server",
+      "checks": [
+        "Choose Server edition, installation option and runtime architecture. Check service identity, filesystem access and event logging requirements.",
+        "On a matching disposable server verify service startup, stop, restart and recovery after a dependent service fails."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/core/extensions/windows-service"
+      ]
+    },
+    {
+      "id": "freebsd",
+      "name": "FreeBSD",
+      "family": "Server",
+      "checks": [
+        "Build for the selected FreeBSD release and architecture in a clean jail. Verify dependencies and install paths.",
+        "Test service lifecycle, package removal and network behavior on a matching kernel. Check Linux-only syscall assumptions."
+      ],
+      "sources": [
+        "https://docs.freebsd.org/en/books/porters-handbook/testing/"
+      ]
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "family": "Server",
+      "checks": [
+        "Pin the Ubuntu release and architecture. Resolve required packages and native library versions from the target release.",
+        "Exercise install, upgrade, service restart and removal on a clean instance. Verify the service works with its confined permissions."
+      ],
+      "sources": [
+        "https://documentation.ubuntu.com/server/how-to/software/package-management/"
+      ]
+    },
+    {
+      "id": "debian",
+      "name": "Debian",
+      "family": "Server",
+      "checks": [
+        "Check package architecture, dependency fields, filesystem layout and maintainer actions against the selected stable release.",
+        "Test clean installation, previous-version upgrade and removal. Confirm local configuration and service data survive the intended transition."
+      ],
+      "sources": [
+        "https://www.debian.org/doc/debian-policy/"
+      ]
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine Linux",
+      "family": "Server",
+      "checks": [
+        "Identify musl and BusyBox assumptions before choosing base packages. Verify native extensions have compatible binaries or a rebuild plan.",
+        "Run startup, DNS resolution, locale and TLS checks inside the actual Alpine environment. Flag glibc-only helpers."
+      ],
+      "sources": [
+        "https://www.alpinelinux.org/about/"
+      ]
+    },
+    {
+      "id": "chromeos",
+      "name": "ChromeOS",
+      "family": "Desktop",
+      "checks": [
+        "Identify web or Android packaging and the device's supported runtime and CPU. Review hardware feature filters.",
+        "On a Chromebook check window resizing, mouse and keyboard input, file selection and suspend or resume."
+      ],
+      "sources": [
+        "https://developer.android.com/topic/arc"
+      ]
+    },
+    {
+      "id": "ipados",
+      "name": "iPadOS",
+      "family": "Mobile",
+      "checks": [
+        "Select supported device classes, display sizes and minimum iPadOS. Review multitasking and orientation declarations.",
+        "Check split views, window resizing, keyboard input, pointer interactions and suspended state on a representative iPad."
+      ],
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados"
+      ]
+    },
+    {
+      "id": "wasm",
+      "name": "WebAssembly",
+      "family": "Web",
+      "checks": [
+        "Choose browser or standalone host, verify module imports, memory limits and required proposals against that host.",
+        "Instantiate the module in each matching engine. Test invalid inputs, memory growth and unsupported host capabilities."
+      ],
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts"
+      ]
+    },
+    {
+      "id": "wasi",
+      "name": "WASI",
+      "family": "Runtime",
+      "checks": [
+        "Choose the interface version, component model and host implementation. Enumerate required filesystem and clock capabilities.",
+        "Exercise the module with minimal capabilities and confirm missing access produces a controlled error. Verify interface compatibility separately for each runtime."
+      ],
+      "sources": [
+        "https://github.com/WebAssembly/WASI"
+      ]
+    },
+    {
+      "id": "docker-compose",
+      "name": "Docker Compose",
+      "family": "Container",
+      "checks": [
+        "Render the intended Compose project with dummy configuration. Review image platforms, volumes, networks and dependency conditions.",
+        "Check health-based startup, application retry after a dependency restart and persistence across recreation in an isolated project."
+      ],
+      "sources": [
+        "https://docs.docker.com/compose/how-tos/startup-order/"
+      ]
+    },
+    {
+      "id": "aws-lambda",
+      "name": "AWS Lambda",
+      "family": "Cloud",
+      "checks": [
+        "Map runtime, CPU, handler and package type to supported Lambda environments. Check native dependencies and artifact limits.",
+        "Use synthetic events to test cold and warm calls, duplicate delivery, timeout handling and ephemeral storage. Record cloud execution as unverified until observed."
+      ],
+      "sources": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+      ]
+    },
+    {
+      "id": "azure-functions",
+      "name": "Azure Functions",
+      "family": "Cloud",
+      "checks": [
+        "Match the language worker, Functions runtime, host OS and hosting plan. Review binding extension compatibility.",
+        "Test synthetic trigger payloads, retries and invalid events with the intended local host. Verify scale and identities separately in the authorized environment."
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions"
+      ]
+    },
+    {
+      "id": "cloud-run",
+      "name": "Google Cloud Run",
+      "family": "Cloud",
+      "checks": [
+        "Inspect the image platform, service versus job mode, startup limit and listen-port configuration.",
+        "Test service readiness, concurrent requests, ephemeral writes and termination. For jobs verify exit codes and retried execution using disposable inputs."
+      ],
+      "sources": [
+        "https://cloud.google.com/run/docs/container-contract"
+      ]
+    },
+    {
+      "id": "cloudflare-workers",
+      "name": "Cloudflare Workers",
+      "family": "Cloud",
+      "checks": [
+        "Pin the compatibility date, flags and bindings. Check that dependencies support the intended edge runtime.",
+        "Exercise request isolation, synthetic binding failures and time budgets in a compatible local runtime. Record any differences from hosted behavior."
+      ],
+      "sources": [
+        "https://developers.cloudflare.com/workers/configuration/compatibility-dates/"
+      ]
+    },
+    {
+      "id": "x86-64",
+      "name": "x86-64",
+      "family": "Architecture",
+      "checks": [
+        "Specify minimum instruction-set level, OS ABI and native dependency variants. Check that build-host CPU flags did not leak into release output.",
+        "Run an artifact on the lowest intended CPU class and check optimized code dispatch. Identify virtualized or emulated results explicitly."
+      ],
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html"
+      ]
+    },
+    {
+      "id": "arm64",
+      "name": "Arm 64-bit",
+      "family": "Architecture",
+      "checks": [
+        "Match AArch64 target ABI, instruction extensions and sysroot. Verify every bundled library has a compatible architecture.",
+        "Run on an Arm host and compare concurrency, alignment and numerical results. Label translated runs separately."
+      ],
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html"
+      ]
+    },
+    {
+      "id": "armv7",
+      "name": "Armv7",
+      "family": "Architecture",
+      "checks": [
+        "Record CPU profile, FPU, hard or soft float ABI and matching sysroot. Check linker output for incompatible libraries.",
+        "On the intended board exercise aligned I/O, integer-width boundaries and floating-point interoperability."
+      ],
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html"
+      ]
+    },
+    {
+      "id": "riscv64",
+      "name": "RISC-V 64-bit",
+      "family": "Architecture",
+      "checks": [
+        "Record the supported ISA extensions and ABI and verify the compiler, runtime libraries and loader agree.",
+        "Exercise atomics and floating-point edge cases on matching silicon or a clearly identified emulator. Check for unsupported instructions."
+      ],
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/gcc/RISC-V-Options.html"
+      ]
+    },
+    {
+      "id": "bare-metal",
+      "name": "Bare-metal microcontroller",
+      "family": "Embedded",
+      "checks": [
+        "Review startup code, interrupt vectors, linker script and memory map against the exact MCU and board revision.",
+        "Use a simulator for deterministic logic and a separate board test for boot, timing, watchdog reset and peripheral behavior."
+      ],
+      "sources": [
+        "https://sourceware.org/binutils/docs/ld/Scripts.html"
+      ]
+    },
+    {
+      "id": "mainframe-zos",
+      "name": "IBM z/OS",
+      "family": "Server",
+      "checks": [
+        "Identify the z/OS release, language environment, data set attributes, EBCDIC code page and batch interfaces.",
+        "Compare fixture record layouts, return codes and restart checkpoints on an approved matching system. Label workstation comparisons separately."
+      ],
+      "sources": [
+        "https://github.com/IBM/zopeneditor-sample"
+      ]
+    }
+  ]
+}

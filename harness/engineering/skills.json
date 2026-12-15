@@ -1,0 +1,87 @@
+{
+  "schema": "studio.engineering-skills/v1",
+  "skills": [
+    {
+      "id": "engineering-service-boundaries",
+      "agentIds": [
+        "software-architect-agent",
+        "sop-project-analyzer-agent",
+        "backend-agent",
+        "database-management-agent"
+      ],
+      "path": "skills/engineering-service-boundaries/SKILL.md"
+    },
+    {
+      "id": "engineering-api-contracts",
+      "agentIds": [
+        "software-architect-agent",
+        "backend-agent",
+        "frontend-agent",
+        "mobile-app-development-agent",
+        "sqa-agent"
+      ],
+      "path": "skills/engineering-api-contracts/SKILL.md"
+    },
+    {
+      "id": "engineering-event-contracts",
+      "agentIds": [
+        "software-architect-agent",
+        "backend-agent",
+        "software-engineer-agent",
+        "sqa-agent"
+      ],
+      "path": "skills/engineering-event-contracts/SKILL.md"
+    },
+    {
+      "id": "engineering-reliability-budgets",
+      "agentIds": [
+        "site-reliability-agent",
+        "software-architect-agent",
+        "backend-agent",
+        "sqa-agent"
+      ],
+      "path": "skills/engineering-reliability-budgets/SKILL.md"
+    },
+    {
+      "id": "engineering-distributed-transactions",
+      "agentIds": [
+        "software-architect-agent",
+        "backend-agent",
+        "database-management-agent",
+        "sqa-agent"
+      ],
+      "path": "skills/engineering-distributed-transactions/SKILL.md"
+    },
+    {
+      "id": "engineering-schema-migrations",
+      "agentIds": [
+        "database-management-agent",
+        "backend-agent",
+        "devops-agent",
+        "sqa-agent"
+      ],
+      "path": "skills/engineering-schema-migrations/SKILL.md"
+    },
+    {
+      "id": "engineering-multi-os-matrix",
+      "agentIds": [
+        "software-engineer-agent",
+        "devops-agent",
+        "mobile-app-development-agent",
+        "frontend-agent",
+        "sqa-agent"
+      ],
+      "path": "skills/engineering-multi-os-matrix/SKILL.md"
+    },
+    {
+      "id": "engineering-service-operations",
+      "agentIds": [
+        "site-reliability-agent",
+        "devops-agent",
+        "cyber-security-agent",
+        "report-documentation-agent"
+      ],
+      "path": "skills/engineering-service-operations/SKILL.md"
+    }
+  ]
+}

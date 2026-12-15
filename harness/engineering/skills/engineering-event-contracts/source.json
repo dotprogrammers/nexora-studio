@@ -1,0 +1,10 @@
+{
+  "title": "Specify delivery, replay and event evolution",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://www.asyncapi.com/docs/reference/specification/latest",
+    "https://github.com/cloudevents/spec"
+  ]
+}

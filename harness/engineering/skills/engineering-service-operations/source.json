@@ -1,0 +1,11 @@
+{
+  "title": "Plan service rollout and incident recovery",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://opentelemetry.io/docs/concepts/signals/",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://sre.google/workbook/canarying-releases/"
+  ]
+}

@@ -40,3 +40,27 @@ for file,value in [(root/'web/src/catalog.json',{'roles':roles,'skills':skills})
  output=json.dumps(value,ensure_ascii=False,indent=2)+'\n'
  if not file.exists() or file.read_text()!=output:file.write_text(output)
 print(f'{len(roles)} roles, {len(skills)} skills, {sum(len(r["skills"]) for r in roles)} assignments')
+
+# These optional engineering guides are assigned only for structured designs.
+engineering=root/'harness/engineering'
+index={}
+for entry in json.loads((engineering/'skills.json').read_text())['skills']:
+ key=valid(entry['id'])
+ if key in skills or key in index or entry['path']!='skills/'+key+'/SKILL.md' or not entry['agentIds'] or not set(entry['agentIds'])<={r['id'] for r in roles}:
+  raise ValueError('Unknown engineering role or conflicting guide '+key)
+ folder=engineering/'skills'/key
+ source=json.loads((folder/'source.json').read_text())
+ if source['authored'] is not True or source['license']!='MIT' or not source['sources'] or not all(urlsplit(u).scheme=='https' and urlsplit(u).hostname and not urlsplit(u).username for u in source['sources']):
+  raise ValueError('Invalid engineering guide provenance')
+ index[key]={'package':'engineering','agentIds':entry['agentIds'],'files':{name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in ('SKILL.md','source.json')}}
+catalog=json.loads((engineering/'catalog.json').read_text())
+if catalog['schema']!='studio.catalog/v1' or set(catalog)!={'schema','stacks','targets'}:
+ raise ValueError('Unexpected public catalog properties')
+for item in catalog['stacks']+catalog['targets']:
+ if not re.fullmatch(r'[a-z][a-z0-9-]{0,39}',item['id']):raise ValueError('Invalid planning identifier '+item['id'])
+ if set(item)!={'id','name','family','checks','sources'}:
+  raise ValueError('Unexpected public catalog entry')
+for file,value in [(root/'harness/engineering-index.json',index),(root/'web/public/engineering-catalog.json',catalog)]:
+ output=json.dumps(value,ensure_ascii=False,indent=2)+'\n'
+ if not file.exists() or file.read_text()!=output:file.write_text(output)
+print(f'{len(index)} optional engineering skills, {len(catalog["stacks"])} stacks and {len(catalog["targets"])} targets for planning')

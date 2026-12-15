@@ -1,0 +1,10 @@
+{
+  "title": "Sequence compatible migrations and recovery",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://www.prisma.io/docs/guides/data-migration",
+    "https://www.postgresql.org/docs/current/backup.html"
+  ]
+}

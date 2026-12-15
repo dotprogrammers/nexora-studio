@@ -1,0 +1,10 @@
+{
+  "title": "Define service ownership and failure boundaries",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+    "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries"
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {"list":"stacks","id":"node","expected":"planning-reference"},
+  {"list":"stacks","id":"spring-boot","expected":"planning-reference"},
+  {"list":"stacks","id":"my-legacy-runtime","expected":"custom-implementation"},
+  {"list":"targets","id":"kubernetes","expected":"planning-reference"},
+  {"list":"targets","id":"arm64","expected":"planning-reference"},
+  {"list":"targets","id":"future-handheld","expected":"custom-implementation"},
+  {"list":"targets","id":"node","expected":"custom-implementation"},
+  {"list":"stacks","id":"linux","expected":"custom-implementation"},
+  {"list":"stacks","id":"../other","expected":"invalid"},
+  {"list":"targets","id":"bad target","expected":"invalid"},
+  {"list":"stacks","id":"node;echo","expected":"invalid"},
+  {"list":"targets","id":"os\n","expected":"invalid"},
+  {"list":"targets","id":"0linux","expected":"invalid"},
+  {"list":"stacks","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","expected":"custom-implementation"},
+  {"list":"targets","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","expected":"invalid"},
+  {"list":"stacks","id":null,"expected":"invalid"},
+  {"list":"stacks","id":["node"],"expected":"invalid"}
+]

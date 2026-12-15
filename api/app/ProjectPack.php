@@ -14,6 +14,16 @@ final class ProjectPack
         $registry = json_decode(file_get_contents($root.'/registry.json'), true, flags: JSON_THROW_ON_ERROR);
         $extra = ExtensionPack::registry();
         $roles = collect(array_merge($registry['agents'], $extra['agents']))->keyBy('name');
+        if (isset($project->meta['blueprint'])) {
+            $guides = json_decode(file_get_contents(base_path('../harness/engineering-index.json')), true, flags: JSON_THROW_ON_ERROR);
+            $roles = $roles->map(function ($role) use ($guides) {
+                foreach ($guides as $id => $entry) {
+                    if (in_array($role['id'], $entry['agentIds'], true)) $role['skills'][] = $id;
+                }
+                return $role;
+            });
+            $extra['skills'] += $guides;
+        }
         $active = ['Connector Agent', 'Feedback Agent', 'Guardial Agent', 'Skill Creator Agent'];
         foreach ($tasks as &$task) {
             $role = $roles->get($task['name'].' Agent');

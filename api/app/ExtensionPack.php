@@ -50,10 +50,11 @@ final class ExtensionPack
 
     public static function writeSkill(Project $project, string $id, array $entry): void
     {
-        if (!in_array($entry['package'], ['creative','publishing'], true) || !preg_match('/^[a-z0-9-]+$/D', $id)) {
+        if (!in_array($entry['package'], ['creative','publishing','engineering'], true) || !preg_match('/^[a-z0-9-]+$/D', $id)) {
             throw new \LogicException('Invalid extension path');
         }
-        $dir = base_path('../harness/extensions/'.$entry['package'].'/skills/'.$id);
+        $package = $entry['package'] === 'engineering' ? 'engineering' : 'extensions/'.$entry['package'];
+        $dir = base_path('../harness/'.$package.'/skills/'.$id);
         foreach (['source.json', 'SKILL.md'] as $name) {
             $bytes = file_get_contents("$dir/$name");
             if (!hash_equals($entry['files'][$name], hash('sha256', $bytes))) {

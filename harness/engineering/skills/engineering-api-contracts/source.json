@@ -1,0 +1,10 @@
+{
+  "title": "Review HTTP and gRPC compatibility",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://spec.openapis.org/oas/latest.html",
+    "https://protobuf.dev/programming-guides/proto3/"
+  ]
+}

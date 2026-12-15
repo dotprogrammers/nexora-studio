@@ -1,0 +1,18 @@
+{
+  "schema": "studio.project/v1",
+  "targets": ["linux", "macos", "windows", "containers"],
+  "services": [
+    {"id": "dashboard", "stack": "node", "dependsOn": ["records", "policy"]},
+    {"id": "records", "stack": "python", "dependsOn": ["identity"], "store": "postgresql"},
+    {"id": "policy", "stack": "ruby", "dependsOn": ["identity"]},
+    {"id": "identity", "stack": "php"},
+    {"id": "media", "stack": "go", "store": "object-storage"},
+    {"id": "reporting", "stack": "java", "dependsOn": ["records"]},
+    {"id": "planning", "stack": "dotnet", "dependsOn": ["records"]},
+    {"id": "indexer", "stack": "rust", "dependsOn": ["media"]}
+  ],
+  "events": [
+    {"from": "records", "to": "reporting", "topic": "record-added"},
+    {"from": "media", "to": "indexer", "topic": "media-ready"}
+  ]
+}

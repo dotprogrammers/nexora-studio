@@ -1,0 +1,10 @@
+{
+  "title": "Set latency budgets and bound retries",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "https://sre.google/sre-book/service-level-objectives/"
+  ]
+}

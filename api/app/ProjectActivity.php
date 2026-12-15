@@ -13,6 +13,7 @@ final class ProjectActivity
     private const JOBS = [
         'plan' => ['connector-agent', 'Connector', 'Preparing assignments', 80],
         'review' => ['software-architect-agent', 'Cindy reviewer', 'Reviewing assignments', 205],
+        'starter' => ['software-engineer-agent', 'Software Engineer', 'Preparing the approved starter source', 75],
         'briefing' => ['presentation-creative-agent', 'Presentation & Creative', 'Rendering the narrated briefing', 235],
     ];
 
@@ -45,6 +46,7 @@ final class ProjectActivity
             $jobs = [
                 'plan' => $project->stage === 'planning',
                 'review' => $project->stage === 'awaiting_harness' && ($meta['review_status'] ?? null) === 'queued',
+                'starter' => ($meta['starter']['status'] ?? null) === 'running',
                 'briefing' => ($meta['video'] ?? null) === 'queued',
             ];
             foreach (array_keys(array_filter($jobs)) as $job) {

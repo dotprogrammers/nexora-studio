@@ -627,6 +627,10 @@
                   "source": {
                     "type": "string",
                     "format": "binary"
+                  },
+                  "blueprint": {
+                    "type": "string",
+                    "description": "Optional JSON-encoded ServiceDesign, up to 65,536 UTF-8 bytes. Replacement through feedback requires the current revision and invalidates earlier approval. Cyclic startup dependencies are rejected. Event cycles are flagged for review."
                   }
                 }
               }
@@ -762,10 +766,171 @@
                 "properties": {
                   "text": {
                     "type": "string"
+                  },
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "blueprint": {
+                    "type": "string",
+                    "description": "Optional JSON-encoded ServiceDesign, up to 65,536 UTF-8 bytes. Replacement through feedback requires the current revision and invalidates earlier approval. Cyclic startup dependencies are rejected. Event cycles are flagged for review."
                   }
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/projects/{project}/starter": {
+      "post": {
+        "summary": "Request a private starter archive for an approved service design",
+        "tags": [
+          "projects"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archive already ready."
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "422": {
+            "description": "Invalid input"
+          },
+          "202": {
+            "description": "Queued or running for this revision."
+          },
+          "404": {
+            "description": "Project not found for this owner."
+          },
+          "409": {
+            "description": "Design not approved, changed or unavailable for the requested operation."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "revision",
+                  "digest",
+                  "confirm"
+                ]
+              }
+            }
+          }
+        },
+        "description": "Only the project owner can request local starter files after scope approval. Does not run generated code or release software."
+      },
+      "get": {
+        "summary": "Download a ready archive for this owner and revision",
+        "tags": [
+          "projects"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "digest",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified source archive. Treat it as a starter requiring review.",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "422": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Project not found for this owner."
+          },
+          "409": {
+            "description": "Design not approved, changed or unavailable for the requested operation."
           }
         }
       }
@@ -1244,6 +1409,108 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "rulstudio_session"
+      }
+    },
+    "schemas": {
+      "ServiceDesign": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "studio.project/v1"
+            ]
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,39}$"
+            },
+            "minItems": 1,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                "stack": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                "store": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                "dependsOn": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 39,
+                  "uniqueItems": true
+                },
+                "protocol": {
+                  "type": "string",
+                  "enum": [
+                    "http",
+                    "grpc",
+                    "worker"
+                  ],
+                  "default": "http"
+                }
+              },
+              "required": [
+                "id",
+                "stack"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 40
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                "topic": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "topic"
+              ]
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "schema",
+          "targets",
+          "services"
+        ]
       }
     }
   }

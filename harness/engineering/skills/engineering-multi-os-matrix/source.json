@@ -1,0 +1,10 @@
+{
+  "title": "Design a reproducible OS and architecture matrix",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs",
+    "https://docs.docker.com/build/building/multi-platform/"
+  ]
+}

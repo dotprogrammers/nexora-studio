@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\StudioController as S;
 use App\Http\Controllers\ControlController;
+use App\Http\Controllers\StarterController;
 use Illuminate\Support\Facades\Route;
 Route::prefix('api')->group(function(){
  Route::get('health',fn()=>['status'=>DB::selectOne('select 1 as ok')->ok?'ok':'error']);
@@ -15,6 +16,8 @@ Route::prefix('api')->group(function(){
   Route::post('projects',[S::class,'create'])->middleware('throttle:12,1,intake-');
   Route::post('projects/{project}/decision',[S::class,'decision']);
   Route::post('projects/{project}/feedback',[S::class,'feedback']);
+  Route::post('projects/{project}/starter',[StarterController::class,'request'])->middleware('throttle:6,1,starter-');
+  Route::get('projects/{project}/starter',[StarterController::class,'download']);
   Route::post('projects/{project}/vault',[S::class,'vault']);
   Route::post('projects/{project}/review',[S::class,'review'])->middleware('throttle:3,1,review-');
   Route::post('projects/{project}/video',[S::class,'video'])->middleware('throttle:4,1,video-');

@@ -1,0 +1,108 @@
+{
+  "engineering-service-boundaries": {
+    "package": "engineering",
+    "agentIds": [
+      "software-architect-agent",
+      "sop-project-analyzer-agent",
+      "backend-agent",
+      "database-management-agent"
+    ],
+    "files": {
+      "SKILL.md": "7982f5f329ee1e40cd4e085a2c3d3130f3f86df6c1820c1d318cbf4838406b71",
+      "source.json": "02ccb62fdd6832e6f0427c50b7796236a8f60750700962a53d8beee466943165"
+    }
+  },
+  "engineering-api-contracts": {
+    "package": "engineering",
+    "agentIds": [
+      "software-architect-agent",
+      "backend-agent",
+      "frontend-agent",
+      "mobile-app-development-agent",
+      "sqa-agent"
+    ],
+    "files": {
+      "SKILL.md": "7123e342ca0002889587f20b7906203c3f2eeb5fedfa6198d0cf5f222d656456",
+      "source.json": "ccd59af412900adbe0fc4a19423bf4fab52a5eb3d4b80b7785425e7c05c1ccb2"
+    }
+  },
+  "engineering-event-contracts": {
+    "package": "engineering",
+    "agentIds": [
+      "software-architect-agent",
+      "backend-agent",
+      "software-engineer-agent",
+      "sqa-agent"
+    ],
+    "files": {
+      "SKILL.md": "48113e95120b4803dafd81c0969caee1cb3056df2ca3c7fb4195818142f7ea67",
+      "source.json": "d611ad3a9ba65f72957ee2d13642d260ec96470f633eea44d975158d1a92d56a"
+    }
+  },
+  "engineering-reliability-budgets": {
+    "package": "engineering",
+    "agentIds": [
+      "site-reliability-agent",
+      "software-architect-agent",
+      "backend-agent",
+      "sqa-agent"
+    ],
+    "files": {
+      "SKILL.md": "07a86f3f7891a62829e7d470664ab42693d5ecb69e579ef07e2dfb2b24912435",
+      "source.json": "0291a07af8575b80a1cc6aa605bdd3968161cfba138e33981f562e91f388e342"
+    }
+  },
+  "engineering-distributed-transactions": {
+    "package": "engineering",
+    "agentIds": [
+      "software-architect-agent",
+      "backend-agent",
+      "database-management-agent",
+      "sqa-agent"
+    ],
+    "files": {
+      "SKILL.md": "70ebe450f414471f344608f84a10ed55f7effadc8aac29e07a6795f0020352cf",
+      "source.json": "68e5d4534c6b67949b183e41d4cb169dbae20526f49c94823004b53424969e14"
+    }
+  },
+  "engineering-schema-migrations": {
+    "package": "engineering",
+    "agentIds": [
+      "database-management-agent",
+      "backend-agent",
+      "devops-agent",
+      "sqa-agent"
+    ],
+    "files": {
+      "SKILL.md": "49aee3987bb13fbefd78bf4da97dde73839b0a16c745e46e4d4c0b5fbef663d4",
+      "source.json": "19fa4ea5b161e7646cc997e846350ccbd8f978f8c011b157493272a5578e2164"
+    }
+  },
+  "engineering-multi-os-matrix": {
+    "package": "engineering",
+    "agentIds": [
+      "software-engineer-agent",
+      "devops-agent",
+      "mobile-app-development-agent",
+      "frontend-agent",
+      "sqa-agent"
+    ],
+    "files": {
+      "SKILL.md": "8541cb3a5f20a6543912ee1a6528a00cf3e7ee7b123e54122a3b408bb7a11a3c",
+      "source.json": "62ab837604d68c6941c1669a3c8ddd41bfc7d2e86d0f3929e6af8cfd48700b8a"
+    }
+  },
+  "engineering-service-operations": {
+    "package": "engineering",
+    "agentIds": [
+      "site-reliability-agent",
+      "devops-agent",
+      "cyber-security-agent",
+      "report-documentation-agent"
+    ],
+    "files": {
+      "SKILL.md": "a51455ed8167409251de5ddd4e2bada122973f735c6284051b078a727670361c",
+      "source.json": "e26d6cc2968569c6a406a1650d96f23288cf12606c5b878ec6056515a3b79914"
+    }
+  }
+}

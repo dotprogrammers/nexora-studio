@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Engineering\ProjectDesign;
 use App\Jobs\PlanProject;
 use App\Jobs\RenderBriefing;
 use App\Jobs\ReviewPlan;
@@ -121,6 +122,7 @@ class StudioController extends Controller
         $config = Studio::settings();
         abort_unless($config['intake'], 423, 'Project intake is paused.');
         $d = $r->validate(['name' => 'required|string|max:100', 'brief' => 'nullable|string|max:30000|required_without:source', 'source' => 'nullable|file|extensions:txt,md,csv,pdf,docx,fig,json,png,jpg,jpeg,webp|max:'.($config['max_mb'] * 1024)]);
+        $design = ProjectDesign::read($r);
         $brief = Studio::note($d['brief'] ?? '');
         $file = $r->file('source');
         $ext = $file ? strtolower($file->getClientOriginalExtension()) : null;
@@ -128,6 +130,9 @@ class StudioController extends Controller
             Studio::note($file->get());
         }
         $p = new Project(['user_id' => $u->id, 'name' => Studio::note($d['name']), 'brief' => $brief, 'stage' => 'planning', 'provider' => $u->provider, 'model' => $u->model, 'meta' => ['source' => $ext, 'tasks' => [], 'events' => [], 'feedback' => [], 'revision' => 1]]);
+        if ($design !== null) {
+            $p->meta = $p->meta + ['blueprint' => $design];
+        }
         $p->id = (string) Str::uuid();
         $fs = Storage::disk('local');
         try {
@@ -175,6 +180,12 @@ class StudioController extends Controller
                 }
             }
             $m['revision']++;
+            unset($m['starter']);
+            if ($d['choice'] === 'approve' && isset($m['blueprint'])) {
+                $m['approved_design'] = ['digest'=>$m['blueprint']['digest'], 'revision'=>$m['revision'], 'owner'=>$p->user_id];
+            } else {
+                unset($m['approved_design']);
+            }
             $m['video'] = $d['choice'] === 'approve' ? 'queued' : null;
             if ($m['video'] === 'queued') {
                 RenderBriefing::dispatch($p->id, $m['revision'])->afterCommit();
@@ -201,9 +212,13 @@ class StudioController extends Controller
         $this->own($project);
         $text = Studio::note($r->validate(['text' => 'required|string|min:5|max:4000'])['text']);
 
-        return DB::transaction(function () use ($project, $text) {
+        $design = ProjectDesign::read($r);
+        $revision = $design ? $r->validate(['revision'=>'required|integer|min:1'])['revision'] : null;
+
+        return DB::transaction(function () use ($project, $text, $design, $revision) {
             $p = Project::lockForUpdate()->findOrFail($project->id);
             abort_if(in_array($p->stage, ['planning', 'sensitive_hold']), 409);
+            abort_if($design !== null && $p->meta['revision'] !== (int) $revision, 409, 'The project changed. Refresh before replacing its design.');
             $m = $p->meta;
             $fs = Storage::disk('local');
             foreach ($fs->files($p->path('tasks')) as $packet) {
@@ -211,7 +226,10 @@ class StudioController extends Controller
                     $fs->move($packet, $p->path('tasks/superseded/'.basename($packet)));
                 }
             }
-            unset($m['review'],$m['review_receipt'],$m['review_status']);
+            unset($m['review'],$m['review_receipt'],$m['review_status'],$m['starter'],$m['approved_design']);
+            if ($design !== null) {
+                $m['blueprint'] = $design;
+            }
             $m['video'] = null;
             $m['feedback'][] = $text;
             $m['revision']++;

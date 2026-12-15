@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Preserve the original byte count when enforcing the JSON blueprint limit.
+        $middleware->trimStrings(except: ['blueprint']);
         $middleware->redirectGuestsTo(fn () => "/login");
     })
     ->withExceptions(function (Exceptions $exceptions): void {

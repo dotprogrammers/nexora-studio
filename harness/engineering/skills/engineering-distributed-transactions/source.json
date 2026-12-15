@@ -1,0 +1,10 @@
+{
+  "title": "Plan sagas and transactional delivery",
+  "authored": true,
+  "license": "MIT",
+  "reviewedAt": "2026-12-15",
+  "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+  ]
+}

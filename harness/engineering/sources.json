@@ -1,0 +1,500 @@
+{
+  "schema": "studio.engineering-sources/v1",
+  "reviewedAt": "2026-12-15",
+  "method": "Public upstream pages opened for topic and tool identification. Where a developer page required JavaScript, its official Markdown version was checked. Links can change. These are documentation checks only.",
+  "sources": {
+    "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html": {
+      "title": "Best Practices — Airflow 3.4.1 Documentation",
+      "kind": "documentation"
+    },
+    "https://angular.dev/guide/testing": {
+      "title": "Testing • Overview • Angular",
+      "kind": "documentation"
+    },
+    "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/": {
+      "title": "Timeouts, retries, and backoff with jitter | AWS Builder Center",
+      "kind": "documentation"
+    },
+    "https://cabal.readthedocs.io/en/stable/cabal-commands.html": {
+      "title": "4.2. Commands — Cabal 3.18.2.0 User's Guide",
+      "kind": "documentation"
+    },
+    "https://capacitorjs.com/docs/basics/workflow": {
+      "title": "Development Workflow | Capacitor Documentation",
+      "kind": "documentation"
+    },
+    "https://cloud.google.com/run/docs/container-contract": {
+      "title": "Container runtime contract | Cloud Run | Google Cloud Documentation",
+      "kind": "documentation"
+    },
+    "https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html": {
+      "title": "cmake-toolchains(7) — CMake 4.5.1 Documentation",
+      "kind": "documentation"
+    },
+    "https://cmake.org/cmake/help/latest/manual/ctest.1.html": {
+      "title": "ctest(1) — CMake 4.5.1 Documentation",
+      "kind": "documentation"
+    },
+    "https://cran.r-project.org/doc/manuals/r-release/R-exts.html": {
+      "title": "Writing R Extensions",
+      "kind": "documentation"
+    },
+    "https://dart.dev/tools/dart-compile": {
+      "title": "dart compile",
+      "kind": "documentation"
+    },
+    "https://dev.mysql.com/doc/refman/8.4/en/upgrade-prerequisites.html": {
+      "title": "MySQL :: MySQL 8.4 Reference Manual :: 3.6 Preparing Your Installation for Upgrade",
+      "kind": "documentation"
+    },
+    "https://developer.android.com/develop/ui/compose/testing": {
+      "title": "Test your Compose layout | Jetpack Compose | Android Developers",
+      "kind": "documentation"
+    },
+    "https://developer.android.com/topic/arc": {
+      "title": "Build for ChromeOS | Android Developers",
+      "kind": "documentation"
+    },
+    "https://developer.android.com/training/testing/fundamentals": {
+      "title": "Fundamentals of testing Android apps | Test your app on Android | Android Developers",
+      "kind": "documentation"
+    },
+    "https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados": {
+      "title": "Designing for iPadOS | Apple Developer Documentation",
+      "kind": "documentation",
+      "readableVersion": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados.md"
+    },
+    "https://developer.apple.com/documentation/apple-silicon/building-a-universal-macos-binary": {
+      "title": "Building a universal macOS binary | Apple Developer Documentation",
+      "kind": "documentation",
+      "readableVersion": "https://developer.apple.com/tutorials/data/documentation/apple-silicon/building-a-universal-macos-binary.md"
+    },
+    "https://developer.apple.com/documentation/swift/importing-objective-c-into-swift": {
+      "title": "Importing Objective-C into Swift | Apple Developer Documentation",
+      "kind": "documentation",
+      "readableVersion": "https://developer.apple.com/tutorials/data/documentation/swift/importing-objective-c-into-swift.md"
+    },
+    "https://developer.apple.com/documentation/swiftui": {
+      "title": "SwiftUI | Apple Developer Documentation",
+      "kind": "documentation",
+      "readableVersion": "https://developer.apple.com/tutorials/data/documentation/swiftui.md"
+    },
+    "https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device": {
+      "title": "Running your app on simulated or physical devices | Apple Developer Documentation",
+      "kind": "documentation",
+      "readableVersion": "https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices.md"
+    },
+    "https://developer.hashicorp.com/terraform/cli/commands/validate": {
+      "title": "terraform validate command reference | Terraform | HashiCorp Developer",
+      "kind": "documentation"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules": {
+      "title": "JavaScript modules - JavaScript | MDN",
+      "kind": "documentation"
+    },
+    "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts": {
+      "title": "WebAssembly concepts - WebAssembly | MDN",
+      "kind": "documentation"
+    },
+    "https://developers.cloudflare.com/workers/configuration/compatibility-dates/": {
+      "title": "Compatibility dates · Cloudflare Workers docs",
+      "kind": "documentation"
+    },
+    "https://doc.qt.io/qt-6/deployment.html": {
+      "title": "Deploying Qt Applications | Qt 6.12",
+      "kind": "documentation"
+    },
+    "https://doc.rust-lang.org/cargo/commands/cargo-build.html": {
+      "title": "cargo build - The Cargo Book",
+      "kind": "documentation"
+    },
+    "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html": {
+      "title": "Validating tasks: check mode and diff mode — Ansible Community Documentation",
+      "kind": "documentation"
+    },
+    "https://docs.avaloniaui.net/docs/overview/supported-platforms": {
+      "title": "Supported platforms | Avalonia Docs",
+      "kind": "documentation"
+    },
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html": {
+      "title": "Lambda Event Function runtimes - AWS Lambda",
+      "kind": "documentation"
+    },
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html": {
+      "title": "Transactional outbox pattern - AWS Prescriptive Guidance",
+      "kind": "documentation"
+    },
+    "https://docs.djangoproject.com/en/stable/topics/testing/overview/": {
+      "title": "Writing and running tests | Django documentation | Django",
+      "kind": "documentation"
+    },
+    "https://docs.docker.com/build/building/multi-platform/": {
+      "title": "Multi-platform builds | Docker Docs",
+      "kind": "documentation"
+    },
+    "https://docs.docker.com/compose/how-tos/startup-order/": {
+      "title": "Control startup and shutdown order in Compose | Docker Docs",
+      "kind": "documentation"
+    },
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/unit-tests.html": {
+      "title": "Unit Testing in ESP32 - ESP32 - — ESP-IDF Programming Guide v6.1.1 documentation",
+      "kind": "documentation"
+    },
+    "https://docs.flutter.dev/testing/overview": {
+      "title": "Testing Flutter apps",
+      "kind": "documentation"
+    },
+    "https://docs.freebsd.org/en/books/porters-handbook/testing/": {
+      "title": "Chapter 10. Testing the Port | FreeBSD Documentation Portal",
+      "kind": "documentation"
+    },
+    "https://docs.getdbt.com/docs/build/data-tests": {
+      "title": "Add data tests to your DAG | dbt Developer Hub",
+      "kind": "documentation"
+    },
+    "https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs": {
+      "title": "Running variations of jobs in a workflow - GitHub Docs",
+      "kind": "documentation"
+    },
+    "https://docs.nestjs.com/fundamentals/testing": {
+      "title": "Testing | NestJS - A progressive Node.js framework",
+      "kind": "documentation"
+    },
+    "https://docs.ruby-lang.org/en/master/Bundler.html": {
+      "title": "module Bundler - Documentation for Ruby 4.1",
+      "kind": "documentation"
+    },
+    "https://docs.spring.io/spring-boot/reference/testing/index.html": {
+      "title": "Testing :: Spring Boot",
+      "kind": "documentation"
+    },
+    "https://documentation.ubuntu.com/server/how-to/software/package-management/": {
+      "title": "Install and manage packages - Ubuntu Server documentation",
+      "kind": "documentation"
+    },
+    "https://expressjs.com/en/guide/error-handling.html": {
+      "title": "Error Handling · Express.js",
+      "kind": "documentation"
+    },
+    "https://fastapi.tiangolo.com/tutorial/testing/": {
+      "title": "Testing - FastAPI",
+      "kind": "documentation"
+    },
+    "https://flask.palletsprojects.com/en/stable/testing/": {
+      "title": "Testing Flask Applications — Flask Documentation (3.1.x)",
+      "kind": "documentation"
+    },
+    "https://fpm.fortran-lang.org/tutorial/hello-fpm.html": {
+      "title": "First steps with fpm — Fortran Package Manager",
+      "kind": "documentation"
+    },
+    "https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html": {
+      "title": "AArch64 Options (Using the GNU Compiler Collection (GCC))",
+      "kind": "documentation"
+    },
+    "https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html": {
+      "title": "ARM Options (Using the GNU Compiler Collection (GCC))",
+      "kind": "documentation"
+    },
+    "https://gcc.gnu.org/onlinedocs/gcc/RISC-V-Options.html": {
+      "title": "RISC-V Options (Using the GNU Compiler Collection (GCC))",
+      "kind": "documentation"
+    },
+    "https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html": {
+      "title": "x86 Options (Using the GNU Compiler Collection (GCC))",
+      "kind": "documentation"
+    },
+    "https://getcomposer.org/doc/03-cli.md": {
+      "title": "Command-line interface / Commands - Composer",
+      "kind": "documentation"
+    },
+    "https://github.com/FreeRTOS/FreeRTOS-Kernel": {
+      "title": "FreeRTOS/FreeRTOS-Kernel",
+      "kind": "upstream repository"
+    },
+    "https://github.com/IBM/zopeneditor-sample": {
+      "title": "IBM/zopeneditor-sample",
+      "kind": "upstream repository"
+    },
+    "https://github.com/WebAssembly/WASI": {
+      "title": "WebAssembly/WASI",
+      "kind": "upstream repository"
+    },
+    "https://github.com/arduino/arduino-cli": {
+      "title": "arduino/arduino-cli",
+      "kind": "upstream repository"
+    },
+    "https://github.com/cloudevents/spec": {
+      "title": "cloudevents/spec",
+      "kind": "upstream repository"
+    },
+    "https://github.com/lua/lua": {
+      "title": "lua/lua",
+      "kind": "upstream repository"
+    },
+    "https://github.com/ruby/rubygems": {
+      "title": "ruby/rubygems",
+      "kind": "upstream repository"
+    },
+    "https://github.com/swiftlang/swift-package-manager": {
+      "title": "swiftlang/swift-package-manager",
+      "kind": "upstream repository"
+    },
+    "https://github.com/zephyrproject-rtos/zephyr": {
+      "title": "zephyrproject-rtos/zephyr",
+      "kind": "upstream repository"
+    },
+    "https://gnucobol.sourceforge.io/doc/gnucobol.html": {
+      "title": "GnuCOBOL Manual",
+      "kind": "documentation"
+    },
+    "https://go.dev/doc/install/source": {
+      "title": "Installing Go from source - The Go Programming Language",
+      "kind": "documentation"
+    },
+    "https://guides.rubyonrails.org/testing.html": {
+      "title": "Testing Rails Applications — Ruby on Rails Guides",
+      "kind": "documentation"
+    },
+    "https://helm.sh/docs/helm/helm_lint/": {
+      "title": "helm lint | Helm",
+      "kind": "documentation"
+    },
+    "https://hexdocs.pm/mix/Mix.Tasks.Release.html": {
+      "title": "mix release — Mix v1.20.5",
+      "kind": "documentation"
+    },
+    "https://kotlinlang.org/docs/gradle-configure-project.html": {
+      "title": "Configure a Gradle project | Kotlin Documentation",
+      "kind": "documentation"
+    },
+    "https://kotlinlang.org/docs/multiplatform/multiplatform-run-tests.html": {
+      "title": "Test your multiplatform app − tutorial | Kotlin Multiplatform Documentation",
+      "kind": "documentation"
+    },
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/": {
+      "title": "Deployments | Kubernetes",
+      "kind": "documentation"
+    },
+    "https://kubernetes.io/docs/concepts/workloads/pods/probes/": {
+      "title": "Liveness, Readiness, and Startup Probes | Kubernetes",
+      "kind": "documentation"
+    },
+    "https://laravel.com/docs/testing": {
+      "title": "Testing: Getting Started | Laravel PHP 13.x",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/aspnet/core/blazor/test": {
+      "title": "Test Razor components in ASP.NET Core Blazor | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests": {
+      "title": "Integration tests in ASP.NET Core | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis": {
+      "title": "Use Domain Analysis to Model Microservices - Azure Architecture Center | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries": {
+      "title": "Identify microservice boundaries - Azure Architecture Center | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga": {
+      "title": "Saga Design Pattern - Azure Architecture Center | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions": {
+      "title": "Compare Azure Functions Runtime Versions | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/dotnet/core/extensions/windows-service": {
+      "title": "Create Windows Service using BackgroundService - .NET | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish": {
+      "title": "dotnet publish command - .NET CLI | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/": {
+      "title": "What is Windows Presentation Foundation - WPF | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/dotnet/maui/supported-platforms": {
+      "title": "Supported platforms for .NET MAUI apps - .NET MAUI | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/dotnet/visual-basic/reference/command-line-compiler/": {
+      "title": "Command-line compiler - Visual Basic | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file": {
+      "title": "Naming Files, Paths, and Namespaces - Win32 apps | Microsoft Learn",
+      "kind": "documentation"
+    },
+    "https://man7.org/linux/man-pages/man8/ld.so.8.html": {
+      "title": "ld.so(8) - Linux manual page",
+      "kind": "documentation"
+    },
+    "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html": {
+      "title": "Introduction to the Build Lifecycle – Maven",
+      "kind": "documentation"
+    },
+    "https://nextjs.org/docs/app/guides/testing": {
+      "title": "Testing",
+      "kind": "documentation"
+    },
+    "https://nodejs.org/api/test.html": {
+      "title": "Test runner | Node.js v26.15.0 Documentation",
+      "kind": "documentation"
+    },
+    "https://nuxt.com/docs/4.x/getting-started/testing": {
+      "title": "Testing a Nuxt application",
+      "kind": "documentation"
+    },
+    "https://opentelemetry.io/docs/concepts/signals/": {
+      "title": "Signals | OpenTelemetry",
+      "kind": "documentation"
+    },
+    "https://opentofu.org/docs/cli/commands/validate/": {
+      "title": "Command: validate | OpenTofu",
+      "kind": "documentation"
+    },
+    "https://packaging.python.org/en/latest/tutorials/packaging-projects/": {
+      "title": "Packaging Python Projects - Python Packaging User Guide",
+      "kind": "documentation"
+    },
+    "https://perldoc.perl.org/prove": {
+      "title": "prove - Run tests through a TAP harness. - Perldoc Browser",
+      "kind": "documentation"
+    },
+    "https://pester.dev/docs/quick-start": {
+      "title": "Quick Start | Pester",
+      "kind": "documentation"
+    },
+    "https://pkgdocs.julialang.org/v1/creating-packages/": {
+      "title": "5. Creating Packages · Pkg.jl",
+      "kind": "documentation"
+    },
+    "https://playwright.dev/docs/browsers": {
+      "title": "Browsers | Playwright",
+      "kind": "documentation"
+    },
+    "https://protobuf.dev/programming-guides/proto3/": {
+      "title": "Language Guide (proto 3) | Protocol Buffers Documentation",
+      "kind": "documentation"
+    },
+    "https://quarkus.io/guides/getting-started-testing": {
+      "title": "Testing your application - Quarkus",
+      "kind": "documentation"
+    },
+    "https://react.dev/reference/react/act": {
+      "title": "act – React",
+      "kind": "documentation"
+    },
+    "https://reactnative.dev/docs/testing-overview": {
+      "title": "Testing · React Native",
+      "kind": "documentation"
+    },
+    "https://sourceware.org/binutils/docs/ld/Scripts.html": {
+      "title": "Scripts (LD)",
+      "kind": "documentation"
+    },
+    "https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html": {
+      "title": "Testing PySpark — PySpark 4.3.0 documentation",
+      "kind": "documentation"
+    },
+    "https://spec.openapis.org/oas/latest.html": {
+      "title": "OpenAPI Specification v3.2.1",
+      "kind": "documentation"
+    },
+    "https://sre.google/sre-book/service-level-objectives/": {
+      "title": "Google SRE - Defining slo: service level objective meaning",
+      "kind": "documentation"
+    },
+    "https://sre.google/workbook/canarying-releases/": {
+      "title": "Google SRE - Canary Release: Deployment Safety and Efficiency",
+      "kind": "documentation"
+    },
+    "https://svelte.dev/docs/kit/adapters": {
+      "title": "Adapters • SvelteKit Docs",
+      "kind": "documentation"
+    },
+    "https://svelte.dev/docs/svelte/testing": {
+      "title": "Testing • Svelte Docs",
+      "kind": "documentation"
+    },
+    "https://symfony.com/doc/current/testing.html": {
+      "title": "Testing (Symfony Docs)",
+      "kind": "documentation"
+    },
+    "https://v2.tauri.app/distribute/": {
+      "title": "Distribute | Tauri",
+      "kind": "documentation"
+    },
+    "https://vuejs.org/guide/scaling-up/testing.html": {
+      "title": "Testing | Vue.js",
+      "kind": "documentation"
+    },
+    "https://www.alpinelinux.org/about/": {
+      "title": "about | Alpine Linux",
+      "kind": "documentation"
+    },
+    "https://www.asyncapi.com/docs/reference/specification/latest": {
+      "title": "3.1.0 | AsyncAPI Initiative for event-driven APIs",
+      "kind": "documentation"
+    },
+    "https://www.debian.org/doc/debian-policy/": {
+      "title": "Debian Policy Manual — Debian Policy Manual v4.7.4.1",
+      "kind": "documentation"
+    },
+    "https://www.electronjs.org/docs/latest/tutorial/application-distribution": {
+      "title": "Application Packaging | Electron",
+      "kind": "documentation"
+    },
+    "https://www.erlang.org/doc/system/release_structure.html": {
+      "title": "Releases — Erlang System Documentation v29.2",
+      "kind": "documentation"
+    },
+    "https://www.freepascal.org/docs-html/user/user.html": {
+      "title": "Free Pascal User’s Guide",
+      "kind": "documentation"
+    },
+    "https://www.postgresql.org/docs/current/backup.html": {
+      "title": "PostgreSQL: Documentation: 19: Chapter 25. Backup and Restore",
+      "kind": "documentation"
+    },
+    "https://www.postgresql.org/docs/current/pgupgrade.html": {
+      "title": "PostgreSQL: Documentation: 19: pg_upgrade",
+      "kind": "documentation"
+    },
+    "https://www.postgresql.org/docs/current/regress.html": {
+      "title": "PostgreSQL: Documentation: 19: Chapter 31. Regression Tests",
+      "kind": "documentation"
+    },
+    "https://www.prisma.io/docs/guides/data-migration": {
+      "title": "Expand-and-contract migrations",
+      "kind": "documentation"
+    },
+    "https://www.scala-sbt.org/1.x/docs/Cross-Build.html": {
+      "title": "sbt Reference Manual — Cross-building",
+      "kind": "documentation"
+    },
+    "https://www.shellcheck.net/wiki/SC2148": {
+      "title": "ShellCheck: SC2148 – Tips depend on target shell and yours is unknown. Add a shebang.",
+      "kind": "documentation"
+    },
+    "https://www.sqlite.org/testing.html": {
+      "title": "How SQLite Is Tested",
+      "kind": "documentation"
+    },
+    "https://www.typescriptlang.org/docs/handbook/modules/reference.html": {
+      "title": "TypeScript: Documentation - Modules - Reference",
+      "kind": "documentation"
+    },
+    "https://ziglang.org/learn/build-system/": {
+      "title": "Zig Build System ⚡ Zig Programming Language",
+      "kind": "documentation"
+    }
+  }
+}
