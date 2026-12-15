@@ -54,7 +54,7 @@ final class AdminControl
 
     private static function siteFields(array $stored): array
     {
-        return array_replace(self::DEFAULT_SITE, array_intersect_key($stored, self::DEFAULT_SITE));
+        return array_replace(self::DEFAULT_SITE, array_intersect_key($stored, self::DEFAULT_SITE), ['defaultOffice' => 'full']);
     }
 
     public function site(): array

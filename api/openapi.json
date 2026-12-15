@@ -71,8 +71,7 @@
                     "defaultOffice": {
                       "type": "string",
                       "enum": [
-                        "full",
-                        "working"
+                        "full"
                       ]
                     },
                     "backgroundMotion": {
@@ -207,8 +206,7 @@
                       "defaultOffice": {
                         "type": "string",
                         "enum": [
-                          "full",
-                          "working"
+                          "full"
                         ]
                       },
                       "backgroundMotion": {

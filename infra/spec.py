@@ -45,7 +45,7 @@ def obj(fields,required=None):
  out={'type':'object','additionalProperties':False,'properties':fields}
  if required:out['required']=required
  return out
-site=obj({'brand':string(32),'hero':string(80),'intro':string(260),'accent':{'type':'string','pattern':'^#[a-fA-F0-9]{6}$'},'defaultOffice':{'type':'string','enum':['full','working']},**{key:bo for key in ['backgroundMotion','showArchitecture','showTour','showAgents','showRuns']}})
+site=obj({'brand':string(32),'hero':string(80),'intro':string(260),'accent':{'type':'string','pattern':'^#[a-fA-F0-9]{6}$'},'defaultOffice':{'type':'string','enum':['full']},**{key:bo for key in ['backgroundMotion','showArchitecture','showTour','showAgents','showRuns']}})
 integrations=obj({'id':{'type':'string','enum':['github','figma','apifox','google-drive','google-sheets','gmail','google-play','app-store','elevenlabs','device-simulator']},'enabled':bo,'account':{**string(100),'writeOnly':True,'nullable':True,'description':'Blank retains the saved account.'},'scope':{**string(250),'nullable':True},'secret':{**string(12000),'writeOnly':True,'format':'password'},'clearSecret':{**bo,'enum':[True],'description':'Erase both the stored account label and secret.'}},['id','enabled','account','scope'])
 control=obj({'revision':{'type':'integer','minimum':0},'site':site,'cindy':obj({'enabled':bo},['enabled']),'integrations':{'type':'array','minItems':1,'maxItems':10,'items':integrations}},['revision'])
 control['minProperties']=2

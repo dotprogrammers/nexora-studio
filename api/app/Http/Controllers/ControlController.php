@@ -72,7 +72,7 @@ final class ControlController extends Controller
             'patch.site.hero' => ['sometimes', 'required', 'string', 'max:80', $plain],
             'patch.site.intro' => ['sometimes', 'required', 'string', 'max:260', $plain],
             'patch.site.accent' => ['sometimes', 'required', 'string', 'regex:/\A#[0-9a-fA-F]{6}\z/'],
-            'patch.site.defaultOffice' => 'sometimes|required|string|in:full,working',
+            'patch.site.defaultOffice' => 'sometimes|required|string|in:full',
             'patch.cindy' => 'sometimes|array:enabled|required_array_keys:enabled',
             'patch.cindy.enabled' => 'sometimes|boolean:strict',
             'patch.integrations' => ['sometimes', 'array', 'list', 'min:1', 'max:'.count(AdminControl::CONNECTORS)],

@@ -110,12 +110,24 @@ final class ControlTest extends TestCase
         $this->assertDatabaseCount('settings', 0);
     }
 
+    public function test_legacy_office_preference_keeps_branding_and_opens_the_whole_team(): void
+    {
+        DB::table('settings')->insert(['name' => 'control.site', 'value' => json_encode([
+            'defaultOffice' => 'working', 'hero' => 'Delivery team',
+        ])]);
+        $this->getJson('/api/site')->assertOk()->assertJsonPath('defaultOffice', 'full')
+            ->assertJsonPath('hero', 'Delivery team');
+        $this->administrator();
+        $this->getJson(self::URL)->assertOk()->assertJsonPath('site.defaultOffice', 'full')
+            ->assertJsonPath('site.hero', 'Delivery team');
+    }
+
     public function test_site_patch_is_public_and_stale_revision_cannot_change_any_policy(): void
     {
         $actor = $this->administrator();
         $site = ['brand' => str_repeat('B', 32), 'hero' => str_repeat('h', 80), 'intro' => str_repeat('i', 260),
             'accent' => '#A1b2C3', 'backgroundMotion' => false, 'showArchitecture' => false, 'showTour' => false,
-            'showAgents' => false, 'showRuns' => false, 'defaultOffice' => 'working'];
+            'showAgents' => false, 'showRuns' => false, 'defaultOffice' => 'full'];
         $this->patchJson(self::URL, ['revision' => 0, 'site' => $site])->assertOk()
             ->assertJsonPath('revision', 1)->assertJsonPath('audit.0.actor', 'Administrator #'.$actor->id);
         $this->patchJson(self::URL, ['revision' => 0, 'site' => ['hero' => 'Outdated'],
@@ -126,7 +138,7 @@ final class ControlTest extends TestCase
             ->assertJsonPath('cindy.enabled', true)->assertJsonPath('integrations.0.configured', false);
         $this->assertNull($this->setting('control.secret.github'));
         $this->patchJson(self::URL, ['revision' => 1, 'site' => ['brand' => 'New brand']])
-            ->assertOk()->assertJsonPath('site.defaultOffice', 'working')->assertJsonPath('site.showRuns', false);
+            ->assertOk()->assertJsonPath('site.defaultOffice', 'full')->assertJsonPath('site.showRuns', false);
     }
 
     public function test_credentials_are_sealed_and_never_echoed_even_after_rotation_and_policy_edits(): void
@@ -172,7 +184,7 @@ final class ControlTest extends TestCase
             [], ['unlisted' => true], ['site' => []], ['site' => ['accent' => '#abc']],
             ['site' => ['accent' => '#ff792f;']], ['site' => ['showRuns' => 1]],
             ['site' => ['hero' => '<b>Unsafe</b>']], ['site' => ['intro' => 'https://example.invalid']],
-            ['site' => ['brand' => 'password=synthetic-value']], ['site' => ['defaultOffice' => 'outside']],
+            ['site' => ['brand' => 'password=synthetic-value']], ['site' => ['defaultOffice' => 'outside']], ['site' => ['defaultOffice' => 'working']],
             ['site' => ['script' => 'anything']], ['cindy' => ['enabled' => 'false']],
             ['cindy' => ['enabled' => true, 'verifiedModel' => 'other']], ['cindy' => []],
             ['integrations' => []], ['integrations' => ['key' => $this->connector()]],
