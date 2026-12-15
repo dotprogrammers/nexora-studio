@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 /** Materialize only the reviewed reference files selected for this project. */
 final class ProjectPack
 {
-    public static function assign(Project $project, array $tasks): array
+    public static function assign(Project $project, array $tasks, ?array &$summary = null): array
     {
         $disk = Storage::disk('local');
         $root = base_path('../harness/pack');
@@ -24,19 +24,25 @@ final class ProjectPack
         }
         unset($task);
         $used = [];
+        $selectedRoles = [];
+        $selectedSkills = [];
         foreach (array_unique($active) as $name) {
             $role = $roles->get($name);
             if (isset($role['instructions'])) {
                 $disk->put($project->path('skills/'.$role['instructions']), file_get_contents($root.'/'.$role['instructions']));
             } else {
                 ExtensionPack::writeRole($project, $role);
+                $role['instructions'] = 'roles/'.$role['id'].'.md';
             }
+            $selectedRoles[] = $role;
             foreach ($role['skills'] as $id) $used[$id] = true;
         }
         foreach (array_keys($used) as $id) {
             if (!preg_match('/^[a-z0-9-]+$/D', $id)) throw new \LogicException('Invalid library entry');
             if (isset($extra['skills'][$id])) {
                 ExtensionPack::writeSkill($project, $id, $extra['skills'][$id]);
+                $selectedSkills[] = ['id'=>$id, 'path'=>$id, 'provenance'=>$id.'/source.json', 'license'=>'MIT',
+                    'sha256'=>$extra['skills'][$id]['files']['SKILL.md']];
                 continue;
             }
             $path = 'skills/'.$id;
@@ -47,12 +53,34 @@ final class ProjectPack
                 $bytes = file_get_contents($root.'/'.$path.'/'.$file);
                 if (!hash_equals($expected, hash('sha256', $bytes))) throw new \LogicException('Skill content mismatch');
                 $dest = $project->path($path.'/'.$file);
-                if (!$disk->exists($dest)) $disk->put($dest, $bytes);
+                // A local edit cannot silently replace a reviewed file on the next revision.
+                if (!$disk->exists($dest) || !hash_equals($expected, hash('sha256', $disk->get($dest)))) {
+                    $disk->put($dest, $bytes);
+                }
             }
+            $selectedSkills[] = ['id'=>$id, 'path'=>$id, 'provenance'=>$id.'/PROVENANCE.json', 'license'=>'MIT',
+                'sha256'=>$record['upstreamFiles']['SKILL.md']];
             $disk->put($project->path($path.'/PROVENANCE.json'),json_encode($record,JSON_PRETTY_PRINT));
         }
         $disk->put($project->path('skills/WORKFLOW.md'),file_get_contents($root.'/WORKFLOW.md'));
-        $disk->put($project->path('skills/active.json'),json_encode(['roles'=>$active,'skills'=>array_keys($used),'version'=>$registry['version']],JSON_PRETTY_PRINT));
+        $disk->put($project->path('skills/templates/learning-review.json'), file_get_contents($root.'/templates/learning-review.json'));
+        $registry['agents'] = $selectedRoles;
+        $registry['skills'] = $selectedSkills;
+        $registry['revision'] = $revision = $project->meta['revision'];
+        $registry['scope'] = 'project-only';
+        $json = json_encode($registry, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+        $summary = [
+            'revision'=>$revision, 'roles'=>array_values(array_unique($active)), 'skills'=>array_keys($used),
+            'version'=>$registry['version'], 'registry_sha256'=>hash('sha256', $json),
+        ];
+        $previous = $project->meta['skill_selection']['skills'] ?? [];
+        $summary['added'] = array_values(array_diff($summary['skills'], $previous));
+        $summary['removed'] = array_values(array_diff($previous, $summary['skills']));
+        $snapshot = json_encode($summary, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+        $disk->put($project->path("skills/revisions/$revision/registry.json"), $json);
+        $disk->put($project->path("skills/revisions/$revision/selection.json"), $snapshot);
+        $disk->put($project->path('skills/registry.json'), $json);
+        $disk->put($project->path('skills/active.json'), $snapshot);
         return $tasks;
     }
 }

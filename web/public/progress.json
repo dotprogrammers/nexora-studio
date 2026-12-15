@@ -75,7 +75,7 @@
     [
       "Responsive interface & browser QA",
       "building",
-      "Chrome, WebKit and Firefox passed prior responsive UI checks including filters, imports and exports. Native desktop Safari passed pagination. The replay tests covered widths from 320 to 1440 pixels.",
+      "Chrome and WebKit passed the protected admin menus at 320, 390, 768 and 1440 pixels. Prior browser checks covered filters, imports and exports. Desktop Safari passed pagination. Physical device coverage is open.",
       "Finish native Safari dropdown checks and physical mobile and tablet testing. WebKit alone cannot verify those devices."
     ],
     [
@@ -110,9 +110,9 @@
     ],
     [
       "Skill discovery & learning",
-      "pending",
-      "The project pack contains review instructions and a skill proposal template.",
-      "Collect candidates after each stage, review provenance and safety, version accepted skills and test project-specific reuse."
+      "building",
+      "A project revision selects relevant skills from the reviewed library and records added and retired skills, a scoped registry and checksums. Feedback can introduce specialist guides into the same workspace.",
+      "Automate original lesson proposals, obtain independent review and test approved versions before reuse. Nothing is promoted to other projects."
     ],
     [
       "Encrypted project secrets",
@@ -187,5 +187,5 @@
       ""
     ]
   ],
-  "at": "2026-12-15T08:19:37.158723+00:00"
+  "at": "2026-12-15T08:27:55.445785+00:00"
 }

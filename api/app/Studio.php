@@ -81,10 +81,12 @@ class Studio {
   $plan=ExtensionPack::plan($plan,$text.' '.$p->name);
   $plan+=['Cyber Security'=>'Review access and data handling','Security & Compliance'=>'Map obligations and evidence gaps','SQA'=>'Verify acceptance criteria independently','Report & Documentation'=>'Collect verified outputs and handover notes'];
   $m['tasks']=array_map(fn($n,$why)=>['name'=>$n,'detail'=>$why,'status'=>'planned'],array_keys($plan),array_values($plan));
-  $m['tasks']=ProjectPack::assign($p,$m['tasks']);
+  $m['tasks']=ProjectPack::assign($p,$m['tasks'],$selection);
+  $m['skill_selection']=$selection;
   $m['source_chars']=mb_strlen($text);$m['requires_review']=$m['requires_review']??false;
   $fs->put($p->path('memory/brief.enc'),Crypt::encryptString($text));$fs->put($p->path('tasks/plan.json'),json_encode($m['tasks'],JSON_PRETTY_PRINT));
   $p->meta=$m;$p->stage='scope_review';$p->duration_ms+=max(1,(int)((hrtime(true)-$start)/1e6));
+  $p->logEvent('Skill Creator',count($selection['skills']).' reviewed skills selected for this workspace. '.count($selection['added']).' added and '.count($selection['removed']).' retired for revision '.$m['revision'].'.');
   $p->logEvent('Connector',count($plan).' assignments drafted. Review scope before dispatch.');
   if($m['requires_review'])$p->logEvent('Intake','The attached file was stored but not parsed. Add a text description through feedback before approval.');
   $p->save();

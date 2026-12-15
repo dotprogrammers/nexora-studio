@@ -42,4 +42,45 @@ final class SpecialistsTest extends TestCase
         $this->assertEmpty(array_intersect(array_column($other->meta['tasks'],'role'),array_column($registry['agents'],'id')));
         Storage::disk('local')->assertMissing($other->path('skills/roles/app-store-publisher-agent.md'));
     }
+
+    public function test_revision_updates_the_private_registry_and_keeps_the_previous_selection(): void
+    {
+        $disk=Storage::fake('local');
+        $user=User::factory()->create()->refresh();
+        $this->actingAs($user)->postJson('/api/projects', ['name'=>'Language notebook','brief'=>'A searchable glossary'])->assertCreated();
+        $p=Project::firstOrFail();
+        $read=fn ($f) => $disk->get($p->path('skills/'.$f));
+        $original=$read('registry.json');
+        $old=json_decode($original, true, flags: JSON_THROW_ON_ERROR);
+        $this->assertNotContains('google-play-publisher-agent', array_column($old['agents'], 'id'));
+        $this->assertSame($original, $read('revisions/1/registry.json'));
+        $this->assertSame('project-only', $old['scope']);
+        $first=$old['skills'][0]['id'];
+        $disk->put($p->path("skills/$first/SKILL.md"), 'unreviewed fixture');
+        $this->postJson('/api/projects/'.$p->id.'/feedback', [
+            'text'=>'Prepare for Google Play internal testing, plus a graphic design for the app icon.',
+        ])->assertOk();
+        $current=$p->fresh();
+        $this->assertSame('scope_review', $current->stage);
+        $selected=$current->meta['skill_selection'];
+        $this->assertSame(2,$selected['revision']);
+        $this->assertContains('play-release-preflight',$selected['added']);
+        $this->assertNotContains($first,$selected['added']);
+        $this->assertSame($original,$read('revisions/1/registry.json'));
+        $this->assertSame($read('registry.json'),$read('revisions/2/registry.json'));
+        $this->assertSame($read('active.json'),$read('revisions/2/selection.json'));
+        $this->assertSame($selected['registry_sha256'],hash('sha256',$read('registry.json')));
+        $catalog=json_decode($read('registry.json'),true,flags:JSON_THROW_ON_ERROR);
+        $this->assertContains('google-play-publisher-agent',array_column($catalog['agents'],'id'));
+        $this->assertNotContains('app-store-publisher-agent',array_column($catalog['agents'],'id'));
+        $this->assertSame($selected['skills'],array_column($catalog['skills'],'id'));
+        foreach($catalog['agents'] as $role) {
+            $disk->assertExists($p->path('skills/'.$role['instructions']));
+        }
+        foreach($catalog['skills'] as $skill) {
+            $this->assertSame($skill['sha256'],hash('sha256',$read($skill['path'].'/SKILL.md')));
+            $this->assertNotEmpty($read($skill['provenance']));
+        }
+        $this->assertNotEmpty($read($catalog['learningTemplate']));
+    }
 }

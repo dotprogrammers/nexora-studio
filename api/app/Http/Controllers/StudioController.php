@@ -138,10 +138,7 @@ class StudioController extends Controller
                 $fs->put($p->path('input/source.enc'), Crypt::encryptString($file->get()));
             }
             $fs->put($p->path('memory/PROJECT.md'), "# Project memory\n\nOnly use this project's approved sources. Credentials are opaque vault references.\n");
-            $pack = base_path('../harness/pack/registry.json');
-            if (is_file($pack)) {
-                $fs->put($p->path('skills/registry.json'), file_get_contents($pack));
-            }
+            // A project only receives its selected registry after intake screening.
             $fs->put($p->path('skills/REVIEW.md'), "# Skill proposals\n\nVerify source, license and safety before enabling a skill.\n");
             $p->logEvent('Connector', 'Private workspace created. Intake queued.');
             $p->save();
