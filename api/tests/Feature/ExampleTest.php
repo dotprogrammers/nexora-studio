@@ -28,6 +28,8 @@ class ExampleTest extends TestCase
   $this->actingAs($owner)->postJson($prefix.'/decision',['revision'=>1,'choice'=>'approve'])->assertOk();
   $this->postJson($prefix.'/decision',['revision'=>1,'choice'=>'approve'])->assertConflict();
   $this->assertSame('queued',$p->fresh()->meta['video']);
+  $this->postJson($prefix.'/review',['revision'=>2])->assertConflict();
+  $this->assertFalse(\App\Studio::settings()['allow_ai']);
   $this->postJson($prefix.'/video',['revision'=>2])->assertConflict();
   $this->postJson($prefix.'/feedback',['text'=>'Change layout to compact mode'])->assertOk();
   $fs->assertMissing($p->path('tasks/dispatch-1.json'));

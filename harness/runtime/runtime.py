@@ -128,7 +128,9 @@ def host_env(state):
     for name in ("CINDY_HOST_OWNER", "XDT_OFFICIAL_SHARED_PROFILE", "NODE_OPTIONS", "NODE_PATH"):
         env.pop(name, None)
     env["CINDY_HOST_DATA_DIR"] = str(state / "profile")
-    env["CINDY_HOST_ENDPOINT_DIR"] = str(state / "profile")
+    # Account endpoints are distributed with the verified build. The blank user profile has no endpoint.global.json.
+    lock = load_lock()
+    env["CINDY_HOST_ENDPOINT_DIR"] = str(state / "releases" / lock["commit"] / lock["region"] / "resources" / "config")
     env["XDT_USER_DATA_DIR"] = str(state / "profile")
     env["CINDY_HOST_REGION"] = "global"
     return env

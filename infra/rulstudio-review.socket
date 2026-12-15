@@ -1,0 +1,10 @@
+[Unit]
+Description=Private, role-only Studio review requests
+[Socket]
+ListenStream=/run/rulstudio-review.sock
+SocketUser=rulstudio
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+[Install]
+WantedBy=sockets.target

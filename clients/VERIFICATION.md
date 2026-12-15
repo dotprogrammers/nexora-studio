@@ -1,5 +1,9 @@
 # Native client verification — 2026-12-15
 
+## Additional package verification
+
+The [Android CI build](https://github.com/Riseuplabs-Mission-Control/riseuplabs-studio/actions/runs/49475063804) completed successfully on a Linux runner with Java 21. The downloaded debug artifact matched GitHub's SHA-256 digest. The APK is available in the local dist folder. The macOS workstation also produced an unsigned x64 Windows NSIS installer and an x64 Linux AppImage and tarball. SHA256SUMS identifies the five local packages. Physical devices, production signing and target-OS runtime behavior still need testing.
+
 ## Checked locally
 
 - `npm test`: **6/6 pass**. Covers exact HTTPS origin, credential/port/prefix spoofing, dangerous schemes, inherited-origin blob URLs, local-file restrictions, foreign frames and secure resource loading.
@@ -25,7 +29,7 @@ Paths are relative to `clients/` and ignored by Git:
 ## Gaps and release conditions
 
 - **Android build blocked locally:** `npm run build:android` stops with an actionable prerequisite message because Java/JDK and Android SDK are absent. Native Android project, Gradle wrapper, manifest, branding and navigation plugin exist, but Java compilation and device behavior are unverified. Requires JDK 21 and SDK 37; no SDKs were installed.
-- **Windows/Linux:** shared Electron implementation and NSIS/AppImage/tar.gz packaging commands exist. Installers were not built or run on those systems. Desktop packages target x64 there; macOS defaults to host architecture.
+- **Windows/Linux testing** — Packages were cross-built on macOS. They have not been run on their target operating systems.
 - **No mobile device QA:** iOS compile success does not establish simulator/device rendering, login, keyboard, lifecycle or navigation behavior. No signing, IPA export, Android release keystore, notarization, store submission or deployment was performed.
 - **No hosted-service integration claim:** smoke tests exercise the local shell and security policy, not production authentication or application features at the target URL. External OAuth documents, external embeds, downloads and deep links are intentionally blocked and need a specifically designed flow if required.
 - **Build-tool dependency advisories:** npm audit reported **12 findings: 11 moderate, 1 high**, all in Electron Builder's development dependency tree. The high finding concerns transitive `tar`; moderate findings include `glob`/`minimatch`. Compatible `npm audit fix` changed nothing; npm's proposed force fix downgrades Electron Builder across a major version. No forced downgrade or untested dependency overrides were applied. The production dependency audit contains no reported vulnerabilities. Reassess the build-tool tree before release and process only trusted inputs in the meantime.

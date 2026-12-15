@@ -6,7 +6,23 @@ use Illuminate\Validation\ValidationException;
 class Studio {
  public static function settings():array {
   $raw=DB::table('settings')->where('name','studio')->value('value');
-  return $raw ? json_decode($raw,true) : ['intake'=>true,'allow_ai'=>false,'max_mb'=>16,'providers'=>['Local'=>['Workflow planner'],'Cindy'=>['Smart routing']]];
+  $s=$raw?json_decode($raw,true):['intake'=>true,'max_mb'=>16,'providers'=>['Cindy'=>['openai/gpt-5.6-luna','google/gemini-3.6-flash','deepseek/deepseek-v4-flash'],'Local'=>['Workflow planner']]];
+  $s['verified_model']=DB::table('settings')->where('name','verified_model')->value('value');
+  $s['verified_model']=$s['verified_model']?json_decode($s['verified_model'],true):null;
+  $s['allow_ai']=isset($s['verified_model'])&&in_array($s['verified_model'],$s['providers']['Cindy']??[],true);
+  return $s;
+ }
+ public static function review(array $packet):?array {
+  $socket=@stream_socket_client('unix:///run/rulstudio-review.sock',$error,$message,3);
+  if(!$socket)return null;
+  try{
+   stream_set_timeout($socket,175);
+   fwrite($socket,json_encode($packet,JSON_THROW_ON_ERROR)."\n");
+   $reply=fgets($socket,65536);
+   if($reply===false)return null;
+   $parsed=json_decode($reply,true);
+   return is_array($parsed)?$parsed:null;
+  }finally{fclose($socket);}
  }
  public static function note(string $text):string {
   if(preg_match('/(?:gh[pousr]_[\w-]{12,}|github_pat_|sk-[a-zA-Z0-9_-]{12,}|AKIA[A-Z0-9]{16}|BEGIN .*PRIVATE KEY|(?:password|passwd|secret|api[ _-]?key|authorization|access[ _-]?token)\s*[:=]\s*\S+|:\/\/[^\s\/]+:[^\s\/]+@)/i',$text))

@@ -32,8 +32,8 @@
     ],
     [
       "Cindy runtime",
-      "building",
-      "Official Linux Host installed on a private loopback address. Account pairing is pending."
+      "verified",
+      "Fresh official Cindy Host installed. Google sign-in, encrypted keyring, loopback health and the authorized provider catalog were verified."
     ],
     [
       "Agent skills",
@@ -43,12 +43,12 @@
     [
       "Usage & secrets",
       "building",
-      "Verified encrypted vault writes and label-only reads. AI token metering awaits a connected provider."
+      "Vault, encrypted feedback, role selection and local work duration passed. No successful model usage receipt is available."
     ],
     [
       "Reports & documentation",
       "building",
-      "Public video and seven private exports verified. Testing automatic voice, slides and captions for approved projects."
+      "Four PDFs, slides, captions, manifest and a narrated MP4 passed. Full recordings of completed apps still need a capture environment."
     ],
     [
       "Client apps",
@@ -58,18 +58,18 @@
     [
       "QA & security",
       "verified",
-      "143 anonymous production checks passed at 1440, 390 and 320 px. Also tested private permissions and exports separately."
+      "143 anonymous browser and API checks passed. Private workflow, export and mobile admin checks also passed."
     ],
     [
       "Real AI execution",
       "blocked",
-      "Cindy is the preferred route. A trusted provider connection has yet to be confirmed."
+      "Cindy connected. The provider declined the test for model access and budget. New reviews stay paused until a successful check."
     ],
     [
       "Release automation",
       "pending",
-      "Separate dev, staging and production approvals and release evidence."
+      "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
     ]
   ],
-  "at": "2026-12-15T06:02:23.688800+00:00"
+  "at": "2026-12-15T06:09:20.164986+00:00"
 }

@@ -10,6 +10,7 @@ GET projects|List the current user's projects
 POST projects|Create a private project with a brief or file|name brief? source?
 POST projects/{project}/decision|Approve scope, hold or resume a plan|choice revision
 POST projects/{project}/feedback|Submit a change and request replanning|text
+POST projects/{project}/review|Request a role-only Cindy review after approval|revision
 POST projects/{project}/video|Queue a local narrated project briefing|revision
 POST projects/{project}/vault|Save a write-only encrypted credential|label value
 GET projects/{project}/exports/{file}|Download an evidence document
@@ -21,7 +22,7 @@ PATCH admin/settings|Update project intake and provider options|intake max_mb pr
  req,title,*fields=entry.split('|');method,path=req.split();params=[{'in':'path','name':v,'required':True,'schema':{'type':'string'}} for v in re.findall(r'{(\w+)}',path)]
  auth=path.split('/')[0] not in ['login','health','session','openapi.json']
  if method!='GET':params.append({'in':'header','name':'X-CSRF-TOKEN','required':True,'schema':{'type':'string'}})
- op={'summary':title,'tags':[path.split('/')[0]],'parameters':params,'security':[{'session':[]}] if auth else [],'responses':{('202' if path.endswith('/video') else '201' if method=='POST' and path in ['projects','admin/users'] else '200'):{'description':'Success'},'401':{'description':'Sign in required'},'403':{'description':'Access denied'},'422':{'description':'Invalid input'}}}
+ op={'summary':title,'tags':[path.split('/')[0]],'parameters':params,'security':[{'session':[]}] if auth else [],'responses':{('202' if path.endswith(('/video','/review')) else '201' if method=='POST' and path in ['projects','admin/users'] else '200'):{'description':'Success'},'401':{'description':'Sign in required'},'403':{'description':'Access denied'},'422':{'description':'Invalid input'}}}
  if fields:
   names=fields[0].split();props={}
   for key in names:

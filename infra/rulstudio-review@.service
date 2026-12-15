@@ -1,0 +1,18 @@
+[Unit]
+Description=One Cindy acceptance review
+After=rulstudio-cindy.service
+[Service]
+User=rulcindy
+Group=rulcindy
+WorkingDirectory=/opt/rulstudio-cindy
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -B harness/runtime/review.py
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+RuntimeMaxSec=180
+MemoryMax=96M
+UMask=0077

@@ -74,7 +74,14 @@ class StudioController extends Controller
    }
    $m['revision']++;$m['video']=$d['choice']==='approve'?'queued':null;
    if($m['video']==='queued')\App\Jobs\RenderBriefing::dispatch($p->id,$m['revision'])->afterCommit();
-   $p->meta=$m;$p->logEvent('Owner',match($d['choice']){'approve'=>'Scope approved. Packet queued locally. No external action authorized.','hold'=>'Project placed on hold.',default=>'Returned to scope review.'});
+   if($p->stage==='awaiting_harness'){
+    $settings=Studio::settings();
+    if($p->provider==='Cindy' && $settings['allow_ai'] && $settings['verified_model']===$p->model){
+     $m['review_status']='queued';
+     \App\Jobs\ReviewPlan::dispatch($p->id,$m['revision'])->afterCommit();
+    }
+   }
+   $p->meta=$m;$p->logEvent('Owner',match($d['choice']){'approve'=>'Scope approved. Only a role-level review may run. Project sources and deployment remain private.','hold'=>'Project placed on hold.',default=>'Returned to scope review.'});
    $p->save();return $p;
   });
  }
@@ -87,7 +94,7 @@ class StudioController extends Controller
    foreach($fs->files($p->path('tasks')) as $packet){
     if(str_starts_with(basename($packet),'dispatch-'))$fs->move($packet,$p->path('tasks/superseded/'.basename($packet)));
    }
-   $m['video']=null;$m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
+   unset($m['review'],$m['review_receipt'],$m['review_status']);$m['video']=null;$m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
    $p->brief=mb_substr($p->brief."\nRevision request: ".$text,-60000);
    $p->meta=$m;$p->stage='planning';$p->logEvent('Feedback Agent','Change request recorded. Prior approval superseded.');$p->save();
    PlanProject::dispatch($p->id)->afterCommit();return $p;
@@ -97,6 +104,18 @@ class StudioController extends Controller
   $this->own($project);$d=$r->validate(['label'=>'required|regex:/^[A-Za-z0-9 _.-]{2,48}$/','value'=>'required|string|max:12000']);
   DB::table('vault')->upsert([['project_id'=>$project->id,'label'=>Studio::note($d['label']),'sealed'=>Crypt::encryptString($d['value']),'updated_at'=>now(),'created_at'=>now()]],['project_id','label'],['sealed','updated_at']);
   return ['stored'=>true];
+ }
+ public function review(Request $r,Project $project){
+  $this->own($project);
+  $rev=$r->validate(['revision'=>'required|integer'])['revision'];
+  return DB::transaction(function()use($project,$rev){
+   $p=Project::lockForUpdate()->findOrFail($project->id);$m=$p->meta;$s=Studio::settings();
+   abort_unless($s['allow_ai']&&$p->provider==='Cindy'&&$s['verified_model']===$p->model,409,'This route has not passed a provider check.');
+   abort_unless($p->stage==='awaiting_harness'&&$rev===$m['revision']&&($m['review_status']??null)!=='queued',409);
+   $m['review_status']='queued';$p->meta=$m;$p->save();
+   \App\Jobs\ReviewPlan::dispatch($p->id,$rev)->afterCommit();
+   return response()->json($p,202);
+  });
  }
  public function video(Request $r,Project $project){
   $this->own($project);
