@@ -1,0 +1,13 @@
+[Unit]
+Description=Riseup Labs Studio isolated PHP
+After=postgresql.service network.target
+[Service]
+ExecStart=/opt/remi/php85/root/usr/sbin/php-fpm -F -y /etc/rulstudio/fpm.conf
+Restart=on-failure
+PrivateTmp=true
+ProtectHome=true
+NoNewPrivileges=true
+MemoryMax=680M
+UMask=0077
+[Install]
+WantedBy=multi-user.target
