@@ -15,7 +15,7 @@
     [
       "Animated office & headcounts",
       "verified",
-      "The public simulation and private project office show seated 3D agents, status badges and handoffs. A private briefing showed the headcount change from zero to one and back to zero. The 23-person check used a local fixture.",
+      "The full office lists 29 specialists in seven departments, including 22 reporting relationships. The simulation shows status markers and handoffs. In private project tests a briefing worker changed the headcount from zero to one and back to zero.",
       ""
     ],
     [
@@ -51,7 +51,7 @@
     [
       "Curated roles & skills",
       "verified",
-      "The selected pack contains 23 roles, 37 MIT-licensed skills and 47 assignments. All 107 source files matched their hashes. Eight rejection tests passed on the VPS.",
+      "The catalog contains 29 roles, 57 skills and 67 assignments. It includes 37 curated MIT skills and 20 newly authored specialist guides with source references. The live Orchard Notes test assigned all six new specialists in its 15-role plan.",
       ""
     ],
     [
@@ -123,8 +123,8 @@
     [
       "Full administrative control",
       "building",
-      "Administrators can provision or disable members, inspect projects, change intake and upload settings, manage model lists and export reports.",
-      "Add per-role and per-plugin permissions, quotas, runtime policies, audit reports, approval rules and deployment controls."
+      "Administrators can manage invitations, members, reports, intake, uploads, model lists, homepage identity and visibility, motion, default office, Cindy review policy and connector settings. Edits use revisions and an audit history.",
+      "Add enforceable role and connector grants, spending limits, deployment policies and more detailed audit exports. Some page copy and visual styles are still built into the frontend."
     ],
     [
       "Independent project QA & compliance",
@@ -134,9 +134,9 @@
     ],
     [
       "Plugins & external connectors",
-      "pending",
-      "The architecture describes six permission and evidence flows. The current review service accepts a limited role packet.",
-      "Bind approved tools and accounts to each workspace, enforce action permissions and record verified results."
+      "building",
+      "Ten connectors have administrator policy and encrypted credential fields. The architecture illustrates six request, permission and evidence flows. The review service handles a limited role packet.",
+      "Link and test each provider account. Bind actions to a project, scope and approval. Capture a verified provider receipt before reporting a completed external action."
     ],
     [
       "React, Laravel, PostgreSQL & Swagger",
@@ -147,7 +147,7 @@
     [
       "Animated engineering architecture",
       "verified",
-      "The five gates connect agent work, engineering systems and Cindy permissions. The original atlas, 33 lifecycle stages, 11 work types and selected role instructions are accessible from the frontend.",
+      "The five gates connect all 29 roles to engineering systems, approvals and Cindy. The original planning atlas, 33 AI-DLC stages and 11 work types are accessible from the frontend. Planned stages are labeled separately.",
       ""
     ],
     [
@@ -167,7 +167,25 @@
       "building",
       "Project panels show activity, scope decisions, feedback and running workers for planning, review and video jobs.",
       "Connect each engineering, testing and release job to the same activity and decision history. Confirm recovery after interrupted jobs."
+    ],
+    [
+      "Creative and marketing specialists",
+      "verified",
+      "Graphic Designer, Content Creator, Social Media Marketing and Content Planner have reviewed skill guides in the catalog. Their assignments were checked with a fictional live brief. External publication is separately gated.",
+      ""
+    ],
+    [
+      "Google Play and App Store releases",
+      "building",
+      "Both publisher roles are available. Local checks cover package readiness, test distribution, store metadata, approval changes and staged releases. A test brief assigned both roles.",
+      "Verify a signed build and an authorized store account for each target. Test real uploads, review, status reconciliation and rollout management with separate approvals."
+    ],
+    [
+      "Menu-by-menu Studio walkthrough",
+      "verified",
+      "The guided recording covers the public demo, private project and admin menus, API and progress. It has 24 chapter markers, local neural narration and English captions. The demonstration uses synthetic project data.",
+      ""
     ]
   ],
-  "at": "2026-12-15T07:51:40.268210+00:00"
+  "at": "2026-12-15T08:19:37.158723+00:00"
 }

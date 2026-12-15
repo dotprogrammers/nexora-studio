@@ -1,44 +1,306 @@
 WEBVTT
 
-00:00:00.240 --> 00:00:02.790
-Welcome to Riseup Labs Studio.
+00:00:00.200 --> 00:00:04.747
+Welcome to Riseup Labs Studio. This is
+the full office simulation.
 
-00:00:02.790 --> 00:00:05.280
-Each person represents one working agent.
+00:00:04.747 --> 00:00:07.580
+Twenty-nine specialists sit together
+across seven departments.
 
-00:00:05.820 --> 00:00:08.259
-Watch the headcount change as the design
+00:00:07.580 --> 00:00:11.531
+The green counter shows how many are
+working right now.
 
-00:00:08.259 --> 00:00:10.639
-team takes over the field inspection app.
+00:00:12.351 --> 00:00:15.465
+Choose a numbered desk to see that
+person's department,
 
-00:00:11.179 --> 00:00:13.870
-At the engineering desk, the team plans
+00:00:15.465 --> 00:00:17.800
+reporting line, current task and
+skills.
 
-00:00:13.870 --> 00:00:16.502
-how to sync work after a connection drops.
+00:00:17.800 --> 00:00:22.080
+Zoom in for a closer look, or return to
+the full floor.
 
-00:00:17.042 --> 00:00:19.933
-The system map connects each team to its tools.
+00:00:22.900 --> 00:00:26.597
+Switch to Working view to see just the
+active team.
 
-00:00:19.933 --> 00:00:22.765
-Private work starts with a brief and your approval.
+00:00:26.597 --> 00:00:29.804
+Choose a sample project. Follow the
+moving handoff,
 
-00:00:23.305 --> 00:00:26.421
-Quality, security and compliance checks need
+00:00:29.804 --> 00:00:33.361
+pause the simulation, or step through
+the next assignment.
 
-00:00:26.421 --> 00:00:29.477
-evidence. Production has its own approval step.
+00:00:34.181 --> 00:00:37.374
+Architecture connects each review gate
+to the people,
 
-00:00:30.017 --> 00:00:32.690
-Open an agent to see its
+00:00:37.374 --> 00:00:42.274
+systems and permissions involved. Use
+the arrows to step through the map.
 
-00:00:32.690 --> 00:00:35.304
-responsibilities, handoff and original skill sources.
+00:00:42.274 --> 00:00:45.466
+The labels distinguish available
+features from planned automation.
 
-00:00:35.844 --> 00:00:39.132
-Use the delivery report to see what is verified,
+00:00:46.286 --> 00:00:51.174
+Open the lifecycle list to filter the
+steps for a particular type of work.
 
-00:00:39.132 --> 00:00:42.360
-what is in progress, and what still needs a connection.
+00:00:51.174 --> 00:00:54.053
+The connector examples show what an
+agent requests,
 
+00:00:54.053 --> 00:00:57.803
+which permission it needs, and what
+evidence should come back.
+
+00:00:58.623 --> 00:01:01.737
+Search the agent directory by name or
+skill.
+
+00:01:01.737 --> 00:01:05.575
+Open a role to read its
+responsibilities and handoff
+instructions.
+
+00:01:05.575 --> 00:01:09.775
+Use the department filter and page
+controls to narrow the list,
+
+00:01:09.775 --> 00:01:11.440
+or export matching rows.
+
+00:01:12.260 --> 00:01:16.179
+Project replays show three real tests
+with fictional briefs.
+
+00:01:16.179 --> 00:01:19.117
+Choose the procedure, statement of
+work,
+
+00:01:19.117 --> 00:01:22.464
+or product requirements. Download the
+original document,
+
+00:01:22.464 --> 00:01:25.403
+its outputs, or the narrated recording.
+
+00:01:26.223 --> 00:01:30.145
+Sign in with your invitation to open a
+private workspace.
+
+00:01:30.145 --> 00:01:34.436
+Keep your sign-in details private. The
+public office never displays a
+
+00:01:34.436 --> 00:01:36.138
+member's private project files.
+
+00:01:36.958 --> 00:01:41.341
+In Profile, update your display name
+and choose an available provider and
+
+00:01:41.341 --> 00:01:45.238
+model. Saving a preference does not
+activate a paid route.
+
+00:01:45.238 --> 00:01:46.838
+Change your password separately.
+
+00:01:47.658 --> 00:01:51.437
+Choose New project. Enter a name and
+describe the outcome.
+
+00:01:51.437 --> 00:01:54.203
+Attach a procedure, a statement of
+work,
+
+00:01:54.203 --> 00:01:59.331
+a product brief, or a design file. A
+design that cannot be read needs
+
+00:01:59.331 --> 00:02:00.208
+written feedback.
+
+00:02:01.028 --> 00:02:03.469
+The private office follows the current
+project.
+
+00:02:03.469 --> 00:02:07.516
+An empty desk means there is no active
+worker at that station.
+
+00:02:07.516 --> 00:02:10.920
+A proposed assignment alone never puts
+someone in a seat.
+
+00:02:11.740 --> 00:02:14.146
+Review the proposed assignments and
+skills.
+
+00:02:14.146 --> 00:02:18.449
+Check the provider, model, recorded
+work time and token usage.
+
+00:02:18.449 --> 00:02:21.949
+Hold a project if its scope needs more
+work.
+
+00:02:21.949 --> 00:02:24.720
+Approval currently permits only a role
+review.
+
+00:02:25.540 --> 00:02:29.852
+Request a change to revise the plan.
+The Connector routes the updated
+
+00:02:29.852 --> 00:02:32.111
+brief and retires the earlier approval.
+
+00:02:32.111 --> 00:02:35.397
+Review the resulting assignments before
+making a new decision.
+
+00:02:36.217 --> 00:02:39.738
+Project documents include a brief, API
+reference,
+
+00:02:39.738 --> 00:02:42.830
+user guide, quality and security
+report,
+
+00:02:42.830 --> 00:02:47.210
+slides and captions. A narrated
+briefing explains the plan.
+
+00:02:47.210 --> 00:02:50.904
+Evidence is still needed to verify
+completed software.
+
+00:02:51.724 --> 00:02:55.622
+The administration area is restricted
+to authorized staff.
+
+00:02:55.622 --> 00:03:00.155
+This recording uses a demonstration
+account and hides private account
+
+00:03:00.155 --> 00:03:02.966
+details. The controls separate
+presentation,
+
+00:03:02.966 --> 00:03:05.505
+model policy and third-party
+connections.
+
+00:03:06.325 --> 00:03:08.863
+Edit the brand label, office heading,
+
+00:03:08.863 --> 00:03:12.601
+introduction and accent. Choose the
+default office and the sections
+
+00:03:12.601 --> 00:03:15.845
+visitors can see. Review your changes
+before saving.
+
+00:03:16.665 --> 00:03:20.924
+Cindy review settings show whether the
+local service is available and
+
+00:03:20.924 --> 00:03:25.261
+whether a model is verified. The
+administrator can pause reviews.
+
+00:03:25.261 --> 00:03:29.366
+Enabling the policy cannot override
+provider access or budget limits.
+
+00:03:30.186 --> 00:03:34.746
+Search for an integration and check the
+approved account and scope.
+
+00:03:34.746 --> 00:03:39.699
+A saved secret is write-only. Setting
+an integration policy does not by
+
+00:03:39.699 --> 00:03:41.901
+itself authorize an external operation.
+
+00:03:42.721 --> 00:03:46.493
+Google Play and App Store specialists
+prepare build checks,
+
+00:03:46.493 --> 00:03:49.322
+test distribution, metadata and release
+evidence.
+
+00:03:49.322 --> 00:03:52.701
+A real upload requires the correct
+store account,
+
+00:03:52.701 --> 00:03:55.294
+signed build and a separate approval.
+
+00:03:56.114 --> 00:04:00.870
+Use the audit log to see which settings
+changed and when.
+
+00:04:00.870 --> 00:04:05.215
+The log excludes secret values. Review
+the saved configuration before
+
+00:04:05.215 --> 00:04:06.691
+authorizing further work.
+
+00:04:07.511 --> 00:04:11.179
+Invite a member and share the initial
+sign-in details privately.
+
+00:04:11.179 --> 00:04:13.808
+Set the upload limit and provider list,
+
+00:04:13.808 --> 00:04:18.029
+or pause new intake. Use the member
+directory to manage access.
+
+00:04:18.849 --> 00:04:20.673
+Project activity summarizes ownership,
+
+00:04:20.673 --> 00:04:24.557
+stage, model and measured usage. Filter
+the rows,
+
+00:04:24.557 --> 00:04:28.997
+move between pages, and export the
+relevant results for review.
+
+00:04:29.817 --> 00:04:34.596
+The Swagger explorer lists the Laravel
+API operations and their request
+
+00:04:34.596 --> 00:04:38.159
+formats. Protected operations require
+an authenticated session.
+
+00:04:38.159 --> 00:04:41.461
+Read the contract before connecting a
+client.
+
+00:04:42.281 --> 00:04:46.823
+Finally, open Progress. Select any
+status to see the evidence and
+
+00:04:46.823 --> 00:04:50.396
+remaining work. Automated builds and
+production releases are still
+
+00:04:50.396 --> 00:04:54.193
+planned. Download the checklist to
+share an offline copy.

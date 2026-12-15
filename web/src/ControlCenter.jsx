@@ -127,7 +127,7 @@ function Frontend({ site, update }) {
     <div className="cc-stack">
       <div><h3>Site identity</h3><p>Use plain text for the public homepage. Omit links and credentials.</p></div>
       <Field label="Brand name" value={site.brand} onChange={set('brand')} limit={32} required />
-      <Field label="Hero heading" value={site.hero} onChange={set('hero')} limit={80} required />
+      <Field label="Full office heading" value={site.hero} onChange={set('hero')} limit={80} required />
       <Field label="Introduction" value={site.intro} onChange={set('intro')} limit={260} multiline rows={3} required />
       <div className="cc-colors">
         <Field label="Accent color" value={site.accent} onChange={set('accent')} limit={7}
@@ -198,7 +198,7 @@ function Connectors({ rows, edits, update, query, setQuery, selected, select }) 
   }
   return <div className="cc-stack">
     <div><h3>Third-party connectors</h3>
-      <p>Permission and stored credentials are separate. Neither proves an account is authorized or that an operation ran.</p></div>
+      <p>These controls save policy drafts and encrypted credentials. Studio cannot run third-party operations from this panel.</p></div>
     <div className="cc-connectors">
       <div>
         <label className="cc-search"><Search aria-hidden="true" />
@@ -220,7 +220,7 @@ function Connectors({ rows, edits, update, query, setQuery, selected, select }) 
       </div>
       {active ? <div key={active.id} className="cc-editor cc-stack">
         <div><h4>{active.label}</h4><p>{active.updatedAt ? 'Updated ' + timestamp(active.updatedAt) : 'No update recorded'}</p></div>
-        <Switch label={'Allow ' + active.label} hint="Administrative permission" value={active.enabled}
+        <Switch label={'Allow ' + active.label} hint="Draft permission for this connector" value={active.enabled}
           onChange={enabled => change({ enabled })} />
         <Field label="Account label" limit={100} value={active.account} onChange={account => change({ account })}
           autoComplete="off" disabled={!!active.clearSecret} placeholder="Leave blank to keep the saved label" />

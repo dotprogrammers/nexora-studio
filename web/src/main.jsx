@@ -8,6 +8,7 @@ import {Directory,ProviderImport,SourceFile} from './Directory.jsx'
 import {providerOptions,validateSource} from './directory.mjs'
 import TeamFloor from './TeamFloor.jsx'
 import ProjectRuns from './ProjectRuns.jsx'
+import GuidedTour from './GuidedTour.jsx'
 
 import Architecture from './Architecture.jsx'
 import {Site,useSite} from './Site.jsx'
@@ -62,12 +63,12 @@ function Home(){
   if(location.hash==='#architecture')document.getElementById('architecture')?.scrollIntoView({behavior:'instant'})
  },[])
  return <><Top/><main className="studio-home">
- {working?<><div className="floor-return"><button onClick={()=>setView('full')}><Workflow/>Full office</button><span>Working view · Only active agents appear</span></div>
+ {working?<><div className="floor-return"><button onClick={()=>setView('full')}><Workflow/>Full office</button><span>Working view · Separate sample projects with active agents</span></div>
  <TeamFloor samples={samples} selected={i} select={choose}/></>:<FullOffice employees={employees} onWorkingView={()=>setView('working')} hero={site.hero} intro={site.intro}/>}
  {site.showRuns&&<a className="case-launch" href="/project-runs"><MonitorPlay/><span><strong>Replay three recorded projects</strong><small>Follow a PDF procedure, a Word statement of work and a Markdown product brief through the office.</small></span><ArrowUpRight/></a>}
  <div className="wrap">
  {site.showArchitecture&&<Architecture/>}{site.showAgents&&<Team/>}
- {site.showTour&&<section className="section video" id="tour"><div><div className="eyebrow"><MonitorPlay/>03 / Walkthrough</div><h2>See Studio in motion</h2><p>Tour a sample project, explore the engineering flow and check the delivery report. Captions are available in English.</p><a href="/progress" className="small">Track delivery <ArrowUpRight/></a></div><video controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4"><track kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/></video></section>}
+ {site.showTour&&<GuidedTour/>}
  <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/progress">Delivery report</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
 let token=''
 async function api(path,method='GET',body){

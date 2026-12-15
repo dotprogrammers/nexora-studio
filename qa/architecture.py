@@ -73,7 +73,7 @@ with sync_playwright() as w:
     assert "draft" in page.locator('.arch-trio').inner_text().lower()
     sizes("expanded")
     audit()
-    print("PASS map, autoplay and keyboard, 23 roles, AI-DLC and plugin examples",flush=True)
+    print("PASS map, autoplay and keyboard, all catalog roles, AI-DLC and plugin examples",flush=True)
     page.emulate_media(reduced_motion="reduce")
     load('/progress','#rows article')
     sizes("report")
@@ -98,7 +98,7 @@ with sync_playwright() as w:
     load('/#architecture','.arch-gate')
     expect(board).to_have_attribute('data-tracing','false')
     assert page.locator('.arch-gate').count()==5
-    page.locator('.agent-tag,.floor-poster').first.wait_for()
+    page.locator('.fo-badge,.fo-plan [data-employee]').first.wait_for()
     page.locator('.arch-gate').nth(2).click()
     expect(page.locator('.arch-detail h3')).to_contain_text('Build')
     print("PASS homepage, motion preference and download checksums",flush=True)

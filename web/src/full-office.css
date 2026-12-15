@@ -210,3 +210,13 @@
 @media (prefers-reduced-motion: reduce) {
   .full-office *, .full-office *::before, .full-office *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }
+.fo-scope { display:flex; align-items:center; gap:10px; padding:6px 14px; color:#d0ced6; background:#141518; font-size:13px; line-height:1.4 }
+.fo-scope button { padding:6px 10px; font-size:13px; min-height:34px; flex:none }
+.fo-scope button[aria-pressed=true] { color:#8be8c4; border-color:#77deb577 }
+.fo-history { background:#17181bec; border:1px solid var(--fo-line); border-radius:14px; margin-top:14px; overflow:hidden }
+.fo-history summary { padding:16px 20px; font-size:15px; cursor:pointer }
+.fo-history ol { padding:0 18px 14px; margin:0 }
+.fo-history li { display:grid; grid-template-columns:1fr 2fr auto; gap:10px; align-items:center; border-top:1px solid var(--fo-line); padding:12px 0; font-size:14px; line-height:1.5; color:#c1bfc8 }
+.fo-history li[aria-current] { color:#ffd0a8 }
+.fo-history small { color:#9de2cd }
+@container office (max-width:630px) { .fo-history li { grid-template-columns:1fr; gap:4px } .fo-scope{font-size:12px;padding:7px 10px} }

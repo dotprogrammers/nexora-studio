@@ -1,0 +1,146 @@
+[
+  {
+    "id": "office",
+    "title": "The full office",
+    "start": 0.0,
+    "end": 12.151
+  },
+  {
+    "id": "focus",
+    "title": "People and departments",
+    "start": 12.151,
+    "end": 22.7
+  },
+  {
+    "id": "working",
+    "title": "Working view",
+    "start": 22.7,
+    "end": 33.981
+  },
+  {
+    "id": "architecture",
+    "title": "Delivery architecture",
+    "start": 33.981,
+    "end": 46.086
+  },
+  {
+    "id": "plugins",
+    "title": "Lifecycle and connectors",
+    "start": 46.086,
+    "end": 58.423
+  },
+  {
+    "id": "directory",
+    "title": "Agent directory",
+    "start": 58.423,
+    "end": 72.06
+  },
+  {
+    "id": "replays",
+    "title": "Recorded projects",
+    "start": 72.06,
+    "end": 86.023
+  },
+  {
+    "id": "login",
+    "title": "Private sign-in",
+    "start": 86.023,
+    "end": 96.758
+  },
+  {
+    "id": "profile",
+    "title": "Profile and models",
+    "start": 96.758,
+    "end": 107.458
+  },
+  {
+    "id": "intake",
+    "title": "Create a project",
+    "start": 107.458,
+    "end": 120.828
+  },
+  {
+    "id": "private",
+    "title": "Project office",
+    "start": 120.828,
+    "end": 131.54
+  },
+  {
+    "id": "plan",
+    "title": "Assignments and decisions",
+    "start": 131.54,
+    "end": 145.34
+  },
+  {
+    "id": "feedback",
+    "title": "Feedback and revision",
+    "start": 145.34,
+    "end": 156.017
+  },
+  {
+    "id": "documents",
+    "title": "Documents and reports",
+    "start": 156.017,
+    "end": 171.524
+  },
+  {
+    "id": "admin",
+    "title": "Administrator access",
+    "start": 171.524,
+    "end": 186.125
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend settings",
+    "start": 186.125,
+    "end": 196.465
+  },
+  {
+    "id": "cindy",
+    "title": "Cindy management",
+    "start": 196.465,
+    "end": 209.986
+  },
+  {
+    "id": "connectors",
+    "title": "Third-party services",
+    "start": 209.986,
+    "end": 222.521
+  },
+  {
+    "id": "stores",
+    "title": "Store publishing",
+    "start": 222.521,
+    "end": 235.914
+  },
+  {
+    "id": "audit",
+    "title": "Change history",
+    "start": 235.914,
+    "end": 247.311
+  },
+  {
+    "id": "members",
+    "title": "Members and project settings",
+    "start": 247.311,
+    "end": 258.649
+  },
+  {
+    "id": "activity",
+    "title": "Project reports",
+    "start": 258.649,
+    "end": 269.617
+  },
+  {
+    "id": "swagger",
+    "title": "API documentation",
+    "start": 269.617,
+    "end": 282.081
+  },
+  {
+    "id": "progress",
+    "title": "Requirements and next steps",
+    "start": 282.081,
+    "end": 294.813
+  }
+]

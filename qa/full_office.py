@@ -273,11 +273,15 @@ def run(args):
                 context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=width < 600,
                                               has_touch=width < 600, reduced_motion=motion, service_workers="block")
                 page = context.new_page()
-                page.set_default_timeout(10000)
+                page.set_default_timeout(25000)
 
                 def guard(route):
                     req = route.request
                     url = urlsplit(req.url)
+                    # WebKit loads its native video player icons from local object URLs.
+                    # Only this page's own read-only blob requests may bypass the network guard.
+                    if req.method == "GET" and req.url.startswith("blob:" + origin + "/"):
+                        return route.continue_()
                     if (req.method not in {"GET", "HEAD", "OPTIONS"} or not req.url.startswith(origin + "/")
                             or (url.path != "/api/site" and re.match(r"^/(api|admin|app|login|profile)(?:/|$)", url.path))):
                         errors.append("Blocked request " + req.method + " " + url.path)

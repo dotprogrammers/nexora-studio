@@ -12,3 +12,12 @@ html[data-site-motion=off] [data-motion-control]{display:none}
 html[data-site-motion=off] .ambient{animation:none!important}
 @media(max-width:580px){.brand .brand-name{max-width:18vw}.floor-return span{font-size:13px}.floor-return button{padding:10px}}
 @media(max-width:385px){.brand .brand-name{max-width:16vw}}
+.guided-tour video{aspect-ratio:8/5}
+.guided-tour select{max-width:100%;width:100%;text-overflow:ellipsis;margin-top:.45rem}
+.tour-links,.tour-index{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.tour-links a,.tour-index button{display:inline-flex;align-items:center;gap:5px;font-size:14px;min-height:42px}
+.tour-links a{color:#ffd8b7}
+.tour-links svg{width:15px}
+.tour-index{justify-content:space-between;gap:5px;font-variant-numeric:tabular-nums;color:#c4bab5}
+.tour-index button{padding:7px 10px}
+.tour-index button:disabled{opacity:.6}

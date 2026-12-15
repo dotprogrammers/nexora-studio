@@ -13,6 +13,7 @@ const roomColor = (name, i) => roomColors[name.toLowerCase()] || ['#7fe1c5', '#f
 const number = i => String(i + 1).padStart(2, '0')
 const shortName = person => person.name.replace(/\s+agent$/i, '')
 const beatDuration = 9000
+const deliverables = ['Routing brief','Booking rules','Calendar prototype','Reservation form','Capacity checks','Offline test notes','Access review','Waitlist test results','Store preview pack','Launch calendar','Release guide','Skill proposal','Feedback request']
 const motionPreference = '(prefers-reduced-motion: reduce)'
 
 // This fictional booking flow only references people in the supplied directory.
@@ -22,10 +23,13 @@ const storyboard = [
   ['Design the calendar', 'Map available dates and the confirmation screen.', /ui.?ux|product.design/, /design|content.writer/],
   ['Build the booking form', 'Connect the calendar to the reservation form.', /frontend|front.end/, /ui.?ux|accessib|react/],
   ['Protect the last seat', 'Prevent two requests from claiming the same seat.', /backend|back.end/, /database|api.specialist|software.engineer/],
+  ['Check mobile reservations', 'Try the booking flow offline and verify sync after reconnecting.', /mobile.app.development/, /ui.?ux|backend/],
   ['Review access', 'Check which reservation details each visitor can see.', /cyber.security|security|guardian/, /compliance|guardian/],
   ['Test the waitlist', 'Confirm that a cancellation offers the seat to the next visitor.', /sqa|quality|test/, /automation|test|mobile/],
   ['Prepare the preview', 'Check the mobile preview package and both app store listings.', /devops|reliability/, /reliability|publisher/],
   ['Plan the launch', 'Draft the workshop announcement and schedule the campaign.', /marketing|growth/, /content.planner|social.media/],
+  ['Write the instructions', 'Explain booking, rescheduling and cancellation in the release guide.', /content.writer/, /report.documentation|content.creator/],
+  ['Review reusable steps', 'Ask a reviewer to check the proposed waitlist test recipe.', /skill.creator/, /report.documentation|sqa/],
   ['Record the feedback', 'Return the requested reminder change to the planning team.', /feedback|report.documentation/, /project.management|connector/],
 ]
 
@@ -246,6 +250,7 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
   const [mode, setMode] = useState(reduce ? 'paused' : 'running')
   const [visible, setVisible] = useState(true), [index, setIndex] = useState(0), [chosen, setChosen] = useState(null)
   const [run, setRun] = useState(0)
+  const [activeOnly, setActiveOnly] = useState(false)
   const elapsed = useRef(0), progress = useRef(null)
   const steps = useMemo(() => workflow(employees), [employees])
   const finished = index >= steps.length
@@ -272,8 +277,20 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
   const numbers = useMemo(() => new Map(employees.map((p, i) => [p.id, i])), [employees])
   const rooms = useMemo(() => groupByRoom(people), [people])
   const working = people.filter(p => p.status === 'Active').length
-  const inspect = useCallback(id => setChosen(id), [])
+  const visibleTeam = useMemo(() => activeOnly ? people.filter(p => p.status === 'Active') : people, [people, activeOnly])
+  const displayedRooms = useMemo(() => activeOnly ? groupByRoom(visibleTeam) : rooms, [rooms, visibleTeam, activeOnly])
+  const displayedId = visibleTeam.some(p => p.id === selectedId) ? selectedId : visibleTeam[0]?.id
+  const inspect = useCallback(id => {
+    if (activeOnly && !visibleTeam.some(p => p.id === id)) setActiveOnly(false)
+    setChosen(id)
+  }, [activeOnly, visibleTeam])
   const reportLayout = useCallback(layout => {
+    // A paused first frame can arrive before the browser delivers its resize event.
+    const bounds = stage.current?.getBoundingClientRect()
+    if (bounds?.width && bounds.height) {
+      const { width, height } = bounds
+      setSize(old => old.width === width && old.height === height ? old : { width, height })
+    }
     setPoints(before => before.length === layout.length && before.every((p, i) =>
       p.id === layout[i].id && Math.abs(p.x - layout[i].x) < .025 && Math.abs(p.y - layout[i].y) < .025)
       ? before : layout.map(({ id, x, y }) => ({ id, x, y })))
@@ -287,16 +304,11 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
     const visibility = () => setVisible(onScreen && !document.hidden)
     const observer = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; visibility() })
     observer.observe(root.current)
-    const resize = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect
-      setSize({ width, height })
-    })
-    resize.observe(stage.current)
     visibility()
     query.addEventListener('change', motion)
     document.addEventListener('visibilitychange', visibility)
     return () => {
-      observer.disconnect(); resize.disconnect()
+      observer.disconnect()
       document.removeEventListener('visibilitychange', visibility)
       query.removeEventListener('change', motion)
     }
@@ -349,7 +361,7 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
   const ended = finished || mode === 'stopped'
   const action = ended ? 'Replay' : mode === 'running' ? 'Pause' : 'Play'
   const ActionIcon = ended ? RotateCcw : mode === 'running' ? Pause : Play
-  const person = byId.get(selectedId)
+  const person = byId.get(displayedId || selectedId)
   const currentOwner = current?.owner
   const zoomLabel = zoomed ? 'Overview' : 'Zoom in'
   const focusLabel = focus ? 'Exit focus' : 'Focus'
@@ -370,7 +382,7 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
         <div className="fo-toolbar">
           <div className="fo-counts"><span><b>{working}</b> active</span><span><b>{people.length}</b> total</span><span><b>{rooms.length}</b> departments</span></div>
           <div className="fo-tools">
-            <button type="button" aria-pressed={zoomed} disabled={fallback || !person} title={zoomLabel} aria-label={zoomLabel}
+            <button type="button" aria-pressed={zoomed} disabled={fallback || !visibleTeam.length || !person} title={zoomLabel} aria-label={zoomLabel}
               onClick={() => { if (!zoomed) setChosen(selectedId); setZoomed(v => !v) }}>
               {zoomed ? <ZoomOut/> : <ZoomIn/>}<span>{zoomLabel}</span>
             </button>
@@ -378,13 +390,20 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
               onClick={() => setFocus(v => !v)}>{focus ? <Minimize2/> : <Maximize2/>}<span>{focusLabel}</span></button>
           </div>
         </div>
+        <div className="fo-scope">
+          <button type="button" aria-pressed={activeOnly} onClick={() => {
+            setActiveOnly(v => !v); setZoomed(false); setChosen(null)
+          }}>{activeOnly ? 'Show everyone' : 'Active only'}</button>
+          <span>{activeOnly ? working + ' working now' : 'Workshop booking demo'} · {finished ? 'Handoffs complete' : deliverables[index]}</span>
+        </div>
         <div className="fo-stage" ref={stage} data-zoomed={zoomed}>
-          {fallback ? <FloorPlan {...{ rooms, selectedId, numbers, inspect }}/> :
+          {activeOnly && !visibleTeam.length ? <div className="fo-wait" role="status">No active agents · {finished ? 'Complete' : mode === 'paused' ? 'Paused' : 'Stopped'}</div> :
+          fallback ? <FloorPlan {...{ rooms: displayedRooms, selectedId: displayedId, numbers, inspect }}/> :
           people.length ? <SceneBoundary onFallback={handleFallback}>
             <Suspense fallback={<div className="fo-wait" role="status">Preparing the studio…</div>}>
-              <div className="fo-scene"><DepartmentScene employees={people} selectedId={selectedId} onSelect={inspect}
+              <div className="fo-scene"><DepartmentScene employees={visibleTeam} selectedId={displayedId} onSelect={inspect}
                 paused={!running || reduce} zoomed={zoomed} onLayout={reportLayout} onFallback={handleFallback} transfer={transfer}/></div>
-              <SceneBadges {...{ rooms, byId, numbers, selectedId, inspect, zoomed, points, size }}/>
+              <SceneBadges {...{ rooms: displayedRooms, byId, numbers, selectedId: displayedId, inspect, zoomed, points, size }}/>
             </Suspense>
           </SceneBoundary> : <div className="fo-wait" role="status">No roles configured.</div>}
         </div>
@@ -412,5 +431,11 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
       {person && <Inspector {...{ person, byId, numbers, rooms, inspect, current, mode, stageIndex: index, steps }}/>}
       <div className="fo-legend" aria-label="Status legend">{Object.keys(states).map(value => <Status key={value} value={value}/>)}</div>
     </div>
+    {!focus && <details className="fo-history"><summary>Simulation handoffs · {Math.min(index,steps.length-1)} of {Math.max(0,steps.length-1)}</summary>
+      <ol>{steps.slice(0,-1).map((item,i)=><li key={item.title} aria-current={index===i ? 'step' : undefined}>
+        <b>{deliverables[i]}</b>
+        <span>{shortName(item.owner)} → {shortName(steps[i+1].owner)}</span>
+        <small>{i<index?'Completed':i>index?'Pending':mode==='running'?'In progress':mode==='paused'?'Paused':'Stopped'}</small>
+      </li>)}</ol></details>}
   </section>
 }

@@ -131,7 +131,7 @@ final class AdminControl
                     $configured = $policies[$id]['configured'];
                     $action = 'policy updated';
                     if ($item['clearSecret'] ?? false) {
-                        DB::table('settings')->where('name', $secretKey)->delete();
+                        DB::table('settings')->whereIn('name', [$secretKey, $accountKey])->delete();
                         $configured = false;
                         $action = 'credential cleared';
                     } elseif (isset($item['secret'])) {
@@ -140,7 +140,7 @@ final class AdminControl
                         $configured = true;
                     }
                     // Blank is the write-only placeholder on subsequent policy-only edits.
-                    if (($item['account'] ?? '') !== '') {
+                    if (empty($item['clearSecret']) && ($item['account'] ?? '') !== '') {
                         self::save($accountKey, Crypt::encryptString($item['account']));
                     }
                     $policies[$id] = [

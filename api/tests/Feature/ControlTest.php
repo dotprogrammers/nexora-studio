@@ -146,7 +146,7 @@ final class ControlTest extends TestCase
         $this->patchJson(self::URL, ['revision' => 3, 'integrations' => [$this->connector(['clearSecret' => true])]])
             ->assertOk()->assertJsonPath('integrations.0.configured', false)->assertJsonPath('audit.0.action', 'GitHub credential cleared');
         $this->assertNull($this->setting('control.secret.github'));
-        $this->assertSame($account, Crypt::decryptString($this->setting('control.account.github')));
+        $this->assertNull($this->setting('control.account.github'));
         Http::assertNothingSent();
     }
 
