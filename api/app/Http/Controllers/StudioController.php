@@ -36,6 +36,7 @@ class StudioController extends Controller
   $projects=Project::whereUserId($id)->latest('updated_at')->limit(100)->get();
   $labels=DB::table('vault')->whereIn('project_id',$projects->pluck('id'))->get(['project_id','label'])->groupBy('project_id');
   foreach($projects as $p)$p->vault_labels=($labels[$p->id]??collect())->pluck('label');
+  \App\ProjectActivity::attach($projects);
   return response()->json($projects)->header('Cache-Control','private, no-store');
  }
  public function create(Request $r){
