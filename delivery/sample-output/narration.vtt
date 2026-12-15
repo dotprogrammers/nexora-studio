@@ -1,0 +1,44 @@
+WEBVTT
+
+NOTE Suggested narration timing at 140 words per minute; no audio is generated.
+
+slide-1
+00:00:00.000 --> 00:00:13.000
+This is the project evidence briefing for Studio evidence export demo. The declared stage is review. All claims come from supplied project data and have not been independently verified.
+
+slide-2
+00:00:13.000 --> 00:00:28.000
+The supplied project brief says: A local project workspace that helps a delivery team review its work, resource usage and remaining evidence gaps. This fixture is synthetic; it does not describe a verified live release.
+
+slide-3
+00:00:28.000 --> 00:00:43.000
+The input contains 2 task records. Here are the first reported items. Prepare the project review workflow — reported complete. Attach reproducible acceptance test evidence — pending. These statuses do not prove test completion.
+
+slide-4
+00:00:43.000 --> 00:00:55.000
+The input contains 2 event records. Event messages are source claims. The full exported registers identify each supplied record by its input location.
+
+slide-5
+00:00:55.000 --> 00:01:09.000
+Usage metrics are shown exactly as supplied. No billing reconciliation or price estimate has been calculated. A cost value has no assumed currency unless its field explicitly names U S dollars.
+
+slide-6
+00:01:09.000 --> 00:01:21.000
+The supplied specification declares 2 HTTP operations. This snapshot summarizes the contract. No endpoints were called. Consult the API reference and original specification before integration.
+
+slide-7
+00:01:21.000 --> 00:01:36.000
+This is a suggested evidence review workflow, not a verified application tutorial. Read the project brief, review reported tasks, confirm real user flows with the owner, and collect test and security evidence before release.
+
+slide-8
+00:01:36.000 --> 00:01:50.000
+This package does not certify quality, security, privacy or compliance. Task status and event text alone do not establish release readiness. Request reproducible test results, a security review and applicable control approvals.
+
+slide-9
+00:01:50.000 --> 00:02:02.000
+The input contains 1 feedback records. Feedback is reported source text, not confirmed acceptance. Review the complete feedback register in the project brief.
+
+slide-10
+00:02:02.000 --> 00:02:17.000
+Before sharing or releasing, review the evidence gaps, obtain missing application and testing details, and inspect the exports for remaining private values. Common sensitive values were redacted heuristically. Human review is still required.
+

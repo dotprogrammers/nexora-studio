@@ -1,0 +1,115 @@
+{
+  "export_version": 1,
+  "generated_at": "2026-12-15 05:44 UTC",
+  "source_sha256": "82c7eba2d435b1e30e0e027bd98eed3763fded5b1b15021c4d3ec7e0aaecdf5f",
+  "project_name": "Studio evidence export demo",
+  "evidence_status": "supplied claims; not independently verified",
+  "artifacts": [
+    {
+      "file": "project-brief.pdf",
+      "bytes": 44916,
+      "sha256": "3e7813ec08becd781ab3bc0326c40320a3baaa08950f1f232a14a72b871f6eeb"
+    },
+    {
+      "file": "api-reference.pdf",
+      "bytes": 44494,
+      "sha256": "a605e61a6698bce5edf62d043bfbd724dba3a67bd450e66ac2a57cf9c1ac9504"
+    },
+    {
+      "file": "user-guide.pdf",
+      "bytes": 45078,
+      "sha256": "d210840b8c3f376bb5976014e802cbab99f64f9da3b347dc9d6c0e9acb5a8902"
+    },
+    {
+      "file": "qa-security-compliance.pdf",
+      "bytes": 45671,
+      "sha256": "1e6d73db1f9ccb4f9178135c848b71a23516e70386280f95eaacc3d90c647d03"
+    },
+    {
+      "file": "presentation.html",
+      "bytes": 9015,
+      "sha256": "771b5b5c6b0780a5413034c8f41352928e676824194b9c9202b6a97805a58262"
+    },
+    {
+      "file": "narration.vtt",
+      "bytes": 2510,
+      "sha256": "12ee02bb91389f36a00e8ef0c696abefee14a7d3b782e88932ac008180024338"
+    }
+  ],
+  "source_counts": {
+    "events": 2,
+    "tasks": 2,
+    "feedback": 1
+  },
+  "api_operations_declared": 2,
+  "api_operation_display_limit": 160,
+  "record_display_limit": 120,
+  "redaction_matches": 0,
+  "text_fields_truncated": 0,
+  "pdf_unsupported_character_count_max_per_document": 0,
+  "gaps": [
+    "No application screens, roles or verified step-by-step UI flows were supplied. The user guide contains suggested review steps only.",
+    "Task status and event text are supplied claims, not independent proof of passing tests, production readiness or runtime security.",
+    "No dedicated test results, vulnerability scan, accessibility audit or compliance assessment is defined by this input contract. Embedded claims are reproduced only as unverified evidence.",
+    "Compliance certification, legal conformity, deployment health and successful API execution are not established by this export."
+  ],
+  "narration_cues": [
+    {
+      "slide": 1,
+      "start_seconds": 0,
+      "end_seconds": 13
+    },
+    {
+      "slide": 2,
+      "start_seconds": 13,
+      "end_seconds": 28
+    },
+    {
+      "slide": 3,
+      "start_seconds": 28,
+      "end_seconds": 43
+    },
+    {
+      "slide": 4,
+      "start_seconds": 43,
+      "end_seconds": 55
+    },
+    {
+      "slide": 5,
+      "start_seconds": 55,
+      "end_seconds": 69
+    },
+    {
+      "slide": 6,
+      "start_seconds": 69,
+      "end_seconds": 81
+    },
+    {
+      "slide": 7,
+      "start_seconds": 81,
+      "end_seconds": 96
+    },
+    {
+      "slide": 8,
+      "start_seconds": 96,
+      "end_seconds": 110
+    },
+    {
+      "slide": 9,
+      "start_seconds": 110,
+      "end_seconds": 122
+    },
+    {
+      "slide": 10,
+      "start_seconds": 122,
+      "end_seconds": 137
+    }
+  ],
+  "limitations": [
+    "Privacy redaction is heuristic; review before sharing.",
+    "PDF uses bundled Bitstream Vera fonts; unsupported characters become ?. HTML and VTT retain Unicode.",
+    "API reference is an OpenAPI 3.x summary, not full schema expansion or runtime validation.",
+    "Narration is text only; timings are suggested, not synchronized to recorded audio.",
+    "No network access, remote assets, JavaScript or executable user content."
+  ]
+}

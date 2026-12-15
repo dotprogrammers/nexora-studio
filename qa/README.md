@@ -1,0 +1,44 @@
+# Riseup Labs Studio production acceptance
+
+Read-only Python/Playwright smoke checks in **installed Google Chrome**, without signing in, submitting forms, clicking action buttons, or changing project data. The browser blocks requests other than GET/HEAD/OPTIONS and treats any attempted mutation as a failure. Fresh anonymous contexts prevent reused login state; service workers are blocked. No browser or global tool is installed by this suite.
+
+From the repository root, using the Python environment that already has Playwright:
+
+```sh
+python3 qa/acceptance.py
+```
+
+The default target is `https://studio.rultest5.com`. Options:
+
+```sh
+python3 qa/acceptance.py --origin https://studio.rultest5.com --output qa/artifacts/production
+python3 qa/acceptance.py --origin https://staging.example.com --headed --timeout-ms 30000 --settle-ms 1500
+python3 qa/acceptance.py --chrome-path '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+```
+
+If Python Playwright is missing, install `qa/requirements.txt` into a project virtual environment, not globally. Chrome must already be installed; the default is Playwright's `channel="chrome"`.
+
+## What is checked
+
+- Anonymous GET `/api/health`: HTTP 200, JSON object, healthy status (`ok`, `healthy`, `up`, `ready`, `operational`, or `ok: true`).
+- Anonymous GET `/api/projects`: HTTP **401**, JSON object. Requests explicitly accept JSON, so an HTML login redirect is not accepted.
+- GET `/api/openapi.json`: HTTP 200, JSON OpenAPI 3.x version, `info` object, nonempty `paths`. This catches accidental SPA fallback HTML; it is not complete schema validation.
+- `/`, `/login`, `/admin`, `/progress`: HTTP 200 after any redirects, meaningful visible text, and route-related text. Admin/progress can render a login prompt or redirect to login; protected workflow correctness is outside this anonymous suite.
+- Landing: a visible canvas with nonzero CSS and backing dimensions at each viewport.
+- Desktop **1440×900**, mobile **390×844**, narrow mobile **320×740**: horizontal document/body overflow sampled at the top, middle, and bottom; full-page screenshot of every route (12 total).
+- Page exceptions, console errors, failed network requests, HTTP errors, attempted mutations, and insecure resource URLs. Anonymous API **401** responses and their automatic browser console messages are expected; other errors fail.
+- HTTPS required for production, certificate verification enabled, same-origin final responses required. No HTTPS certificate bypass. `--allow-http` is restricted to localhost/loopback fixtures.
+
+Exit status is **0 for pass**, **1 for failed checks or execution errors**, **2 for invalid arguments**. A timestamped folder under `qa/artifacts/` contains `report.json`, a self-contained `report.html` with linked screenshots, and PNGs. The HTML uses the charcoal/ember orange/gold/mint brand palette. Artifacts are git-ignored. Each page's diagnostics are included in JSON; failures are also printed to the terminal. Reports contain public page content and URLs, so review them before sharing.
+
+## Local self-test (no production traffic)
+
+```sh
+python3 -m unittest discover -s qa -p 'test_*.py' -v
+```
+
+The tests run the actual installed Chrome against a local HTTP fixture. A valid fixture must pass all routes/viewports and generate 12 screenshots. An intentionally broken fixture must detect an unauthenticated endpoint returning 200, malformed OpenAPI, horizontal overflow, runtime/console errors, and an attempted POST. The local server asserts **zero POST requests received**. Temporary fixture screenshots are discarded; production output is retained under `qa/artifacts/`.
+
+## Review gaps
+
+This suite does not authenticate, perform CRUD, exercise AI tools, mutate billing/credits, test background jobs, or run a penetration test. Canvas assertions prove presence and size, not WebGL frame quality; inspect screenshots for the charcoal/orange/gold/mint appearance and artwork. Only Chrome is covered, without physical-device testing. Async work beyond the configured settle time may need a longer `--settle-ms`. A production pass is only established by running the suite against the deployed URL; passing the local fixture validates the harness, not the deployment.

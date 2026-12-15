@@ -98,7 +98,7 @@ class StudioController extends Controller
   if(!is_file($dir.'/'.$file)){
    $fs->makeDirectory($project->path('artifacts'));$temp=$fs->path($project->path('artifacts/')).bin2hex(random_bytes(10));mkdir($temp,0700);
    try{
-    file_put_contents($temp.'/data.json',json_encode(['name'=>$project->name,'brief'=>$project->brief,'stage'=>$project->stage,'tasks'=>$project->meta['tasks'],'events'=>$project->meta['events'],'feedback'=>$project->meta['feedback'],'usage'=>['model'=>$project->model,'provider'=>$project->provider,'tokens'=>$project->tokens,'duration_ms'=>$project->duration_ms],'openapi'=>[]]));
+    file_put_contents($temp.'/data.json',json_encode(['name'=>$project->name,'brief'=>$project->brief,'stage'=>$project->stage,'tasks'=>$project->meta['tasks'],'events'=>$project->meta['events'],'feedback'=>$project->meta['feedback'],'usage'=>['model'=>$project->model,'provider'=>$project->provider,'tokens'=>$project->tokens,'duration_seconds'=>$project->duration_ms/1000],'openapi'=>(object)[]]));
     $process=new Process([env('STUDIO_PYTHON','python3'),base_path('../delivery/render.py'),$temp.'/data.json',$temp.'/out']);
     $process->setTimeout(45);$process->mustRun();
     if(!is_dir($dir))rename($temp.'/out',$dir);
@@ -111,7 +111,7 @@ class StudioController extends Controller
  }
  public function invite(Request $r){
   $this->member(true);$r->merge(['email'=>strtolower((string)$r->input('email'))]);$d=$r->validate(['name'=>'required|string|max:90','email'=>'required|email|max:190|unique:users','password'=>'required|string|min:14|max:72']);
-  $u=User::create($d);$u->refresh();return response()->json($u,201);
+  $u=User::create($d);$providers=Studio::settings()['providers'];$u->provider=isset($providers['Cindy'])?'Cindy':array_key_first($providers);$u->model=$providers[$u->provider][0];$u->save();$u->refresh();return response()->json($u,201);
  }
  public function access(Request $r,User $user){
   $this->member(true);abort_if($user->admin,403);$user->enabled=$r->validate(['enabled'=>'required|boolean'])['enabled'];$user->save();

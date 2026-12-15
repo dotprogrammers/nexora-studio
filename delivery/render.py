@@ -70,8 +70,20 @@ def strict_json(raw):
         return obj
     def invalid_constant(_):
         raise ExportError("JSON must not contain NaN or Infinity")
+    def integer(value):
+        if len(value) > 256:
+            raise ExportError("JSON numeric literals must not exceed 256 characters")
+        return int(value)
+    def decimal(value):
+        if len(value) > 256:
+            raise ExportError("JSON numeric literals must not exceed 256 characters")
+        result = float(value)
+        if not math.isfinite(result):
+            raise ExportError("JSON numbers must be finite")
+        return result
     try:
-        data = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)
+        data = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant,
+                          parse_int=integer, parse_float=decimal)
     except (ValueError, UnicodeError, RecursionError) as exc:
         raise ExportError("Input must be valid UTF-8 JSON") from exc
     if not isinstance(data, dict):
@@ -506,7 +518,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         manifest = export(args.input_json, args.outdir)
-    except (ExportError, OSError, ValueError, TypeError, RecursionError) as exc:
+    except Exception as exc:
         # Do not echo raw input, filesystem paths, secrets or arbitrary exception details.
         message = str(exc) if isinstance(exc, ExportError) else "Export failed; check input shape, output permissions and dependency compatibility"
         print("Export error: " + message, file=sys.stderr)

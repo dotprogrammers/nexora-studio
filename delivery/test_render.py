@@ -117,12 +117,23 @@ class ExportTests(unittest.TestCase):
         self.assertIn("বাংলা", (self.out / "presentation.html").read_text())
 
     def test_bad_input_returns_safe_cli_error(self):
-        for raw in ('[]', '{"events": {}}', '{"usage":{"cost":NaN}}', '{"name":"a","name":"b"}', '{'):
+        for raw in ('[]', '{"events": {}}', '{"usage":{"cost":NaN}}', '{"usage":{"cost":1e999}}', '{"usage":{"tokens":' + '9' * 257 + '}}', '{"name":"a","name":"b"}', '{'):
             self.input.write_text(raw)
             result = subprocess.run([sys.executable, str(Path(render.__file__)), str(self.input), str(self.out)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 2)
             self.assertIn("Export error:", result.stderr)
             self.assertNotIn("Traceback", result.stderr)
+
+    def test_oversize_source_and_input_output_collision(self):
+        self.input.write_bytes(b" " * (render.MAX_INPUT + 1))
+        with self.assertRaisesRegex(render.ExportError, "4 MiB"):
+            render.export(self.input, self.out)
+        self.out.mkdir()
+        collision = self.out / "manifest.json"
+        collision.write_text("{}")
+        with self.assertRaisesRegex(render.ExportError, "conflicts"):
+            render.export(collision, self.out)
+        self.assertEqual(collision.read_text(), "{}")
 
     def test_failure_preserves_existing_files_and_rejects_symlinks(self):
         self.run_export({"name": "before"})

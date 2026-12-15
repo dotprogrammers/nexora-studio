@@ -7,8 +7,8 @@
     ],
     [
       "Hosting & recovery",
-      "building",
-      "Dedicated HTTPS site, PostgreSQL and daily recovery checks."
+      "verified",
+      "HTTPS, isolated PostgreSQL and daily backups enabled. A test database was restored successfully."
     ],
     [
       "Interactive office",
@@ -18,17 +18,17 @@
     [
       "Sign-in & admin",
       "building",
-      "Private accounts, profiles, model preferences and controls."
+      "Private administrator provisioned. Verified invite-only account creation and member access restrictions."
     ],
     [
       "Project intake",
       "building",
-      "Briefs, documents, design references and private project folders."
+      "Uploaded a sample brief on the live server. The background planner created ten assignments."
     ],
     [
       "Decisions & feedback",
       "building",
-      "Approval gates, assignment tracking and change requests."
+      "Tested hold, resume, approval and replanning on the live API. The agent connection is still pending."
     ],
     [
       "Cindy runtime",
@@ -37,18 +37,18 @@
     ],
     [
       "Agent skills",
-      "building",
-      "Selecting relevant roles and licensed skill files only."
+      "verified",
+      "23 roles and 37 selected MIT skills validated. The project includes their licenses and source records."
     ],
     [
       "Usage & secrets",
       "building",
-      "Actual usage, working time and isolated encrypted secret storage."
+      "Verified encrypted vault writes and label-only reads. AI token metering awaits a connected provider."
     ],
     [
       "Reports & documentation",
       "building",
-      "PDFs, slide decks, subtitles and a public walkthrough."
+      "Testing four PDF exports, presentation slides, subtitle tracks and a manifest."
     ],
     [
       "Client apps",
@@ -62,8 +62,8 @@
     ],
     [
       "Real AI execution",
-      "pending",
-      "Requires a verified provider connection and authorized data flow."
+      "blocked",
+      "Cindy is the preferred route. A trusted provider connection has yet to be confirmed."
     ],
     [
       "Release automation",
@@ -71,5 +71,5 @@
       "Separate dev, staging and production approvals and release evidence."
     ]
   ],
-  "at": "2026-12-15T05:39:31.117306+00:00"
+  "at": "2026-12-15T05:46:56.574947+00:00"
 }

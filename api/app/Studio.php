@@ -32,7 +32,7 @@ class Studio {
    }
   }
   if(trim($text)==='' || ($source && trim($text)===trim($p->brief) && !in_array($source,['md','txt','json','csv']))){
-   $m['requires_review']=true;
+   $m['requires_review']=empty($m['feedback']);
   }
   try{self::note($text);}catch(ValidationException){
    $p->stage='sensitive_hold';$p->logEvent('Guardial','Possible credentials in source. Processing stopped. Submit a redacted copy in a new project.');$p->save();return;
