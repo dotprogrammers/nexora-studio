@@ -3,7 +3,7 @@
 set -euo pipefail
 root=/opt/rulstudio-cindy/harness
 install -d -m 0755 "$root/extensions"
-for name in extensions/registry.json runtime/review.py; do
+for name in engineering-index.json extensions/registry.json runtime/review.py; do
   install -m 0644 "harness/$name" "$root/$name.next"
   mv -f "$root/$name.next" "$root/$name"
 done
@@ -18,7 +18,11 @@ ids=[p['id'] for p in extra]
 assert len(set(ids))>=6
 _, prompt=review['chat_payload']({'model':review['MODELS'][0], 'roles':ids})
 assert all(role['name'] in prompt for role in extra)
-print('Installed specialist roles verified offline:',len(ids))
+guides=json.loads((root/'engineering-index.json').read_text())
+owners=sorted({role for item in guides.values() for role in item['agentIds']})
+_, text=review['chat_payload']({'model':review['MODELS'][0], 'roles':owners, 'engineering':True})
+assert len(guides)==8 and all(name in text for name in guides)
+print('Installed specialist roles and engineering guides verified offline:',len(ids),len(guides))
 PYTHON
 install -m 0644 infra/rulstudio-review.socket infra/rulstudio-review@.service /etc/systemd/system/
 systemctl daemon-reload

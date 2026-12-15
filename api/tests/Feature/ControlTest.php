@@ -71,15 +71,15 @@ final class ControlTest extends TestCase
     public function test_only_a_recent_assignment_worker_report_counts_as_local_availability(): void
     {
         $this->administrator();
-        $key = 'studio:review-worker:socket-access';
+        $key = 'studio:review-worker:media:socket-access';
         $this->getJson(self::URL)->assertJsonPath('cindy.available', false);
-        event(new \Illuminate\Queue\Events\Looping('database', 'media'));
-        $this->assertNull(\Illuminate\Support\Facades\Cache::get($key));
         event(new \Illuminate\Queue\Events\Looping('database', 'default'));
+        $this->assertNull(\Illuminate\Support\Facades\Cache::get($key));
+        event(new \Illuminate\Queue\Events\Looping('database', (new ReviewPlan('sample', 1))->queue));
         $this->assertSame(Studio::reviewAvailable(), \Illuminate\Support\Facades\Cache::get($key));
-        \Illuminate\Support\Facades\Cache::put($key, true, 210);
+        \Illuminate\Support\Facades\Cache::put($key, true, 270);
         $this->getJson(self::URL)->assertJsonPath('cindy.available', true)->assertJsonPath('cindy.reviewReady', false);
-        $this->travel(211)->seconds();
+        $this->travel(271)->seconds();
         $this->getJson(self::URL)->assertJsonPath('cindy.available', false)->assertJsonPath('cindy.reviewReady', false);
     }
 

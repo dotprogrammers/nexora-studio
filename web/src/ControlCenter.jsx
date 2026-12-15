@@ -168,7 +168,7 @@ function Cindy({ saved, enabled, update }) {
         <p>Allow assignment reviews through a verified Cindy model. This switch controls permission only.</p></div>
       <Switch label="Allow Cindy reviews" value={enabled} onChange={update}
         hint={enabled === saved.enabled ? 'Matches the saved policy' : 'Pending until saved'} />
-      <p>The background worker reports its local access to Cindy. Its status expires after 3½ minutes. Saving these settings never contacts a model.</p>
+      <p>The background worker reports its local access to Cindy. Its status expires after 4½ minutes. Saving these settings never contacts a model.</p>
     </div>
     <div className="cc-health">
       <h4>Last reported status</h4>

@@ -14,13 +14,15 @@ final class ReviewPlan implements ShouldQueue
 {
     use Queueable;
 
+    public const QUEUE = 'media';
+
     public int $timeout = 200;
 
     public int $tries = 1;
 
     public function __construct(public string $id, public int $revision)
     {
-        $this->onQueue('media');
+        $this->onQueue(self::QUEUE);
     }
 
     public function handle(): void
@@ -36,7 +38,12 @@ final class ReviewPlan implements ShouldQueue
             return;
         }
         $start = hrtime(true);
-        $reply = ProjectActivity::during($p, 'review', fn () => Studio::review(['model' => $p->model, 'roles' => array_column($p->meta['tasks'], 'role')]));
+        $packet = ['model' => $p->model, 'roles' => array_column($p->meta['tasks'], 'role')];
+        if (isset($p->meta['blueprint'])) {
+            // The receiving bridge resolves its own reviewed names. No design or user text crosses this boundary.
+            $packet['engineering'] = true;
+        }
+        $reply = ProjectActivity::during($p, 'review', fn () => Studio::review($packet));
         $this->complete($reply, (int) ((hrtime(true) - $start) / 1e6));
     }
 

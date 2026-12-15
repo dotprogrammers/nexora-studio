@@ -12,13 +12,22 @@ def chat_payload(request):
     if request.get('check') is True:
         if set(request)!={'check','model'}:raise ValueError('check')
         return model,'Only reply OK. Do not call any tools or access files.'
-    if set(request)!={'roles','model'}:raise ValueError('shape')
+    engineering=request.get('engineering') is True
+    expected={'roles','model','engineering'} if engineering else {'roles','model'}
+    if set(request)!=expected:raise ValueError('shape')
     agents={r['id']:r for r in json.loads((ROOT.parent/'pack/registry.json').read_text())['agents']}
     extension_file=ROOT.parent/'extensions/registry.json'
     if extension_file.is_file():
         for role in json.loads(extension_file.read_text())['agents']:
             if role['id'] in agents:raise ValueError('duplicate role')
             agents[role['id']]=role
+    if engineering:
+        guides=json.loads((ROOT.parent/'engineering-index.json').read_text())
+        for name,guide in guides.items():
+            if not name.startswith('engineering-') or not name.isascii() or not name.replace('-','').isalnum():
+                raise ValueError('guide')
+            for role_id in guide['agentIds']:
+                agents[role_id]['skills'].append(name)
     roles=request['roles']
     if type(roles)!=list or not 1<=len(roles)<=len(agents) or len(set(roles))!=len(roles):raise ValueError('roles')
     lines=[]

@@ -6,16 +6,16 @@ use Illuminate\Queue\Events\Looping;
 use Illuminate\Support\Facades\Cache;
 use Throwable;
 
-/** Only the default background worker uses the Cindy socket. Never contact a model here. */
+/** Count the queue that actually handles assignment reviews. Never contact a model here. */
 final class ReviewHeartbeat
 {
-    private const KEY = 'studio:review-worker:socket-access';
+    private const KEY = 'studio:review-worker:media:socket-access';
 
     private int $lastUpdate = 0;
 
     public function __invoke(Looping $event): void
     {
-        if (! in_array('default', explode(',', (string) $event->queue), true)) {
+        if (! in_array(\App\Jobs\ReviewPlan::QUEUE, explode(',', (string) $event->queue), true)) {
             return;
         }
 
@@ -25,8 +25,8 @@ final class ReviewHeartbeat
         }
         $this->lastUpdate = $now;
         try {
-            // A normal review can take 175 seconds. Keep the receipt through one busy period.
-            Cache::put(self::KEY, Studio::reviewAvailable(), 210);
+            // The same queue can spend up to 235 seconds rendering a private briefing.
+            Cache::put(self::KEY, Studio::reviewAvailable(), 270);
         } catch (Throwable) {
             // An unavailable cache should never interrupt the worker loop.
         }
