@@ -177,7 +177,7 @@ class Suite:
     def run(self, chrome_path=None, headed=False):
         try:
             with sync_playwright() as playwright:
-                launch = {"headless": not headed}
+                launch = {"headless": not headed, "args": ["--enable-unsafe-swiftshader"]}
                 if chrome_path:
                     launch["executable_path"] = chrome_path
                 else:
@@ -193,6 +193,7 @@ class Suite:
                         for path in PAGES:
                             self.check_page(browser, path, label, width, height)
                 finally:
+                    self.write_report()
                     browser.close()
         except Exception as error:
             self.check("Chrome launch / suite execution", False, str(error))
