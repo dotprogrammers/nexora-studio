@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "skillId": "bug-reproduction-brief",
+  "license": "MIT",
+  "repository": "github/awesome-copilot",
+  "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+  "url": "https://github.com/github/awesome-copilot/tree/ecb02268b515947916b88e818aa253de7cab48e0/skills/bug-reproduction-brief",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "522ad2948c498f6dcee6d48773387058d2cba3c45ba9e093ed35210601d141b6",
+    "UPSTREAM-1-LICENSE.txt": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

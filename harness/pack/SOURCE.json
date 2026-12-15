@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-12-15",
+  "roleSource": {
+    "file": "RiseupLabs Pipeline/automation/engine.py",
+    "sha256": "01e5848132f879aed0555581b36b0e711be1c282abd1e93bc4cc9a07af677fa2",
+    "extraction": "AST literals only; source not executed",
+    "roles": 22
+  },
+  "skillSource": {
+    "file": "RiseupLabs Pipeline/automation/open_source_skills.json",
+    "sha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+    "availableSkills": 330
+  },
+  "curation": {
+    "roles": 23,
+    "addedRoles": [
+      "feedback-agent"
+    ],
+    "uniqueSkills": 37,
+    "assignments": 47,
+    "rule": "Two selected MIT skills per original role; three for Feedback. Shared folders are referenced rather than duplicated."
+  },
+  "originalRoleIds": [
+    "connector-agent",
+    "project-management-agent",
+    "sop-project-analyzer-agent",
+    "uiux-agent",
+    "frontend-agent",
+    "backend-agent",
+    "mobile-app-development-agent",
+    "database-management-agent",
+    "devops-agent",
+    "sqa-agent",
+    "cyber-security-agent",
+    "security-compliance-agent",
+    "guardian-agent",
+    "report-documentation-agent",
+    "content-writer-agent",
+    "presentation-creative-agent",
+    "marketing-agent",
+    "social-media-manager-agent",
+    "skill-creator-agent",
+    "software-architect-agent",
+    "software-engineer-agent",
+    "site-reliability-agent"
+  ],
+  "authorship": "Studio role instructions, workflow, registry and validator are newly authored for this project. Upstream skill text and license notices are unchanged.",
+  "excluded": [
+    "Personal memory",
+    "Agent identity/workspace instructions",
+    "Hidden settings",
+    "Credentials and connection values",
+    "Third-party executables and scripts",
+    "Full local configuration",
+    "Broad uncurated skill libraries"
+  ]
+}

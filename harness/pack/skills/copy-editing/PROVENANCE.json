@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "skillId": "copy-editing",
+  "license": "MIT",
+  "repository": "coreyhaines31/marketingskills",
+  "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+  "url": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/copy-editing",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "253b06371fc4d910c9aded8cece9289543cb1819840a346fb4a7ac56f6b814ee",
+    "UPSTREAM-4-LICENSE.txt": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+    "references/checklist.md": "4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60",
+    "references/content-refresh.md": "ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b",
+    "references/plain-english-alternatives.md": "df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

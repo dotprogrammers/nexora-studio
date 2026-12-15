@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "purpose": "Integrity inventory, not a signature or runtime permission grant. Excludes this manifest itself.",
+  "files": {
+    "README.md": {
+      "sha256": "fe9d317e6baacb5d17335706c3cc961ffa2b20d5e5815c388252809e5a6dbfe0",
+      "bytes": 4004
+    },
+    "SOURCE.json": {
+      "sha256": "46ef45d102f8875791e60498660d6b837972217a2a57a8e3bb1d250fff65faca",
+      "bytes": 1836
+    },
+    "WORKFLOW.md": {
+      "sha256": "53c3c41cbb12ec750a87f64018cf78b1cf962114db660ab6886bd6a394461e06",
+      "bytes": 9271
+    },
+    "registry.json": {
+      "sha256": "f0eeb02fc6b949e84d65e17e81969d7f770ed10f3d63e8c21c323dad816eb61f",
+      "bytes": 17164
+    },
+    "roles/backend-agent.md": {
+      "sha256": "782b07061ddc6c197b379b10e147d609c5232a5f295cd14f9fd2ad15df682f03",
+      "bytes": 1316
+    },
+    "roles/connector-agent.md": {
+      "sha256": "3f96e587a1b24f4e9796a43f2aaa23e35ded0f314d3d71a1f2fb9c4cba4891ff",
+      "bytes": 1766
+    },
+    "roles/content-writer-agent.md": {
+      "sha256": "48d6177270d839f29d26ec8b8b47963552dfb079d1b58d20bfeeb843c353826b",
+      "bytes": 1256
+    },
+    "roles/cyber-security-agent.md": {
+      "sha256": "991771de3ec06bc1b713b598b6c7ab50b43ef55d9cea8e1985ea60863c0409b7",
+      "bytes": 1381
+    },
+    "roles/database-management-agent.md": {
+      "sha256": "0fc9b4647c488cc88bd412114a08b6b8759eaa953a24892c056145e318d08dd3",
+      "bytes": 1369
+    },
+    "roles/devops-agent.md": {
+      "sha256": "e025919077f4a2a78cc6d8ebc725e1f6bcf9a4693a23af3fea1b4528d1c11d8e",
+      "bytes": 1389
+    },
+    "roles/feedback-agent.md": {
+      "sha256": "1b31264036ffa09f469d9fecdcf1abbf95586b7692a2f94e7263eb71e21f22ba",
+      "bytes": 2129
+    },
+    "roles/frontend-agent.md": {
+      "sha256": "16d6021d8bf4c2ddc6b98525cedca20edbfa971b4397890b9a23681e26107215",
+      "bytes": 1368
+    },
+    "roles/guardian-agent.md": {
+      "sha256": "d140811514711dece47cd83c8748a549f5925b7265515a2a9d92e4f54c183ca8",
+      "bytes": 1406
+    },
+    "roles/marketing-agent.md": {
+      "sha256": "2c7766e38cfab7e3b364553124b10a8a2483ce3794b9bc9cad79021cfbb5ebf2",
+      "bytes": 1374
+    },
+    "roles/mobile-app-development-agent.md": {
+      "sha256": "1efd51ea9b10712039a719d070191abdcfd9b4f042b237f470d30256a01cf279",
+      "bytes": 1359
+    },
+    "roles/presentation-creative-agent.md": {
+      "sha256": "3653bb2124245592e1fd8a43f3523ee66abcac8924cfe39471222f1f79fa90f9",
+      "bytes": 1316
+    },
+    "roles/project-management-agent.md": {
+      "sha256": "190ae938344aec16f25500291702b3b570df9b729c236c4e2a492f97686267a4",
+      "bytes": 1281
+    },
+    "roles/report-documentation-agent.md": {
+      "sha256": "667e4d2f13507a4a78103c30828972a94c3796f0cf6a726bd932f3077f00f9bf",
+      "bytes": 1346
+    },
+    "roles/security-compliance-agent.md": {
+      "sha256": "bcdfa0d363803a79129ac6aa12ac97d0ca421d1cb98cc14284a3cdc58138106b",
+      "bytes": 1337
+    },
+    "roles/site-reliability-agent.md": {
+      "sha256": "f28f26165d277f326cc200770ca5b4c3972b0ee3eb9a3c12c15920418e449dcf",
+      "bytes": 1394
+    },
+    "roles/skill-creator-agent.md": {
+      "sha256": "5cda75a6ece8c92821625e1f6e64062693385c4752fa5955a80637b3740520ef",
+      "bytes": 1458
+    },
+    "roles/social-media-manager-agent.md": {
+      "sha256": "e506c5141af1db726bb222b2638b1b22abac8923faf7399b0aa31047c978c4b7",
+      "bytes": 1366
+    },
+    "roles/software-architect-agent.md": {
+      "sha256": "09ddc52e10f8adb114c4986411dcf4815b1d44016355372d4e386560d54665f9",
+      "bytes": 1325
+    },
+    "roles/software-engineer-agent.md": {
+      "sha256": "9bf359f4d7fd59ab89d048fcc0744aa37a8c189a1ea4bd7c58eb6ba4e161c75d",
+      "bytes": 1351
+    },
+    "roles/sop-project-analyzer-agent.md": {
+      "sha256": "0dda174810eb3308e46baa06aaa03511c121a1d0728070ac63c4a784531e259a",
+      "bytes": 1345
+    },
+    "roles/sqa-agent.md": {
+      "sha256": "47346dcc317ed80ab5c398b651efad7fbef033f67f8f80b150be7b3172296c58",
+      "bytes": 1332
+    },
+    "roles/uiux-agent.md": {
+      "sha256": "d61f1ef3a91f94c31b6adfd45b15ab4327373b4698b3f13a19a95d7e3dff335f",
+      "bytes": 1363
+    },
+    "skills/ai-prompt-engineering-safety-review/PROVENANCE.json": {
+      "sha256": "e7ee4eeeb7feae0fcaadd07963e97bdd53159eadfa4cf3f9921798319dddff48",
+      "bytes": 1076
+    },
+    "skills/ai-prompt-engineering-safety-review/SKILL.md": {
+      "sha256": "8ff9d227e96fb3364b9b2e0bd28d73ef0e49cc33fa832dfe8c87d79ddef9a7a7",
+      "bytes": 10167
+    },
+    "skills/ai-prompt-engineering-safety-review/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/api-and-interface-design/PROVENANCE.json": {
+      "sha256": "d89496a9f2ed30719fd6bdc00d1796e949c1233198bc6decf913277d3a93b2de",
+      "bytes": 1056
+    },
+    "skills/api-and-interface-design/SKILL.md": {
+      "sha256": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0",
+      "bytes": 14938
+    },
+    "skills/api-and-interface-design/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068
+    },
+    "skills/breakdown-plan/PROVENANCE.json": {
+      "sha256": "653ddfc6a921b9bf158f1c2d3428b69c893e455718ce8605b62b5cd1feb90698",
+      "bytes": 1034
+    },
+    "skills/breakdown-plan/SKILL.md": {
+      "sha256": "ce46dc0485b0ee3e7fc4172a507df685207b17806c9fa431bbf723308b8a2125",
+      "bytes": 15050
+    },
+    "skills/breakdown-plan/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/bug-reproduction-brief/PROVENANCE.json": {
+      "sha256": "bad424f827d04b1a6de5b7bf2c719b7c811058d8c37959993c22bd0115fb0ee6",
+      "bytes": 1050
+    },
+    "skills/bug-reproduction-brief/SKILL.md": {
+      "sha256": "522ad2948c498f6dcee6d48773387058d2cba3c45ba9e093ed35210601d141b6",
+      "bytes": 2958
+    },
+    "skills/bug-reproduction-brief/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/ci-cd-and-automation/PROVENANCE.json": {
+      "sha256": "b28769ffb60ce4cbbbfef20850955817f2c461de87554843cb2771959aac1ff4",
+      "bytes": 1048
+    },
+    "skills/ci-cd-and-automation/SKILL.md": {
+      "sha256": "db0d56d0c442442cc63bf7bc746ec71229535537e1c836309dfe5ece7c273b36",
+      "bytes": 11677
+    },
+    "skills/ci-cd-and-automation/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068
+    },
+    "skills/copy-editing/PROVENANCE.json": {
+      "sha256": "5344d9e249c6425fd3cd8f152c317648a935531d807bc823a1993499c847cb4c",
+      "bytes": 1364
+    },
+    "skills/copy-editing/SKILL.md": {
+      "sha256": "253b06371fc4d910c9aded8cece9289543cb1819840a346fb4a7ac56f6b814ee",
+      "bytes": 18617
+    },
+    "skills/copy-editing/UPSTREAM-4-LICENSE.txt": {
+      "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "bytes": 1069
+    },
+    "skills/copy-editing/references/checklist.md": {
+      "sha256": "4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60",
+      "bytes": 4505
+    },
+    "skills/copy-editing/references/content-refresh.md": {
+      "sha256": "ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b",
+      "bytes": 4662
+    },
+    "skills/copy-editing/references/plain-english-alternatives.md": {
+      "sha256": "df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775",
+      "bytes": 8258
+    },
+    "skills/create-specification/PROVENANCE.json": {
+      "sha256": "bce1518fdbc90e5c715725b1b9d5c518d1865aa9cfa819bf14a305ad4ffe2e07",
+      "bytes": 1046
+    },
+    "skills/create-specification/SKILL.md": {
+      "sha256": "0de8583934fbcb7afa0aa4c2569c75d74cad1a711664bb57b6aa5e0fcf6d92ae",
+      "bytes": 5510
+    },
+    "skills/create-specification/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/customer-research/PROVENANCE.json": {
+      "sha256": "b054ac87a58c0b73f04a79185334ab87725f481551db04eabf6e710c4480adf7",
+      "bytes": 1269
+    },
+    "skills/customer-research/SKILL.md": {
+      "sha256": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06",
+      "bytes": 14570
+    },
+    "skills/customer-research/UPSTREAM-3-LICENSE.txt": {
+      "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "bytes": 1069
+    },
+    "skills/customer-research/references/interviews-and-surveys.md": {
+      "sha256": "56adecdc40af1242464937100349fc1a161627394909551720494bc5ee537076",
+      "bytes": 8640
+    },
+    "skills/customer-research/references/source-guides.md": {
+      "sha256": "be2c9760468315851fdccba7dc9c4af5b3eb07686aa9ab2150ee322063f9dd31",
+      "bytes": 17651
+    },
+    "skills/data-storytelling/PROVENANCE.json": {
+      "sha256": "9c4f53123ca99f99561f5db87a79b3816bf3b1074a829251215830f427db2f74",
+      "bytes": 1150
+    },
+    "skills/data-storytelling/SKILL.md": {
+      "sha256": "0244a9ef6bca2df0762425b78912d27061b9b93f9b09987ad7bc074752a0cb50",
+      "bytes": 2119
+    },
+    "skills/data-storytelling/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/data-storytelling/references/details.md": {
+      "sha256": "b3442d4692d4470091f3aee50a092aebae32df0c26ccc3526b1b2e3bfe614407",
+      "bytes": 10306
+    },
+    "skills/database-migration/PROVENANCE.json": {
+      "sha256": "00c1cfb11f5917853c8bc7b0b949add372c6868058f7222776f914859429a571",
+      "bytes": 1153
+    },
+    "skills/database-migration/SKILL.md": {
+      "sha256": "d388db68c9f86beba823247f910b6a91c2fe8e12ef9b30b6e49f4b1bf19f1ab1",
+      "bytes": 8155
+    },
+    "skills/database-migration/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/database-migration/references/details.md": {
+      "sha256": "075f4fb3f511d93597c966c0d5fd86c7fb3797cb6cdc47e6b389fa0538b838d3",
+      "bytes": 1721
+    },
+    "skills/devops-rollout-plan/PROVENANCE.json": {
+      "sha256": "0bf751f90717c79e1cc754605d9e060e68fba7c7d2b00485fd2dac8f2fba75cc",
+      "bytes": 1044
+    },
+    "skills/devops-rollout-plan/SKILL.md": {
+      "sha256": "4895d403e08e9ea4cf59ef06ef843745aa5dd574a1faad83d4140c1f2554b7d4",
+      "bytes": 3994
+    },
+    "skills/devops-rollout-plan/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/documentation-and-adrs/PROVENANCE.json": {
+      "sha256": "c28d76009ac52e69cef525107b3ffede977b6350f2e1eb94714a95801eeeb2d7",
+      "bytes": 1052
+    },
+    "skills/documentation-and-adrs/SKILL.md": {
+      "sha256": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9",
+      "bytes": 13675
+    },
+    "skills/documentation-and-adrs/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068
+    },
+    "skills/documentation-writer/PROVENANCE.json": {
+      "sha256": "d5d7ffbebc58590d7c54a7517f1530bf50e8b6da0a7afea0eb5c58940e444862",
+      "bytes": 1046
+    },
+    "skills/documentation-writer/SKILL.md": {
+      "sha256": "7e8244988c9f4eb63bf8c0edf160578544621eb96e5e51e2d848f1401c5de8f1",
+      "bytes": 2748
+    },
+    "skills/documentation-writer/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/error-handling-patterns/PROVENANCE.json": {
+      "sha256": "1040b39035d80e04faf12602662b38dc8ce4d299653c41fbe449a8f16e1dfca3",
+      "bytes": 1164
+    },
+    "skills/error-handling-patterns/SKILL.md": {
+      "sha256": "5fb7f4d995fc05386a8c04b045f96fd3cb652cbd31fd52d78966f86323b373b8",
+      "bytes": 4090
+    },
+    "skills/error-handling-patterns/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/error-handling-patterns/references/details.md": {
+      "sha256": "705db82352df6a5f7d6d0a96bf848aecef734ca8dc3446904ddceead6aaf91d2",
+      "bytes": 12524
+    },
+    "skills/frontend-ui-engineering/PROVENANCE.json": {
+      "sha256": "0e4957026ca69bbfeb2cf061b523033426b29df93394ee6c14a1a4d156ac5c53",
+      "bytes": 1174
+    },
+    "skills/frontend-ui-engineering/SKILL.md": {
+      "sha256": "f433fd2f53ed5310855e6c4135a0ba073818f2266e92f64b4ad561da046ff21a",
+      "bytes": 12573
+    },
+    "skills/frontend-ui-engineering/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068
+    },
+    "skills/frontend-ui-engineering/references/shared/accessibility-checklist.md": {
+      "sha256": "290870b5d6b00d4e359c28c0fb98ea5ac625cd651bde3cbe276d61a39e69d743",
+      "bytes": 5569
+    },
+    "skills/gdpr-data-handling/PROVENANCE.json": {
+      "sha256": "898b23db85c981102f57b2d8c1ad350727c93de037eeba9855706be94e69cccf",
+      "bytes": 1153
+    },
+    "skills/gdpr-data-handling/SKILL.md": {
+      "sha256": "cb33aa8fbfbcddc42968d4ba1ed00cc76e3b2d0f4ff089bd17076e438fbafec5",
+      "bytes": 2680
+    },
+    "skills/gdpr-data-handling/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/gdpr-data-handling/references/details.md": {
+      "sha256": "0fe12eb338bced048a2f140952e9883886bbd2dd92b2543448dd6424f96f9e0c",
+      "bytes": 17439
+    },
+    "skills/gtm-positioning-strategy/PROVENANCE.json": {
+      "sha256": "25b70b4de1b2d3acf7cd21a2dfc89714858ac2501ecc6199ceb8f1ab08ddc431",
+      "bytes": 1054
+    },
+    "skills/gtm-positioning-strategy/SKILL.md": {
+      "sha256": "332c1426936c92ffba2173b00d92fcb388991d88f25f9e0f4531aed55de7f27f",
+      "bytes": 14272
+    },
+    "skills/gtm-positioning-strategy/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "bytes": 1059
+    },
+    "skills/incident-postmortem-writer/PROVENANCE.json": {
+      "sha256": "eae801db48e300dd5feca5c069f370b8b16a343eb239c3b1f0070719b4ee4857",
+      "bytes": 1060
+    },
+    "skills/incident-postmortem-writer/SKILL.md": {
+      "sha256": "627651b1d7be5020c8f6818db492aa324a1adc7fbec88bcae7c2eb59eb38655c",
+      "bytes": 2407
+    },
+    "skills/incident-postmortem-writer/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "2ecc0bfcfe89c589c4b3a7898d621a10cd0f2662c74c0fb370fb86cef7755efb",
+      "bytes": 1065
+    },
+    "skills/incident-runbook-templates/PROVENANCE.json": {
+      "sha256": "d0321361922b4cd064ff05fada980978870e23f4415ed1b6de91f7dd6ee36864",
+      "bytes": 1276
+    },
+    "skills/incident-runbook-templates/SKILL.md": {
+      "sha256": "76affe6f68ed3eb4d1a8814865a907a20e7d595c52e1b011cea77fd1dbd94f29",
+      "bytes": 6007
+    },
+    "skills/incident-runbook-templates/UPSTREAM-3-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/incident-runbook-templates/references/acceptance-examples.md": {
+      "sha256": "17cfe7ace7c2ca0864d37aedd044f73d4dfa6d1d335061a679c8a531da2c4b6a",
+      "bytes": 4475
+    },
+    "skills/incident-runbook-templates/references/details.md": {
+      "sha256": "2178864d931f29d88bc938792ad4215217bca3f6b358d84842eed254e5ab8498",
+      "bytes": 9556
+    },
+    "skills/incremental-implementation/PROVENANCE.json": {
+      "sha256": "f6bbc9a369880d8ee839258f5b2fc8827486637372c2f6fc8c7ba6b3fd5944c5",
+      "bytes": 1175
+    },
+    "skills/incremental-implementation/SKILL.md": {
+      "sha256": "91364c5768309c0787a17f017de877cab40d199f1c2f320b007fc1f05188da72",
+      "bytes": 9630
+    },
+    "skills/incremental-implementation/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068
+    },
+    "skills/incremental-implementation/references/shared/definition-of-done.md": {
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "bytes": 3798
+    },
+    "skills/interaction-design/PROVENANCE.json": {
+      "sha256": "eed4ec1cad7d024f58b44898341ffdf34ec7da5828f93e327ceefcff52e17ee4",
+      "bytes": 1377
+    },
+    "skills/interaction-design/SKILL.md": {
+      "sha256": "87f2765ed1deeef3f1c06f9e4338ff103c391c6c4adcdffc885f3516b7c34ff2",
+      "bytes": 7572
+    },
+    "skills/interaction-design/UPSTREAM-4-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/interaction-design/references/animation-libraries.md": {
+      "sha256": "92da251d881a6a0647f09b83c9cf8cbdfb5d408d54e1098097bb0eda336e6d0f",
+      "bytes": 10919
+    },
+    "skills/interaction-design/references/microinteraction-patterns.md": {
+      "sha256": "c276b03468bacacf7a7d8d95c70114d9724854ac2e084ad63f0b6e1ef00a948a",
+      "bytes": 13510
+    },
+    "skills/interaction-design/references/scroll-animations.md": {
+      "sha256": "34f32ef74c4f44bf57a721f95cd523b63dd1d02711f16ccb8472d1d7a4f78a35",
+      "bytes": 9345
+    },
+    "skills/planning-and-task-breakdown/PROVENANCE.json": {
+      "sha256": "4511010683758a6344ce13bdcafa34221081459b9af628f13f2a50fef7eb0b3a",
+      "bytes": 1177
+    },
+    "skills/planning-and-task-breakdown/SKILL.md": {
+      "sha256": "79a81f25f4e32ad94fb654e6fa85f63cc69455f1ff2edc8704647d4e0d6c23e1",
+      "bytes": 10678
+    },
+    "skills/planning-and-task-breakdown/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068
+    },
+    "skills/planning-and-task-breakdown/references/shared/definition-of-done.md": {
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "bytes": 3798
+    },
+    "skills/pptx-slide-specification/PROVENANCE.json": {
+      "sha256": "bcca8f8ea5a088cc5645d417436d5783cde75f7c2bbe5a78810a747d2f215e0c",
+      "bytes": 1172
+    },
+    "skills/pptx-slide-specification/SKILL.md": {
+      "sha256": "98b159d92943d5c21adfb87a4029e4eb9e039a30bbb01af1e7a937dbfe67fdc6",
+      "bytes": 1954
+    },
+    "skills/pptx-slide-specification/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/pptx-slide-specification/references/layout-contract.md": {
+      "sha256": "4370e56396fd912d24e0965dc8d0ed82184118611cf73745baa87a2e19a8f70c",
+      "bytes": 1482
+    },
+    "skills/react-native-architecture/PROVENANCE.json": {
+      "sha256": "76f9cd65c08e1cc5157aefb5818d08e423df3069ce82acde7c924f412020f1bf",
+      "bytes": 1175
+    },
+    "skills/react-native-architecture/SKILL.md": {
+      "sha256": "84895e8207c68928f30896a0b4da38c6e0d3abd2d9ac39227bf279bb08c2a79e",
+      "bytes": 3602
+    },
+    "skills/react-native-architecture/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/react-native-architecture/references/details.md": {
+      "sha256": "72b69297e14daa2f3d16be629e986ebd07d6146b646a4449cf96516d2e291de5",
+      "bytes": 13728
+    },
+    "skills/release-checklist/PROVENANCE.json": {
+      "sha256": "e5a842fb7f39536c6d0b12af21f9bc5a7f20b91dea02350e5e62b7b32762d143",
+      "bytes": 1042
+    },
+    "skills/release-checklist/SKILL.md": {
+      "sha256": "abac6063331d0261bf08e038abe0083958db22496b7a8b02dbc7d4bb3c26fefc",
+      "bytes": 2588
+    },
+    "skills/release-checklist/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "2ecc0bfcfe89c589c4b3a7898d621a10cd0f2662c74c0fb370fb86cef7755efb",
+      "bytes": 1065
+    },
+    "skills/responsive-design/PROVENANCE.json": {
+      "sha256": "57857f0ecad45d58ab298ab0acc1cc5fffcb47d27536af1d9f0ac3fd0d12cd5e",
+      "bytes": 1462
+    },
+    "skills/responsive-design/SKILL.md": {
+      "sha256": "c8bd56f8fc0f122c4ff392b02617f0e6bb4a353b2d0189235c6ee77cdcfe8690",
+      "bytes": 1989
+    },
+    "skills/responsive-design/UPSTREAM-5-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/responsive-design/references/breakpoint-strategies.md": {
+      "sha256": "d086c14641856aacdd38fd8aebf2988fb0055b7ed1b8773feb3104e69c7d1506",
+      "bytes": 10658
+    },
+    "skills/responsive-design/references/container-queries.md": {
+      "sha256": "67b1697186a531751ec2aa364506919b9ae44680744603613c511d5132eb5a24",
+      "bytes": 9913
+    },
+    "skills/responsive-design/references/details.md": {
+      "sha256": "6b8d84250249319719fc5d4a545628267edd16b8763c107536cf7341d37740b4",
+      "bytes": 10667
+    },
+    "skills/responsive-design/references/fluid-layouts.md": {
+      "sha256": "d67ad19e57b015101da5d4c4a9208015909f60b89db5b7922d0bf9ca17673860",
+      "bytes": 10731
+    },
+    "skills/secrets-management/PROVENANCE.json": {
+      "sha256": "fa6da8cf91f782704b6add6f01c3b89de077a8f9c7ace827b5c49fdd0c254846",
+      "bytes": 1052
+    },
+    "skills/secrets-management/SKILL.md": {
+      "sha256": "293527164f627d889cebdf78a2b45455952cc402797236461644b376af8dfe53",
+      "bytes": 7670
+    },
+    "skills/secrets-management/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/secure-code-review/PROVENANCE.json": {
+      "sha256": "247f00c2127fc630d90a746f8869b03e2c975d16fdecac7611ebfd349eaa777c",
+      "bytes": 1044
+    },
+    "skills/secure-code-review/SKILL.md": {
+      "sha256": "cfa59d73e080aec477f58e2f4c56e200a82d578dc72127dff0779737b409a35a",
+      "bytes": 2521
+    },
+    "skills/secure-code-review/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "2ecc0bfcfe89c589c4b3a7898d621a10cd0f2662c74c0fb370fb86cef7755efb",
+      "bytes": 1065
+    },
+    "skills/security-requirement-extraction/PROVENANCE.json": {
+      "sha256": "d5d3aa4d0e6db9b16e731fb102ea098ce70e16912111f6258e95d0c300406ddf",
+      "bytes": 1177
+    },
+    "skills/security-requirement-extraction/SKILL.md": {
+      "sha256": "bf391927dc404280e0f4d8c0ec20513c579fc6c277dfd04ad5a8e0a730ce8dde",
+      "bytes": 2537
+    },
+    "skills/security-requirement-extraction/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/security-requirement-extraction/references/details.md": {
+      "sha256": "e304b0e15e876dfc99e09302491fa1c635e0a509e5a04b91ed1047b6400f12da",
+      "bytes": 21889
+    },
+    "skills/skill-author/PROVENANCE.json": {
+      "sha256": "9a92b3b5a3b4d50213a1f409714883563855a139a714fcbb872a9b5f03aa9ac0",
+      "bytes": 1032
+    },
+    "skills/skill-author/SKILL.md": {
+      "sha256": "266b6364448917395e837064f46186ac78449f340301e6e21cbb0c5933d55218",
+      "bytes": 2953
+    },
+    "skills/skill-author/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "2ecc0bfcfe89c589c4b3a7898d621a10cd0f2662c74c0fb370fb86cef7755efb",
+      "bytes": 1065
+    },
+    "skills/slo-implementation/PROVENANCE.json": {
+      "sha256": "b415f92d1ee6d4d49c9d9b8e2db95fe438899246a893adb9955cc4718330836b",
+      "bytes": 1267
+    },
+    "skills/slo-implementation/SKILL.md": {
+      "sha256": "28971af01e589944a6436e789b8df31721572daf60ae0a32c121056c7f382f0f",
+      "bytes": 8134
+    },
+    "skills/slo-implementation/UPSTREAM-3-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/slo-implementation/references/acceptance-examples.md": {
+      "sha256": "0e4994ba7fb5f3fc6058712e7824a2a8063a540532338cc252d4c2c8098b4262",
+      "bytes": 5171
+    },
+    "skills/slo-implementation/references/details.md": {
+      "sha256": "b828655510c94da4945827f9fcb48bd623a0bd22354e94977acd86fa1f00e004",
+      "bytes": 1918
+    },
+    "skills/social-content/PROVENANCE.json": {
+      "sha256": "bd7ecb0dff437135c5ea538f958e94e99c26dc110b2f8bee21d2d4caf8d8d4b8",
+      "bytes": 1374
+    },
+    "skills/social-content/SKILL.md": {
+      "sha256": "95a132023cc6ebe69461a209d999a4a22698eee5e803b222487eb23e57d0353f",
+      "bytes": 11055
+    },
+    "skills/social-content/UPSTREAM-4-LICENSE.txt": {
+      "sha256": "a20126646f93d32a8989c3cf4772d59194f405034f7babe7daebeac22b8ab151",
+      "bytes": 1072
+    },
+    "skills/social-content/references/platforms.md": {
+      "sha256": "b2c765478102c90e3516de625286de8f9d5eddfe5705f5d6affdd11456c43efe",
+      "bytes": 4352
+    },
+    "skills/social-content/references/post-templates.md": {
+      "sha256": "673e0c47e0e247d2102a25c939af69f782280b691f2e733cb75e33805d17a8a5",
+      "bytes": 3342
+    },
+    "skills/social-content/references/reverse-engineering.md": {
+      "sha256": "59c0ce29fbe346510a53c17def3881f729de253bb4f49f7ea9f24319a8958482",
+      "bytes": 5409
+    },
+    "skills/sql-query-reviewer/PROVENANCE.json": {
+      "sha256": "3643cb71f1b534d5278d74aea6f9c933e85b3a48e32c954b969ce6c0552439af",
+      "bytes": 1044
+    },
+    "skills/sql-query-reviewer/SKILL.md": {
+      "sha256": "33711a948525615c072ae9f8df7a401e0f73227cca0a37fae64fde7fa724d7f8",
+      "bytes": 2648
+    },
+    "skills/sql-query-reviewer/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "2ecc0bfcfe89c589c4b3a7898d621a10cd0f2662c74c0fb370fb86cef7755efb",
+      "bytes": 1065
+    },
+    "skills/task-coordination-strategies/PROVENANCE.json": {
+      "sha256": "4fb9e0da1aac9699717f56fdff94d0d51cc597dab32b3d344cf47e4d78b64a2a",
+      "bytes": 1283
+    },
+    "skills/task-coordination-strategies/SKILL.md": {
+      "sha256": "e6e0c3f64b01f50d549a04d89c9a94128c5f0d24969c6e412952ff8cd9de36d7",
+      "bytes": 4690
+    },
+    "skills/task-coordination-strategies/UPSTREAM-3-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/task-coordination-strategies/references/dependency-graphs.md": {
+      "sha256": "0631ea5ef35a6d348b3f8959b039682cdf817a404bda16a319afe0168fe4319f",
+      "bytes": 2706
+    },
+    "skills/task-coordination-strategies/references/task-decomposition.md": {
+      "sha256": "c8b382e0b0a1eda3277ecdc39a7fa7f1394fecc3f16271f1b23c2199c597ba9d",
+      "bytes": 2738
+    },
+    "skills/threat-mitigation-mapping/PROVENANCE.json": {
+      "sha256": "ac85f3356ed33b22bca0373b2624ea707ed2020ab3cd6df952c9b25f9b6cf377",
+      "bytes": 1165
+    },
+    "skills/threat-mitigation-mapping/SKILL.md": {
+      "sha256": "40cf933689b7783480fbf567c9b7573a9626977912acf7fcb808287934c7dfa8",
+      "bytes": 3346
+    },
+    "skills/threat-mitigation-mapping/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/threat-mitigation-mapping/references/details.md": {
+      "sha256": "767e373e9a7b321095352f856499965a4abe999f247cde2415edcf2e038a045b",
+      "bytes": 23581
+    },
+    "skills/verification-before-completion/PROVENANCE.json": {
+      "sha256": "f639a11646b3844ea1854a79bf519f3428910d37dd58799b2741c5e135da9c7e",
+      "bytes": 1054
+    },
+    "skills/verification-before-completion/SKILL.md": {
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "bytes": 3646
+    },
+    "skills/verification-before-completion/UPSTREAM-1-LICENSE.txt": {
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "bytes": 1070
+    },
+    "skills/wcag-audit-patterns/PROVENANCE.json": {
+      "sha256": "6c07119aab9f4b2bb8a3f5776dd5c6321e3e17cd5b908e93f622c93ef5397b01",
+      "bytes": 1160
+    },
+    "skills/wcag-audit-patterns/SKILL.md": {
+      "sha256": "753a995bea37d8b883a73c7933310ccccb2d863c360c0b3975ae0037f620e27b",
+      "bytes": 2938
+    },
+    "skills/wcag-audit-patterns/UPSTREAM-2-LICENSE.txt": {
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+      "bytes": 1068
+    },
+    "skills/wcag-audit-patterns/references/details.md": {
+      "sha256": "621ef14a9b3797bca654e81cea048938fe7a264465560bc71daef1c4a2b71062",
+      "bytes": 19708
+    },
+    "templates/learning-review.json": {
+      "sha256": "d09147892204068ad09e19c04e257f391dc2c4c7a90377c8150cf84b3133670c",
+      "bytes": 1092
+    },
+    "validate_pack.py": {
+      "sha256": "fa4cbde18501376a907db3801c125cd76ba268901973555ef0b7f02ad2f7398b",
+      "bytes": 12703
+    }
+  }
+}

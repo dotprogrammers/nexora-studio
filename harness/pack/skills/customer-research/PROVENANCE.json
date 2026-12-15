@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "skillId": "customer-research",
+  "license": "MIT",
+  "repository": "coreyhaines31/marketingskills",
+  "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+  "url": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/customer-research",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06",
+    "UPSTREAM-3-LICENSE.txt": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+    "references/interviews-and-surveys.md": "56adecdc40af1242464937100349fc1a161627394909551720494bc5ee537076",
+    "references/source-guides.md": "be2c9760468315851fdccba7dc9c4af5b3eb07686aa9ab2150ee322063f9dd31"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

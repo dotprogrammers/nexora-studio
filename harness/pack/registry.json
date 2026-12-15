@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "id": "riseuplabs-studio-pipeline",
+  "name": "Riseup Labs Studio Pipeline",
+  "version": "1.0.0",
+  "description": "Curated, project-scoped role and MIT skill reference pack. Does not grant runtime capabilities.",
+  "defaultAgentId": "connector-agent",
+  "workflow": "WORKFLOW.md",
+  "theme": {
+    "charcoal": "#171717",
+    "ember": "#ff792f",
+    "gold": "#e8c66a",
+    "mint": "#9de2c0"
+  },
+  "permissions": {
+    "enforcement": "host-required",
+    "default": "deny-unassigned-actions",
+    "scope": "current-project-and-active-task",
+    "inheritExistingAuthorization": true,
+    "externalActions": "explicit-matching-authorization",
+    "releaseBinding": [
+      "projectId",
+      "artifactDigest",
+      "target",
+      "account",
+      "action"
+    ],
+    "secretHandling": "host-managed-handles-only",
+    "skillInstructionsGrantPermissions": false,
+    "automaticGlobalLearning": false
+  },
+  "learningTemplate": "templates/learning-review.json",
+  "agents": [
+    {
+      "id": "connector-agent",
+      "name": "Connector Agent",
+      "group": "Direction",
+      "phase": "Plan",
+      "description": "Own the task board and route work across the 23 Studio roles. Keep one accountable owner for every task.",
+      "instructions": "roles/connector-agent.md",
+      "skills": [
+        "task-coordination-strategies",
+        "breakdown-plan"
+      ]
+    },
+    {
+      "id": "project-management-agent",
+      "name": "Project Management Agent",
+      "group": "Direction",
+      "phase": "Plan",
+      "description": "Keep scope, dependencies and delivery expectations understandable and current.",
+      "instructions": "roles/project-management-agent.md",
+      "skills": [
+        "planning-and-task-breakdown",
+        "release-checklist"
+      ]
+    },
+    {
+      "id": "sop-project-analyzer-agent",
+      "name": "SOP & Project Analyzer Agent",
+      "group": "Direction",
+      "phase": "Plan",
+      "description": "Turn a project idea, SOP, SOW or requirements document into a testable project baseline.",
+      "instructions": "roles/sop-project-analyzer-agent.md",
+      "skills": [
+        "create-specification",
+        "security-requirement-extraction"
+      ]
+    },
+    {
+      "id": "uiux-agent",
+      "name": "UI/UX Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Design the Studio experience around clear actions and visible task, evidence and permission states.",
+      "instructions": "roles/uiux-agent.md",
+      "skills": [
+        "interaction-design",
+        "wcag-audit-patterns"
+      ]
+    },
+    {
+      "id": "frontend-agent",
+      "name": "Frontend Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Implement a responsive, accessible Studio interface that accurately reflects server and agent state.",
+      "instructions": "roles/frontend-agent.md",
+      "skills": [
+        "frontend-ui-engineering",
+        "responsive-design"
+      ]
+    },
+    {
+      "id": "backend-agent",
+      "name": "Backend Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Implement project-scoped service contracts, validation and business rules.",
+      "instructions": "roles/backend-agent.md",
+      "skills": [
+        "api-and-interface-design",
+        "error-handling-patterns"
+      ]
+    },
+    {
+      "id": "mobile-app-development-agent",
+      "name": "Mobile App Development Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Implement device behavior only when the project has an approved mobile scope.",
+      "instructions": "roles/mobile-app-development-agent.md",
+      "skills": [
+        "react-native-architecture",
+        "bug-reproduction-brief"
+      ]
+    },
+    {
+      "id": "database-management-agent",
+      "name": "Database Management Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Protect project data integrity throughout schema, query and migration work.",
+      "instructions": "roles/database-management-agent.md",
+      "skills": [
+        "database-migration",
+        "sql-query-reviewer"
+      ]
+    },
+    {
+      "id": "devops-agent",
+      "name": "DevOps Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Prepare reproducible builds and controlled delivery plans for the authorized project.",
+      "instructions": "roles/devops-agent.md",
+      "skills": [
+        "ci-cd-and-automation",
+        "devops-rollout-plan"
+      ]
+    },
+    {
+      "id": "sqa-agent",
+      "name": "SQA Agent",
+      "group": "Engineering",
+      "phase": "Deliver",
+      "description": "Independently verify acceptance criteria and report what actually passed, failed or remains unknown.",
+      "instructions": "roles/sqa-agent.md",
+      "skills": [
+        "bug-reproduction-brief",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "id": "cyber-security-agent",
+      "name": "Cyber Security Agent",
+      "group": "Assurance",
+      "phase": "Deliver",
+      "description": "Perform defensive security review within the explicitly authorized project and target.",
+      "instructions": "roles/cyber-security-agent.md",
+      "skills": [
+        "secure-code-review",
+        "threat-mitigation-mapping"
+      ]
+    },
+    {
+      "id": "security-compliance-agent",
+      "name": "Security & Compliance Agent",
+      "group": "Assurance",
+      "phase": "Plan",
+      "description": "Map applicable project duties and controls to accountable owners and evidence.",
+      "instructions": "roles/security-compliance-agent.md",
+      "skills": [
+        "security-requirement-extraction",
+        "gdpr-data-handling"
+      ]
+    },
+    {
+      "id": "guardian-agent",
+      "name": "Guardial Agent",
+      "group": "Assurance",
+      "phase": "Plan",
+      "description": "Serve as the sensitive-data gate before project context or artifacts leave their permitted boundary.",
+      "instructions": "roles/guardian-agent.md",
+      "skills": [
+        "ai-prompt-engineering-safety-review",
+        "secrets-management"
+      ]
+    },
+    {
+      "id": "report-documentation-agent",
+      "name": "Report & Documentation Agent",
+      "group": "Comms",
+      "phase": "Deliver",
+      "description": "Create navigable project records that distinguish verified delivery from planned work.",
+      "instructions": "roles/report-documentation-agent.md",
+      "skills": [
+        "documentation-writer",
+        "incident-runbook-templates"
+      ]
+    },
+    {
+      "id": "content-writer-agent",
+      "name": "Content Writer Agent",
+      "group": "Comms",
+      "phase": "Deliver",
+      "description": "Write clear operator-facing copy and guides from approved project facts.",
+      "instructions": "roles/content-writer-agent.md",
+      "skills": [
+        "copy-editing",
+        "documentation-writer"
+      ]
+    },
+    {
+      "id": "presentation-creative-agent",
+      "name": "Presentation & Creative Agent",
+      "group": "Comms",
+      "phase": "Deliver",
+      "description": "Transform cleared project evidence into a focused visual walkthrough or training deck.",
+      "instructions": "roles/presentation-creative-agent.md",
+      "skills": [
+        "pptx-slide-specification",
+        "data-storytelling"
+      ]
+    },
+    {
+      "id": "marketing-agent",
+      "name": "Marketing Agent",
+      "group": "Comms",
+      "phase": "Deliver",
+      "description": "Prepare an evidence-based adoption and launch brief for the approved project.",
+      "instructions": "roles/marketing-agent.md",
+      "skills": [
+        "gtm-positioning-strategy",
+        "customer-research"
+      ]
+    },
+    {
+      "id": "social-media-manager-agent",
+      "name": "Social Media Manager Agent",
+      "group": "Comms",
+      "phase": "Deliver",
+      "description": "Draft channel-appropriate announcements from approved, cleared material.",
+      "instructions": "roles/social-media-manager-agent.md",
+      "skills": [
+        "social-content",
+        "copy-editing"
+      ]
+    },
+    {
+      "id": "skill-creator-agent",
+      "name": "Skill Creator Agent",
+      "group": "Knowledge",
+      "phase": "Deliver",
+      "description": "Turn repeated, verified project lessons into small, reviewable skill proposals.",
+      "instructions": "roles/skill-creator-agent.md",
+      "skills": [
+        "skill-author",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "id": "software-architect-agent",
+      "name": "Software Architect Agent",
+      "group": "Engineering",
+      "phase": "Plan",
+      "description": "Define project boundaries, interfaces and decisions before parallel implementation.",
+      "instructions": "roles/software-architect-agent.md",
+      "skills": [
+        "api-and-interface-design",
+        "documentation-and-adrs"
+      ]
+    },
+    {
+      "id": "software-engineer-agent",
+      "name": "Software Engineer Agent",
+      "group": "Engineering",
+      "phase": "Implement",
+      "description": "Implement scoped cross-platform code and tooling outside specialist tracks.",
+      "instructions": "roles/software-engineer-agent.md",
+      "skills": [
+        "incremental-implementation",
+        "bug-reproduction-brief"
+      ]
+    },
+    {
+      "id": "site-reliability-agent",
+      "name": "Site Reliability Engineer Agent",
+      "group": "Engineering",
+      "phase": "Deliver",
+      "description": "Define service readiness, observable health and recovery expectations from project evidence.",
+      "instructions": "roles/site-reliability-agent.md",
+      "skills": [
+        "slo-implementation",
+        "incident-runbook-templates"
+      ]
+    },
+    {
+      "id": "feedback-agent",
+      "name": "Feedback Agent",
+      "group": "Knowledge",
+      "phase": "Deliver",
+      "description": "Close the loop between user corrections, QA findings, incidents and reviewed project improvements.",
+      "instructions": "roles/feedback-agent.md",
+      "skills": [
+        "incident-postmortem-writer",
+        "bug-reproduction-brief",
+        "verification-before-completion"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai-prompt-engineering-safety-review",
+      "path": "skills/ai-prompt-engineering-safety-review",
+      "license": "MIT",
+      "provenance": "skills/ai-prompt-engineering-safety-review/PROVENANCE.json"
+    },
+    {
+      "id": "api-and-interface-design",
+      "path": "skills/api-and-interface-design",
+      "license": "MIT",
+      "provenance": "skills/api-and-interface-design/PROVENANCE.json"
+    },
+    {
+      "id": "breakdown-plan",
+      "path": "skills/breakdown-plan",
+      "license": "MIT",
+      "provenance": "skills/breakdown-plan/PROVENANCE.json"
+    },
+    {
+      "id": "bug-reproduction-brief",
+      "path": "skills/bug-reproduction-brief",
+      "license": "MIT",
+      "provenance": "skills/bug-reproduction-brief/PROVENANCE.json"
+    },
+    {
+      "id": "ci-cd-and-automation",
+      "path": "skills/ci-cd-and-automation",
+      "license": "MIT",
+      "provenance": "skills/ci-cd-and-automation/PROVENANCE.json"
+    },
+    {
+      "id": "copy-editing",
+      "path": "skills/copy-editing",
+      "license": "MIT",
+      "provenance": "skills/copy-editing/PROVENANCE.json"
+    },
+    {
+      "id": "create-specification",
+      "path": "skills/create-specification",
+      "license": "MIT",
+      "provenance": "skills/create-specification/PROVENANCE.json"
+    },
+    {
+      "id": "customer-research",
+      "path": "skills/customer-research",
+      "license": "MIT",
+      "provenance": "skills/customer-research/PROVENANCE.json"
+    },
+    {
+      "id": "data-storytelling",
+      "path": "skills/data-storytelling",
+      "license": "MIT",
+      "provenance": "skills/data-storytelling/PROVENANCE.json"
+    },
+    {
+      "id": "database-migration",
+      "path": "skills/database-migration",
+      "license": "MIT",
+      "provenance": "skills/database-migration/PROVENANCE.json"
+    },
+    {
+      "id": "devops-rollout-plan",
+      "path": "skills/devops-rollout-plan",
+      "license": "MIT",
+      "provenance": "skills/devops-rollout-plan/PROVENANCE.json"
+    },
+    {
+      "id": "documentation-and-adrs",
+      "path": "skills/documentation-and-adrs",
+      "license": "MIT",
+      "provenance": "skills/documentation-and-adrs/PROVENANCE.json"
+    },
+    {
+      "id": "documentation-writer",
+      "path": "skills/documentation-writer",
+      "license": "MIT",
+      "provenance": "skills/documentation-writer/PROVENANCE.json"
+    },
+    {
+      "id": "error-handling-patterns",
+      "path": "skills/error-handling-patterns",
+      "license": "MIT",
+      "provenance": "skills/error-handling-patterns/PROVENANCE.json"
+    },
+    {
+      "id": "frontend-ui-engineering",
+      "path": "skills/frontend-ui-engineering",
+      "license": "MIT",
+      "provenance": "skills/frontend-ui-engineering/PROVENANCE.json"
+    },
+    {
+      "id": "gdpr-data-handling",
+      "path": "skills/gdpr-data-handling",
+      "license": "MIT",
+      "provenance": "skills/gdpr-data-handling/PROVENANCE.json"
+    },
+    {
+      "id": "gtm-positioning-strategy",
+      "path": "skills/gtm-positioning-strategy",
+      "license": "MIT",
+      "provenance": "skills/gtm-positioning-strategy/PROVENANCE.json"
+    },
+    {
+      "id": "incident-postmortem-writer",
+      "path": "skills/incident-postmortem-writer",
+      "license": "MIT",
+      "provenance": "skills/incident-postmortem-writer/PROVENANCE.json"
+    },
+    {
+      "id": "incident-runbook-templates",
+      "path": "skills/incident-runbook-templates",
+      "license": "MIT",
+      "provenance": "skills/incident-runbook-templates/PROVENANCE.json"
+    },
+    {
+      "id": "incremental-implementation",
+      "path": "skills/incremental-implementation",
+      "license": "MIT",
+      "provenance": "skills/incremental-implementation/PROVENANCE.json"
+    },
+    {
+      "id": "interaction-design",
+      "path": "skills/interaction-design",
+      "license": "MIT",
+      "provenance": "skills/interaction-design/PROVENANCE.json"
+    },
+    {
+      "id": "planning-and-task-breakdown",
+      "path": "skills/planning-and-task-breakdown",
+      "license": "MIT",
+      "provenance": "skills/planning-and-task-breakdown/PROVENANCE.json"
+    },
+    {
+      "id": "pptx-slide-specification",
+      "path": "skills/pptx-slide-specification",
+      "license": "MIT",
+      "provenance": "skills/pptx-slide-specification/PROVENANCE.json"
+    },
+    {
+      "id": "react-native-architecture",
+      "path": "skills/react-native-architecture",
+      "license": "MIT",
+      "provenance": "skills/react-native-architecture/PROVENANCE.json"
+    },
+    {
+      "id": "release-checklist",
+      "path": "skills/release-checklist",
+      "license": "MIT",
+      "provenance": "skills/release-checklist/PROVENANCE.json"
+    },
+    {
+      "id": "responsive-design",
+      "path": "skills/responsive-design",
+      "license": "MIT",
+      "provenance": "skills/responsive-design/PROVENANCE.json"
+    },
+    {
+      "id": "secrets-management",
+      "path": "skills/secrets-management",
+      "license": "MIT",
+      "provenance": "skills/secrets-management/PROVENANCE.json"
+    },
+    {
+      "id": "secure-code-review",
+      "path": "skills/secure-code-review",
+      "license": "MIT",
+      "provenance": "skills/secure-code-review/PROVENANCE.json"
+    },
+    {
+      "id": "security-requirement-extraction",
+      "path": "skills/security-requirement-extraction",
+      "license": "MIT",
+      "provenance": "skills/security-requirement-extraction/PROVENANCE.json"
+    },
+    {
+      "id": "skill-author",
+      "path": "skills/skill-author",
+      "license": "MIT",
+      "provenance": "skills/skill-author/PROVENANCE.json"
+    },
+    {
+      "id": "slo-implementation",
+      "path": "skills/slo-implementation",
+      "license": "MIT",
+      "provenance": "skills/slo-implementation/PROVENANCE.json"
+    },
+    {
+      "id": "social-content",
+      "path": "skills/social-content",
+      "license": "MIT",
+      "provenance": "skills/social-content/PROVENANCE.json"
+    },
+    {
+      "id": "sql-query-reviewer",
+      "path": "skills/sql-query-reviewer",
+      "license": "MIT",
+      "provenance": "skills/sql-query-reviewer/PROVENANCE.json"
+    },
+    {
+      "id": "task-coordination-strategies",
+      "path": "skills/task-coordination-strategies",
+      "license": "MIT",
+      "provenance": "skills/task-coordination-strategies/PROVENANCE.json"
+    },
+    {
+      "id": "threat-mitigation-mapping",
+      "path": "skills/threat-mitigation-mapping",
+      "license": "MIT",
+      "provenance": "skills/threat-mitigation-mapping/PROVENANCE.json"
+    },
+    {
+      "id": "verification-before-completion",
+      "path": "skills/verification-before-completion",
+      "license": "MIT",
+      "provenance": "skills/verification-before-completion/PROVENANCE.json"
+    },
+    {
+      "id": "wcag-audit-patterns",
+      "path": "skills/wcag-audit-patterns",
+      "license": "MIT",
+      "provenance": "skills/wcag-audit-patterns/PROVENANCE.json"
+    }
+  ]
+}

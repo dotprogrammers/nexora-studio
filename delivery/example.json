@@ -1,0 +1,41 @@
+{
+  "name": "Studio evidence export demo",
+  "brief": "A local project workspace that helps a delivery team review its work, resource usage and remaining evidence gaps. This fixture is synthetic; it does not describe a verified live release.",
+  "stage": "review",
+  "events": [
+    {"message": "Draft workflow prepared for review; acceptance testing is still pending.", "created_at": "2026-12-15T08:30:00Z"},
+    {"message": "The team reported that a smoke check passed, but no test log was attached.", "created_at": "2026-12-15T09:00:00Z"}
+  ],
+  "usage": {"input_tokens": 1250, "output_tokens": 730, "requests": 4, "cost_usd": 0.08},
+  "tasks": [
+    {"name": "Prepare the project review workflow", "status": "reported complete"},
+    {"name": "Attach reproducible acceptance test evidence", "status": "pending"}
+  ],
+  "feedback": [{"message": "Please include the missing role and access-control review before release."}],
+  "openapi": {
+    "openapi": "3.0.3",
+    "info": {"title": "Synthetic project API", "version": "0.1.0"},
+    "security": [{"sessionAuth": []}],
+    "paths": {
+      "/projects/{projectId}": {
+        "parameters": [{"name": "projectId", "in": "path", "required": true, "schema": {"type": "integer"}}],
+        "get": {
+          "summary": "Read a project summary",
+          "responses": {
+            "200": {"description": "Project summary", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Project"}}}},
+            "403": {"description": "Access denied"}
+          }
+        },
+        "patch": {
+          "summary": "Update the declared project stage",
+          "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"stage": {"type": "string"}}, "required": ["stage"]}}}},
+          "responses": {"200": {"description": "Updated project summary"}}
+        }
+      }
+    },
+    "components": {
+      "securitySchemes": {"sessionAuth": {"type": "http", "scheme": "bearer"}},
+      "schemas": {"Project": {"type": "object", "properties": {"id": {"type": "integer"}, "name": {"type": "string"}, "stage": {"type": "string"}}, "required": ["id", "name"]}}
+    }
+  }
+}

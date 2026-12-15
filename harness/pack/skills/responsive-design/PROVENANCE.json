@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "skillId": "responsive-design",
+  "license": "MIT",
+  "repository": "wshobson/agents",
+  "revision": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "url": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/ui-design/skills/responsive-design",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "c8bd56f8fc0f122c4ff392b02617f0e6bb4a353b2d0189235c6ee77cdcfe8690",
+    "UPSTREAM-5-LICENSE.txt": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+    "references/breakpoint-strategies.md": "d086c14641856aacdd38fd8aebf2988fb0055b7ed1b8773feb3104e69c7d1506",
+    "references/container-queries.md": "67b1697186a531751ec2aa364506919b9ae44680744603613c511d5132eb5a24",
+    "references/details.md": "6b8d84250249319719fc5d4a545628267edd16b8763c107536cf7341d37740b4",
+    "references/fluid-layouts.md": "d67ad19e57b015101da5d4c4a9208015909f60b89db5b7922d0bf9ca17673860"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

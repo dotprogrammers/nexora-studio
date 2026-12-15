@@ -1,0 +1,53 @@
+<?php
+namespace App;
+use App\Models\Project;
+use Illuminate\Support\Facades\{Storage,DB,Crypt};
+use Illuminate\Validation\ValidationException;
+class Studio {
+ public static function settings():array {
+  $raw=DB::table('settings')->where('name','studio')->value('value');
+  return $raw ? json_decode($raw,true) : ['intake'=>true,'allow_ai'=>false,'max_mb'=>16,'providers'=>['Local'=>['Workflow planner'],'Cindy'=>['Smart routing']]];
+ }
+ public static function note(string $text):string {
+  if(preg_match('/(?:gh[pousr]_[\w-]{12,}|github_pat_|sk-[a-zA-Z0-9_-]{12,}|AKIA[A-Z0-9]{16}|BEGIN .*PRIVATE KEY|(?:password|passwd|secret|api[ _-]?key|authorization|access[ _-]?token)\s*[:=]\s*\S+|:\/\/[^\s\/]+:[^\s\/]+@)/i',$text))
+   throw ValidationException::withMessages(['brief'=>'Possible credentials detected. Remove them and use the encrypted project vault.']);
+  return $text;
+ }
+ public static function work(Project $p):void {
+  $start=hrtime(true); $m=$p->meta;
+  $text=$p->brief;
+  $fs=Storage::disk('local');
+  $source=$m['source']??null;
+  if($source){
+   $bytes=Crypt::decryptString($fs->get($p->path('input/source.enc')));
+   if(in_array($source,['txt','md','json','csv'])){
+    $text.="\n".mb_scrub(substr($bytes,0,60000),'UTF-8');
+   } elseif($source==='docx' && class_exists(\ZipArchive::class)){
+    $tmp=tempnam(sys_get_temp_dir(),'rul');try{file_put_contents($tmp,$bytes);$z=new \ZipArchive;
+     if($z->open($tmp)===true){$xml=$z->getFromName('word/document.xml',300000);$z->close();if($xml)$text.="\n".strip_tags(str_replace('</w:p>',"\n",$xml));}
+    } finally {unlink($tmp);}
+   } elseif($source==='pdf' && is_executable(env('STUDIO_PYTHON','/usr/bin/python3'))){
+    $proc=new \Symfony\Component\Process\Process([env('STUDIO_PYTHON','/usr/bin/python3'),base_path('../infra/extract.py')]);$proc->setInput($bytes);$proc->setTimeout(12);
+    try{if($proc->run()===0)$text.="\n".mb_substr($proc->getOutput(),0,60000);}catch(\Throwable){}
+   }
+  }
+  if(trim($text)==='' || ($source && trim($text)===trim($p->brief) && !in_array($source,['md','txt','json','csv']))){
+   $m['requires_review']=true;
+  }
+  try{self::note($text);}catch(ValidationException){
+   $p->stage='sensitive_hold';$p->logEvent('Guardial','Possible credentials in source. Processing stopped. Submit a redacted copy in a new project.');$p->save();return;
+  }
+  $plan=['Software Architect'=>'Map requirements, constraints and affected interfaces'];
+  foreach(['UI/UX'=> '/design|figma|interface|screen|mobile|website|frontend/i','Frontend'=>'/react|website|frontend|dashboard|portal|web app/i','Backend'=>'/api|backend|server|service|full.?stack/i','Mobile App Development'=>'/android|ios\b|mobile|flutter/i','Database Management'=>'/database|sql|schema|migration/i','DevOps'=>'/deploy|infrastructure|terraform|pipeline/i'] as $name=>$rx)
+   if(preg_match($rx,$text.' '.$p->name.' '.($source==='fig'?'figma':'')))$plan[$name]='Implement and document the agreed changes';
+  if(count($plan)===1||preg_match('/desktop|bug|library|sdk|firmware|cli\b|windows|linux/i',$text))$plan['Software Engineer']='Implement the change and supply regression evidence';
+  $plan+=['Cyber Security'=>'Review access and data handling','Security & Compliance'=>'Map obligations and evidence gaps','SQA'=>'Verify acceptance criteria independently','Report & Documentation'=>'Collect verified outputs and handover notes'];
+  $m['tasks']=array_map(fn($n,$why)=>['name'=>$n,'detail'=>$why,'status'=>'planned'],array_keys($plan),array_values($plan));
+  $m['source_chars']=mb_strlen($text);$m['requires_review']=$m['requires_review']??false;
+  $fs->put($p->path('memory/brief.enc'),Crypt::encryptString($text));$fs->put($p->path('tasks/plan.json'),json_encode($m['tasks'],JSON_PRETTY_PRINT));
+  $p->meta=$m;$p->stage='scope_review';$p->duration_ms+=max(1,(int)((hrtime(true)-$start)/1e6));
+  $p->logEvent('Connector',count($plan).' assignments drafted. Review scope before dispatch.');
+  if($m['requires_review'])$p->logEvent('Intake','The attached file was stored but not parsed. Add a text description through feedback before approval.');
+  $p->save();
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "skillId": "slo-implementation",
+  "license": "MIT",
+  "repository": "wshobson/agents",
+  "revision": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "url": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/observability-monitoring/skills/slo-implementation",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "28971af01e589944a6436e789b8df31721572daf60ae0a32c121056c7f382f0f",
+    "UPSTREAM-3-LICENSE.txt": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+    "references/acceptance-examples.md": "0e4994ba7fb5f3fc6058712e7824a2a8063a540532338cc252d4c2c8098b4262",
+    "references/details.md": "b828655510c94da4945827f9fcb48bd623a0bd22354e94977acd86fa1f00e004"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

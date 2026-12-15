@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "skillId": "incident-postmortem-writer",
+  "license": "MIT",
+  "repository": "Lethe044/agentskill-kit",
+  "revision": "219c6e56ddae4f08bc67799d2c27779202ddde5a",
+  "url": "https://github.com/Lethe044/agentskill-kit/tree/219c6e56ddae4f08bc67799d2c27779202ddde5a/skills/incident-postmortem-writer",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "627651b1d7be5020c8f6818db492aa324a1adc7fbec88bcae7c2eb59eb38655c",
+    "UPSTREAM-1-LICENSE.txt": "2ecc0bfcfe89c589c4b3a7898d621a10cd0f2662c74c0fb370fb86cef7755efb"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

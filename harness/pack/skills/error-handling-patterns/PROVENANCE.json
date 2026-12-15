@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "skillId": "error-handling-patterns",
+  "license": "MIT",
+  "repository": "wshobson/agents",
+  "revision": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "url": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/developer-essentials/skills/error-handling-patterns",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "5fb7f4d995fc05386a8c04b045f96fd3cb652cbd31fd52d78966f86323b373b8",
+    "UPSTREAM-2-LICENSE.txt": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+    "references/details.md": "705db82352df6a5f7d6d0a96bf848aecef734ca8dc3446904ddceead6aaf91d2"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

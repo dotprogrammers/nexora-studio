@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "skillId": "secrets-management",
+  "license": "MIT",
+  "repository": "wshobson/agents",
+  "revision": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "url": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/cicd-automation/skills/secrets-management",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "293527164f627d889cebdf78a2b45455952cc402797236461644b376af8dfe53",
+    "UPSTREAM-1-LICENSE.txt": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

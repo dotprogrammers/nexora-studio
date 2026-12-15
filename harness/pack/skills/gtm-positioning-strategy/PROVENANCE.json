@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "skillId": "gtm-positioning-strategy",
+  "license": "MIT",
+  "repository": "github/awesome-copilot",
+  "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+  "url": "https://github.com/github/awesome-copilot/tree/ecb02268b515947916b88e818aa253de7cab48e0/skills/gtm-positioning-strategy",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "332c1426936c92ffba2173b00d92fcb388991d88f25f9e0f4531aed55de7f27f",
+    "UPSTREAM-1-LICENSE.txt": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

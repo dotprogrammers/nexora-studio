@@ -7,3 +7,6 @@ vendor/
 *.pem
 *.key
 .DS_Store
+__pycache__/
+.cache/
+*.pyc

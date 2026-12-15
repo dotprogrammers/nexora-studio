@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "skillId": "social-content",
+  "license": "MIT",
+  "repository": "alirezarezvani/claude-skills",
+  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+  "url": "https://github.com/alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/marketing-skill/skills/social-content",
+  "importedOn": "2026-12-15",
+  "sourceManifest": "RiseupLabs Pipeline/automation/open_source_skills.json",
+  "sourceManifestSha256": "c2448d99441684d5436f385db79552ae25fa9092bbd10c46efb046cf6e26d008",
+  "upstreamFiles": {
+    "SKILL.md": "95a132023cc6ebe69461a209d999a4a22698eee5e803b222487eb23e57d0353f",
+    "UPSTREAM-4-LICENSE.txt": "a20126646f93d32a8989c3cf4772d59194f405034f7babe7daebeac22b8ab151",
+    "references/platforms.md": "b2c765478102c90e3516de625286de8f9d5eddfe5705f5d6affdd11456c43efe",
+    "references/post-templates.md": "673e0c47e0e247d2102a25c939af69f782280b691f2e733cb75e33805d17a8a5",
+    "references/reverse-engineering.md": "59c0ce29fbe346510a53c17def3881f729de253bb4f49f7ea9f24319a8958482"
+  },
+  "modifications": [],
+  "importPolicy": "Only manifest-listed Markdown and license text; no executables, settings, credentials or personal memory.",
+  "usageBoundary": "Reference guidance under WORKFLOW.md and the active project authorization. Examples do not authorize actions, install dependencies or load omitted skills."
+}

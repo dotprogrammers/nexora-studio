@@ -1,0 +1,126 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\{Project,User};
+use App\Studio;
+use App\Jobs\PlanProject;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\{Auth,DB,Storage,Crypt,Hash};
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\Process\Process;
+class StudioController extends Controller
+{
+ private function member(bool $admin=false): User {
+  $user=Auth::user();abort_unless($user && $user->enabled && (!$admin||$user->admin),403);return $user;
+ }
+ private function own(Project $project):void{abort_unless($this->member()->id===$project->user_id,404);}
+ public function session(Request $r){
+  if($r->user()&&!$r->user()->enabled)return $this->logout($r);
+  return response()->json(['csrf'=>csrf_token(),'user'=>$r->user(),'settings'=>$r->user()?Studio::settings():null])->header('Cache-Control','no-store');
+ }
+ public function login(Request $r){
+  $d=$r->validate(['email'=>'required|email|max:190','password'=>'required|string|max:200']);
+  $d['email']=strtolower($d['email']);$d['enabled']=true;
+  if(!Auth::attempt($d)) throw ValidationException::withMessages(['email'=>'Check the account details or ask your administrator for access.']);
+  $r->session()->regenerate();return $this->session($r);
+ }
+ public function logout(Request $r){Auth::logout();$r->session()->invalidate();$r->session()->regenerateToken();return $this->session($r);}
+ public function profile(Request $r){
+  $u=$this->member();$d=$r->validate(['name'=>'required|string|max:90','title'=>'nullable|string|max:100','provider'=>'required|string','model'=>'required|string','password'=>'nullable|string|min:14|max:72|confirmed','current_password'=>'required_with:password|nullable|current_password']);
+  abort_unless(in_array($d['model'],Studio::settings()['providers'][$d['provider']]??[],true),422,'Select an available model.');
+  $u->name=$d['name'];$u->title=$d['title']??null;$u->provider=$d['provider'];$u->model=$d['model'];
+  if(!empty($d['password'])){$u->password=$d['password'];DB::table('sessions')->where('user_id',$u->id)->where('id','!=',$r->session()->getId())->delete();}
+  $u->save();return $this->session($r);
+ }
+ public function index(){
+  $id=$this->member()->id;
+  $projects=Project::whereUserId($id)->latest('updated_at')->limit(100)->get();
+  $labels=DB::table('vault')->whereIn('project_id',$projects->pluck('id'))->get(['project_id','label'])->groupBy('project_id');
+  foreach($projects as $p)$p->vault_labels=($labels[$p->id]??collect())->pluck('label');
+  return response()->json($projects)->header('Cache-Control','private, no-store');
+ }
+ public function create(Request $r){
+  $u=$this->member();$config=Studio::settings();abort_unless($config['intake'],423,'Project intake is paused.');
+  $d=$r->validate(['name'=>'required|string|max:100','brief'=>'nullable|string|max:30000|required_without:source','source'=>'nullable|file|extensions:txt,md,csv,pdf,docx,fig,json,png,jpg,jpeg,webp|max:'.($config['max_mb']*1024)]);
+  $brief=Studio::note($d['brief']??'');$file=$r->file('source');$ext=$file?strtolower($file->getClientOriginalExtension()):null;
+  if($file&&in_array($ext,['txt','md','csv','json']))Studio::note($file->get());
+  $p=new Project(['user_id'=>$u->id,'name'=>Studio::note($d['name']),'brief'=>$brief,'stage'=>'planning','provider'=>$u->provider,'model'=>$u->model,'meta'=>['source'=>$ext,'tasks'=>[],'events'=>[],'feedback'=>[],'revision'=>1]]);
+  $p->id=(string)\Illuminate\Support\Str::uuid();$fs=Storage::disk('local');
+  try{
+   foreach(['input','memory','skills','tasks','artifacts','source'] as $sub)$fs->makeDirectory($p->path($sub));
+   if($file)$fs->put($p->path('input/source.enc'),Crypt::encryptString($file->get()));
+   $fs->put($p->path('memory/PROJECT.md'),"# Project memory\n\nOnly use this project's approved sources. Credentials are opaque vault references.\n");
+   $pack=base_path('../harness/pack/registry.json');
+   if(is_file($pack))$fs->put($p->path('skills/registry.json'),file_get_contents($pack));
+   $fs->put($p->path('skills/REVIEW.md'),"# Skill proposals\n\nVerify source, license and safety before enabling a skill.\n");
+   $p->logEvent('Connector','Private workspace created. Intake queued.');$p->save();
+  }catch(\Throwable $e){$fs->deleteDirectory($p->path());throw $e;}
+  PlanProject::dispatch($p->id);return response()->json($p,201);
+ }
+ public function decision(Request $r,Project $project){
+  $this->own($project);$d=$r->validate(['choice'=>'required|in:approve,hold,resume','revision'=>'required|integer']);
+  return DB::transaction(function()use($project,$d){
+   $p=Project::lockForUpdate()->findOrFail($project->id);$m=$p->meta;
+   abort_unless($m['revision']===$d['revision'],409,'This plan has changed. Refresh before deciding.');
+   if($d['choice']==='resume'){abort_unless($p->stage==='held',409);$p->stage='scope_review';}
+   else{
+    abort_unless($p->stage==='scope_review',409,'Awaiting a different action.');
+    if($d['choice']==='hold')$p->stage='held';
+    else{
+     abort_if($m['requires_review'],422,'Describe the attachment in feedback before approving.');
+     $p->stage='awaiting_harness';
+     $fs=Storage::disk('local');
+     $fs->put($p->path('tasks/dispatch-'.$m['revision'].'.json'),json_encode(['id'=>$p->id,'revision'=>$m['revision'],'provider'=>$p->provider,'model'=>$p->model,'tasks'=>$m['tasks'],'permission'=>'scope only','allowDeployment'=>false],JSON_PRETTY_PRINT));
+    }
+   }
+   $m['revision']++;$p->meta=$m;$p->logEvent('Owner',match($d['choice']){'approve'=>'Scope approved. Packet queued locally. No external action authorized.','hold'=>'Project placed on hold.',default=>'Returned to scope review.'});
+   $p->save();return $p;
+  });
+ }
+ public function feedback(Request $r,Project $project){
+  $this->own($project);$text=Studio::note($r->validate(['text'=>'required|string|min:5|max:4000'])['text']);
+  return DB::transaction(function()use($project,$text){
+   $p=Project::lockForUpdate()->findOrFail($project->id);abort_if(in_array($p->stage,['planning','sensitive_hold']),409);
+   $m=$p->meta;$m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
+   $p->brief=mb_substr($p->brief."\nRevision request: ".$text,-60000);
+   $p->meta=$m;$p->stage='planning';$p->logEvent('Feedback Agent','Change request recorded. Prior approval superseded.');$p->save();
+   PlanProject::dispatch($p->id)->afterCommit();return $p;
+  });
+ }
+ public function vault(Request $r,Project $project){
+  $this->own($project);$d=$r->validate(['label'=>'required|regex:/^[A-Za-z0-9 _.-]{2,48}$/','value'=>'required|string|max:12000']);
+  DB::table('vault')->upsert([['project_id'=>$project->id,'label'=>Studio::note($d['label']),'sealed'=>Crypt::encryptString($d['value']),'updated_at'=>now(),'created_at'=>now()]],['project_id','label'],['sealed','updated_at']);
+  return ['stored'=>true];
+ }
+ public function download(Project $project,string $file){
+  $this->own($project);abort_unless(in_array($file,['project-brief.pdf','api-reference.pdf','user-guide.pdf','qa-security-compliance.pdf','presentation.html','narration.vtt','manifest.json']),404);
+  abort_if(in_array($project->stage,['planning','sensitive_hold']),409);
+  $fs=Storage::disk('local');$dir=$fs->path($project->path('artifacts/v'.$project->meta['revision']));
+  if(!is_file($dir.'/'.$file)){
+   $fs->makeDirectory($project->path('artifacts'));$temp=$fs->path($project->path('artifacts/')).bin2hex(random_bytes(10));mkdir($temp,0700);
+   try{
+    file_put_contents($temp.'/data.json',json_encode(['name'=>$project->name,'brief'=>$project->brief,'stage'=>$project->stage,'tasks'=>$project->meta['tasks'],'events'=>$project->meta['events'],'feedback'=>$project->meta['feedback'],'usage'=>['model'=>$project->model,'provider'=>$project->provider,'tokens'=>$project->tokens,'duration_ms'=>$project->duration_ms],'openapi'=>[]]));
+    $process=new Process([env('STUDIO_PYTHON','python3'),base_path('../delivery/render.py'),$temp.'/data.json',$temp.'/out']);
+    $process->setTimeout(45);$process->mustRun();
+    if(!is_dir($dir))rename($temp.'/out',$dir);
+   }finally{\Illuminate\Support\Facades\File::deleteDirectory($temp);}
+  }
+  return response()->download($dir.'/'.$file,$file,['Cache-Control'=>'private, no-store']);
+ }
+ public function admin(){
+  $this->member(true);return ['users'=>User::orderBy('id')->get(),'projects'=>Project::select('id','name','user_id','stage','model','provider','duration_ms','tokens','updated_at')->latest('updated_at')->limit(500)->get(),'settings'=>Studio::settings()];
+ }
+ public function invite(Request $r){
+  $this->member(true);$r->merge(['email'=>strtolower((string)$r->input('email'))]);$d=$r->validate(['name'=>'required|string|max:90','email'=>'required|email|max:190|unique:users','password'=>'required|string|min:14|max:72']);
+  $u=User::create($d);$u->refresh();return response()->json($u,201);
+ }
+ public function access(Request $r,User $user){
+  $this->member(true);abort_if($user->admin,403);$user->enabled=$r->validate(['enabled'=>'required|boolean'])['enabled'];$user->save();
+  if(!$user->enabled)DB::table('sessions')->where('user_id',$user->id)->delete();return $user;
+ }
+ public function settings(Request $r){
+  $this->member(true);$d=$r->validate(['intake'=>'required|boolean','max_mb'=>'required|integer|min:1|max:20','providers'=>'required|array|min:1|max:12','providers.*'=>'required|array|min:1|max:20','providers.*.*'=>'required|string|max:100']);
+  foreach($d['providers'] as $key=>$models)abort_unless(is_string($key)&&preg_match('/^[\w .-]{1,50}$/',$key),422,'Invalid provider name.');
+  $d['allow_ai']=false;
+  DB::table('settings')->updateOrInsert(['name'=>'studio'],['value'=>json_encode($d)]);return $d;
+ }
+}

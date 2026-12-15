@@ -1,0 +1,32 @@
+import json
+api={'openapi':'3.0.3','info':{'title':'Riseup Labs Studio','version':'0.1.0','description':'Invite-only. Start with GET /session. Send the returned csrf value as X-CSRF-TOKEN on writes. Keep the returned cookie and refresh the token after login and logout. Interactive requests are disabled in the public viewer.'},'servers':[{'url':'/api'}],'paths':{},'components':{'securitySchemes':{'session':{'type':'apiKey','in':'cookie','name':'rulstudio_session'}}}}
+for entry in '''GET health|Check database health
+GET session|Get signed-in account and CSRF token
+GET openapi.json|Read API schema
+POST login|Sign in|email password
+POST logout|End session
+PATCH profile|Edit profile and preferences|name title? provider model current_password? password? password_confirmation?
+GET projects|List the current user's projects
+POST projects|Create a private project with a brief or file|name brief? source?
+POST projects/{project}/decision|Approve scope, hold or resume a plan|choice revision
+POST projects/{project}/feedback|Submit a change and request replanning|text
+POST projects/{project}/vault|Save a write-only encrypted credential|label value
+GET projects/{project}/exports/{file}|Download an evidence document
+GET admin|Read administrative reports and settings
+POST admin/users|Provision an invited account|name email password
+PATCH admin/users/{user}|Enable or suspend a member|enabled
+PATCH admin/settings|Update project intake and provider options|intake max_mb providers'''.splitlines():
+ import re
+ req,title,*fields=entry.split('|');method,path=req.split();params=[{'in':'path','name':v,'required':True,'schema':{'type':'string'}} for v in re.findall(r'{(\w+)}',path)]
+ auth=path.split('/')[0] not in ['login','health','session','openapi.json']
+ if method!='GET':params.append({'in':'header','name':'X-CSRF-TOKEN','required':True,'schema':{'type':'string'}})
+ op={'summary':title,'tags':[path.split('/')[0]],'parameters':params,'security':[{'session':[]}] if auth else [],'responses':{('201' if method=='POST' and path in ['projects','admin/users'] else '200'):{'description':'Success'},'401':{'description':'Sign in required'},'403':{'description':'Access denied'},'422':{'description':'Invalid input'}}}
+ if fields:
+  names=fields[0].split();props={}
+  for key in names:
+   k=key.rstrip('?');props[k]={'type':'boolean' if k in ('intake','enabled') else 'integer' if k in ('revision','max_mb') else 'object' if k=='providers' else 'string'}
+   if k=='source':props[k]['format']='binary'
+   if k=='choice':props[k]['enum']=['approve','hold','resume']
+  op['requestBody']={'required':True,'content':{('multipart/form-data' if 'source' in props else 'application/json'):{'schema':{'type':'object','required':[k for k in names if not k.endswith('?')],'properties':props}}}}
+ api['paths'].setdefault('/'+path,{})[method.lower()]=op
+open('api/openapi.json','w').write(json.dumps(api,indent=2))
