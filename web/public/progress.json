@@ -15,7 +15,7 @@
     [
       "Animated office & headcounts",
       "verified",
-      "The full-width 3D office shows 29 people across seven departments. Hover over a desk, zoom, rotate the floor or start a guided walkthrough. Active only filters the simulation. The private view uses current project jobs.",
+      "The homepage and /office show the same detailed 3D floor with 29 people across seven departments. Search, filter and page through the roster. Hover over a desk, zoom, rotate the floor or start a guided walkthrough. Active only filters the simulation. The private view uses current project jobs.",
       ""
     ],
     [
@@ -27,7 +27,7 @@
     [
       "Invite-only accounts & private admin",
       "verified",
-      "Members need an invitation. Admin access checks, user provisioning and session revocation passed in the pilot. The public demo uses separate examples.",
+      "Members need an invitation. Admin access checks, user provisioning and session revocation passed in the pilot. Demo user and Demo admin run locally with fictional records. They cannot grant private access. Use Reset demo to clear edits.",
       ""
     ],
     [
@@ -75,8 +75,8 @@
     [
       "Responsive interface & browser QA",
       "building",
-      "Chrome and WebKit passed the protected admin menus at 320, 390, 768 and 1440 pixels. Prior browser checks covered filters, imports and exports. Desktop Safari passed pagination. Physical device coverage is open.",
-      "Finish native Safari dropdown checks and physical mobile and tablet testing. WebKit alone cannot verify those devices."
+      "The local release passed 24 Chrome and WebKit cases at 320, 390, 768 and 1440 pixels. Desktop Safari 27 passed layout, selection, filtering and pagination checks. The demo tests covered CSV exports and prevented private API calls.",
+      "Check the native popup appearance on physical phones and tablets, including iOS Safari."
     ],
     [
       "AI review through Cindy",
@@ -123,7 +123,7 @@
     [
       "Full administrative control",
       "building",
-      "Administrators can manage invitations, members, reports, intake, uploads, model lists, homepage identity and visibility, motion, default office, Cindy review policy and connector settings. Edits use revisions and an audit history.",
+      "Administrators can manage invitations, members, reports, intake, uploads, model lists, homepage identity and visibility, motion, Cindy review policy and connector settings. Edits use revisions and an audit history.",
       "Add enforceable role and connector grants, spending limits, deployment policies and more detailed audit exports. Some page copy and visual styles are still built into the frontend."
     ],
     [
@@ -183,7 +183,7 @@
     [
       "Menu-by-menu Studio walkthrough",
       "verified",
-      "The 28-chapter screen recording includes the office walkthrough, service editor, private project approval, starter download, admin menus, API and reports. It uses synthetic data, local neural speech and 91 English caption cues.",
+      "The 28-chapter screen recording covers office navigation, demo sign-in, the service editor, project approval, starter download, admin menus, API and reports. It uses fictional data, local neural speech and 94 English caption cues.",
       ""
     ],
     [

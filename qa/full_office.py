@@ -43,7 +43,6 @@ def fixture(mode, count):
     <div class="fo-inspect"><h2>Connector</h2><div class="fo-skills"><span>Demo skill</span></div>
     <button class="fo-parent">Reports to Connector</button></div>
     <button aria-label="Focus" id="focusBtn">Focus</button></section>
-    <button id="switcher">Working view</button>
     <script>
     const people=ROSTER, mode=MODE, hero=document.querySelector('section'),
       c=document.querySelector('canvas'),gl=c.getContext('webgl2'),
@@ -91,8 +90,6 @@ def fixture(mode, count):
       });
       if(!reduced&&mode!=='frozen')requestAnimationFrame(paint)
     }paint(0);
-    switcher.onclick=()=>{hero.hidden=true;switcher.hidden=true;
-        document.body.insertAdjacentHTML('beforeend','<section class="team-floor"><h2>Working agents</h2></section>')}
     </script>""".replace("ROSTER", json.dumps(roster)).replace("MODE", json.dumps(mode))
 
 
@@ -273,14 +270,8 @@ def check_scene(page, out, label, expected, departments, reduced, report):
     page.keyboard.press("Escape")
     page.wait_for_timeout(250)
     check("Escape exits focus view", not page.locator(".full-office.fo-expanded").count())
-    switch = page.get_by_role("button", name="Working view", exact=True)
-    if switch.count() and switch.first.is_visible():
-        switch.first.click()
-        page.locator(".team-floor:visible").first.wait_for(timeout=15000)
-        check("working view replaces full office", not page.locator(CANVAS + ":visible").count())
-        page.screenshot(path=str(out / (label + "-working.png")))
-    else:
-        report["skipped"].append("Working view switch unavailable")
+    check("single public floor", not page.get_by_role("button", name="Working view", exact=True).count()
+          and not page.locator(".floor-return,.team-floor").count())
 
 
 def run(args):

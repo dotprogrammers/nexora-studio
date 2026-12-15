@@ -47,9 +47,9 @@ This suite does not authenticate, perform CRUD, exercise AI tools, mutate billin
 
 - Run `node --test qa/office-state.test.mjs` for the seven badge states, the revision loop, private job mapping and stale data.
 - With `npm run dev -- --host 127.0.0.1 --port 5217` running in `web/`, use `python3 qa/office_project.py` to feed synthetic session and project records into the real React view. It checks the polling transition from owner review to queue and blocked states. It uses no credentials and accepts loopback origins only.
-- Run `python3 qa/office.py` against the production office or pass `--origin http://127.0.0.1:5217` to test the local build. The default output folder is `qa/artifacts/office`. It records browser evidence for the six station badges, transfer direction, motion, playback, keyboard use, close-ups and screen widths of 320, 390, 768, 1024, 1280 and 1440 pixels. Mobile sizes are desktop Chrome viewports. Hardware and WebView performance require separate testing.
-
-Generate the self-contained office evidence page after a passing public run with `python3 qa/office_report.py qa/artifacts/office docs/03-production-report/office.html`. Refresh the general evidence separately with the acceptance suite above.
+- Run `python3 qa/office.py --browser both` against production, or pass a local preview with `--origin`. See [the office checks](full_office.md) for coverage. The older six-workstation evidence is retained as a historical report.
+- Follow [the homepage matrix](homepage_demo.md) for both public routes and browser-only roles. Run `python3 qa/demo_workflow.py --origin http://127.0.0.1:5254` against your static preview to check text intake, approval, revisions, simulated admin controls and filtered CSV downloads. The script intercepts all private API calls.
+- For desktop Safari, build the web app and run `python3 qa/safari_layout.py`. Open the printed loopback address in Safari. The page exercises the local release in four iframe widths and writes boolean results under `qa/artifacts`. OS popup visuals and physical iOS tests remain separate.
 
 After building the web app, run `python3 qa/office_offline.py` to check the standalone HTML in Chrome with networking disabled.
 

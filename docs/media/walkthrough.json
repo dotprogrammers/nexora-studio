@@ -20,8 +20,8 @@
   [
     "working",
     "04",
-    "Working view",
-    "Switch to Working view to see just the active team. Choose a sample project. Follow the moving handoff, pause the simulation, or step through the next assignment."
+    "Filter the team",
+    "Open the roster to find a specialist by name, department, or status. Change the page size to browse the team in small groups. Reset the filters to see everyone again."
   ],
   [
     "architecture",
@@ -56,8 +56,8 @@
   [
     "login",
     "10",
-    "Private sign-in",
-    "Sign in with your invitation to open a private workspace. Keep your sign-in details private. The public office never displays a member's private project files."
+    "Demo and private sign-in",
+    "Choose Demo user for sample projects, or Demo admin for simulated controls. Changes stay in this tab. Reset restores the examples. Exit clears the demo. Sign in separately with an invitation for private work."
   ],
   [
     "profile",
@@ -117,7 +117,7 @@
     "frontend",
     "20",
     "Frontend settings",
-    "Edit the brand label, office heading, introduction and accent. Choose the default office and the sections visitors can see. Review your changes before saving."
+    "Edit the brand, office heading, introduction and accent. Choose which sections visitors can see. Preview your changes before saving. In demo mode these edits stay in this browser."
   ],
   [
     "cindy",
@@ -141,7 +141,7 @@
     "audit",
     "24",
     "Change history",
-    "Use the audit log to see which settings changed and when. The log excludes secret values. Review the saved configuration before authorizing further work."
+    "Use the audit log to see which settings changed and when. Filter by action or administrator, then choose how many changes to show on each page. Secret values stay hidden."
   ],
   [
     "members",
@@ -153,7 +153,7 @@
     "activity",
     "26",
     "Project reports",
-    "Project activity summarizes ownership, stage, model and measured usage. Filter the rows, move between pages, and export the relevant results for review."
+    "Filter project activity by owner, stage, provider or model. Page through the matching projects and export the filtered results. Missing token usage means no usage was recorded."
   ],
   [
     "swagger",

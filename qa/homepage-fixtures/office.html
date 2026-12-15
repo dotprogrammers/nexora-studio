@@ -1,0 +1,43 @@
+<style>
+*{box-sizing:border-box}#tags{display:flex;flex-wrap:wrap}.fo-badge{font-size:10px}
+dialog{color:white;background:#293033;max-width:94vw;width:580px;max-height:80vh;overflow:auto}
+select,input,button{max-width:100%;padding:6px}
+</style>
+<script>
+const controls=document.createElement('div');
+controls.innerHTML='<button aria-label="Team roster">Team roster</button><button data-camera="zoomIn">Zoom in</button><button data-camera="zoomOut">Zoom out</button><button data-camera="rotateLeft">Rotate left</button><button data-camera="rotateRight">Rotate right</button><button data-camera="reset">Reset view</button><button data-camera="walkStart">Start walkthrough</button><div class="fo-stops" hidden><strong></strong><button data-camera="walkNext">Next</button><button data-camera="walkPrev">Back</button><button data-camera="walkStop">Stop</button></div>';
+hero.prepend(controls);
+c.tabIndex=0;c.setAttribute('role','application');
+const drawer=document.createElement('dialog');drawer.className='fo-drawer';hero.append(drawer);
+drawer.innerHTML='<input type="search" aria-label="Search roster"><select aria-label="Department"><option value="">All departments</option></select>';
+drawer.insertAdjacentHTML('beforeend','<button id="resetRoster" aria-label="Reset roster filters">Reset</button><select id="per" aria-label="Employees per page"><option value="all">All</option><option>5</option></select><button id="prev" aria-label="Previous roster page">Previous</button><button id="next" aria-label="Next roster page">Next</button>');
+drawer.append(roster);
+const q=drawer.querySelector('input'),group=drawer.querySelector('select');
+for(const name of rooms)group.add(new Option(name,name));
+let pageIndex=0;
+function refresh(){
+  let i=0;
+  for(const row of roster.querySelectorAll('[data-seat-id]')){
+    const filtered=Boolean((group.value&&row.parentElement.dataset.department!==group.value)||!row.textContent.toLowerCase().includes(q.value.toLowerCase()));
+    row.hidden=filtered||(per.value!=='all'&&Math.floor(i/5)!==pageIndex);
+    if(!filtered)i++;
+  }
+}
+q.oninput=group.onchange=per.onchange=()=>{pageIndex=0;refresh()};
+resetRoster.onclick=()=>{group.value=q.value='';per.value='all';pageIndex=0;refresh()};
+prev.onclick=()=>{pageIndex--;refresh()};next.onclick=()=>{pageIndex++;refresh()};
+const stops=controls.querySelector('.fo-stops');let pos=0;
+Object.assign(hero.dataset,{zoom:1,rotation:0,walkthrough:false});
+controls.querySelector('[aria-label="Team roster"]').onclick=()=>drawer.showModal();
+for(const b of controls.querySelectorAll('[data-camera]')) b.onclick=()=>{
+  const cmd=b.dataset.camera;
+  if(cmd==='zoomIn')hero.dataset.zoom=1.25;
+  if(cmd==='zoomOut'||cmd==='reset')hero.dataset.zoom=1;
+  if(cmd==='rotateRight')hero.dataset.rotation=25;
+  if(cmd==='rotateLeft'||cmd==='reset')hero.dataset.rotation=0;
+  if(cmd.startsWith('walk')){
+    stops.hidden=cmd==='walkStop';hero.dataset.walkthrough=!stops.hidden;
+    pos=cmd==='walkNext'?1:0;stops.querySelector('strong').textContent=[...rooms][pos]
+  }
+};
+</script>

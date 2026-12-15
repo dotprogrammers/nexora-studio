@@ -1,22 +1,30 @@
-"""Check a file:// build of the public demo with Chrome networking disabled."""
+"""Check both portable office downloads in offline Chromium."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
-with sync_playwright() as w:
- b=w.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
- page=b.new_page(viewport={'width':1280,'height':790},offline=True,reduced_motion='reduce')
- errors=[]
- page.on('pageerror',lambda e:errors.append(str(e)[:90]))
- page.on('request',lambda r:errors.append(r.url[:90]) if r.url.startswith('http') else None)
- page.goto(Path('web/dist/office-demo.html').resolve().as_uri())
- page.wait_for_timeout(1000)
- print('Offline preview',page.locator('canvas').count(),page.locator('.agent-tag').count(),errors,flush=True)
- page.locator('.agent-tag').first.wait_for(timeout=25000)
- page.get_by_role('button',name='Next handoff').click()
- assert page.locator('.agent-tag').nth(1).get_attribute('data-status')=='Paused'
- page.get_by_role('button',name='Resume simulation').click()
- assert page.locator('.agent-tag').nth(1).get_attribute('data-status')=='Active'
- Path('qa/artifacts').mkdir(exist_ok=True,parents=True)
- page.screenshot(path='qa/artifacts/offline.jpg',quality=90)
- assert not errors,errors
- print('PASS complete offline scene, six badges, next handoff, resume, no network requests or page exceptions')
- b.close()
+from playwright.sync_api import sync_playwright, expect
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel='chrome', headless=True, args=['--enable-unsafe-swiftshader'])
+    page = browser.new_page(viewport={'width': 1280, 'height': 790}, offline=True, reduced_motion='reduce')
+    errors = []
+    page.on('pageerror', lambda _: errors.append('exception'))
+    page.on('request', lambda r: errors.append('external request') if r.url.startswith('http') else None)
+    try:
+        for name in ('office-demo.html', 'full-office.html'):
+            page.goto(Path('web/dist', name).resolve().as_uri())
+            expect(page.locator('.fo-badge')).to_have_count(29, timeout=40000)
+            expect(page.locator('.fo-sign')).to_have_count(7)
+            page.get_by_role('button', name='Next step', exact=True).click()
+            page.locator('.fo-play').click()
+            expect(page.locator('.fo-badge[data-status="Active"]').first).to_be_visible()
+            page.locator('[data-camera=walkStart]').click()
+            expect(page.locator('.fo-stops')).to_be_visible()
+            page.locator('[data-camera=walkStop]').click()
+            expect(page.locator('.fo-badge')).to_have_count(29)
+            page.get_by_role('button', name='Team roster', exact=True).click()
+            page.get_by_label('Search roster').fill('Connector')
+            expect(page.locator('[data-seat-id="connector-agent"]')).to_be_visible()
+            page.keyboard.press('Escape')
+            assert not errors, errors
+            print('PASS', name, '29 seats, 7 departments, simulation, walkthrough, roster, no network', flush=True)
+    finally:
+        browser.close()

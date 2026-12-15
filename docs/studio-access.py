@@ -16,18 +16,23 @@ if output.is_relative_to(root):
 sections=[
  ('Start here','office',[
  ('All departments','/','Select a person, zoom in, filter active seats or expand the handoff history. The public workshop project is a simulation.'),
- ('Sample projects','/office','Play the booking, inspection and toolkit examples. These samples are separate from the department simulation.'),
+ ('Office shortcut','/office','Opens the same 29-person floor as the homepage. Use Roster to filter the seven departments.'),
  ('Agent directory','/#team','Filter by skill or group, open a role, then review its instructions, sources and handoff. Export the filtered list as CSV.'),
  ('Narrated walkthrough','/#tour','Choose a chapter, turn captions on or off and use Previous or Next. The account and project in this recording are fictional.'),
  ('Walkthrough video','/studio-tour.mp4','Screen recording with neural voice and chapter markers.'),
  ('English captions','/studio-tour.vtt','Save this file with the MP4 for a compatible player.')]),
+ ('Try sample data','demo',[
+ ('Quick sign-in','/demo/login','Choose Demo user or Demo admin. The buttons and public test credentials work entirely in your browser. Do not enter private data.'),
+ ('Sample projects','/demo/app','Try a text brief, approval, feedback, filters and CSV export. Reloading discards changes.'),
+ ('Sample profile','/demo/profile','Try a display name and provider preference. Reset demo restores the original examples.'),
+ ('Simulated admin','/demo/admin','Use Demo admin to explore fictional members, reports, connector policies and audit history. Exit demo clears the role in this tab.')]),
  ('Private workspace','account',[
  ('Member sign-in','/login','An administrator must create the account first. Studio uses the invitation email and local password.'),
  ('Projects','/app','Choose New project, add a file or brief and review the plan. A scope approval permits a limited review when an eligible model is available. It does not authorize a release.'),
  ('Profile and password','/profile','Edit name, title, provider or model. Expand Change password to replace the initial password. A preference alone cannot unlock a provider.'),
  ('Administrator sign-in','/admin','Use the protected administrator record on this computer. A regular member cannot access administrator controls.')]),
  ('Administrator menus','control',[
- ('Homepage','/admin#site','Edit branding, full office text, motion, visible sections and default view. Save and verify the public page.'),
+ ('Homepage','/admin#site','Edit branding, full office text, motion and visible sections. Save and verify the public page.'),
  ('Cindy review','/admin#cindy','Check provider readiness or pause assignment reviews. The server keeps its own Google-authorized Cindy session. No verified inference route has completed acceptance.'),
  ('API and connector policies','/admin#integrations','Choose one of ten integrations. Set a policy, scope and write-only account label or secret. These controls cannot execute external actions. Clearing removes the stored label and secret.'),
  ('Audit log','/admin#audit','Review recent changes. Audit records omit secret values. Reload the current revision if another administrator saved first.'),
@@ -47,7 +52,7 @@ sections=[
  ('Progress and remaining work','/progress','Filter verified, partial, planned and blocked work. Refreshes from the published checklist.'),
  ('Checklist data','/progress.json','Published machine-readable status.'),
  ('Production checks','/verification/','Earlier production acceptance evidence. See Progress for scope changes since those tests.'),
- ('Office tests','/verification/office.html','Recorded project and sample office checks.'),
+ ('Office tests','/office-checks.html','Current homepage, simulated role and responsive control checks.'),
  ('Browser tests','/verification/responsive.html','Browser, navigation and narrow layout evidence. Native and physical device acceptance remains separate.'),
  ('Swagger API','/swagger.html','Browse the request and response contracts. Writes require a private session and CSRF protection.'),
  ('OpenAPI JSON','/api/openapi.json','Use this file when integrating clients. Never include credentials in client bundles.'),
@@ -56,8 +61,8 @@ sections=[
  ('Private GitHub repository',repo,'Organization access is required. The main branch holds Studio checkpoints.'),
  ('Checkpoint history',repo+'/commits/main/','Review changes and versions on the private repository.')]),
  ('Files for offline use','files',[
- ('Department office','/full-office.html','Save and open in a WebGL-capable browser. Includes the complete public roster and sample project view.'),
- ('Working view','/office-demo.html','Single-file simulation of the sample projects.'),
+ ('Department office','/full-office.html','Save and open in a WebGL-capable browser. Includes the complete public roster and sample handoffs.'),
+ ('Offline office shortcut','/office-demo.html','Another copy of the full department simulation for existing bookmarks.'),
  ('Architecture','/studio-flow.html','Interactive flowchart, agent assignments and role instructions.'),
  ('Requirements review','/requirements-review.html','Download a self-contained copy of the current checklist.')]),
  ('Recorded project tests','tests',[

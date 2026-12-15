@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:12px;font:15px system-ui;color:#fff;background:#201e1c}button,select,input,a{max-width:100%;padding:7px;margin:2px;color:inherit;background:#382e25;border:1px solid #ccc}a{display:inline-block}.records,.demo-access{padding:5px;border:1px solid #fc7}li{padding:4px}code{display:block;overflow-wrap:anywhere}.menu{display:none}@media(max-width:850px){.menu{display:inline-block}#site-nav:not(.open){display:none}}</style>
+<body><main></main><script>
+const path=location.pathname, main=document.querySelector('main'),role=sessionStorage.getItem('role');
+const enter=role=>{sessionStorage.setItem('role',role);location.assign(role==='user'?'/demo/app':'/demo/admin')};
+function exit(reset){if(reset)sessionStorage.clear();else sessionStorage.removeItem('role');location.assign('/demo/login')}
+function records(label) {
+  const div=document.createElement('section');main.append(div);
+  div.setAttribute('role','region');div.setAttribute('aria-label',label);div.className='records';
+  div.innerHTML='<h2>'+label+'</h2><div class="tools"><input type="search" aria-label="Search '+label+'"><select aria-label="'+label+' status"><option value="">All</option><option>Open</option><option>Done</option></select></div>'+
+  '<div class="results"><span role="status"></span><button class="reset-list">Reset</button></div><ul></ul><nav class="pager"><select aria-label="'+label+' rows per page"><option>5</option><option>10</option></select><button aria-label="Previous '+label+' page">Previous</button><button aria-label="Next '+label+' page">Next</button></nav>';
+  const [filter,size]=div.querySelectorAll('select'), [reset,prev,next]=div.querySelectorAll('button'),search=div.querySelector('input');
+  let page=0;
+  const list=Array.from({length:16},(_,i)=>'Example '+(i+1)+' '+(i%2?'Open':'Done'));
+  function render(){
+    let rows=list.filter(v=>v.includes(filter.value)&&v.toLowerCase().includes(search.value.toLowerCase()));
+    const n=Number(size.value),start=page*n;
+    div.querySelector('[role=status]').textContent=rows.length?(start+1)+'–'+Math.min(start+n,rows.length)+' of '+rows.length:'0 results';
+    div.querySelector('ul').innerHTML=rows.slice(start,start+n).map(v=>'<li>'+v+'</li>').join('');
+    prev.disabled=!page;next.disabled=start+n>=rows.length;
+  }
+  next.onclick=()=>{page++;render()};prev.onclick=()=>{page--;render()};
+  reset.onclick=()=>{search.value=filter.value='';page=0;render()};
+  search.oninput=filter.onchange=size.onchange=()=>{page=0;render()};render()
+}
+if(path==='/demo/login'){
+  main.innerHTML='<section class="demo-access"><h1>Demo sign in</h1><button onclick="enter(\'user\')">Demo user</button><code>user@studio.example.invalid</code><code>StudioUserDemo!</code><button onclick="enter(\'admin\')">Demo admin</button><code>admin@studio.example.invalid</code><code>StudioAdminDemo!</code></section>';
+  for(const [index,button] of [...main.querySelectorAll('button')].entries()) button.onclick=()=>enter(index?'admin':'user');
+  if(window.fixtureFault==='request'){fetch('/api/fixture').catch(()=>{});fetch('/demo/write',{method:'POST'}).catch(()=>{})}
+  if(window.fixtureFault==='exposure')main.insertAdjacentHTML('beforeend','<input type="password" value="unexpected-fixture-marker">');
+}else if(!role){location.replace('/demo/login')}
+else {
+  main.innerHTML='<header><button class="menu" aria-label="Toggle menu" aria-expanded="false">Menu</button><nav id="site-nav"><a href="/demo/app">Projects</a><a href="/demo/profile">Profile</a>'+(role==='admin'?'<a href="/demo/admin">Admin</a>':'')+'</nav></header>'+
+  '<section class="demo-banner">Demo '+role+' · Browser simulation <button onclick="exit(true)">Reset demo</button><button onclick="exit(false)">Exit demo</button></section>';
+  const menu=document.querySelector('.menu'),nav=document.querySelector('#site-nav');
+  menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+  document.onkeydown=e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}};
+  if(path==='/demo/admin'&&role!=='admin')main.insertAdjacentHTML('beforeend','<p>Administrator access required.</p>');
+  else if(path==='/demo/profile'){
+    main.insertAdjacentHTML('beforeend','<h1>Profile</h1><label>Display name<input name="name"></label><button id="save">Save profile</button><p role="status"></p>');
+    const field=main.querySelector('input');field.value=sessionStorage.getItem('name')||'Example Person';
+    document.querySelector('#save').onclick=()=>{sessionStorage.setItem('name',field.value);main.querySelector('[role=status]').textContent='Profile saved'}
+  }else if(path==='/demo/admin'){records('Members');records('Project activity')}
+  else records('Projects')
+}
+</script></html>

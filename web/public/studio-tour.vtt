@@ -36,319 +36,329 @@ walkthrough to visit each
 department. Move between stops to see
 the people at their desks.
 
-00:00:35.121 --> 00:00:38.818
-Switch to Working view to see just the
-active team.
+00:00:35.121 --> 00:00:38.333
+Open the roster to find a specialist by
+name,
 
-00:00:38.818 --> 00:00:42.025
-Choose a sample project. Follow the
-moving handoff,
+00:00:38.333 --> 00:00:43.084
+department, or status. Change the page
+size to browse the team in small
 
-00:00:42.025 --> 00:00:45.582
-pause the simulation, or step through
-the next assignment.
+00:00:43.084 --> 00:00:46.163
+groups. Reset the filters to see
+everyone again.
 
-00:00:46.402 --> 00:00:49.595
+00:00:46.983 --> 00:00:50.175
 Architecture connects each review gate
 to the people,
 
-00:00:49.595 --> 00:00:54.495
+00:00:50.175 --> 00:00:55.075
 systems and permissions involved. Use
 the arrows to step through the map.
 
-00:00:54.495 --> 00:00:57.687
+00:00:55.075 --> 00:00:58.267
 The labels distinguish available
 features from planned automation.
 
-00:00:58.507 --> 00:01:02.375
+00:00:59.087 --> 00:01:02.955
 In the public lab, choose a stack for
 each service.
 
-00:01:02.375 --> 00:01:06.381
+00:01:02.955 --> 00:01:06.961
 Switch to the map to see which services
 can start together.
 
-00:01:06.381 --> 00:01:09.351
+00:01:06.961 --> 00:01:09.931
 The moving arrows distinguish build
 dependencies from events.
 
-00:01:10.171 --> 00:01:15.059
+00:01:10.751 --> 00:01:15.639
 Open the lifecycle list to filter the
 steps for a particular type of work.
 
-00:01:15.059 --> 00:01:17.938
+00:01:15.639 --> 00:01:18.519
 The connector examples show what an
 agent requests,
 
-00:01:17.938 --> 00:01:21.688
+00:01:18.519 --> 00:01:22.268
 which permission it needs, and what
 evidence should come back.
 
-00:01:22.508 --> 00:01:25.622
+00:01:23.088 --> 00:01:26.202
 Search the agent directory by name or
 skill.
 
-00:01:25.622 --> 00:01:29.460
+00:01:26.202 --> 00:01:30.040
 Open a role to read its
 responsibilities and handoff
 instructions.
 
-00:01:29.460 --> 00:01:33.660
+00:01:30.040 --> 00:01:34.240
 Use the department filter and page
 controls to narrow the list,
 
-00:01:33.660 --> 00:01:35.325
+00:01:34.240 --> 00:01:35.906
 or export matching rows.
 
-00:01:36.145 --> 00:01:40.063
+00:01:36.726 --> 00:01:40.644
 Project replays show three real tests
 with fictional briefs.
 
-00:01:40.063 --> 00:01:43.002
+00:01:40.644 --> 00:01:43.583
 Choose the procedure, statement of
 work,
 
-00:01:43.002 --> 00:01:46.349
+00:01:43.583 --> 00:01:46.930
 or product requirements. Download the
 original document,
 
-00:01:46.349 --> 00:01:49.288
+00:01:46.930 --> 00:01:49.868
 its outputs, or the narrated recording.
 
-00:01:50.108 --> 00:01:54.029
-Sign in with your invitation to open a
-private workspace.
+00:01:50.688 --> 00:01:53.211
+Choose Demo user for sample projects,
 
-00:01:54.029 --> 00:01:58.321
-Keep your sign-in details private. The
-public office never displays a
+00:01:53.211 --> 00:01:55.734
+or Demo admin for simulated controls.
 
-00:01:58.321 --> 00:02:00.023
-member's private project files.
+00:01:55.734 --> 00:01:59.633
+Changes stay in this tab. Reset
+restores the examples.
 
-00:02:00.843 --> 00:02:05.226
+00:01:59.633 --> 00:02:02.538
+Exit clears the demo. Sign in
+separately
+
+00:02:02.538 --> 00:02:05.061
+with an invitation for private work.
+
+00:02:05.881 --> 00:02:10.265
 In Profile, update your display name
 and choose an available provider and
 
-00:02:05.226 --> 00:02:09.122
+00:02:10.265 --> 00:02:14.161
 model. Saving a preference does not
 activate a paid route.
 
-00:02:09.122 --> 00:02:10.723
+00:02:14.161 --> 00:02:15.761
 Change your password separately.
 
-00:02:11.543 --> 00:02:15.321
+00:02:16.581 --> 00:02:20.360
 Choose New project. Enter a name and
 describe the outcome.
 
-00:02:15.321 --> 00:02:18.088
+00:02:20.360 --> 00:02:23.127
 Attach a procedure, a statement of
 work,
 
-00:02:18.088 --> 00:02:23.216
+00:02:23.127 --> 00:02:28.255
 a product brief, or a design file. A
 design that cannot be read needs
 
-00:02:23.216 --> 00:02:24.093
+00:02:28.255 --> 00:02:29.132
 written feedback.
 
-00:02:24.913 --> 00:02:27.354
+00:02:29.952 --> 00:02:32.393
 The private office follows the current
 project.
 
-00:02:27.354 --> 00:02:31.401
+00:02:32.393 --> 00:02:36.439
 An empty desk means there is no active
 worker at that station.
 
-00:02:31.401 --> 00:02:34.805
+00:02:36.439 --> 00:02:39.844
 A proposed assignment alone never puts
 someone in a seat.
 
-00:02:35.625 --> 00:02:38.031
+00:02:40.664 --> 00:02:43.070
 Review the proposed assignments and
 skills.
 
-00:02:38.031 --> 00:02:42.334
+00:02:43.070 --> 00:02:47.372
 Check the provider, model, recorded
 work time and token usage.
 
-00:02:42.334 --> 00:02:45.834
+00:02:47.372 --> 00:02:50.872
 Hold a project if its scope needs more
 work.
 
-00:02:45.834 --> 00:02:48.605
+00:02:50.872 --> 00:02:53.643
 Approval currently permits only a role
 review.
 
-00:02:49.425 --> 00:02:53.961
+00:02:54.463 --> 00:02:59.000
 This private fieldwork project has six
 services in four build waves.
 
-00:02:53.961 --> 00:02:56.933
+00:02:59.000 --> 00:03:01.972
 Select a service to examine its
 dependencies,
 
-00:02:56.933 --> 00:03:02.486
+00:03:01.972 --> 00:03:07.525
 then open the proposed checks. Each one
 needs evidence before it can pass.
 
-00:03:03.306 --> 00:03:08.313
+00:03:08.345 --> 00:03:13.352
 After scope approval, confirm the exact
 revision to prepare starter files.
 
-00:03:08.313 --> 00:03:11.843
+00:03:13.352 --> 00:03:16.881
 The private archive includes a manifest
 and checksums.
 
-00:03:11.843 --> 00:03:16.193
+00:03:16.881 --> 00:03:21.232
 Review which services contain source
 and which still need implementation.
 
-00:03:17.013 --> 00:03:21.325
+00:03:22.052 --> 00:03:26.364
 Request a change to revise the plan.
 The Connector routes the updated
 
-00:03:21.325 --> 00:03:23.584
+00:03:26.364 --> 00:03:28.623
 brief and retires the earlier approval.
 
-00:03:23.584 --> 00:03:26.870
+00:03:28.623 --> 00:03:31.909
 Review the resulting assignments before
 making a new decision.
 
-00:03:27.690 --> 00:03:31.211
+00:03:32.729 --> 00:03:36.250
 Project documents include a brief, API
 reference,
 
-00:03:31.211 --> 00:03:34.303
+00:03:36.250 --> 00:03:39.342
 user guide, quality and security
 report,
 
-00:03:34.303 --> 00:03:38.683
+00:03:39.342 --> 00:03:43.722
 slides and captions. A narrated
 briefing explains the plan.
 
-00:03:38.683 --> 00:03:42.377
+00:03:43.722 --> 00:03:47.415
 Evidence is still needed to verify
 completed software.
 
-00:03:43.197 --> 00:03:47.095
+00:03:48.235 --> 00:03:52.134
 The administration area is restricted
 to authorized staff.
 
-00:03:47.095 --> 00:03:51.628
+00:03:52.134 --> 00:03:56.667
 This recording uses a demonstration
 account and hides private account
 
-00:03:51.628 --> 00:03:54.439
+00:03:56.667 --> 00:03:59.478
 details. The controls separate
 presentation,
 
-00:03:54.439 --> 00:03:56.978
+00:03:59.478 --> 00:04:02.016
 model policy and third-party
 connections.
 
-00:03:57.798 --> 00:04:00.336
-Edit the brand label, office heading,
+00:04:02.836 --> 00:04:06.282
+Edit the brand, office heading,
+introduction and accent.
 
-00:04:00.336 --> 00:04:04.074
-introduction and accent. Choose the
-default office and the sections
+00:04:06.282 --> 00:04:08.603
+Choose which sections visitors can see.
 
-00:04:04.074 --> 00:04:07.318
-visitors can see. Review your changes
-before saving.
+00:04:08.603 --> 00:04:11.275
+Preview your changes before saving. In
+demo
 
-00:04:08.138 --> 00:04:12.397
+00:04:11.275 --> 00:04:13.947
+mode these edits stay in this browser.
+
+00:04:14.767 --> 00:04:19.027
 Cindy review settings show whether the
 local service is available and
 
-00:04:12.397 --> 00:04:16.734
+00:04:19.027 --> 00:04:23.364
 whether a model is verified. The
 administrator can pause reviews.
 
-00:04:16.734 --> 00:04:20.839
+00:04:23.364 --> 00:04:27.468
 Enabling the policy cannot override
 provider access or budget limits.
 
-00:04:21.659 --> 00:04:26.219
+00:04:28.288 --> 00:04:32.848
 Search for an integration and check the
 approved account and scope.
 
-00:04:26.219 --> 00:04:31.172
+00:04:32.848 --> 00:04:37.801
 A saved secret is write-only. Setting
 an integration policy does not by
 
-00:04:31.172 --> 00:04:33.374
+00:04:37.801 --> 00:04:40.003
 itself authorize an external operation.
 
-00:04:34.194 --> 00:04:37.966
+00:04:40.823 --> 00:04:44.595
 Google Play and App Store specialists
 prepare build checks,
 
-00:04:37.966 --> 00:04:40.795
+00:04:44.595 --> 00:04:47.424
 test distribution, metadata and release
 evidence.
 
-00:04:40.795 --> 00:04:44.174
+00:04:47.424 --> 00:04:50.803
 A real upload requires the correct
 store account,
 
-00:04:44.174 --> 00:04:46.767
+00:04:50.803 --> 00:04:53.396
 signed build and a separate approval.
 
-00:04:47.587 --> 00:04:52.343
+00:04:54.216 --> 00:04:58.377
 Use the audit log to see which settings
 changed and when.
 
-00:04:52.343 --> 00:04:56.688
-The log excludes secret values. Review
-the saved configuration before
+00:04:58.377 --> 00:05:03.255
+Filter by action or administrator, then
+choose how many changes to show on
 
-00:04:56.688 --> 00:04:58.164
-authorizing further work.
+00:05:03.255 --> 00:05:05.838
+each page. Secret values stay hidden.
 
-00:04:58.984 --> 00:05:02.652
+00:05:06.658 --> 00:05:10.326
 Invite a member and share the initial
 sign-in details privately.
 
-00:05:02.652 --> 00:05:05.281
+00:05:10.326 --> 00:05:12.955
 Set the upload limit and provider list,
 
-00:05:05.281 --> 00:05:09.502
+00:05:12.955 --> 00:05:17.177
 or pause new intake. Use the member
 directory to manage access.
 
-00:05:10.322 --> 00:05:12.146
-Project activity summarizes ownership,
+00:05:17.997 --> 00:05:20.895
+Filter project activity by owner,
+stage,
 
-00:05:12.146 --> 00:05:16.030
-stage, model and measured usage. Filter
-the rows,
+00:05:20.895 --> 00:05:25.563
+provider or model. Page through the
+matching projects and export the
 
-00:05:16.030 --> 00:05:20.470
-move between pages, and export the
-relevant results for review.
+00:05:25.563 --> 00:05:30.071
+filtered results. Missing token usage
+means no usage was recorded.
 
-00:05:21.290 --> 00:05:26.069
+00:05:30.891 --> 00:05:35.671
 The Swagger explorer lists the Laravel
 API operations and their request
 
-00:05:26.069 --> 00:05:29.632
+00:05:35.671 --> 00:05:39.234
 formats. Protected operations require
 an authenticated session.
 
-00:05:29.632 --> 00:05:32.934
+00:05:39.234 --> 00:05:42.536
 Read the contract before connecting a
 client.
 
-00:05:33.754 --> 00:05:38.296
+00:05:43.356 --> 00:05:47.897
 Finally, open Progress. Select any
 status to see the evidence and
 
-00:05:38.296 --> 00:05:41.869
+00:05:47.897 --> 00:05:51.471
 remaining work. Automated builds and
 production releases are still
 
-00:05:41.869 --> 00:05:45.666
+00:05:51.471 --> 00:05:55.268
 planned. Download the checklist to
 share an offline copy.
