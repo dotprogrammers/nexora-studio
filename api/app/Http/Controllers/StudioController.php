@@ -80,7 +80,12 @@ class StudioController extends Controller
   $this->own($project);$text=Studio::note($r->validate(['text'=>'required|string|min:5|max:4000'])['text']);
   return DB::transaction(function()use($project,$text){
    $p=Project::lockForUpdate()->findOrFail($project->id);abort_if(in_array($p->stage,['planning','sensitive_hold']),409);
-   $m=$p->meta;$m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
+   $m=$p->meta;
+   $fs=Storage::disk('local');
+   foreach($fs->files($p->path('tasks')) as $packet){
+    if(str_starts_with(basename($packet),'dispatch-'))$fs->move($packet,$p->path('tasks/superseded/'.basename($packet)));
+   }
+   $m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
    $p->brief=mb_substr($p->brief."\nRevision request: ".$text,-60000);
    $p->meta=$m;$p->stage='planning';$p->logEvent('Feedback Agent','Change request recorded. Prior approval superseded.');$p->save();
    PlanProject::dispatch($p->id)->afterCommit();return $p;
