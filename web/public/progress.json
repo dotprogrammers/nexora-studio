@@ -1,0 +1,75 @@
+{
+  "items": [
+    [
+      "Private repository",
+      "verified",
+      "Isolated workspace and first checkpoint pushed."
+    ],
+    [
+      "Hosting & recovery",
+      "building",
+      "Dedicated HTTPS site, PostgreSQL and daily recovery checks."
+    ],
+    [
+      "Interactive office",
+      "building",
+      "Six animated desks, workstation selection and mobile view."
+    ],
+    [
+      "Sign-in & admin",
+      "building",
+      "Private accounts, profiles, model preferences and controls."
+    ],
+    [
+      "Project intake",
+      "building",
+      "Briefs, documents, design references and private project folders."
+    ],
+    [
+      "Decisions & feedback",
+      "building",
+      "Approval gates, assignment tracking and change requests."
+    ],
+    [
+      "Cindy runtime",
+      "building",
+      "Checking official Linux support and isolated deployment options."
+    ],
+    [
+      "Agent skills",
+      "building",
+      "Selecting relevant roles and licensed skill files only."
+    ],
+    [
+      "Usage & secrets",
+      "building",
+      "Actual usage, working time and isolated encrypted secret storage."
+    ],
+    [
+      "Reports & documentation",
+      "building",
+      "PDFs, slide decks, subtitles and a public walkthrough."
+    ],
+    [
+      "Client apps",
+      "building",
+      "Android, iOS, macOS, Windows and Linux packaging."
+    ],
+    [
+      "QA & security",
+      "building",
+      "Independent checks of the public site and private flows."
+    ],
+    [
+      "Real AI execution",
+      "pending",
+      "Requires a verified provider connection and authorized data flow."
+    ],
+    [
+      "Release automation",
+      "pending",
+      "Separate dev, staging and production approvals and release evidence."
+    ]
+  ],
+  "at": "2026-12-15T05:39:31.117306+00:00"
+}
