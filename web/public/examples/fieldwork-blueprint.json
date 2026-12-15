@@ -1,0 +1,77 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "linux",
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "web",
+    "containers"
+  ],
+  "services": [
+    {
+      "id": "identity",
+      "stack": "php",
+      "dependsOn": [],
+      "store": "postgresql",
+      "protocol": "http"
+    },
+    {
+      "id": "observations",
+      "stack": "python",
+      "dependsOn": [
+        "identity"
+      ],
+      "store": "postgresql",
+      "protocol": "http"
+    },
+    {
+      "id": "media",
+      "stack": "go",
+      "dependsOn": [
+        "identity"
+      ],
+      "store": "object-storage",
+      "protocol": "http"
+    },
+    {
+      "id": "synchronization",
+      "stack": "node",
+      "dependsOn": [
+        "observations",
+        "media"
+      ],
+      "store": "redis",
+      "protocol": "http"
+    },
+    {
+      "id": "field-gateway",
+      "stack": "node",
+      "dependsOn": [
+        "synchronization"
+      ],
+      "store": "none",
+      "protocol": "http"
+    },
+    {
+      "id": "reporting",
+      "stack": "java",
+      "dependsOn": [],
+      "store": "postgresql",
+      "protocol": "worker"
+    }
+  ],
+  "events": [
+    {
+      "from": "observations",
+      "to": "reporting",
+      "topic": "observation-recorded"
+    },
+    {
+      "from": "media",
+      "to": "reporting",
+      "topic": "photo-processed"
+    }
+  ]
+}
