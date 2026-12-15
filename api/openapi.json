@@ -88,6 +88,28 @@
                     },
                     "showRuns": {
                       "type": "boolean"
+                    },
+                    "copy": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "hero_subtitle": {
+                          "type": "string",
+                          "maxLength": 260
+                        },
+                        "demo_notice": {
+                          "type": "string",
+                          "maxLength": 260
+                        },
+                        "empty_projects": {
+                          "type": "string",
+                          "maxLength": 260
+                        },
+                        "footer_note": {
+                          "type": "string",
+                          "maxLength": 260
+                        }
+                      }
                     }
                   }
                 }
@@ -103,7 +125,8 @@
           "422": {
             "description": "Invalid input"
           }
-        }
+        },
+        "description": "Public site settings, including editable interface copy."
       }
     },
     "/admin/control": {
@@ -131,7 +154,8 @@
           "422": {
             "description": "Invalid input"
           }
-        }
+        },
+        "description": "Returns revision, site, copy, grants, limits, deployment, Cindy readiness, integration policy and recent audit events. Secrets and account identifiers are never returned."
       },
       "patch": {
         "summary": "Apply a revision-checked control change as administrator",
@@ -170,7 +194,7 @@
             "description": "Revision has changed. Reload controls before saving."
           }
         },
-        "description": "Send the revision from GET and at least one change. Supply a new secret or clearSecret, never both. Account identifiers and secrets are encrypted and never returned. An enabled policy does not execute a third-party request.",
+        "description": "Send the revision from GET and at least one change. Supply a new secret or clearSecret, never both. Account identifiers and secrets are encrypted and never returned. An enabled policy does not execute a third-party request. Optional sections copy, grants, limits and deployment follow the same revision-checked, audited rules; caps accept null (uncapped) or finite amounts of 0 or more.",
         "requestBody": {
           "required": true,
           "content": {
@@ -296,6 +320,175 @@
                         "account",
                         "scope"
                       ]
+                    }
+                  },
+                  "copy": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "hero_subtitle": {
+                        "type": "string",
+                        "maxLength": 260
+                      },
+                      "demo_notice": {
+                        "type": "string",
+                        "maxLength": 260
+                      },
+                      "empty_projects": {
+                        "type": "string",
+                        "maxLength": 260
+                      },
+                      "footer_note": {
+                        "type": "string",
+                        "maxLength": 260
+                      }
+                    }
+                  },
+                  "grants": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "roles": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "label",
+                            "enabled"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                            },
+                            "label": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      },
+                      "connectors": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 10,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "enabled"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "enum": [
+                                "github",
+                                "figma",
+                                "apifox",
+                                "google-drive",
+                                "google-sheets",
+                                "gmail",
+                                "google-play",
+                                "app-store",
+                                "elevenlabs",
+                                "device-simulator"
+                              ]
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "scope": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 120
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "limits": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "spend_cap_usd_per_project": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "spend_cap_usd_per_month": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "max_concurrent_jobs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    }
+                  },
+                  "deployment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "targets": {
+                        "type": "array",
+                        "maxItems": 16,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "label",
+                            "environment",
+                            "enabled"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                            },
+                            "label": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "environment": {
+                              "type": "string",
+                              "enum": [
+                                "development",
+                                "staging",
+                                "production"
+                              ]
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      },
+                      "require_approval_for_production": {
+                        "type": "boolean"
+                      },
+                      "rollback_enabled": {
+                        "type": "boolean"
+                      }
                     }
                   }
                 },
@@ -1396,6 +1589,78 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/admin/control/audit": {
+      "get": {
+        "summary": "Export the sanitized audit history as JSON or CSV (no server-side filtering)",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON array of sanitized audit rows, or a CSV download (studio-audit.csv)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "actor": {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      "action": {
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    }
+                  }
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "422": {
+            "description": "Invalid format parameter"
           }
         }
       }

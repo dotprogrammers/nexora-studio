@@ -1,0 +1,65 @@
+{
+ "artifacts": [
+  {
+   "platform": "android",
+   "os": "Android 14",
+   "arch": "arm64-v8a",
+   "kind": "aab",
+   "sha256": "e9faf0362fd9c2505830a575f2c2e1b702450e2b702ca9dd6e0f02b86768a076"
+  },
+  {
+   "platform": "ios",
+   "os": "iOS 17.4",
+   "arch": "arm64",
+   "kind": "ipa",
+   "sha256": "bebf984314b9b21cda981b6bf6438f745b6dd0aed511d32ce3be8b80268cae7c"
+  },
+  {
+   "platform": "macos",
+   "os": "macOS 14.5",
+   "arch": "universal",
+   "kind": "dmg",
+   "sha256": "ca264650899c64440ca1b2eae098ab5afcb02a426ad1278cc11792b029eac7a5"
+  }
+ ],
+ "requirements": [
+  {
+   "target": "android-phone",
+   "platform": "android",
+   "os": "Android 14",
+   "arch": "arm64-v8a"
+  },
+  {
+   "target": "iphone-15",
+   "platform": "ios",
+   "os": "iOS 17.4",
+   "arch": "arm64"
+  },
+  {
+   "target": "mac-desktop",
+   "platform": "macos",
+   "os": "macOS 14.5",
+   "arch": "universal"
+  }
+ ],
+ "receipts": [
+  {
+   "target": "android-phone",
+   "slot": "runtime",
+   "kind": "runtime_session",
+   "artifact_sha256": "e9faf0362fd9c2505830a575f2c2e1b702450e2b702ca9dd6e0f02b86768a076",
+   "evidence_sha256": "57985c35a24edccd2c1dc5d0ef6fee34f852be957e330255a187ec58656fcc4b",
+   "at": "2026-12-09T10:00:00Z",
+   "issuer": "synthetic-qa-runner"
+  },
+  {
+   "target": "android-phone",
+   "slot": "signing",
+   "kind": "signature_report",
+   "artifact_sha256": "e9faf0362fd9c2505830a575f2c2e1b702450e2b702ca9dd6e0f02b86768a076",
+   "evidence_sha256": "4a0411b987625c3c14bbeac20d6a51b6ed97d50fae0768e73c620d8711022a3e",
+   "at": "2026-12-09T10:05:00Z",
+   "issuer": "synthetic-store-console"
+  }
+ ]
+}

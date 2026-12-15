@@ -232,7 +232,7 @@ test('controls apply atomically, retain policy only and produce a searchable aud
   assert.deepEqual(await api('admin/control'), initial)
   const saved = await api('admin/control', 'PATCH', patch)
   assert.equal(saved.revision, revision + 1)
-  assert.deepEqual(await api('site'), patch.site)
+  assert.deepEqual(await api('site'), {...patch.site, copy: initial.copy})
   assert.deepEqual(saved.cindy, {enabled: true, verifiedModel: null, available: false, reviewReady: false})
   assert.equal((await api('session')).settings.allow_ai, false)
   assert.equal(saved.integrations[0].enabled, toggle.enabled)
@@ -241,9 +241,9 @@ test('controls apply atomically, retain policy only and produce a searchable aud
   assert.ok(!JSON.stringify(saved.audit).includes(patch.site.brand))
   await rejected(api('admin/control', 'PATCH', patch), 409)
   saved.site.brand = 'Changed reference'
-  assert.deepEqual(await api('site'), patch.site)
+  assert.deepEqual(await api('site'), {...patch.site, copy: initial.copy})
   assert.equal(demo.resetDemo().user.admin, true)
-  assert.deepEqual(await api('site'), site)
+  assert.deepEqual(await api('site'), {...site, copy: initial.copy})
   assert.deepEqual([...demo.values.values()], ['admin'])
 })
 

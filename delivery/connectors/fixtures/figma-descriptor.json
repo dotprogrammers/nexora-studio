@@ -1,0 +1,37 @@
+{
+  "schema": "figma-descriptor@1",
+  "file": {"name": "Harbour Board (synthetic)", "key": "fig-file-harbour-001"},
+  "nodes": [
+    {
+      "id": "0:0", "type": "DOCUMENT", "name": "Harbour Board",
+      "children": [
+        {
+          "id": "1:10", "type": "PAGE", "name": "Screens",
+          "children": [
+            {
+              "id": "3:1", "type": "FRAME", "name": "Board list",
+              "children": [
+                {"id": "3:2", "type": "TEXT", "name": "Heading", "characters": "Harbour board", "style_id": "style/h1"},
+                {
+                  "id": "3:3", "type": "FRAME", "name": "Slot card",
+                  "children": [
+                    {"id": "3:4", "type": "TEXT", "name": "Slot label", "characters": "Morning ride", "style_id": "style/body"},
+                    {"id": "3:5", "type": "IMAGE", "name": "Harbour photo"}
+                  ]
+                },
+                {
+                  "id": "3:6", "type": "COMPONENT", "name": "Primary button", "component_key": "comp/button/primary",
+                  "children": [
+                    {"id": "3:7", "type": "TEXT", "name": "Label", "characters": "Reserve", "style_id": "style/button"}
+                  ]
+                },
+                {"id": "3:8", "type": "INSTANCE", "name": "Reserve action", "component_key": "comp/button/primary"},
+                {"id": "3:9", "type": "TEXT", "name": "Draft note", "visible": false, "characters": "Replace before launch", "style_id": "style/body"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

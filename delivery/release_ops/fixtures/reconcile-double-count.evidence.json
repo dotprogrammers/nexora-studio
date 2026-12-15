@@ -1,0 +1,43 @@
+{
+ "runs": [
+  {
+   "id": "run-0010",
+   "provider": "synthetic-inference",
+   "model": "demo-small",
+   "tokens_in": 600,
+   "tokens_out": 200,
+   "cost_usd": 0.009,
+   "started_at": "2026-12-02T10:00:00Z",
+   "ended_at": "2026-12-02T10:00:08Z",
+   "retries": 2,
+   "parallel_key": "",
+   "status": "succeeded"
+  },
+  {
+   "id": "run-0011",
+   "provider": "synthetic-inference",
+   "model": "demo-small",
+   "tokens_in": 300,
+   "tokens_out": 120,
+   "cost_usd": 0.005,
+   "started_at": "2026-12-02T10:10:00Z",
+   "ended_at": "2026-12-02T10:10:05Z",
+   "retries": 0,
+   "parallel_key": "fanout-1",
+   "status": "succeeded"
+  },
+  {
+   "id": "run-0012",
+   "provider": "synthetic-inference",
+   "model": "demo-small",
+   "tokens_in": 300,
+   "tokens_out": 120,
+   "cost_usd": 0.005,
+   "started_at": "2026-12-02T10:10:00Z",
+   "ended_at": "2026-12-02T10:10:06Z",
+   "retries": 0,
+   "parallel_key": "fanout-1",
+   "status": "succeeded"
+  }
+ ]
+}

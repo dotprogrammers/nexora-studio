@@ -1,0 +1,25 @@
+{
+ "project": "synthetic-field-notes",
+ "stack": "android-kotlin ios-swift react",
+ "targets": [
+  "android",
+  "ios",
+  "web"
+ ],
+ "controls": [
+  "scope-baseline",
+  "sbom",
+  "secret-scan",
+  "unit-suite",
+  "accessibility-check",
+  "device-matrix-execution",
+  "signing-verification",
+  "store-metadata",
+  "privacy-declaration",
+  "test-track-upload",
+  "store-review",
+  "rollout-plan",
+  "rollback-plan",
+  "release-approval"
+ ]
+}

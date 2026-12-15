@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "run_id": "run-0001",
+   "tokens_in": 1200,
+   "tokens_out": 640,
+   "cost_usd": 0.0244
+  },
+  {
+   "run_id": "run-0002",
+   "tokens_in": 800,
+   "tokens_out": 300,
+   "cost_usd": 0.011
+  },
+  {
+   "run_id": "run-0004",
+   "tokens_in": 420,
+   "tokens_out": 180,
+   "cost_usd": 0.021
+  },
+  {
+   "run_id": "run-0005",
+   "tokens_in": 430,
+   "tokens_out": 190,
+   "cost_usd": 0.0225
+  }
+ ]
+}

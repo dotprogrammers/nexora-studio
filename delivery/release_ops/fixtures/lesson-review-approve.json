@@ -1,0 +1,7 @@
+{
+ "reviewer": "synthetic-reviewer.ops",
+ "decision": "approve",
+ "at": "2026-12-10T12:00:00Z",
+ "fingerprint": "a9f0b06d5e700395b773e19a66ea355bf6c3fca32d0ebd7501444bc7e7ac3edc",
+ "note": "Checked the reverse-migration claim against the attached logs; wording is project-neutral."
+}

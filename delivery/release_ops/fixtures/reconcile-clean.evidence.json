@@ -1,0 +1,69 @@
+{
+ "runs": [
+  {
+   "id": "run-0001",
+   "provider": "synthetic-inference",
+   "model": "demo-small",
+   "tokens_in": 1200,
+   "tokens_out": 640,
+   "cost_usd": 0.0184,
+   "started_at": "2026-12-01T09:00:00Z",
+   "ended_at": "2026-12-01T09:00:14Z",
+   "retries": 0,
+   "parallel_key": "",
+   "status": "succeeded"
+  },
+  {
+   "id": "run-0002",
+   "provider": "synthetic-inference",
+   "model": "demo-small",
+   "tokens_in": 800,
+   "tokens_out": 300,
+   "cost_usd": 0.011,
+   "started_at": "2026-12-01T09:05:00Z",
+   "ended_at": "2026-12-01T09:05:10Z",
+   "retries": 1,
+   "parallel_key": "",
+   "status": "succeeded"
+  },
+  {
+   "id": "run-0003",
+   "provider": "synthetic-inference",
+   "model": "demo-small",
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "started_at": "2026-12-01T09:07:00Z",
+   "ended_at": "2026-12-01T09:07:02Z",
+   "retries": 0,
+   "parallel_key": "",
+   "status": "failed"
+  },
+  {
+   "id": "run-0004",
+   "provider": "synthetic-vision",
+   "model": "demo-vision",
+   "tokens_in": 420,
+   "tokens_out": 180,
+   "cost_usd": 0.021,
+   "started_at": "2026-12-01T09:10:00Z",
+   "ended_at": "2026-12-01T09:10:09Z",
+   "retries": 0,
+   "parallel_key": "batch-a",
+   "status": "succeeded"
+  },
+  {
+   "id": "run-0005",
+   "provider": "synthetic-vision",
+   "model": "demo-vision",
+   "tokens_in": 430,
+   "tokens_out": 190,
+   "cost_usd": 0.0225,
+   "started_at": "2026-12-01T09:10:00Z",
+   "ended_at": "2026-12-01T09:10:11Z",
+   "retries": 0,
+   "parallel_key": "batch-a",
+   "status": "succeeded"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+  "connector": "github",
+  "scopes": ["repo:read", "repo:write", "issues:write"],
+  "credentials": {"configured": true}
+}

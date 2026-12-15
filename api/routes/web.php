@@ -28,5 +28,6 @@ Route::prefix('api')->group(function(){
   Route::patch('admin/settings',[S::class,'settings']);
   Route::get('admin/control',[ControlController::class,'show']);
   Route::patch('admin/control',[ControlController::class,'update']);
+  Route::get('admin/control/audit',[ControlController::class,'audit']);
  });
 });

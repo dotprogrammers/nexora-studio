@@ -1,0 +1,12 @@
+{
+ "project": "synthetic-unknown",
+ "stack": "android-kotlin zx-spectrum-basic",
+ "targets": [
+  "android",
+  "beos"
+ ],
+ "controls": [
+  "scope-baseline",
+  "sbom"
+ ]
+}

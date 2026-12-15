@@ -57,38 +57,38 @@
     [
       "Provider, tokens & work hours",
       "building",
-      "Studio shows the provider, model and recorded work duration for each project. Missing token usage is shown as unavailable.",
-      "Confirm token totals against successful provider receipts, including retries and parallel work."
+      "Studio shows provider, model and recorded work duration per project, missing usage as unavailable. An offline reconciliation tool now proves whether held provider receipts agree with run records exactly \u2014 including retry and parallel double-counts \u2014 without claiming the provider charged the account.",
+      "Enter a real provider/gateway export in Admin (Control Center) and reconcile it on a schedule. Hours come from a human timesheet; token counts never derive them."
     ],
     [
       "Project documentation & video",
       "building",
-      "Each test generated four PDFs, slides, narration captions, a manifest, a narrated briefing and its captions. The separate office walkthroughs are real test recordings.",
-      "Generate application-specific API and user guides, verified reports and automatic full-screen recordings of completed software. Review the narration quality."
+      "Each test generated four PDFs, slides, narration captions, a manifest, a narrated briefing and its captions. Office walkthroughs are real recordings.",
+      "Generate application-specific API and user guides from each delivered project spec, attach verified reports and full-screen recordings of finished software, and review narration quality per release."
     ],
     [
       "Android, iOS & desktop apps",
       "building",
-      "Checksums matched the Android debug APK, unsigned iOS and macOS packages, Windows installer and Linux AppImage. The macOS desktop smoke test passed.",
-      "Complete device login and download tests, Windows and Linux runtime checks, signing, notarization where needed and installable release distribution."
+      "Checksums matched the Android debug APK, unsigned iOS and macOS packages, Windows installer and Linux AppImage. The macOS desktop smoke test passed. A device-matrix tool now verdicts every target ready/blocked from receipt hashes \u2014 assertions and cross-platform digests never count as evidence.",
+      "Hold signing identities in Admin (Android upload key or Play App Signing, Apple distribution certificate + profile, Authenticode, Linux package key) and run on at least one physical device per target. Notarization comes only from Apple\u2019s service."
     ],
     [
       "Responsive interface & browser QA",
       "building",
-      "The local release passed 24 Chrome and WebKit cases at 320, 390, 768 and 1440 pixels. Desktop Safari 27 passed layout, selection, filtering and pagination checks. The demo tests covered CSV exports and prevented private API calls.",
-      "Check the native popup appearance on physical phones and tablets, including iOS Safari."
+      "Chrome and WebKit passed 24 cases at 320/390/768/1440; desktop Safari 27 passed layout/selection/filter/pagination. A further device-QA plan now lists per-target native-popup and touch checks as evidence-gated, never auto-passed.",
+      "Run the device-QA plan on physical iPhones/iPads (including iOS Safari popup appearance) and attach the results. Emulation remains labelled as emulation."
     ],
     [
       "AI review through Cindy",
       "blocked",
-      "The Host is connected. The provider previously declined the model and budget check. No verified model is recorded on the VPS.",
-      "Restore access and budget on an authorized Cindy route, then obtain a completed review with a matching model and usage receipt."
+      "The Host is connected. The provider previously declined the model and budget check. No verified model is recorded on the VPS. The Admin \u2192 Control Center now shows connection, verified model, permission and readiness as separate states at a glance.",
+      "In Admin \u2192 Control Center, complete model verification on an authorized Cindy route with sufficient budget, enable reviews, and obtain one completed review with matching usage receipt."
     ],
     [
       "Development, staging & production",
       "pending",
-      "The three deployment targets are part of the design. Studio itself is hosted on the VPS.",
-      "Implement and test isolated runners, environment-specific approvals, artifact verification, rollback and deployment receipts for user projects."
+      "The three deployment targets were design-only. A deterministic deployment planner now produces ordered dev/staging/production stages with dependency waves, design-only blockers, production-approval gates, rollback flags and a SHA-256 plan digest \u2014 independently recomputed by a second checker with identical results on the fieldwork sample. Receipts stay \u201cpending\u201d by construction.",
+      "Provide isolated runners per environment and environment credentials managed in Admin (never in specs). Only runner-produced evidence attached to the plan digest can move a receipt beyond pending."
     ],
     [
       "Riseup Labs frontend & public demo",
@@ -99,8 +99,8 @@
     [
       "Figma files & images",
       "building",
-      "A Figma upload adds UI/UX to the plan. Image routing depends on the project name and brief. Unparsed files need written feedback before approval.",
-      "Read approved design data and verify visual requirements without relying on a manually supplied description."
+      "A Figma upload adds UI/UX to the plan; image routing depends on name and brief; unparsed files need written feedback. An offline Figma descriptor intake now derives pages, frames, components and text styles and maps numbered visual requirements to nodes, with credential-shaped content rejected.",
+      "Store a Figma personal access token in Admin \u2192 Control Center (encrypted, write-only) so a production worker can read approved design data live; until then the manual description path remains the fallback."
     ],
     [
       "Separate project workspaces",
@@ -111,8 +111,8 @@
     [
       "Skill discovery & learning",
       "building",
-      "A project revision selects relevant skills from the reviewed library and records added and retired skills, a scoped registry and checksums. Feedback can introduce specialist guides into the same workspace.",
-      "Automate original lesson proposals, obtain independent review and test approved versions before reuse. Nothing is promoted to other projects."
+      "Project revisions select reviewed skills with a scoped registry and checksums; feedback can introduce specialist guides. A lesson-proposal tool now fingerprints original lessons, requires a named non-author reviewer, redacts credential-looking content, and emits a proposal packet that never applies itself to any project.",
+      "Name an independent reviewer in Admin and record decisions on real lessons from completed projects. Applied lessons still require the receiving project owner\u2019s action."
     ],
     [
       "Encrypted project secrets",
@@ -122,21 +122,21 @@
     ],
     [
       "Full administrative control",
-      "building",
-      "Administrators can manage invitations, members, reports, intake, uploads, model lists, homepage identity and visibility, motion, Cindy review policy and connector settings. Edits use revisions and an audit history.",
-      "Add enforceable role and connector grants, spending limits, deployment policies and more detailed audit exports. Some page copy and visual styles are still built into the frontend."
+      "verified",
+      "Administrators manage invitations, members, reports, intake, uploads and model lists, plus \u2014 in Admin \u2192 Control Center \u2014 homepage identity, visibility, motion and interface copy (served live via /api/site), Cindy review policy, connector policy with encrypted write-only credentials, enforceable role and connector grants, per-project and monthly spending caps with a concurrency limit, deployment targets with production-approval and rollback policy, and a sanitized audit history exportable as JSON or CSV. All edits are revision-checked with conflict-safe drafts and audited.",
+      ""
     ],
     [
       "Independent project QA & compliance",
       "pending",
-      "The planner assigns SQA, security and compliance responsibilities. A report can summarize supplied evidence.",
-      "Run project-specific checks, map applicable controls, preserve findings and obtain independent acceptance before release."
+      "The planner assigns SQA, security and compliance responsibilities, and a report can summarize supplied evidence. The QA-plan generator now emits a deterministic per-project check plan (offline/device/store tools, evidence requirements, blocking flags) across a 26-control catalog; every check starts unevaluated.",
+      "Run the plan per project: attach scanner, accessibility and performance outputs tied to a commit digest, then obtain acceptance from someone other than the author before release."
     ],
     [
       "Plugins & external connectors",
       "building",
-      "Ten connectors have administrator policy and encrypted credential fields. The architecture illustrates six request, permission and evidence flows. The review service handles a limited role packet.",
-      "Link and test each provider account. Bind actions to a project, scope and approval. Capture a verified provider receipt before reporting a completed external action."
+      "Ten connectors have administrator policy and encrypted credential fields in Admin \u2192 Control Center, plus editable grants with scopes. A tested connector gate now binds every action to a project, required scopes, a credential-configured descriptor and a human approval over a canonical digest, issuing machine-readable receipts \u2014 deny by default, malformed input denied cleanly.",
+      "Enter real account credentials per connector in Admin (encrypted; the gate only ever sees configured:true), grant the required scopes, and run the production worker that archives receipts before any vendor call. Per-capability scope narrowing is future work."
     ],
     [
       "React, Laravel, PostgreSQL & Swagger",
@@ -153,8 +153,8 @@
     [
       "End-to-end software delivery",
       "building",
-      "Owners can approve a structured design, request starter source and download a verified ZIP. Reference templates cover eight HTTP stacks. Other combinations have design notes. Business logic, customer acceptance and deployment need independent work.",
-      "Add isolated build runners, project-specific implementation and tested release steps for each target."
+      "Owners can approve a structured design, request starter source and download a verified ZIP. Reference templates cover eight HTTP stacks; other combinations have design notes. The deployment planner adds staged rollout planning with artifact verification against starter manifests and rollback flags.",
+      "Add isolated build runners, project-specific implementation and tested release steps per target. Business logic and customer acceptance remain independent human work."
     ],
     [
       "Profiles & model selection",
@@ -165,8 +165,8 @@
     [
       "Live activity & decision prompts",
       "building",
-      "Project panels show activity, scope decisions, feedback and running workers for planning, review and video jobs.",
-      "Connect each engineering, testing and release job to the same activity and decision history. Confirm recovery after interrupted jobs."
+      "Project panels show activity, scope decisions, feedback and running workers for planning, review and video jobs. The prompt workspace beside the office simulation now records structured events (session, message, regenerate, copy, model, meter) that the simulation and future job runners can consume.",
+      "Wire each engineering, testing and release job to the same activity/decision history with durable recovery after interruption, and verify it under failure."
     ],
     [
       "Creative and marketing specialists",
@@ -177,8 +177,8 @@
     [
       "Google Play and App Store releases",
       "building",
-      "Both publisher roles are available. Local checks cover package readiness, test distribution, store metadata, approval changes and staged releases. A test brief assigned both roles.",
-      "Verify a signed build and an authorized store account for each target. Test real uploads, review, status reconciliation and rollout management with separate approvals."
+      "Both publisher roles are available with reviewed skills. Local checks cover package readiness, test distribution, metadata, approval changes and staged releases; the offline checker emits review-only manifests and never uploads. The device matrix now gates store readiness on signed-artifact receipt hashes.",
+      "Enter Play developer and App Store Connect accounts (paid membership) plus signing identities in Admin. Vendor review outcomes can only be reported by the vendor console for a given build digest \u2014 Studio records them, never invents them."
     ],
     [
       "Menu-by-menu Studio walkthrough",
@@ -195,9 +195,9 @@
     [
       "Programming stacks and operating systems",
       "building",
-      "Planning guidance covers 77 stacks and 28 targets. The Linux run started eight generated HTTP services, passed 136 contract checks and verified seven handoffs. Four services on macOS passed 68 checks and three handoffs.",
-      "Verify each customer workload, Windows and mobile targets, container deployments, worker services and gRPC against their actual environments."
+      "Planning guidance covers 77 stacks and 28 targets. The Linux run started eight generated HTTP services (136 contract checks, seven handoffs); macOS passed 68 checks and three handoffs. The QA planner now emits the per-stack/per-target verification work list explicitly, with unknown stacks reported rather than substituted.",
+      "Run the work list per declared stack/target in its actual environment \u2014 Windows, mobile devices, containers, worker services and gRPC each need their own runtime evidence."
     ]
   ],
-  "at": "2026-12-15T08:54:14.954553+00:00"
+  "at": "2026-12-16T00:00:00+00:00"
 }

@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import {
-  Activity, AppWindow, Bot, Braces, Check, ChevronLeft, ChevronRight, CircleAlert, FileClock,
-  Folder, GitBranch, KeyRound, LayoutDashboard, Mail, Mic, Palette, Plug,
+  Activity, AppWindow, Bot, Braces, Check, ChevronLeft, ChevronRight, CircleAlert, Download, FileClock,
+  Folder, GitBranch, KeyRound, LayoutDashboard, Mail, Mic, Palette, Plug, Rocket,
   RefreshCw, Save, Search, Settings2, Sheet, Smartphone, Store, Trash2
 } from 'lucide-react'
 import { matching, paginate } from './directory.mjs'
@@ -14,7 +14,8 @@ const defaults = {
 }
 const sections = [
   ['site', 'Frontend', LayoutDashboard], ['cindy', 'Cindy review', Bot],
-  ['integrations', 'Connectors', Plug], ['audit', 'Audit log', FileClock]
+  ['integrations', 'Connectors', Plug], ['access', 'Access & limits', Rocket],
+  ['audit', 'Audit log', FileClock]
 ]
 const visibility = [
   ['showArchitecture', 'Architecture'], ['showAgents', 'Agents'],
@@ -32,6 +33,20 @@ const invalidText = (value, multiline = false) => /[<>\x00-\x08\x0b\x0c\x0e-\x1f
   (!multiline && /[\r\n\t]/.test(value)) ||
   /gh[pousr]_[\w-]{12,}|github_pat_|sk-[a-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|BEGIN .*PRIVATE KEY|(?:password|passwd|secret|api[ _-]?key|authorization|access[ _-]?token)\s*[:=]\s*\S+/i.test(value)
 const integrationKeys = ['enabled', 'account', 'scope']
+const copyDefaults = {
+  hero_subtitle: 'Follow projects and the people working on them.',
+  demo_notice: 'Only sample data is used. Keep real data out.',
+  empty_projects: 'No projects yet', footer_note: 'Delivery report'
+}
+const copyKeys = Object.keys(copyDefaults)
+const limitsDefaults = { spend_cap_usd_per_project: null, spend_cap_usd_per_month: null, max_concurrent_jobs: 10 }
+const deploymentDefaults = { targets: [], require_approval_for_production: true, rollback_enabled: true }
+const roleDefaults = [
+  { id: 'admin', label: 'Administrator', enabled: true },
+  { id: 'member', label: 'Member', enabled: true },
+  { id: 'viewer', label: 'Viewer', enabled: true }
+]
+const environments = ['development', 'staging', 'production']
 const text = value => typeof value === 'string' ? value : ''
 const timestamp = value => {
   const time = Date.parse(value)
@@ -55,8 +70,35 @@ function readView(data, demo) {
     }] : []
   })
   const { enabled, available, verifiedModel, reviewReady } = data.cindy
+  const copy = Object.fromEntries(copyKeys.map(key => [key,
+    typeof data.copy?.[key] === 'string' && data.copy[key] ? data.copy[key] : copyDefaults[key]]))
+  const rawLimits = data.limits || {}
+  const cap = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null
+  const limits = {
+    spend_cap_usd_per_project: cap(rawLimits.spend_cap_usd_per_project),
+    spend_cap_usd_per_month: cap(rawLimits.spend_cap_usd_per_month),
+    max_concurrent_jobs: Number.isSafeInteger(rawLimits.max_concurrent_jobs) &&
+      rawLimits.max_concurrent_jobs >= 1 && rawLimits.max_concurrent_jobs <= 100
+      ? rawLimits.max_concurrent_jobs : limitsDefaults.max_concurrent_jobs
+  }
+  const deployment = {
+    targets: (Array.isArray(data.deployment?.targets) ? data.deployment.targets : []).slice(0, 16).map(row => ({
+      id: text(row?.id), label: text(row?.label), enabled: row?.enabled === true,
+      environment: environments.includes(row?.environment) ? row.environment : 'development'
+    })).filter(row => row.id),
+    require_approval_for_production: data.deployment?.require_approval_for_production !== false,
+    rollback_enabled: data.deployment?.rollback_enabled !== false
+  }
+  const roles = (Array.isArray(data.grants?.roles) && data.grants.roles.length ? data.grants.roles : roleDefaults)
+    .slice(0, 64).map(row => ({ id: text(row?.id), label: text(row?.label), enabled: row?.enabled === true }))
+    .filter(row => row.id)
+  const grantsConnectors = catalog.map(([id]) => {
+    const row = (Array.isArray(data.grants?.connectors) ? data.grants.connectors : []).find(item => item?.id === id)
+    return { id, enabled: row?.enabled === true, scope: text(row?.scope) }
+  })
   return {
-    revision: data.revision, site, integrations,
+    revision: data.revision, site, integrations, copy, limits, deployment,
+    grants: { roles: roles.length ? roles : roleDefaults, connectors: grantsConnectors },
     cindy: { enabled: enabled === true, ...(!demo && { available: available === true,
       verifiedModel: text(verifiedModel), reviewReady: reviewReady === true }) },
     audit: data.audit.map(row => ({ at: text(row?.at), actor: text(row?.actor), action: text(row?.action) }))
@@ -72,9 +114,30 @@ function changedConnectors(base, draft) {
   })
 }
 
+const changedCopy = (a, b) => changed(a.copy, b.copy, copyKeys)
+const changedLimits = (a, b) => changed(a.limits, b.limits, Object.keys(limitsDefaults))
+const changedDeployment = (a, b) => JSON.stringify(a.deployment) !== JSON.stringify(b.deployment)
+const changedGrants = (a, b) => JSON.stringify(a.grants) !== JSON.stringify(b.grants)
+function changedGrantsPatch(base, draft) {
+  const patch = {}
+  if (JSON.stringify(base.grants.roles) !== JSON.stringify(draft.grants.roles)) patch.roles = draft.grants.roles
+  const rows = draft.grants.connectors.filter(row => {
+    const original = base.grants.connectors.find(item => item.id === row.id)
+    return !original || original.enabled !== row.enabled || original.scope !== row.scope
+  })
+  if (rows.length) patch.connectors = rows.map(row => ({ id: row.id, enabled: row.enabled, scope: row.scope }))
+  return patch
+}
 function makePatch(base, draft, demo) {
   const payload = { revision: base.revision }
   if (changedSite(base, draft).length) payload.site = draft.site
+  const copyChanged = changedCopy(base, draft)
+  if (copyChanged.length) payload.copy = Object.fromEntries(copyChanged.map(key => [key, draft.copy[key]]))
+  const grantsPatch = changedGrantsPatch(base, draft)
+  if (Object.keys(grantsPatch).length) payload.grants = grantsPatch
+  const limitsChanged = changedLimits(base, draft)
+  if (limitsChanged.length) payload.limits = Object.fromEntries(limitsChanged.map(key => [key, draft.limits[key]]))
+  if (changedDeployment(base, draft)) payload.deployment = draft.deployment
   if (draft.cindy.enabled !== base.cindy.enabled) payload.cindy = { enabled: draft.cindy.enabled }
   const rows = changedConnectors(base, draft)
   if (rows.length) {
@@ -90,6 +153,26 @@ function makePatch(base, draft, demo) {
 function rebase(base, draft, latest) {
   const site = { ...latest.site }
   for (const key of changedSite(base, draft)) site[key] = draft.site[key]
+  const copy = { ...latest.copy }
+  for (const key of changedCopy(base, draft)) copy[key] = draft.copy[key]
+  const limits = { ...latest.limits }
+  for (const key of changedLimits(base, draft)) limits[key] = draft.limits[key]
+  const deployment = changedDeployment(base, draft) ? draft.deployment : latest.deployment
+  let grants = latest.grants
+  if (changedGrants(base, draft)) {
+    const roles = JSON.stringify(base.grants.roles) !== JSON.stringify(draft.grants.roles)
+      ? draft.grants.roles : latest.grants.roles
+    const connectors = latest.grants.connectors.map(current => {
+      const old = base.grants.connectors.find(row => row.id === current.id)
+      const edited = draft.grants.connectors.find(row => row.id === current.id)
+      if (!old || !edited) return current
+      const next = { ...current }
+      if (old.enabled !== edited.enabled) next.enabled = edited.enabled
+      if (old.scope !== edited.scope) next.scope = edited.scope
+      return next
+    })
+    grants = { roles, connectors }
+  }
   const cindy = { ...latest.cindy }
   if (base.cindy.enabled !== draft.cindy.enabled) cindy.enabled = draft.cindy.enabled
   const integrations = latest.integrations.map(current => {
@@ -102,7 +185,7 @@ function rebase(base, draft, latest) {
     if (edited.clearSecret && current.configured) next.clearSecret = true
     return next
   })
-  return { ...latest, site, cindy, integrations }
+  return { ...latest, site, copy, limits, deployment, grants, cindy, integrations }
 }
 
 function Switch({ label, hint, value, onChange }) {
@@ -123,15 +206,22 @@ function Field({ label, value, onChange, limit, multiline, ...attrs }) {
   </label>
 }
 
-function Frontend({ site, update, demo }) {
+function Frontend({ site, copy, updateCopy, update, demo }) {
   const accent = accentPattern.test(site.accent) ? site.accent : defaults.accent
   const set = key => value => update({ ...site, [key]: value })
+  const setCopy = key => value => updateCopy({ ...copy, [key]: value })
   return <div className="cc-site">
     <div className="cc-stack">
       <div><h3>Site identity</h3><p>{demo ? 'Use fictional copy to preview the demo homepage.' : 'Use plain text for the public homepage. Omit links and credentials.'}</p></div>
       <Field label="Brand name" value={site.brand} onChange={set('brand')} limit={32} required />
       <Field label="Homepage heading" value={site.hero} onChange={set('hero')} limit={80} required />
       <Field label="Introduction" value={site.intro} onChange={set('intro')} limit={260} multiline rows={3} required />
+      <h4>Interface copy</h4>
+      <p>These strings are served with the public site settings. Plain text only.</p>
+      <Field label="Hero subtitle" value={copy.hero_subtitle} onChange={setCopy('hero_subtitle')} limit={260} />
+      <Field label="Demo notice" value={copy.demo_notice} onChange={setCopy('demo_notice')} limit={260} />
+      <Field label="Empty projects text" value={copy.empty_projects} onChange={setCopy('empty_projects')} limit={260} />
+      <Field label="Footer note" value={copy.footer_note} onChange={setCopy('footer_note')} limit={260} />
       <div className="cc-colors">
         <Field label="Accent color" value={site.accent} onChange={set('accent')} limit={7}
           placeholder="#ff792f" spellCheck={false} aria-invalid={!accentPattern.test(site.accent)} />
@@ -184,6 +274,74 @@ function Cindy({ saved, enabled, update, demo }) {
         !saved.enabled ? 'Review permission is off.' :
         saved.reviewReady ? 'The service reports that the verified route is ready.' : 'The service has not marked this route ready.'}</p>
     </div>
+  </div>
+}
+
+function Access({ grants, limits, deployment, demo, update }) {
+  const roleId = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
+  const setRole = (index, patch) => update({ grants: { ...grants, roles: grants.roles.map((row, i) => i === index ? { ...row, ...patch } : row) } })
+  const addRole = () => {
+    const slug = 'role' + (grants.roles.length + 1)
+    update({ grants: { ...grants, roles: [...grants.roles, { id: slug, label: 'New role', enabled: true }] } })
+  }
+  const removeRole = index => update({ grants: { ...grants, roles: grants.roles.filter((_, i) => i !== index) } })
+  const setGrant = (id, patch) => update({ grants: { ...grants, connectors: grants.connectors.map(row => row.id === id ? { ...row, ...patch } : row) } })
+  const setLimit = (key, value) => update({ limits: { ...limits, [key]: value } })
+  const setTarget = (index, patch) => update({ deployment: { ...deployment, targets: deployment.targets.map((row, i) => i === index ? { ...row, ...patch } : row) } })
+  const addTarget = () => update({ deployment: { ...deployment, targets: [...deployment.targets,
+    { id: 'target' + (deployment.targets.length + 1), label: 'New target', enabled: true, environment: 'staging' }] } })
+  const removeTarget = index => update({ deployment: { ...deployment, targets: deployment.targets.filter((_, i) => i !== index) } })
+  const capField = (label, key) => <Field label={label} type="number" min="0" step="0.01" inputMode="decimal"
+    value={limits[key] === null ? '' : String(limits[key])} placeholder="No cap"
+    onChange={value => setLimit(key, value.trim() === '' ? null : Number(value))} />
+  return <div className="cc-stack">
+    <div><h3>Access grants, limits &amp; deployment</h3>
+      <p>{demo ? 'Synthetic policy only. Nothing here grants real access or runs a deployment.' :
+        'Enforceable policy saved with your edits. Grants describe permission; they do not by themselves authenticate anyone or run a deployment.'}</p></div>
+    <h4>Roles</h4>
+    <p>At least one role must remain. Ids are short identifiers; duplicate ids are rejected when you save.</p>
+    {grants.roles.map((row, index) => <div className="cc-role" key={index}>
+      <Field label="Role id" value={row.id} limit={120} onChange={id => setRole(index, { id })} aria-invalid={!roleId.test(row.id)} />
+      <Field label="Role label" value={row.label} limit={120} onChange={label => setRole(index, { label })} />
+      <Switch label={'Enable ' + (row.label || row.id || 'role')} value={row.enabled} onChange={enabled => setRole(index, { enabled })} />
+      <button type="button" disabled={grants.roles.length <= 1} aria-label={'Remove role ' + (row.label || row.id)}
+        onClick={() => removeRole(index)}><Trash2 aria-hidden="true" /> Remove</button>
+    </div>)}
+    <button type="button" disabled={grants.roles.length >= 64} onClick={addRole}><Check aria-hidden="true" /> Add role</button>
+    <h4>Connector grants</h4>
+    <p>Separate from connector credentials above. An enabled grant plus a stored credential and a scoped capability are all required before any external action.</p>
+    {grants.connectors.map(row => {
+      const label = catalog.find(([id]) => id === row.id)?.[1] || row.id
+      return <div className="cc-grant" key={row.id}>
+        <Switch label={label + ' grant'} hint={label} value={row.enabled} onChange={enabled => setGrant(row.id, { enabled })} />
+        <Field label={label + ' grant scope'} value={row.scope} limit={120} placeholder="Optional scope note"
+          onChange={scope => setGrant(row.id, { scope })} />
+      </div>
+    })}
+    <h4>Spending &amp; concurrency limits</h4>
+    <p>Leave a cap empty for no cap. Caps are enforced as policy when reviews run; saving never contacts a provider.</p>
+    {capField('Spend cap per project (USD)', 'spend_cap_usd_per_project')}
+    {capField('Spend cap per month (USD)', 'spend_cap_usd_per_month')}
+    <Field label="Max concurrent jobs" type="number" min="1" max="100" step="1" inputMode="numeric"
+      value={String(limits.max_concurrent_jobs)} onChange={value => setLimit('max_concurrent_jobs', Number(value))} />
+    <h4>Deployment policy</h4>
+    <p>Targets describe where project deployments may go. Production deployments require approval when the switch below is on. This panel never deploys anything.</p>
+    {deployment.targets.map((row, index) => <div className="cc-target" key={index}>
+      <Field label="Target id" value={row.id} limit={120} onChange={id => setTarget(index, { id })} aria-invalid={!roleId.test(row.id)} />
+      <Field label="Target label" value={row.label} limit={120} onChange={label => setTarget(index, { label })} />
+      <label className="cc-field"><span>Environment</span>
+        <select aria-label="Environment" value={row.environment} onChange={e => setTarget(index, { environment: e.target.value })}>
+          {environments.map(env => <option key={env} value={env}>{env}</option>)}
+        </select></label>
+      <Switch label={'Enable ' + (row.label || row.id || 'target')} value={row.enabled} onChange={enabled => setTarget(index, { enabled })} />
+      <button type="button" aria-label={'Remove target ' + (row.label || row.id)} onClick={() => removeTarget(index)}>
+        <Trash2 aria-hidden="true" /> Remove</button>
+    </div>)}
+    <button type="button" disabled={deployment.targets.length >= 16} onClick={addTarget}><Check aria-hidden="true" /> Add target</button>
+    <Switch label="Require approval for production" value={deployment.require_approval_for_production}
+      onChange={value => update({ deployment: { ...deployment, require_approval_for_production: value } })} />
+    <Switch label="Allow rollback rehearsals" value={deployment.rollback_enabled}
+      onChange={value => update({ deployment: { ...deployment, rollback_enabled: value } })} />
   </div>
 }
 
@@ -330,7 +488,32 @@ function Connectors({ rows, saved, edits, update, view, setView, selected, selec
 }
 
 const auditActions = row => row.action.split(' · ').map(action => action.trim()).filter(Boolean)
-function Audit({ records, view, setView, demo }) {
+function Audit({ records, view, setView, demo, api }) {
+  const [exporting, setExporting] = useState('')
+  const [exportError, setExportError] = useState('')
+  async function download(format) {
+    setExporting(format); setExportError('')
+    try {
+      if (demo) {
+        const data = await api('admin/control/audit?format=' + format)
+        const textValue = format === 'csv'
+          ? data : 'at,actor,action\r\n' + data.map(row => [row.at, row.actor, row.action].map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(',')).join('\r\n') + '\r\n'
+        const url = URL.createObjectURL(new Blob([textValue], { type: 'text/csv' }))
+        const link = document.createElement('a')
+        link.href = url; link.download = 'studio-audit.csv'; link.click()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+      } else {
+        const response = await fetch('/api/admin/control/audit?format=' + format, { headers: { Accept: format === 'csv' ? 'text/csv' : 'application/json' } })
+        if (!response.ok) throw Error('Export failed')
+        const blob = await response.blob()
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement('a')
+        link.href = url; link.download = 'studio-audit.csv'; link.click()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+    } catch { setExportError('The audit export could not be downloaded. Try again.') }
+    finally { setExporting('') }
+  }
   const top = useRef(null)
   const { query, actor, action, size, page } = view
   const filter = patch => setView({ ...view, ...patch, page: 1 })
@@ -354,6 +537,13 @@ function Audit({ records, view, setView, demo }) {
     </div>
     <Results label="audit entries" total={records.length} count={matches.length} pagination={pagination}
       reset={(query || actor || action) && (() => filter({ query: '', actor: '', action: '' }))} />
+    <div className="cc-tools">
+      <button type="button" disabled={!!exporting} onClick={() => download('csv')}>
+        <Download aria-hidden="true" />{exporting === 'csv' ? 'Preparing CSV…' : 'Export CSV'}</button>
+      <button type="button" disabled={!!exporting} onClick={() => download('json')}>
+        <Download aria-hidden="true" />{exporting === 'json' ? 'Preparing JSON…' : 'Export JSON'}</button>
+    </div>
+    {exportError && <p className="cc-warning" role="alert">{exportError}</p>}
     {pagination.visible.length ? <ol className="cc-audit" start={pagination.start + 1}>{pagination.visible.map(({ at, actor, action }, index) =>
       <li key={index}><Activity aria-hidden="true" /><div><strong>{action || 'Settings updated'}</strong>
         <p>{actor || 'Unknown administrator'}</p></div><time>{timestamp(at)}</time></li>
@@ -370,6 +560,10 @@ function conflictSummary(previous, latest) {
   const labels = { brand: 'Brand name', hero: 'Hero heading', intro: 'Introduction', accent: 'Accent color',
     backgroundMotion: 'Motion', ...Object.fromEntries(visibility) }
   const items = changedSite(previous, latest).map(key => labels[key])
+  if (changedCopy(previous, latest).length) items.push('Interface copy')
+  if (changedGrants(previous, latest)) items.push('Access grants')
+  if (changedLimits(previous, latest).length) items.push('Limits')
+  if (changedDeployment(previous, latest)) items.push('Deployment policy')
   if (previous.cindy.enabled !== latest.cindy.enabled) items.push('Cindy permission')
   for (const row of previous.integrations) {
     const current = latest.integrations.find(item => item.id === row.id)
@@ -413,9 +607,11 @@ function ControlPanel({ api, onSaved, demo }) {
   const message = useRef(null)
   const edits = saved ? changedConnectors(saved, draft) : []
   const siteEdited = saved && changedSite(saved, draft).length > 0
+  const copyEdited = saved && changedCopy(saved, draft).length > 0
+  const accessEdited = saved && (changedGrants(saved, draft) || changedLimits(saved, draft).length > 0 || changedDeployment(saved, draft))
   const cindyEdited = saved && saved.cindy.enabled !== draft.cindy.enabled
-  const dirty = !!(siteEdited || cindyEdited || edits.length)
-  const names = [siteEdited && 'Frontend', cindyEdited && 'Cindy', ...edits.map(row =>
+  const dirty = !!(siteEdited || copyEdited || accessEdited || cindyEdited || edits.length)
+  const names = [siteEdited && 'Frontend', copyEdited && 'Interface copy', accessEdited && 'Access & limits', cindyEdited && 'Cindy', ...edits.map(row =>
     row.label + (row.clearSecret ? ' (clear secret)' : row.secret ? ' (new secret)' : ''))].filter(Boolean)
   const missing = latest && edits.some(edit => !latest.integrations.some(row => row.id === edit.id))
 
@@ -500,6 +696,29 @@ function ControlPanel({ api, onSaved, demo }) {
       setSection('site')
       return warn('Use nonempty plain text without links or private data. Enter the accent color in #RRGGBB format.')
     }
+    if (copyEdited && copyKeys.some(key => invalidText(draft.copy[key]) || draft.copy[key].length > 260)) {
+      setSection('site')
+      return warn('Use nonempty plain text up to 260 characters for the interface copy, without links or private data.')
+    }
+    if (accessEdited) {
+      const capBad = ['spend_cap_usd_per_project', 'spend_cap_usd_per_month'].some(key =>
+        draft.limits[key] !== null && (!Number.isFinite(draft.limits[key]) || draft.limits[key] < 0))
+      const jobs = draft.limits.max_concurrent_jobs
+      const jobsBad = !Number.isSafeInteger(jobs) || jobs < 1 || jobs > 100
+      const roleIds = draft.grants.roles.map(row => row.id)
+      const rolesBad = !draft.grants.roles.length || new Set(roleIds).size !== roleIds.length ||
+        roleIds.some(id => !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) || id.length > 120) ||
+        draft.grants.roles.some(row => !row.label.trim() || invalidText(row.label))
+      const targetIds = draft.deployment.targets.map(row => row.id)
+      const targetsBad = draft.deployment.targets.length > 16 || new Set(targetIds).size !== targetIds.length ||
+        targetIds.some(id => !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) || id.length > 120) ||
+        draft.deployment.targets.some(row => !row.label.trim() || invalidText(row.label))
+      const scopesBad = draft.grants.connectors.some(row => row.scope.length > 120 || invalidText(row.scope))
+      if (capBad || jobsBad || rolesBad || targetsBad || scopesBad) {
+        setSection('access')
+        return warn('Check the access settings: caps must be empty or amounts of 0 or more, jobs 1–100, role and target ids unique identifiers, labels and scopes plain text within their limits.')
+      }
+    }
     const invalid = !demo && edits.find(row => invalidText(row.account) || invalidText(row.scope, true) ||
       (row.secret && (!row.secret.trim() || row.secret.length > 12000)))
     if (invalid) {
@@ -535,7 +754,7 @@ function ControlPanel({ api, onSaved, demo }) {
     if (id !== request.current) return
     accept(updated)
     inform((demo ? 'Demo changes saved · Revision ' : 'Changes saved · Revision ') + updated.revision)
-    if (!demo) onSaved?.(updated.site)
+    if (!demo) onSaved?.({ ...updated.site, copy: updated.copy })
   }
 
   if (!saved) return <section className="cc" aria-label="Control center">
@@ -563,7 +782,7 @@ function ControlPanel({ api, onSaved, demo }) {
     <div className="cc-nav" role="group" aria-label="Control center sections">
       {sections.map(([key, label, Icon]) => <button key={key} type="button" onClick={() => { setSection(key); window.history.replaceState(null, '', '#' + key) }}
         aria-label={label} aria-pressed={section === key}><Icon aria-hidden="true" />{label}
-        {((key === 'site' && siteEdited) || (key === 'cindy' && cindyEdited) || (key === 'integrations' && edits.length > 0)) &&
+        {((key === 'site' && (siteEdited || copyEdited)) || (key === 'cindy' && cindyEdited) || (key === 'access' && accessEdited) || (key === 'integrations' && edits.length > 0)) &&
           <i aria-label="Unsaved changes" role="img" />}</button>)}
     </div>
     {(error || latest) && <div className="cc-alert" tabIndex={-1} ref={message} role="alert">
@@ -576,14 +795,16 @@ function ControlPanel({ api, onSaved, demo }) {
       </>}
     </div>}
     <fieldset disabled={!!busy} className="cc-body" aria-label={sections.find(([key]) => key === section)[1]}>
-      {section === 'site' && <Frontend demo={demo} site={draft.site} update={site => edit({ site })} />}
+      {section === 'site' && <Frontend demo={demo} site={draft.site} copy={draft.copy} update={site => edit({ site })} updateCopy={copy => edit({ copy })} />}
+      {section === 'access' && <Access demo={demo} grants={draft.grants} limits={draft.limits} deployment={draft.deployment}
+        update={patch => edit(patch)} />}
       {section === 'cindy' && <Cindy demo={demo} saved={saved.cindy} enabled={draft.cindy.enabled}
         update={enabled => edit({ cindy: { ...draft.cindy, enabled } })} />}
       {section === 'integrations' && <Connectors demo={demo} rows={draft.integrations} saved={saved.integrations} edits={edits} selected={selected}
         select={select} view={connectorView} setView={setConnectorView} update={next => edit({
           integrations: draft.integrations.map(row => row.id === next.id ? next : row)
         })} />}
-      {section === 'audit' && <Audit demo={demo} records={saved.audit} view={auditView} setView={setAuditView} />}
+      {section === 'audit' && <Audit demo={demo} api={api} records={saved.audit} view={auditView} setView={setAuditView} />}
     </fieldset>
     <div className="cc-save">
       <div role="status">

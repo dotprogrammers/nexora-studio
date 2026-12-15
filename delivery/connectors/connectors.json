@@ -1,0 +1,86 @@
+{
+  "schema": "riseuplabs-studio/connectors@1",
+  "source_of_truth": "api/app/AdminControl.php CONNECTORS (mirrored in web/src/demo-data/studio.mjs)",
+  "connectors": {
+    "github": {
+      "label": "GitHub",
+      "kind": "source-control",
+      "capabilities": ["repo.read", "repo.write", "issues.read", "issues.write", "pull-requests.read", "pull-requests.write", "actions.read"],
+      "required_scopes": ["repo:read", "repo:write", "issues:write"],
+      "credential_fields": ["oauth_access_token", "personal_access_token"],
+      "receipt_required": true
+    },
+    "figma": {
+      "label": "Figma",
+      "kind": "design",
+      "capabilities": ["file.read", "file.export", "comments.read", "assets.read"],
+      "required_scopes": ["file_content:read", "file_metadata:read"],
+      "credential_fields": ["personal_access_token", "oauth_access_token"],
+      "receipt_required": true
+    },
+    "apifox": {
+      "label": "Apifox",
+      "kind": "api-docs",
+      "capabilities": ["project.read", "spec.read", "spec.write"],
+      "required_scopes": ["api:read", "api:write"],
+      "credential_fields": ["personal_access_token", "project_access_token"],
+      "receipt_required": true
+    },
+    "google-drive": {
+      "label": "Google Drive",
+      "kind": "storage",
+      "capabilities": ["file.read", "file.write", "file.share"],
+      "required_scopes": ["drive.file", "drive.readonly"],
+      "credential_fields": ["oauth_access_token", "refresh_token"],
+      "receipt_required": true
+    },
+    "google-sheets": {
+      "label": "Google Sheets",
+      "kind": "storage",
+      "capabilities": ["sheet.read", "sheet.write", "sheet.append"],
+      "required_scopes": ["spreadsheets.readonly", "spreadsheets"],
+      "credential_fields": ["oauth_access_token", "refresh_token"],
+      "receipt_required": true
+    },
+    "gmail": {
+      "label": "Gmail",
+      "kind": "mail",
+      "capabilities": ["mail.read", "mail.send", "mail.labels"],
+      "required_scopes": ["gmail.readonly", "gmail.send"],
+      "credential_fields": ["oauth_access_token", "refresh_token"],
+      "receipt_required": true
+    },
+    "google-play": {
+      "label": "Google Play",
+      "kind": "app-store",
+      "capabilities": ["listing.read", "listing.write", "reviews.read"],
+      "required_scopes": ["androidpublisher", "googleplay"],
+      "credential_fields": ["service_account_json", "oauth_access_token"],
+      "receipt_required": true
+    },
+    "app-store": {
+      "label": "App Store",
+      "kind": "app-store",
+      "capabilities": ["listing.read", "listing.write", "builds.read", "metadata.read"],
+      "required_scopes": ["appstoreconnect", "asc.readonly"],
+      "credential_fields": ["issuer_id", "key_id", "private_key_pem"],
+      "receipt_required": true
+    },
+    "elevenlabs": {
+      "label": "ElevenLabs",
+      "kind": "voice",
+      "capabilities": ["tts.synthesize", "voice.list", "history.read"],
+      "required_scopes": ["tts:write", "voices:read"],
+      "credential_fields": ["api_key"],
+      "receipt_required": true
+    },
+    "device-simulator": {
+      "label": "Device Simulator",
+      "kind": "device-lab",
+      "capabilities": ["device.list", "device.install", "device.launch", "device.session"],
+      "required_scopes": ["devices:read", "devices:control"],
+      "credential_fields": ["api_key", "session_token"],
+      "receipt_required": true
+    }
+  }
+}

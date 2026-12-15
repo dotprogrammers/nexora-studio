@@ -72,6 +72,33 @@ function plain(value, max, min = 1, multiline = false) {
   return value.trim()
 }
 
+function identifier(value) {
+  if (typeof value !== 'string' || value.length > 120 || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value)) {
+    fail(422, 'Use short identifiers with letters, digits, dots, dashes or underscores.')
+  }
+  return value
+}
+
+function creditCap(value) {
+  // Caps are null (uncapped) or finite non-negative numbers. Numeric strings
+  // mirror the Laravel `numeric` rule; booleans and non-finite values fail.
+  if (value === null) return null
+  if (typeof value === 'boolean' || (typeof value !== 'number' && typeof value !== 'string') ||
+      (typeof value === 'string' && value.trim() === '')) {
+    fail(422, 'Use a dollar cap or leave it uncapped.')
+  }
+  const amount = Number(value)
+  if (!Number.isFinite(amount) || amount < 0) fail(422, 'Use a finite dollar cap of zero or more.')
+  return amount
+}
+
+function jobLimit(value) {
+  if (!Number.isInteger(value) || value < 1 || value > 100) {
+    fail(422, 'Choose a concurrent job limit from 1 to 100.')
+  }
+  return value
+}
+
 function checkRevision(value, revision) {
   // Feedback forms submit a decimal string, while buttons submit a number.
   if (value !== revision && value !== String(revision)) {
@@ -176,11 +203,102 @@ function changeProject(user, id, action, body) {
 
 function record(control, action) {
   control.audit.unshift({at: new Date().toISOString(), actor: 'Demo administrator', action})
-  control.audit = control.audit.slice(0, 50)
+  control.audit = control.audit.slice(0, 500)
+}
+
+function auditRows() {
+  // Re-sanitize like the Laravel export: drop credential-shaped rows rather
+  // than echoing them, and cap at the latest 500.
+  return state.control.audit.filter(row =>
+    row && typeof row.at === 'string' && row.at.length <= 64 &&
+    typeof row.actor === 'string' && row.actor.length <= 120 && !sensitive.test(row.actor) &&
+    typeof row.action === 'string' && row.action.length <= 500 && !sensitive.test(row.action)
+  ).slice(0, 500).map(({at, actor, action}) => ({at, actor, action}))
+}
+
+function auditCsv(rows) {
+  const cell = value => '"' + (/^\s*[=+\-@]/.test(value) ? "'" : '') + String(value).replaceAll('"', '""') + '"'
+  return ['at,actor,action', ...rows.map(row => [row.at, row.actor, row.action].map(cell).join(','))].join('\r\n') + '\r\n'
+}
+
+function updateGrants(next, grants, changes) {
+  fields(grants, ['roles', 'connectors'])
+  if (!Object.keys(grants).length) fail(422, 'Choose a grant to change.')
+  if ('roles' in grants) {
+    if (!Array.isArray(grants.roles) || grants.roles.length < 1 || grants.roles.length > 64) {
+      fail(422, 'List between 1 and 64 demo roles.')
+    }
+    const seen = new Set()
+    next.grants.roles = grants.roles.map(item => {
+      fields(item, ['id', 'label', 'enabled'])
+      const id = identifier(item.id)
+      if (seen.has(id)) fail(422, 'List each demo role only once.')
+      seen.add(id)
+      return {id, label: plain(item.label, 120), enabled: flag(item.enabled)}
+    })
+  }
+  if ('connectors' in grants) {
+    if (!Array.isArray(grants.connectors) || grants.connectors.length < 1 ||
+        grants.connectors.length > next.grants.connectors.length) {
+      fail(422, 'Choose demo connectors from the list.')
+    }
+    const seen = new Set()
+    for (const item of grants.connectors) {
+      fields(item, ['id', 'enabled', 'scope'])
+      const row = next.grants.connectors.find(entry => entry.id === item.id)
+      if (!row || seen.has(row.id)) fail(422, 'Choose each listed demo connector only once.')
+      seen.add(row.id)
+      row.enabled = flag(item.enabled)
+      if ('scope' in item) row.scope = item.scope === null ? '' : plain(item.scope, 120)
+    }
+  }
+  changes.push('Access grants updated')
+}
+
+function updateLimits(next, limits, changes) {
+  fields(limits, ['spend_cap_usd_per_project', 'spend_cap_usd_per_month', 'max_concurrent_jobs'])
+  if (!Object.keys(limits).length) fail(422, 'Choose a limit to change.')
+  for (const key of ['spend_cap_usd_per_project', 'spend_cap_usd_per_month']) {
+    if (key in limits) next.limits[key] = creditCap(limits[key])
+  }
+  if ('max_concurrent_jobs' in limits) next.limits.max_concurrent_jobs = jobLimit(limits.max_concurrent_jobs)
+  changes.push('Spending limits updated')
+}
+
+function updateDeployment(next, deployment, changes) {
+  fields(deployment, ['targets', 'require_approval_for_production', 'rollback_enabled'])
+  if (!Object.keys(deployment).length) fail(422, 'Choose a deployment setting to change.')
+  if ('targets' in deployment) {
+    if (!Array.isArray(deployment.targets) || deployment.targets.length > 16) {
+      fail(422, 'List up to 16 demo deployment targets.')
+    }
+    const seen = new Set()
+    next.deployment.targets = deployment.targets.map(item => {
+      fields(item, ['id', 'label', 'environment', 'enabled'])
+      const id = identifier(item.id)
+      if (seen.has(id)) fail(422, 'List each demo target only once.')
+      seen.add(id)
+      if (!['development', 'staging', 'production'].includes(item.environment)) {
+        fail(422, 'Choose development, staging or production for each demo target.')
+      }
+      return {id, label: plain(item.label, 120), environment: item.environment, enabled: flag(item.enabled)}
+    })
+  }
+  for (const key of ['require_approval_for_production', 'rollback_enabled']) {
+    if (key in deployment) next.deployment[key] = flag(deployment[key])
+  }
+  changes.push('Deployment policy updated')
+}
+
+function updateCopy(next, copy, changes) {
+  fields(copy, Object.keys(next.copy))
+  if (!Object.keys(copy).length) fail(422, 'Choose homepage copy to change.')
+  for (const [key, value] of Object.entries(copy)) next.copy[key] = plain(value, 260)
+  changes.push('Homepage copy updated')
 }
 
 function updateControl(body) {
-  fields(body, ['revision', 'site', 'cindy', 'integrations'])
+  fields(body, ['revision', 'site', 'cindy', 'integrations', 'grants', 'limits', 'deployment', 'copy'])
   checkRevision(body.revision, state.control.revision)
   const next = copy(state.control)
   const changes = []
@@ -218,6 +336,10 @@ function updateControl(body) {
       changes.push(row.label + ' policy ' + (row.enabled ? 'enabled' : 'disabled'))
     }
   }
+  if ('grants' in body) updateGrants(next, body.grants, changes)
+  if ('limits' in body) updateLimits(next, body.limits, changes)
+  if ('deployment' in body) updateDeployment(next, body.deployment, changes)
+  if ('copy' in body) updateCopy(next, body.copy, changes)
   if (!changes.length) fail(422, 'Choose a demo setting to change.')
   next.revision++
   record(next, changes.join(' · '))
@@ -396,13 +518,17 @@ function dispatch(path, method, body) {
   }
   const [route, search, extra] = path.split('?')
   const query = new URLSearchParams(search)
-  if (search !== undefined && (extra !== undefined || method !== 'GET' || !['projects', 'admin'].includes(route) ||
-      query.get('view') !== 'directory' || query.getAll('view').length !== 1 || query.getAll('selected').length > 1 ||
-      [...query.keys()].some(key => key !== 'view' && !(route === 'projects' && key === 'selected')))) {
+  const auditExport = route === 'admin/control/audit'
+  if (search !== undefined && (extra !== undefined || method !== 'GET' ||
+      !['projects', 'admin'].includes(route) && !auditExport ||
+      query.getAll('view').length > 1 || query.getAll('selected').length > 1 ||
+      [...query.keys()].some(key => auditExport ? key !== 'format' :
+        key !== 'view' && !(route === 'projects' && key === 'selected')) ||
+      (!auditExport && query.get('view') !== 'directory'))) {
     fail(422, 'Unsupported demo query.')
   }
   if (method === 'GET' && route === 'session') return session()
-  if (method === 'GET' && route === 'site') return state.control.site
+  if (method === 'GET' && route === 'site') return {...state.control.site, copy: state.control.copy}
   if (method === 'POST' && route === 'login') return login(body)
   if (method === 'POST' && route === 'logout') {
     setRole(null)
@@ -425,6 +551,12 @@ function dispatch(path, method, body) {
       projects: state.projects.map(p => ({...summary(p), user_id: p.user_id}))
     }
     if (method === 'GET' && route === 'admin/control') return state.control
+    if (method === 'GET' && route === 'admin/control/audit') {
+      const format = query.get('format')
+      if (!query.has('format') || format === 'json') return auditRows()
+      if (format === 'csv') return auditCsv(auditRows())
+      fail(422, 'Use format=json or format=csv.')
+    }
     if (method === 'PATCH' && route === 'admin/control') return updateControl(body)
     if (method === 'PATCH' && route === 'admin/settings') return updateSettings(body)
     const member = /^admin\/users\/(\d+)$/.exec(route)

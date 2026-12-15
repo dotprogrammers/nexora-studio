@@ -159,6 +159,24 @@ export function seedDemo(accounts) {
   const integrations = connectors.map(([id, label], i) => ({
     id, label, enabled: i % 3 === 0, account: '', scope: '', configured: false, updatedAt: null
   }))
+  // Same defaults as the Laravel AdminControl::DEFAULT_* constants so the
+  // demo control payload, `site` payload and audit export mirror production.
+  const grants = {
+    roles: [
+      {id: 'admin', label: 'Administrator', enabled: true},
+      {id: 'member', label: 'Member', enabled: true},
+      {id: 'viewer', label: 'Viewer', enabled: true}
+    ],
+    connectors: connectors.map(([id]) => ({id, enabled: false, scope: ''}))
+  }
+  const limits = {spend_cap_usd_per_project: null, spend_cap_usd_per_month: null, max_concurrent_jobs: 10}
+  const deployment = {targets: [], require_approval_for_production: true, rollback_enabled: true}
+  const copy = {
+    hero_subtitle: 'Follow projects and the people working on them.',
+    demo_notice: 'Only sample data is used. Keep real data out.',
+    empty_projects: 'No projects yet',
+    footer_note: 'Delivery report'
+  }
   const actions = ['Updated homepage copy', 'Paused the demo review policy', 'Reopened project intake',
     'Updated section visibility', 'Resumed the demo review policy', 'Updated the demo provider list']
   const audit = [...integrations.map(row => row.label + ' policy ' + (row.enabled ? 'enabled' : 'disabled')), ...actions]
@@ -166,7 +184,7 @@ export function seedDemo(accounts) {
   return {
     users, projects, sessions, session_counter: sessionNumber, settings: {intake: true, max_mb: 16, providers},
     control: {
-      revision: audit.length, integrations, audit,
+      revision: audit.length, integrations, audit, grants, limits, deployment, copy,
       site: {
         brand: 'Studio', hero: 'Virtual office', intro: 'Follow projects and the people working on them.',
         accent: '#ff792f', backgroundMotion: true, showArchitecture: true, showAgents: true,

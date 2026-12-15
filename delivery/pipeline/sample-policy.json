@@ -1,0 +1,24 @@
+{
+  "targets": [
+    {
+      "id": "linux",
+      "label": "Linux development",
+      "environment": "development",
+      "enabled": true
+    },
+    {
+      "id": "containers",
+      "label": "Container staging",
+      "environment": "staging",
+      "enabled": true
+    },
+    {
+      "id": "web",
+      "label": "Web production",
+      "environment": "production",
+      "enabled": true
+    }
+  ],
+  "require_approval_for_production": true,
+  "rollback_enabled": true
+}
