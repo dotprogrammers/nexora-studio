@@ -1,3 +1,5 @@
+import {BlueprintEditor,BlueprintPanel} from './Engineering.jsx'
+import {FIELDWORK_SAMPLE as fieldwork,emptyBlueprint} from './engineering/blueprint.mjs'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowUpRight,ArrowRight,Play,Pause,ChevronRight,ChevronDown,ShieldCheck,Network,LockKeyhole,FileText,Plus,LogOut,Settings2,Box,Clock3,Check,Workflow,MonitorPlay,FolderKanban,Download,Menu,X} from 'lucide-react'
@@ -67,7 +69,7 @@ function Home(){
  <TeamFloor samples={samples} selected={i} select={choose}/></>:<FullOffice employees={employees} onWorkingView={()=>setView('working')} hero={site.hero} intro={site.intro}/>}
  {site.showRuns&&<a className="case-launch" href="/project-runs"><MonitorPlay/><span><strong>Replay three recorded projects</strong><small>Follow a PDF procedure, a Word statement of work and a Markdown product brief through the office.</small></span><ArrowUpRight/></a>}
  <div className="wrap">
- {site.showArchitecture&&<Architecture/>}{site.showAgents&&<Team/>}
+ {site.showArchitecture&&<><Architecture/><a className="case-launch" href="/engineering"><Workflow/><span><strong>Try the service architecture lab</strong><small>Change six connected services, compare build waves and export a design.</small></span><ArrowUpRight/></a></>}{site.showAgents&&<Team/>}
  {site.showTour&&<GuidedTour/>}
  <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/progress">Delivery report</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
 let token=''
@@ -92,6 +94,13 @@ const reportColumns=['Project','Stage','Provider','Model','Tokens','Work time (m
 const reportValues=p=>[p.name,p.stage,p.provider,p.model,p.tokens,p.duration_ms,p.updated_at]
 const projectText=p=>[p.name,nice(p.stage),p.provider,p.model].join(' ')
 const files=['project-brief.pdf','api-reference.pdf','user-guide.pdf','qa-security-compliance.pdf','presentation.html','narration.vtt','manifest.json']
+function ReplaceDesign({spec}){
+ const [editing,setEditing]=useState(false)
+ return <><button type="button" onClick={()=>setEditing(!editing)} aria-expanded={editing}>{editing?'Cancel design change':spec?'Edit service blueprint':'Add service blueprint'}</button>{editing&&<BlueprintEditor initialSpec={spec||emptyBlueprint()}/>}</>
+}
+function ArchitectureLab(){
+ return <><Top/><main className="wrap section"><div className="eyebrow"><Workflow/>Architecture lab · Public example</div><h1>Plan a service network</h1><p className="intro">Explore a six-service fieldwork app. Edit stacks, targets and dependencies, then choose Map preview. Edits stay in this tab. Download the design to bring it into a private workspace.</p><div className="actions"><a className="primary" href="/login">Private workspace <ArrowRight/></a><a href="/examples/fieldwork-blueprint.json" download>Download original JSON</a><a href="/architecture">How the agents work</a></div><BlueprintEditor initialSpec={fieldwork}/></main></>
+}
 function Detail({p,refresh,settings}){
  const [msg,set]=useState('')
  const root='projects/'+p.id+'/',m=p.meta
@@ -103,11 +112,12 @@ function Detail({p,refresh,settings}){
  {p.stage==='awaiting_harness'&&<div className="notice">{m.review_status==='queued'?<p>Assignment review queued. Waiting for a completed Cindy response.</p>:settings.allow_ai&&settings.verified_model===p.model&&p.provider==='Cindy'?<Form label="Request Cindy review" action={async()=>{await api(root+'review','POST',{revision:m.revision});await refresh()}}><p>Send only the selected role and skill names for a review.</p></Form>:<p>Approved and held locally. This route needs a successful model and budget check before a review can run.</p>}</div>}{m.review&&<div className="notice"><strong>Cindy · Handoff review</strong><p className="pre">{m.review}</p></div>}
  {p.stage==='sensitive_hold'&&<p className="error">Possible credentials detected. Submit a redacted source in a new workspace.</p>}
  {msg&&<p className="error" role="alert">{msg}</p>}</div>
+ {m.blueprint&&p.stage!=='sensitive_hold'&&<BlueprintPanel project={p} api={api} refresh={refresh}/>}
  <div className="panel"> <h3>Assignments</h3>
  <Directory label="Assignments" rows={m.tasks} text={t=>[t.name,t.detail,...(t.skills||[])].join(' ')} group={t=>t.status} empty="No assignments yet." columns={['Agent','Status','Skills','Task']} values={t=>[t.name,t.status,(t.skills||[]).join(', '),t.detail]}>
  {(t,i)=><div className="task" key={t.name+i}><div><strong>{t.name}</strong><p>{t.detail}</p>{t.skills?.length>0&&<div className="chips">{t.skills.map(k=><span key={k}>{k.replaceAll('-',' ')}</span>)}</div>}</div><small>{t.status}</small></div>}</Directory></div>
  <div className="panel"><h3>Activity</h3><Directory label="Activity" rows={[...m.events].reverse()} group={e=>e.actor} filterName="actor" text={e=>e.actor+' '+e.message} empty="No updates yet.">{(e,n)=><div className="event" key={n}><small>{e.actor} · {new Date(e.created_at).toLocaleString()}</small><p>{e.message}</p></div>}</Directory></div>
- {!['planning','sensitive_hold'].includes(p.stage)&&<><Form cls="panel" label="Send feedback" action={async f=>{await api(root+'feedback','POST',fields(f));f.reset();await refresh()}}><h3>Request a change</h3><label>Feedback for the Connector<textarea name="text" placeholder="Describe the change or clarify an attachment…" minLength={5} maxLength={4000} required/></label><p>Changes reopen the plan for approval.</p></Form>
+ {!['planning','sensitive_hold'].includes(p.stage)&&<><Form cls="panel" label="Send feedback" action={async f=>{await api(root+'feedback','POST',fields(f));f.reset();await refresh()}}><h3>Request a change</h3><label>Feedback for the Connector<textarea name="text" placeholder="Describe the change or clarify an attachment…" minLength={5} maxLength={4000} required/></label><input type="hidden" name="revision" value={m.revision}/><ReplaceDesign key={p.id+'-'+m.revision} spec={m.blueprint?.spec}/><p>Changes reopen the plan for approval and retire any earlier starter download.</p></Form>
  <div className="panel"><h3>Project documents</h3><p>Each export reflects this revision. Items without evidence are marked as gaps.</p>{m.video==='ready'?<div className="stack"><video style={{width:'100%',borderRadius:12}} controls playsInline preload="metadata" src={'/api/'+root+'exports/briefing.mp4'}><track kind="captions" srcLang="en" label="English" src={'/api/'+root+'exports/briefing.vtt'} default/></video><div className="actions"><a download="briefing.mp4" href={'/api/'+root+'exports/briefing.mp4'}>Download video</a><a download="briefing.vtt" href={'/api/'+root+'exports/briefing.vtt'}>Timed captions</a></div></div>:m.video==='queued'?<p role="status">Creating your narrated briefing on the private server…</p>:<Form label={m.video==='failed'?'Retry video':'Create narrated briefing'} action={async()=>{await api(root+'video','POST',{revision:m.revision});await refresh()}}/>}<div className="downloads" style={{marginTop:18}}>{files.map(f=><a href={'/api/'+root+'exports/'+f} key={f} download={f}><FileText/>{f}<Download/></a>)}</div></div></>}
  <details className="panel"><summary><span><ShieldCheck/>Encrypted project vault</span><ChevronDown/></summary><p>Only labels are shown after saving. Reusing a label replaces its value. Keep credentials out of briefs and feedback.</p><div className="chips">{p.vault_labels?.map(v=><span key={v}>{v}</span>)}</div><Form label="Store securely" done="Encrypted and stored" action={async f=>{await api(root+'vault','POST',fields(f));f.reset();await refresh()}}><Field label="Label" name="label" placeholder="Staging access" maxLength={48}/><Field type="password" name="value" autoComplete="new-password" label="Secret value"/></Form></details></div>}
 function Projects({session}){
@@ -129,7 +139,7 @@ function Projects({session}){
    }catch(e){if(ticket===sequence.current)err(e.message)}
  }
  const active=projects.find(x=>x.id===id&&x.meta)
- const busy=active&&(active.active_workers?.length||active.stage==='planning'||active.meta.video==='queued'||active.meta.review_status==='queued'||active.meta.tasks?.some(t=>['running','active'].includes(t.status)))
+ const busy=active&&(active.active_workers?.length||active.stage==='planning'||active.meta.video==='queued'||['queued','running'].includes(active.meta.starter?.status)||active.meta.review_status==='queued'||active.meta.tasks?.some(t=>['running','active'].includes(t.status)))
  useEffect(()=>{
    let disposed=false,handle
    const tick=async()=>{
@@ -153,7 +163,7 @@ function Projects({session}){
    if(!file?.name&&!data.get('brief')?.trim())throw Error('Add a brief or choose a source file.')
    const p=await api('projects','POST',data)
    switchProject(p.id)
- }}><h2>Start a project</h2><p>Supply a brief, a file or both. A local planner will suggest assignments and ask for your approval.</p><Field name="name" label="Project name" placeholder="What are you building?" maxLength={100}/><label>Brief or design link<textarea name="brief" maxLength={30000} placeholder="Describe the software, acceptance criteria and constraints. Omit credentials."/></label><SourceFile limit={session.settings.max_mb}/><p>Text, PDF and DOCX extraction depends on the source. For images and Figma files, include a description. Links are saved as references.</p><a href="/profile">Model preference · {session.user.provider} / {session.user.model} ↗</a>{!session.settings.intake&&<p className="error">Intake is paused by the administrator.</p>}</Form>)}</div></>}
+ }}><h2>Start a project</h2><p>Supply a brief, a file or both. A local planner will suggest assignments and ask for your approval.</p><Field name="name" label="Project name" placeholder="What are you building?" maxLength={100}/><label>Brief or design link<textarea name="brief" maxLength={30000} placeholder="Describe the software, acceptance criteria and constraints. Omit credentials."/></label><SourceFile limit={session.settings.max_mb}/><BlueprintEditor disabled={!session.settings.intake}/><p>Text, PDF and DOCX extraction depends on the source. For images and Figma files, include a description. Links are saved as references.</p><a href="/profile">Model preference · {session.user.provider} / {session.user.model} ↗</a>{!session.settings.intake&&<p className="error">Intake is paused by the administrator.</p>}</Form>)}</div></>}
 function Admin(){
  const {update:saveSite}=useSite()
  const [d,set]=useState(null),[error,err]=useState('')
@@ -178,4 +188,4 @@ function ArchitecturePage(){
  useEffect(()=>{document.title='Software delivery architecture · Riseup Labs Studio'},[])
  return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a><a href="/progress">Delivery report ↗</a></footer></main></>
 }
-createRoot(document.getElementById('root')).render(<Site>{['/architecture','/architecture/'].includes(location.pathname)?<ArchitecturePage/>:['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>}</Site>)
+createRoot(document.getElementById('root')).render(<Site>{['/engineering','/engineering/'].includes(location.pathname)?<ArchitectureLab/>:['/architecture','/architecture/'].includes(location.pathname)?<ArchitecturePage/>:['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>}</Site>)

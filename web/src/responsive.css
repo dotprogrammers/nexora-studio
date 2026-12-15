@@ -117,3 +117,9 @@ h1 b{-webkit-background-clip:text}
 }
 @media(pointer:coarse){select,input,textarea,.floor-picker select{font-size:16px!important}}
 @media(forced-colors:active){select{appearance:auto!important}}
+
+/* Keep the service network in its own scroll area inside both project forms. */
+.engineering .eng-workbench { grid-template-columns:minmax(0,1fr); max-width:100% }
+.engineering .eng-workbench > *, .engineering.eng-panel > * { min-width:0; max-width:100% }
+.engineering .eng-map-scroll { max-width:100%; min-width:0; overflow:auto; overscroll-behavior-inline:contain }
+main.wrap.section > .eng-editor { margin-block:28px 64px }

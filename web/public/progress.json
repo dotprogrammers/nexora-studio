@@ -15,7 +15,7 @@
     [
       "Animated office & headcounts",
       "verified",
-      "The full office lists 29 specialists in seven departments, including 22 reporting relationships. The simulation shows status markers and handoffs. In private project tests a briefing worker changed the headcount from zero to one and back to zero.",
+      "The full-width 3D office shows 29 people across seven departments. Hover over a desk, zoom, rotate the floor or start a guided walkthrough. Active only filters the simulation. The private view uses current project jobs.",
       ""
     ],
     [
@@ -51,7 +51,7 @@
     [
       "Curated roles & skills",
       "verified",
-      "The catalog contains 29 roles, 57 skills and 67 assignments. It includes 37 curated MIT skills and 20 newly authored specialist guides with source references. The live Orchard Notes test assigned all six new specialists in its 15-role plan.",
+      "The core directory includes 29 roles, 57 skills and 67 assignments. Structured service designs add eight reviewed engineering guides for matching roles. Each project gets an integrity-checked copy of the selected files.",
       ""
     ],
     [
@@ -147,14 +147,14 @@
     [
       "Animated engineering architecture",
       "verified",
-      "The five gates connect all 29 roles to engineering systems, approvals and Cindy. The original planning atlas, 33 AI-DLC stages and 11 work types are accessible from the frontend. Planned stages are labeled separately.",
+      "The animated map connects five approval gates, 29 roles, 33 AI-DLC steps and 11 work types. The service architecture lab adds an editable dependency graph, build waves and event connections.",
       ""
     ],
     [
       "End-to-end software delivery",
-      "pending",
-      "The local planner suggests specialist assignments. The limited Cindy review is designed to return a checklist. Neither operation produces a software build.",
-      "Implement isolated coding workspaces, change review, build and test loops, acceptance gates and verified handover for each project."
+      "building",
+      "Owners can approve a structured design, request starter source and download a verified ZIP. Reference templates cover eight HTTP stacks. Other combinations have design notes. Business logic, customer acceptance and deployment need independent work.",
+      "Add isolated build runners, project-specific implementation and tested release steps for each target."
     ],
     [
       "Profiles & model selection",
@@ -185,7 +185,19 @@
       "verified",
       "The guided recording covers the public demo, private project and admin menus, API and progress. It has 24 chapter markers, local neural narration and English captions. The demonstration uses synthetic project data.",
       ""
+    ],
+    [
+      "Microservices planning and starter files",
+      "verified",
+      "A six-service test produced four build waves and 52 proposed checks. The planner also handled 40 services, 12 targets and 100 events. A Laravel integration test verified ZIP contents, another member’s denial and revocation after a scope change.",
+      ""
+    ],
+    [
+      "Programming stacks and operating systems",
+      "building",
+      "77 stacks and 28 targets have planning guidance. Four sample services ran together on macOS using PHP, Python, Node.js and Ruby. They passed 68 HTTP checks and three handoffs.",
+      "Run the remaining templates on supported runners. Validate each deployment target, device and operating system against a specific project."
     ]
   ],
-  "at": "2026-12-15T08:27:55.445785+00:00"
+  "at": "2026-12-15T08:45:36.574002+00:00"
 }

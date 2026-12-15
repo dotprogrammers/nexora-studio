@@ -36,6 +36,9 @@ sections=[
  ('Members','/admin#members','Search, filter, page through or export the member list. Suspend access when appropriate.'),
  ('Project activity','/admin#reports','Review status, time, providers and measured usage. Export matching rows. Missing AI usage is not a zero-token receipt.')]),
  ('Engineering and verification','engineering',[
+ ('Service architecture lab','/engineering','Edit a public six-service example, inspect build order and export the JSON locally. Use the Projects menu after sign-in to attach a design and request starter code.'),
+ ('Fieldwork blueprint','/examples/fieldwork-blueprint.json','Reimport this synthetic example in the service builder. It contains six services for seven targets.'),
+ ('Technology reference','/engineering-catalog.json','Planning checks for 77 stacks and 28 targets. Runtime coverage is tracked separately.'),
  ('Animated architecture','/architecture','Follow five gates, role handoffs, lifecycle coverage and six examples of proposed connector operations.'),
  ('Original planning atlas','/planning-atlas.html','Historical design reference with the initial technology and skill estimates. Use the current architecture and progress report for implementation status.'),
  ('Pipeline overview','/architecture.html','Review responsibilities and the published workflow.'),

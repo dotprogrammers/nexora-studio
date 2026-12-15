@@ -11,22 +11,22 @@ const gates=[
   team:['sop-project-analyzer','connector','guardian','project-management','security-compliance'],
   action:'The owner submits a brief, procedure, statement of work or design file. The Connector prepares a role plan in a new private workspace.',
   system:'Laravel encrypts the source and saves project memory, tasks and selected skill files. PostgreSQL tracks the owner and revision. Unparsed attachments, including Figma and images, need written feedback. Suspected credentials stop intake.',
-  permission:'The owner can hold, revise or approve scope. This decision allows a role review only.',
+  permission:'The owner can hold, revise or approve scope. Approval permits a narrated brief and an eligible role review. Starter source requires separate confirmation.',
   output:'Private workspace and proposed assignments'},
  {title:'Define requirements',stage:'Inception',icon:GitBranch,color:'#ffda80',status:'AI review blocked',
   lanes:['Architect & design','Queue → review service','Cindy model route'],
   team:['software-architect','uiux','project-management','database-management','sqa'],
-  action:'The intended baseline includes numbered requirements, interfaces, design and linked tests. The planner currently proposes assignments.',
+  action:'The intended baseline includes numbered requirements, interfaces, design and linked tests. A service blueprint adds dependency waves, event contracts and proposed checks to the assignments.',
   system:'A queued review can pass approved role identifiers to the local Cindy service. The service builds a restricted prompt from role and skill names. Uploaded sources and vault values stay private.',
   permission:'The provider has not verified a model. A successful AI review would return an assignment checklist. A named reviewer must separately approve the baseline.',
   output:'Planned requirements and test baseline'},
- {title:'Build & verify',stage:'Construction',icon:CodeXml,color:'#86ceff',status:'Planned',
+ {title:'Build & verify',stage:'Construction',icon:CodeXml,color:'#86ceff',status:'Partial',
   lanes:['Engineers & SQA','Build → test runner','Scoped tool request'],
   team:['frontend','backend','software-engineer','mobile-app-development','database-management','sqa','cyber-security','security-compliance','guardian'],
-  action:'Specialists would implement the approved change. Independent reviewers would check functionality, accessibility, data handling, security and applicable controls.',
-  system:'The design calls for an isolated runner, a versioned build, linked test results and a record of unresolved findings. Studio does not yet build software from a brief.',
-  permission:'The Connector would bind the tool, account, project and allowed action. An independent reviewer would accept the evidence or return the change.',
-  output:'Versioned change and review evidence'},
+  action:'Choose a stack for each service, review the build order and approve a revision. Eligible HTTP services receive starter code. Other services receive design notes and contracts.',
+  system:'A queue worker verifies the design and ZIP checksums. Application logic, isolated builds and independent test evidence still require engineering.',
+  permission:'Only the owner can request or download the current starter. Feedback retires the previous download. Release decisions stay separate.',
+  output:'Private starter ZIP and proposed checks'},
  {title:'Review release',stage:'Operations',icon:ShieldCheck,color:'#c6acff',status:'Planned',
   lanes:['DevOps & owner','Dev → stage → prod','Approval per target'],
   team:['devops','site-reliability','sqa','security-compliance','google-play-publisher','app-store-publisher'],
@@ -156,6 +156,6 @@ export default function Architecture({standalone=false,offline=false}){
   <button className="arch-roster" aria-expanded={open} onClick={()=>{setPlay(false);setOpen(!open)}}><UsersRound/>G{index} · {gate.team.length} roles and their skills <ChevronDown/></button>
   {open&&<RoleList key={index} gate={gate}/>}
   <div className="arch-references" onToggleCapture={e=>{if(e.target.open)setPlay(false)}}><Coverage/><Plugins/></div>
-  <div className="arch-bottom"><span>Architecture walkthrough · Project activity is shown in the office.</span><div className="arch-links"><a href={url('/progress')}>Requirements checklist <ArrowRight/></a><a href={url('/project-runs')}>Recorded projects <ArrowUpRight/></a><a href={url('/swagger.html')}>Swagger API <ArrowUpRight/></a></div></div>
+  <div className="arch-bottom"><span>Architecture walkthrough · Project activity is shown in the office.</span><div className="arch-links"><a href={url('/engineering')}>Service architecture lab <ArrowRight/></a><a href={url('/progress')}>Requirements checklist <ArrowRight/></a><a href={url('/project-runs')}>Recorded projects <ArrowUpRight/></a><a href={url('/swagger.html')}>Swagger API <ArrowUpRight/></a></div></div>
  </section>
 }

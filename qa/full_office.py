@@ -157,7 +157,15 @@ def check_scene(page, out, label, expected, departments, reduced, report):
     page.evaluate("document.fonts.ready")
     canvas.scroll_into_view_if_needed()
     page.wait_for_timeout(900)
+    drawer = hero.locator('dialog.fo-drawer')
+    if drawer.count():
+        hero.get_by_role('button',name='Team roster',exact=True).click()
+        drawer.wait_for(state='visible')
     state = scene_snapshot(hero)
+    if drawer.count():
+        hero.get_by_role('button',name='Close roster').click()
+        drawer.wait_for(state='hidden')
+        check("canvas fills the hero width", state["width"] >= state["viewport"]*.91, state["width"])
     report["scene"] = state
     check("WebGL context and drawing buffer", state["webgl"] and min(state["buffer"]) >= 100, state["buffer"])
     check("hero canvas fits the viewport", state["width"] >= min(240, state["viewport"] * .7)
@@ -213,6 +221,8 @@ def check_scene(page, out, label, expected, departments, reduced, report):
     choices = [r for r in specialists if r["visible"] and r["selected"] == "false"]
     check("keyboard-selectable employee", bool(choices))
     if choices:
+        if drawer.count():
+            hero.get_by_role('button',name='Team roster',exact=True).click()
         target = choices[-1]
         control = hero.locator(".fo-roster button[data-seat-id]").nth(target["index"])
         control.focus()
@@ -228,6 +238,36 @@ def check_scene(page, out, label, expected, departments, reduced, report):
               and hero.locator(".fo-parent").is_visible() and hero.locator(".fo-skills span").count() > 0)
         check("selection preserves horizontal fit", after["overflow"] <= 2, after["overflow"])
         page.screenshot(path=str(out / (label + "-selection.png")))
+    if drawer.count():
+        if drawer.is_visible():
+            page.keyboard.press('Escape')
+            drawer.wait_for(state='hidden')
+        def camera(name):
+            hero.locator('[data-camera="'+name+'"]').click()
+            page.wait_for_timeout(500 if reduced else 1300)
+        if not reduced:
+            hero.locator('.fo-badge').first.hover()
+            check("hover reveals a named employee",hero.locator('[role=tooltip]').is_visible())
+            page.mouse.move(3,3)
+        camera('zoomIn')
+        magnified = float(hero.get_attribute('data-zoom'))
+        camera('zoomOut')
+        check('zoom in and out',magnified > 1 and float(hero.get_attribute('data-zoom'))<magnified)
+        camera('rotateRight')
+        check('orbit changes the camera',abs(float(hero.get_attribute('data-rotation')))>1)
+        camera('reset')
+        camera('walkStart')
+        stop = hero.locator('.fo-stops strong')
+        check('walkthrough first department',stop.inner_text() in rooms,stop.inner_text())
+        first_stop = stop.inner_text()
+        camera('walkNext')
+        check('walkthrough next department',stop.inner_text() in rooms and stop.inner_text()!=first_stop)
+        page.screenshot(path=str(out / (label + "-walkthrough.png")))
+        camera('walkPrev')
+        check('walkthrough previous department',stop.inner_text()==first_stop)
+        camera('walkStop')
+        check('exit restores full team',hero.get_attribute('data-walkthrough')=='false' and
+              canvas.get_attribute('data-people')==str(expected) and hero.locator('.fo-badge').count()==expected)
     hero.get_by_role("button", name="Focus", exact=True).click()
     check("focus view opens", page.locator(".full-office.fo-expanded").is_visible())
     page.keyboard.press("Escape")

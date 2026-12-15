@@ -7,11 +7,14 @@ const finishes = new Map([
   ['engineering', ['#73a5ab', '#527880']],
   ['assurance', ['#af94c5', '#746b88']],
   ['comms', ['#dc998e', '#9c6963']],
+  ['creative', ['#d990a6', '#9e6a7e']],
+  ['growth', ['#8bc1b2', '#5d8b83']],
+  ['publishing', ['#d4ae62', '#927846']],
   ['knowledge', ['#a9b797', '#677e60']],
 ]);
 const otherFinishes = [['#8bc1b2', '#5d8b83'], ['#d4ae62', '#927846'], ['#b193b4', '#84668c']];
 
-export function officePlan(departments) {
+export function officePlan(departments, landscape = false) {
   const groups = new Map();
   departments.forEach((department, index) => {
     if (!groups.has(department)) groups.set(department, []);
@@ -44,7 +47,9 @@ export function officePlan(departments) {
     }
     const width = Math.max(5, ...bands.map(band => band.width));
     const depth = Math.max(4, bands.reduce((sum, band) => sum + band.depth, gap * (bands.length - 1)));
-    const score = width * depth * (1 + .78 * Math.abs(Math.log(width / depth / 1.11)));
+    const aspect = (width + 2.05) / (depth + 2.35);
+    const preferred = landscape ? 2.02 : 1.08;
+    const score = width * depth * (1 + 2.1 * Math.abs(Math.log(aspect / preferred)));
     if (!best || score < best.score) best = { bands, width, depth, score };
   }
 

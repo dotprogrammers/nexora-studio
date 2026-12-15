@@ -23,6 +23,8 @@ function batches(scene) {
   const entries = new Map();
   const material = new THREE.MeshStandardMaterial({ roughness: .79 });
   const light = new THREE.MeshBasicMaterial();
+  const glass = new THREE.MeshStandardMaterial({ roughness: .79, transparent: true });
+  const perimeter = [];
   const transform = new THREE.Object3D();
   const world = new THREE.Matrix4();
   const color = new THREE.Color();
@@ -57,7 +59,7 @@ function batches(scene) {
   function mount() {
     scene.updateMatrixWorld(true);
     for (const { shape, mode, dynamic, parts } of entries.values()) {
-      const mesh = new THREE.InstancedMesh(geometry[shape](), mode === 'light' ? light : material, parts.length);
+      const mesh = new THREE.InstancedMesh(geometry[shape](), mode === 'light' ? light : mode === 'perimeter' ? glass : material, parts.length);
       mesh.castShadow = mode === 'solid';
       mesh.receiveShadow = mode !== 'light';
       if (dynamic) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -68,11 +70,16 @@ function batches(scene) {
       // The animated parts move only a few centimeters from their standing bounds.
       mesh.boundingSphere.radius += dynamic ? .5 : 0;
       scene.add(mesh);
+      if (mode === 'perimeter') perimeter.push(mesh);
       if (dynamic) animatedBatches.push({ mesh, parts });
     }
   }
 
-  return { part, rod, mount, update() {
+  return { part, rod, mount, rearWall(opacity) {
+    glass.opacity = opacity;
+    glass.depthWrite = opacity >= .98;
+    for (const mesh of perimeter) mesh.visible = opacity > .01;
+  }, update() {
     for (const { mesh, parts } of animatedBatches) upload(mesh, parts);
   } };
 }
@@ -174,15 +181,15 @@ function furnishings(scene, batch, { rooms, width, depth }) {
   const back = -depth / 2 + .1;
   const bays = Math.ceil(width / 2.48);
   const bay = (width - .2) / bays;
-  part(null, 'box', '#7e9fa2', [0, 1.02, back], [width - .09, 1.73, .07]);
+  part(null, 'box', '#7e9fa2', [0, 1.02, back], [width - .09, 1.73, .07], null, 'perimeter');
   for (let i = 0; i < bays; i++) {
     const x = -width / 2 + .1 + bay * (i + .5);
-    part(null, 'box', i % 2 ? '#b9cfd0' : '#c6d9da', [x, 1.05, back + .042], [bay - .09, 1.57, .045]);
-    part(null, 'box', '#d2dfdc', [x - bay * .22, 1.04, back + .071], [bay * .13, 1.51, .012]);
-    part(null, 'box', warmWhite, [x - bay / 2, 1.02, back + .08], [.074, 1.79, .10]);
+    part(null, 'box', i % 2 ? '#b9cfd0' : '#c6d9da', [x, 1.05, back + .042], [bay - .09, 1.57, .045], null, 'perimeter');
+    part(null, 'box', '#d2dfdc', [x - bay * .22, 1.04, back + .071], [bay * .13, 1.51, .012], null, 'perimeter');
+    part(null, 'box', warmWhite, [x - bay / 2, 1.02, back + .08], [.074, 1.79, .10], null, 'perimeter');
   }
-  part(null, 'box', warmWhite, [width / 2 - .1, 1.02, back + .08], [.074, 1.79, .10]);
-  for (const y of [.14, .83, 1.93]) part(null, 'box', warmWhite, [0, y, back + .055], [width, .085, .13]);
+  part(null, 'box', warmWhite, [width / 2 - .1, 1.02, back + .08], [.074, 1.79, .10], null, 'perimeter');
+  for (const y of [.14, .83, 1.93]) part(null, 'box', warmWhite, [0, y, back + .055], [width, .085, .13], null, 'perimeter');
 
   plant(batch, null, -width / 2 + .47, depth / 2 - .50, 1.17, 2);
   plant(batch, null, width / 2 - .47, depth / 2 - .50, 1.28, 7);
@@ -362,7 +369,7 @@ export function furnish(scene, plan, ids) {
   const people = plan.seats.map((seat, i) => colleague(scene, batch, seat, ids[i], i));
   batch.mount();
 
-  return { people, pose(elapsed, employees) {
+  return { people, rearWall: batch.rearWall, pose(elapsed, employees) {
     people.forEach(({ head, yaw, forearms, phase }, index) => {
       const working = employees[index]?.status === 'Active';
       const glance = Math.sin(elapsed * (working ? 1.17 : .65) + phase);
