@@ -1,0 +1,826 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "linux",
+    "containers",
+    "kubernetes",
+    "windows",
+    "macos",
+    "web",
+    "ios",
+    "android",
+    "freebsd",
+    "haiku",
+    "netbsd",
+    "solaris"
+  ],
+  "services": [
+    {
+      "id": "component-39",
+      "stack": "ruby",
+      "dependsOn": [
+        "component-34",
+        "component-30"
+      ]
+    },
+    {
+      "id": "component-38",
+      "stack": "rust",
+      "dependsOn": [
+        "component-33",
+        "component-34"
+      ]
+    },
+    {
+      "id": "component-37",
+      "stack": "dotnet",
+      "dependsOn": [
+        "component-32",
+        "component-33"
+      ]
+    },
+    {
+      "id": "component-36",
+      "stack": "java",
+      "dependsOn": [
+        "component-31",
+        "component-32"
+      ]
+    },
+    {
+      "id": "component-35",
+      "stack": "go",
+      "dependsOn": [
+        "component-30",
+        "component-31"
+      ]
+    },
+    {
+      "id": "component-34",
+      "stack": "php",
+      "dependsOn": [
+        "component-29",
+        "component-25"
+      ]
+    },
+    {
+      "id": "component-33",
+      "stack": "python",
+      "dependsOn": [
+        "component-28",
+        "component-29"
+      ]
+    },
+    {
+      "id": "component-32",
+      "stack": "node",
+      "dependsOn": [
+        "component-27",
+        "component-28"
+      ]
+    },
+    {
+      "id": "component-31",
+      "stack": "ruby",
+      "dependsOn": [
+        "component-26",
+        "component-27"
+      ]
+    },
+    {
+      "id": "component-30",
+      "stack": "rust",
+      "dependsOn": [
+        "component-25",
+        "component-26"
+      ]
+    },
+    {
+      "id": "component-29",
+      "stack": "dotnet",
+      "dependsOn": [
+        "component-24",
+        "component-20"
+      ]
+    },
+    {
+      "id": "component-28",
+      "stack": "java",
+      "dependsOn": [
+        "component-23",
+        "component-24"
+      ]
+    },
+    {
+      "id": "component-27",
+      "stack": "go",
+      "dependsOn": [
+        "component-22",
+        "component-23"
+      ]
+    },
+    {
+      "id": "component-26",
+      "stack": "php",
+      "dependsOn": [
+        "component-21",
+        "component-22"
+      ]
+    },
+    {
+      "id": "component-25",
+      "stack": "python",
+      "dependsOn": [
+        "component-20",
+        "component-21"
+      ]
+    },
+    {
+      "id": "component-24",
+      "stack": "node",
+      "dependsOn": [
+        "component-19",
+        "component-15"
+      ]
+    },
+    {
+      "id": "component-23",
+      "stack": "ruby",
+      "dependsOn": [
+        "component-18",
+        "component-19"
+      ]
+    },
+    {
+      "id": "component-22",
+      "stack": "rust",
+      "dependsOn": [
+        "component-17",
+        "component-18"
+      ]
+    },
+    {
+      "id": "component-21",
+      "stack": "dotnet",
+      "dependsOn": [
+        "component-16",
+        "component-17"
+      ]
+    },
+    {
+      "id": "component-20",
+      "stack": "java",
+      "dependsOn": [
+        "component-15",
+        "component-16"
+      ]
+    },
+    {
+      "id": "component-19",
+      "stack": "go",
+      "dependsOn": [
+        "component-14",
+        "component-10"
+      ]
+    },
+    {
+      "id": "component-18",
+      "stack": "php",
+      "dependsOn": [
+        "component-13",
+        "component-14"
+      ]
+    },
+    {
+      "id": "component-17",
+      "stack": "python",
+      "dependsOn": [
+        "component-12",
+        "component-13"
+      ]
+    },
+    {
+      "id": "component-16",
+      "stack": "node",
+      "dependsOn": [
+        "component-11",
+        "component-12"
+      ]
+    },
+    {
+      "id": "component-15",
+      "stack": "ruby",
+      "dependsOn": [
+        "component-10",
+        "component-11"
+      ]
+    },
+    {
+      "id": "component-14",
+      "stack": "rust",
+      "dependsOn": [
+        "component-09",
+        "component-05"
+      ]
+    },
+    {
+      "id": "component-13",
+      "stack": "dotnet",
+      "dependsOn": [
+        "component-08",
+        "component-09"
+      ]
+    },
+    {
+      "id": "component-12",
+      "stack": "java",
+      "dependsOn": [
+        "component-07",
+        "component-08"
+      ]
+    },
+    {
+      "id": "component-11",
+      "stack": "go",
+      "dependsOn": [
+        "component-06",
+        "component-07"
+      ]
+    },
+    {
+      "id": "component-10",
+      "stack": "php",
+      "dependsOn": [
+        "component-05",
+        "component-06"
+      ]
+    },
+    {
+      "id": "component-09",
+      "stack": "python",
+      "dependsOn": [
+        "component-04",
+        "component-00"
+      ]
+    },
+    {
+      "id": "component-08",
+      "stack": "node",
+      "dependsOn": [
+        "component-03",
+        "component-04"
+      ]
+    },
+    {
+      "id": "component-07",
+      "stack": "ruby",
+      "dependsOn": [
+        "component-02",
+        "component-03"
+      ]
+    },
+    {
+      "id": "component-06",
+      "stack": "rust",
+      "dependsOn": [
+        "component-01",
+        "component-02"
+      ]
+    },
+    {
+      "id": "component-05",
+      "stack": "dotnet",
+      "dependsOn": [
+        "component-00",
+        "component-01"
+      ]
+    },
+    {
+      "id": "component-04",
+      "stack": "java",
+      "dependsOn": []
+    },
+    {
+      "id": "component-03",
+      "stack": "go",
+      "dependsOn": []
+    },
+    {
+      "id": "component-02",
+      "stack": "php",
+      "dependsOn": []
+    },
+    {
+      "id": "component-01",
+      "stack": "python",
+      "dependsOn": []
+    },
+    {
+      "id": "component-00",
+      "stack": "node",
+      "dependsOn": []
+    }
+  ],
+  "events": [
+    {
+      "from": "component-00",
+      "to": "component-20",
+      "topic": "event-000"
+    },
+    {
+      "from": "component-01",
+      "to": "component-20",
+      "topic": "event-001"
+    },
+    {
+      "from": "component-02",
+      "to": "component-20",
+      "topic": "event-002"
+    },
+    {
+      "from": "component-03",
+      "to": "component-20",
+      "topic": "event-003"
+    },
+    {
+      "from": "component-04",
+      "to": "component-20",
+      "topic": "event-004"
+    },
+    {
+      "from": "component-05",
+      "to": "component-20",
+      "topic": "event-005"
+    },
+    {
+      "from": "component-06",
+      "to": "component-20",
+      "topic": "event-006"
+    },
+    {
+      "from": "component-07",
+      "to": "component-20",
+      "topic": "event-007"
+    },
+    {
+      "from": "component-08",
+      "to": "component-20",
+      "topic": "event-008"
+    },
+    {
+      "from": "component-09",
+      "to": "component-20",
+      "topic": "event-009"
+    },
+    {
+      "from": "component-10",
+      "to": "component-20",
+      "topic": "event-010"
+    },
+    {
+      "from": "component-11",
+      "to": "component-20",
+      "topic": "event-011"
+    },
+    {
+      "from": "component-12",
+      "to": "component-20",
+      "topic": "event-012"
+    },
+    {
+      "from": "component-13",
+      "to": "component-20",
+      "topic": "event-013"
+    },
+    {
+      "from": "component-14",
+      "to": "component-20",
+      "topic": "event-014"
+    },
+    {
+      "from": "component-15",
+      "to": "component-20",
+      "topic": "event-015"
+    },
+    {
+      "from": "component-16",
+      "to": "component-20",
+      "topic": "event-016"
+    },
+    {
+      "from": "component-17",
+      "to": "component-20",
+      "topic": "event-017"
+    },
+    {
+      "from": "component-18",
+      "to": "component-20",
+      "topic": "event-018"
+    },
+    {
+      "from": "component-19",
+      "to": "component-20",
+      "topic": "event-019"
+    },
+    {
+      "from": "component-00",
+      "to": "component-21",
+      "topic": "event-020"
+    },
+    {
+      "from": "component-01",
+      "to": "component-21",
+      "topic": "event-021"
+    },
+    {
+      "from": "component-02",
+      "to": "component-21",
+      "topic": "event-022"
+    },
+    {
+      "from": "component-03",
+      "to": "component-21",
+      "topic": "event-023"
+    },
+    {
+      "from": "component-04",
+      "to": "component-21",
+      "topic": "event-024"
+    },
+    {
+      "from": "component-05",
+      "to": "component-21",
+      "topic": "event-025"
+    },
+    {
+      "from": "component-06",
+      "to": "component-21",
+      "topic": "event-026"
+    },
+    {
+      "from": "component-07",
+      "to": "component-21",
+      "topic": "event-027"
+    },
+    {
+      "from": "component-08",
+      "to": "component-21",
+      "topic": "event-028"
+    },
+    {
+      "from": "component-09",
+      "to": "component-21",
+      "topic": "event-029"
+    },
+    {
+      "from": "component-10",
+      "to": "component-21",
+      "topic": "event-030"
+    },
+    {
+      "from": "component-11",
+      "to": "component-21",
+      "topic": "event-031"
+    },
+    {
+      "from": "component-12",
+      "to": "component-21",
+      "topic": "event-032"
+    },
+    {
+      "from": "component-13",
+      "to": "component-21",
+      "topic": "event-033"
+    },
+    {
+      "from": "component-14",
+      "to": "component-21",
+      "topic": "event-034"
+    },
+    {
+      "from": "component-15",
+      "to": "component-21",
+      "topic": "event-035"
+    },
+    {
+      "from": "component-16",
+      "to": "component-21",
+      "topic": "event-036"
+    },
+    {
+      "from": "component-17",
+      "to": "component-21",
+      "topic": "event-037"
+    },
+    {
+      "from": "component-18",
+      "to": "component-21",
+      "topic": "event-038"
+    },
+    {
+      "from": "component-19",
+      "to": "component-21",
+      "topic": "event-039"
+    },
+    {
+      "from": "component-00",
+      "to": "component-22",
+      "topic": "event-040"
+    },
+    {
+      "from": "component-01",
+      "to": "component-22",
+      "topic": "event-041"
+    },
+    {
+      "from": "component-02",
+      "to": "component-22",
+      "topic": "event-042"
+    },
+    {
+      "from": "component-03",
+      "to": "component-22",
+      "topic": "event-043"
+    },
+    {
+      "from": "component-04",
+      "to": "component-22",
+      "topic": "event-044"
+    },
+    {
+      "from": "component-05",
+      "to": "component-22",
+      "topic": "event-045"
+    },
+    {
+      "from": "component-06",
+      "to": "component-22",
+      "topic": "event-046"
+    },
+    {
+      "from": "component-07",
+      "to": "component-22",
+      "topic": "event-047"
+    },
+    {
+      "from": "component-08",
+      "to": "component-22",
+      "topic": "event-048"
+    },
+    {
+      "from": "component-09",
+      "to": "component-22",
+      "topic": "event-049"
+    },
+    {
+      "from": "component-10",
+      "to": "component-22",
+      "topic": "event-050"
+    },
+    {
+      "from": "component-11",
+      "to": "component-22",
+      "topic": "event-051"
+    },
+    {
+      "from": "component-12",
+      "to": "component-22",
+      "topic": "event-052"
+    },
+    {
+      "from": "component-13",
+      "to": "component-22",
+      "topic": "event-053"
+    },
+    {
+      "from": "component-14",
+      "to": "component-22",
+      "topic": "event-054"
+    },
+    {
+      "from": "component-15",
+      "to": "component-22",
+      "topic": "event-055"
+    },
+    {
+      "from": "component-16",
+      "to": "component-22",
+      "topic": "event-056"
+    },
+    {
+      "from": "component-17",
+      "to": "component-22",
+      "topic": "event-057"
+    },
+    {
+      "from": "component-18",
+      "to": "component-22",
+      "topic": "event-058"
+    },
+    {
+      "from": "component-19",
+      "to": "component-22",
+      "topic": "event-059"
+    },
+    {
+      "from": "component-00",
+      "to": "component-23",
+      "topic": "event-060"
+    },
+    {
+      "from": "component-01",
+      "to": "component-23",
+      "topic": "event-061"
+    },
+    {
+      "from": "component-02",
+      "to": "component-23",
+      "topic": "event-062"
+    },
+    {
+      "from": "component-03",
+      "to": "component-23",
+      "topic": "event-063"
+    },
+    {
+      "from": "component-04",
+      "to": "component-23",
+      "topic": "event-064"
+    },
+    {
+      "from": "component-05",
+      "to": "component-23",
+      "topic": "event-065"
+    },
+    {
+      "from": "component-06",
+      "to": "component-23",
+      "topic": "event-066"
+    },
+    {
+      "from": "component-07",
+      "to": "component-23",
+      "topic": "event-067"
+    },
+    {
+      "from": "component-08",
+      "to": "component-23",
+      "topic": "event-068"
+    },
+    {
+      "from": "component-09",
+      "to": "component-23",
+      "topic": "event-069"
+    },
+    {
+      "from": "component-10",
+      "to": "component-23",
+      "topic": "event-070"
+    },
+    {
+      "from": "component-11",
+      "to": "component-23",
+      "topic": "event-071"
+    },
+    {
+      "from": "component-12",
+      "to": "component-23",
+      "topic": "event-072"
+    },
+    {
+      "from": "component-13",
+      "to": "component-23",
+      "topic": "event-073"
+    },
+    {
+      "from": "component-14",
+      "to": "component-23",
+      "topic": "event-074"
+    },
+    {
+      "from": "component-15",
+      "to": "component-23",
+      "topic": "event-075"
+    },
+    {
+      "from": "component-16",
+      "to": "component-23",
+      "topic": "event-076"
+    },
+    {
+      "from": "component-17",
+      "to": "component-23",
+      "topic": "event-077"
+    },
+    {
+      "from": "component-18",
+      "to": "component-23",
+      "topic": "event-078"
+    },
+    {
+      "from": "component-19",
+      "to": "component-23",
+      "topic": "event-079"
+    },
+    {
+      "from": "component-00",
+      "to": "component-24",
+      "topic": "event-080"
+    },
+    {
+      "from": "component-01",
+      "to": "component-24",
+      "topic": "event-081"
+    },
+    {
+      "from": "component-02",
+      "to": "component-24",
+      "topic": "event-082"
+    },
+    {
+      "from": "component-03",
+      "to": "component-24",
+      "topic": "event-083"
+    },
+    {
+      "from": "component-04",
+      "to": "component-24",
+      "topic": "event-084"
+    },
+    {
+      "from": "component-05",
+      "to": "component-24",
+      "topic": "event-085"
+    },
+    {
+      "from": "component-06",
+      "to": "component-24",
+      "topic": "event-086"
+    },
+    {
+      "from": "component-07",
+      "to": "component-24",
+      "topic": "event-087"
+    },
+    {
+      "from": "component-08",
+      "to": "component-24",
+      "topic": "event-088"
+    },
+    {
+      "from": "component-09",
+      "to": "component-24",
+      "topic": "event-089"
+    },
+    {
+      "from": "component-10",
+      "to": "component-24",
+      "topic": "event-090"
+    },
+    {
+      "from": "component-11",
+      "to": "component-24",
+      "topic": "event-091"
+    },
+    {
+      "from": "component-12",
+      "to": "component-24",
+      "topic": "event-092"
+    },
+    {
+      "from": "component-13",
+      "to": "component-24",
+      "topic": "event-093"
+    },
+    {
+      "from": "component-14",
+      "to": "component-24",
+      "topic": "event-094"
+    },
+    {
+      "from": "component-15",
+      "to": "component-24",
+      "topic": "event-095"
+    },
+    {
+      "from": "component-16",
+      "to": "component-24",
+      "topic": "event-096"
+    },
+    {
+      "from": "component-17",
+      "to": "component-24",
+      "topic": "event-097"
+    },
+    {
+      "from": "component-18",
+      "to": "component-24",
+      "topic": "event-098"
+    },
+    {
+      "from": "component-19",
+      "to": "component-24",
+      "topic": "event-099"
+    }
+  ]
+}

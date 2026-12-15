@@ -1,0 +1,42 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "services": [
+    {
+      "id": "s-node",
+      "stack": "node"
+    },
+    {
+      "id": "s-python",
+      "stack": "python"
+    },
+    {
+      "id": "s-php",
+      "stack": "php"
+    },
+    {
+      "id": "s-go",
+      "stack": "go"
+    },
+    {
+      "id": "s-java",
+      "stack": "java"
+    },
+    {
+      "id": "s-dotnet",
+      "stack": "dotnet"
+    },
+    {
+      "id": "s-rust",
+      "stack": "rust"
+    },
+    {
+      "id": "s-ruby",
+      "stack": "ruby"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "studio.project/v1",
+  "targets": ["android", "ios", "web"],
+  "services": [
+    {"id": "calendar", "stack": "go"},
+    {"id": "client", "stack": "node", "dependsOn": ["calendar"]}
+  ]
+}

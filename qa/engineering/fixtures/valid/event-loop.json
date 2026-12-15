@@ -1,0 +1,61 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "containers",
+    "kubernetes",
+    "windows",
+    "macos",
+    "ios",
+    "android",
+    "web"
+  ],
+  "services": [
+    {
+      "id": "orders",
+      "stack": "go",
+      "store": "postgresql"
+    },
+    {
+      "id": "notify",
+      "stack": "ruby",
+      "protocol": "worker"
+    },
+    {
+      "id": "web-gateway",
+      "stack": "node",
+      "dependsOn": [
+        "orders"
+      ]
+    },
+    {
+      "id": "ledger",
+      "stack": "dotnet",
+      "protocol": "grpc",
+      "dependsOn": [
+        "orders"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "from": "orders",
+      "to": "notify",
+      "topic": "order-placed"
+    },
+    {
+      "from": "notify",
+      "to": "ledger",
+      "topic": "notice-sent"
+    },
+    {
+      "from": "ledger",
+      "to": "orders",
+      "topic": "settled"
+    },
+    {
+      "from": "orders",
+      "to": "notify",
+      "topic": "order-recalled"
+    }
+  ]
+}

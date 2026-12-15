@@ -1,0 +1,12 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "Linux"
+  ],
+  "services": [
+    {
+      "id": "notes",
+      "stack": "python"
+    }
+  ]
+}

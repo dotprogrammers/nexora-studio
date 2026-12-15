@@ -1,0 +1,28 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "linux"
+  ],
+  "services": [
+    {
+      "id": "a",
+      "stack": "python"
+    },
+    {
+      "id": "b",
+      "stack": "python"
+    }
+  ],
+  "events": [
+    {
+      "from": "a",
+      "to": "b",
+      "topic": "news"
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "topic": "news"
+    }
+  ]
+}

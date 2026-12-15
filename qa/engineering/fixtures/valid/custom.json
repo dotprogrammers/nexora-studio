@@ -1,0 +1,21 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "freebsd",
+    "linux"
+  ],
+  "services": [
+    {
+      "id": "telemetry",
+      "stack": "zig",
+      "store": "custom-db"
+    },
+    {
+      "id": "receiver",
+      "stack": "python",
+      "dependsOn": [
+        "telemetry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "linux"
+  ],
+  "services": [
+    {
+      "id": "lpt9",
+      "stack": "python"
+    }
+  ]
+}

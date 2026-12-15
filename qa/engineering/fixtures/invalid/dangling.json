@@ -1,0 +1,15 @@
+{
+  "schema": "studio.project/v1",
+  "targets": [
+    "linux"
+  ],
+  "services": [
+    {
+      "id": "a",
+      "stack": "python",
+      "dependsOn": [
+        "b"
+      ]
+    }
+  ]
+}
