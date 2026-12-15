@@ -70,6 +70,17 @@ def screen_set(name):
     for width,height in [(320,700),(390,844),(768,1024),(844,390),(1024,768),(1440,900)]:
         page.set_viewport_size(dict(width=width,height=height))
         page.wait_for_timeout(135)
+        if name=='office':
+            # Responsive repacking and head projection follow the WebGL resize.
+            # Require the new aspect ratio and all markers before testing the layout.
+            page.wait_for_function("""()=>{
+                const canvas=document.querySelector('.fo-stage canvas')
+                const tags=[...document.querySelectorAll('.fo-badge')]
+                if(!canvas||tags.length!==29)return false
+                const region=canvas.getBoundingClientRect()
+                return Math.abs(region.width/region.height-canvas.width/canvas.height)<.025
+                    && tags.every(tag=>{const b=tag.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1})
+            }""",timeout=8000)
         bad=page.evaluate("""()=>{
           const list=[...document.querySelectorAll('a,button,textarea,select,input,summary,video,.tools,.pager,article')].filter(n=>{
             const r=n.getBoundingClientRect()
@@ -119,7 +130,11 @@ def route_api(route):
         return route.continue_()
     url=urlsplit(request.url); path=url.path
     if path=='/api/openapi.json':return route.continue_()
-    if path=='/api/session':
+    if path=='/api/site':
+        data={}
+    elif path=='/api/admin/control':
+        data=dict(revision=0,site={},cindy={},integrations=[],audit=[])
+    elif path=='/api/session':
         data={'user':None if '/login' in page.url else users[0],'settings':settings,'csrf':'fixture'}
     elif path=='/api/projects' and request.method=='GET':
         active=parse_qs(url.query).get('selected',['item-1'])[0]
@@ -143,7 +158,7 @@ with sync_playwright() as w:
     page.on('pageerror',lambda e:errors.append(str(e)[:180]))
     page.on('response',lambda r: errors.append(str(r.status)+' '+urlsplit(r.url).path) if r.status>=400 else None)
     if local:
-        for pattern in ('**/api/session','**/api/projects?*','**/api/admin?*','**/api/profile'):
+        for pattern in ('**/api/site','**/api/admin/control','**/api/session','**/api/projects?*','**/api/admin?*','**/api/profile'):
             page.route(pattern,route_api)
     else:page.route('**/api/**',route_api)
     try:
@@ -159,8 +174,10 @@ with sync_playwright() as w:
         page.wait_for_function("document.querySelector('#studio-ambient').dataset.paused==='true'")
         check(page.locator('[data-motion-control]').is_disabled(),'Pause persists and reduced motion wins')
         page.emulate_media(reduced_motion='no-preference')
-        page.get_by_label('Sample project').select_option('1')
-        check(page.get_by_label('Sample project').input_value()=='1','Sample project dropdown')
+        btn('Team roster').click()
+        page.get_by_label('Filter by department',exact=True).select_option(label='Engineering')
+        check(page.get_by_label('Filter by department',exact=True).input_value()=='Engineering','Office department dropdown')
+        page.keyboard.press('Escape')
         screen_set('office')
         page.set_viewport_size(dict(width=390,height=844))
         btn('Toggle menu').click()
@@ -190,7 +207,7 @@ with sync_playwright() as w:
         open_route('/architecture.html','#filter')
         screen_set('architecture')
         page.locator('#nextPage').click()
-        check(page.locator('#place').inner_text()=='2 / 3','Offline architecture directory pagination')
+        check(page.locator('#place').inner_text()=='2 / '+str((page.locator('.roles details').count()+7)//8),'Offline architecture directory pagination')
         page.locator('#filter').fill('Connector')
         check(page.locator('.roles details:visible').count()>0,'Architecture search')
         open_route('/progress','#rows article')
