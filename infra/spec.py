@@ -21,6 +21,9 @@ PATCH admin/settings|Update project intake and provider options|intake max_mb pr
  import re
  req,title,*fields=entry.split('|');method,path=req.split();params=[{'in':'path','name':v,'required':True,'schema':{'type':'string'}} for v in re.findall(r'{(\w+)}',path)]
  auth=path.split('/')[0] not in ['login','health','session','openapi.json']
+ if method=='GET' and path in ['projects','admin']:
+  params.append({'in':'query','name':'view','schema':{'type':'string','enum':['directory']},'description':'Return the full lightweight directory for client pagination, filters and exports. The default returns the latest 100 member projects or 500 admin rows.'})
+  if path=='projects':params.append({'in':'query','name':'selected','schema':{'type':'string','format':'uuid'},'description':'When view=directory, load private details only for this owned project. Defaults to the latest project.'})
  if method!='GET':params.append({'in':'header','name':'X-CSRF-TOKEN','required':True,'schema':{'type':'string'}})
  op={'summary':title,'tags':[path.split('/')[0]],'parameters':params,'security':[{'session':[]}] if auth else [],'responses':{('202' if path.endswith(('/video','/review')) else '201' if method=='POST' and path in ['projects','admin/users'] else '200'):{'description':'Success'},'401':{'description':'Sign in required'},'403':{'description':'Access denied'},'422':{'description':'Invalid input'}}}
  if fields:

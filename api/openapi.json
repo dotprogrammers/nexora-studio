@@ -256,7 +256,28 @@
         "tags": [
           "projects"
         ],
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "directory"
+              ]
+            },
+            "description": "Return the full lightweight directory for client pagination, filters and exports. The default returns the latest 100 member projects or 500 admin rows."
+          },
+          {
+            "in": "query",
+            "name": "selected",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "When view=directory, load private details only for this owned project. Defaults to the latest project."
+          }
+        ],
         "security": [
           {
             "session": []
@@ -717,7 +738,19 @@
         "tags": [
           "admin"
         ],
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "directory"
+              ]
+            },
+            "description": "Return the full lightweight directory for client pagination, filters and exports. The default returns the latest 100 member projects or 500 admin rows."
+          }
+        ],
         "security": [
           {
             "session": []
