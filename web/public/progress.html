@@ -1,11 +1,116 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio • Delivery report</title>
-<link rel="stylesheet" href="/ambient.css"><script defer src="/ambient.js"></script><style>@font-face{font-family:host;src:url(/host-grotesk-latin.woff2)}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 83% 0,#452418,transparent 36%),#131215;color:#fff8f2;max-width:1140px;margin:auto;padding:32px 5%;font:16px/1.5 host,system-ui;min-height:100vh}header,.between{display:flex;align-items:center;justify-content:space-between;gap:16px}header{border-bottom:1px solid #ffffff20;padding-bottom:20px}img{width:70px}h1{font-size:clamp(36px,5vw,66px);letter-spacing:-.055em;line-height:1;margin:38px 0 12px}b,a{color:#ffad60}a{text-decoration:none}p,small{color:#c9bec1}main{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{border:1px solid #ffffff15;border-radius:15px;padding:20px;background:#211f24}article p{font-size:15px;margin:8px 0 0}strong{font-size:18px}i{font-size:12px;font-style:normal;white-space:nowrap;color:var(--c);border-radius:20px;padding:5px 10px;background:color-mix(in srgb,var(--c) 10%,transparent)}.verified{--c:#74e8b8}.building{--c:#8fcaff}.pending{--c:#c1aaff}.blocked{--c:#ffb27a}#track{background:#39343a;height:9px;border-radius:8px;overflow:hidden;margin:12px 0 25px}#bar{background:linear-gradient(90deg,#ff762c,#ffc355,#63ddc2);height:100%;transition:width .5s}footer{padding:22px 0} @media(max-width:720px){main{grid-template-columns:1fr}.between{flex-wrap:wrap}article{padding:15px}}header{flex-wrap:wrap} .reports-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}select{background:#211e23;color:#ffcb9a;border:1px solid #ffffff38;font:inherit;padding:9px 16px;border-radius:10px;min-height:44px}article{overflow-wrap:anywhere}a{line-height:2} @media(max-width:510px){body{padding-block:19px}header{gap:8px}header .between{gap:8px}header img{width:49px}header a{font-size:14px}}@media(max-width:370px){header strong{display:none}} @media(prefers-reduced-motion:reduce){#bar{transition:none}}</style>
-<header><div class="between"><img src="/logo.png" alt="Riseup Labs"><strong>Studio</strong></div><div class="between"><a href="/">Open office ↗</a><button type="button" data-motion-control aria-label="Background motion"></button></div></header><h1>Delivery <b>report</b></h1><p>Software development studio · Public milestones only</p><div class="between"><strong id="total">Loading checklist…</strong><small id="time"></small></div><div id="track"><div id="bar"></div></div><div class="reports-filter"><select aria-label="Filter milestones" id="milestone-filter"><option value="">All milestones</option><option value="verified">Verified</option><option value="building">In progress</option><option value="pending">Pending</option><option value="blocked">Blocked</option></select><small id="matched" role="status"></small></div><main id="rows"></main><footer><a href="/project-runs">Replay project tests ↗</a> · <a href="/verification/responsive.html">Browser checks ↗</a> · <a href="/verification/">View QA evidence ↗</a> · <a href="/verification/office.html">3D office checks ↗</a> · <a download="Riseup-Labs-Team-Floor.html" href="/office-demo.html">Download offline office</a><br><small id="note">Checks for updates every 30 seconds. Only verified milestones count toward completion.</small></footer>
-<script>const filter=document.querySelector('#milestone-filter')
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery report · Riseup Labs Studio</title>
+<link rel="stylesheet" href="/ambient.css"><script defer src="/ambient.js"></script>
+<style>
+@font-face{font-family:host;src:url(/host-grotesk-latin.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 83% 0,#452418,transparent 34%),#131215;color:#fff8f2;max-width:1280px;margin:auto;padding:20px 5% 34px;font:16px/1.5 host,system-ui;min-height:100vh}
+header,.between,.filters,nav,footer,.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+header{border-bottom:1px solid #ffffff20;padding-bottom:18px}
+img{width:65px;height:auto}
+h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.055em;line-height:1.05;margin:18px 0 12px}
+h1 b, a{color:#ffb47d}a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+p,small{color:#cbc4c7}p{max-width:80ch;margin:0 0 15px}
+main,.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article,.status button{border:1px solid #ffffff20;border-radius:16px;padding:20px;background:#211f24;overflow-wrap:anywhere}
+article{display:flex;flex-direction:column}
+article[hidden]{display:none}
+article p{font-size:15px;margin:10px 0 0}
+article p:last-child:not(:nth-child(2)){border-top:1px solid #ffffff20;padding-top:11px}
+article b,.status strong{color:var(--c)}
+article .between{gap:9px;align-items:start}
+article .between strong{flex:1 1 185px}
+strong{font-size:18px;line-height:1.28;letter-spacing:-.015em}
+i{font-size:13px;font-style:normal;white-space:nowrap;color:var(--c);border-radius:20px;padding:4px 10px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.verified{--c:#81eac4}.building{--c:#89cbff}.pending{--c:#cbb0fc}.blocked{--c:#ffac7f}
+#track{background:#39343a;height:8px;border-radius:8px;overflow:hidden;margin:14px 0 20px}
+#bar{background:linear-gradient(90deg,#ff762c,#ffc355,#63ddc2);height:100%;transition:width .5s}
+footer{border-top:1px solid #ffffff24;padding:24px 0;margin-top:28px;gap:6px 19px}footer small{flex-basis:100%}
+.filters{margin:18px 0;gap:10px}
+input,select,.clear{background:#211e23;color:#fff9f3;border:1px solid #ffffff38;font:inherit;padding:10px 14px;border-radius:12px;min-height:46px;min-width:0;max-width:100%}
+.clear,select,.status button{cursor:pointer}
+input{flex:1 1 245px}.clear{color:#ffbd8a}
+.status{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 18px}
+.status button{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 18px;color:#f2efea;font:inherit;text-align:left;background:linear-gradient(125deg,color-mix(in srgb,var(--c) 8%,#19191c),#1c1c1f)}
+.status button:hover,.status button[aria-pressed=true]{border-color:var(--c)}
+.status strong{font-size:clamp(28px,3.4vw,43px);font-weight:620;letter-spacing:-.045em}
+:focus-visible{outline:3px solid #ffe2be;outline-offset:3px}
+#note{display:block}
+@media(max-width:750px){main{grid-template-columns:1fr}.status{grid-template-columns:1fr 1fr}.status button,article{padding:14px}.status button{gap:4px}.filters input{flex-basis:100%}header{gap:6px}header .between{gap:9px}header img{width:48px}.between{gap:8px}nav{font-size:14px;gap:12px}}
+@media(max-width:390px){.status button{padding:10px 12px;font-size:14px}.status strong{font-size:25px}header strong{display:none}header{font-size:14px}.filters{gap:7px}.filters select{flex:1}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+@media print{body{padding:0;background:white;color:black}.filters,header button,nav,footer{display:none}article,.status button{break-inside:avoid;background:white;color:#222;border:1px solid #bbb}article p,article b,small,i,.status strong{color:#222}}
+</style></head><body>
+<header><div class="between"><img src="/logo.png" alt="Riseup Labs"><strong>Studio</strong></div><div class="between"><a href="/">Open office ↗</a><button type="button" data-motion-control aria-label="Background motion"></button></div></header>
+<nav aria-label="Related views"><a href="/architecture">Animated architecture ↗</a><a href="/project-runs">Test projects ↗</a><a href="/requirements-review.html" download id="download">Save offline report ↓</a></nav>
+<h1>Delivery <b>report</b></h1>
+<p>The pilot handles intake, planning, decisions and briefing exports. A verified model, automated builds and project deployments are still outstanding.</p>
+<p>Each check covers one part of the original requirements. This review expands the earlier 15 milestones so that verified features and remaining work are listed separately.</p>
+<div class="status" aria-label="Filter by status">
+<button class="verified" data-filter="verified"><span>Verified</span><strong>–</strong></button>
+<button class="building" data-filter="building"><span>Partial</span><strong>–</strong></button>
+<button class="blocked" data-filter="blocked"><span>Blocked</span><strong>–</strong></button>
+<button class="pending" data-filter="pending"><span>Planned</span><strong>–</strong></button>
+</div>
+<div class="between"><strong id="total">Loading checklist…</strong><small id="time"></small></div>
+<div id="track"><div id="bar"></div></div>
+<div class="filters">
+<input id="search" type="search" aria-label="Search requirements" placeholder="Search requirements or remaining work">
+<select aria-label="Filter milestones" id="milestone-filter"><option value="">All statuses</option><option value="verified">Verified</option><option value="building">Partial</option><option value="pending">Planned</option><option value="blocked">Blocked</option><option value="open">All unfinished</option></select>
+<button class="clear" type="button">Reset</button><small id="matched" role="status"></small>
+</div>
+<main id="rows" aria-label="Requirements checklist"></main>
+<footer><a href="/verification/responsive.html">Browser checks ↗</a><a href="/verification/">QA evidence ↗</a><a href="/verification/office.html">3D office checks ↗</a><a href="/planning-atlas.html">Original planning atlas ↗</a><a href="/office-demo.html" download>Offline office ↓</a><small id="note">Checks for published updates every 30 seconds. Only verified items count toward completion.</small></footer>
+<script>
+const saved=null
+const $=s=>document.querySelector(s)
+const filter=$('#milestone-filter'),query=$('#search')
+const labels={verified:'Verified',building:'Partial',pending:'Planned',blocked:'Blocked'}
+const tiles=[...document.querySelectorAll('.status button')]
 function applyFilter(){
  const cards=[...document.querySelectorAll('#rows article')]
- for(const card of cards)card.hidden=!!filter.value&&!card.classList.contains(filter.value)
- document.querySelector('#matched').textContent=cards.filter(c=>!c.hidden).length+' of '+cards.length+' shown'
+ const term=query.value.trim().toLowerCase()
+ for(const card of cards){
+  const matches=!filter.value||(filter.value==='open'?!card.classList.contains('verified'):card.classList.contains(filter.value))
+  card.hidden=!matches||!card.textContent.toLowerCase().includes(term)
+ }
+ for(const tile of tiles)tile.setAttribute('aria-pressed',String(tile.dataset.filter===filter.value))
+ const n=cards.filter(c=>!c.hidden).length
+ $('#matched').textContent=n?n+' of '+cards.length+' shown':'No matching requirements'
 }
-filter.onchange=applyFilter
-async function refresh(){try{let d=await fetch('/progress.json',{cache:'no-store'}).then(r=>r.json()),n=d.items.filter(x=>x[1]==='verified').length;document.querySelector('#total').textContent=n+' of '+d.items.length+' milestones verified';document.querySelector('#bar').style.width=n*100/d.items.length+'%';document.querySelector('#time').textContent='Updated '+new Date(d.at).toLocaleString();document.querySelector('#rows').replaceChildren(...d.items.map(([title,state,note])=>{let el=document.createElement('article');el.innerHTML='<div class="between"><strong></strong><i></i></div><p></p>';el.className=state;el.querySelector('strong').textContent=title;el.querySelector('i').textContent=state;el.querySelector('p').textContent=note;return el}));applyFilter()}catch{document.querySelector('#time').textContent='Update unavailable · retrying'}}refresh();setInterval(refresh,30000)</script></html>
+filter.onchange=query.oninput=applyFilter
+tiles.forEach(tile=>tile.onclick=()=>{filter.value=filter.value===tile.dataset.filter?'':tile.dataset.filter;applyFilter()})
+$('.clear').onclick=()=>{filter.value=query.value='';applyFilter()}
+async function refresh(){
+ try{
+  const data=saved||await fetch('/progress.json',{cache:'no-store'}).then(r=>r.json())
+  const n=data.items.filter(x=>x[1]==='verified').length
+  $('#total').textContent=n+' of '+data.items.length+' requirements verified'
+  $('#bar').style.width=n*100/data.items.length+'%'
+  $('#time').textContent='Reviewed '+new Date(data.at).toLocaleString()
+  for(const tile of tiles)tile.querySelector('strong').textContent=data.items.filter(x=>x[1]===tile.dataset.filter).length
+  $('#rows').replaceChildren(...data.items.map(([title,state,note,next])=>{
+   const el=document.createElement('article')
+   el.innerHTML='<div class="between"><strong></strong><i></i></div><p></p>'
+   el.className=state
+   el.querySelector('strong').textContent=title
+   el.querySelector('i').textContent=labels[state]
+   el.querySelector('p').textContent=note
+   if(next){
+    const todo=document.createElement('p'),tag=document.createElement('b')
+    tag.textContent='Still needed · '
+    todo.append(tag,document.createTextNode(next));el.append(todo)
+   }
+   return el
+  }))
+  applyFilter()
+ }catch{$('#time').textContent='Update unavailable · retrying'}
+}
+refresh()
+if(saved){$('#download').remove();$('#note').textContent='Saved review. Open the online delivery report for the latest published status.'}
+else setInterval(refresh,30000)
+</script></body></html>

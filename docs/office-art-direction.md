@@ -6,7 +6,11 @@ Design review based on the supplied office reference and source inspection of `w
 
 A bright, premium working studio: architectural daylight, warm oak, restrained charcoal metalwork, woven upholstery, believable greenery and human proportions. Borrow the reference's readable cutaway room, distinct work zones, open central floor and right-hand operations panel. Translate its pixel characters into natural-looking 3D humans; judge materials, lighting and scale against an architectural photograph. The office should feel inhabited and useful even when animation is paused.
 
-## Current constraints and gaps
+## Implementation update · 15 December 2026
+
+The notes below describe the original review. The current React office now receives occupancy, state and handoff information through TeamFloor. It shares station labels with the activity panel, can show the walking Connector in simulations and links private headcounts to active workers. The public simulation intentionally shows zero workers while paused. The reference still guides character polish, badge readability and physical-device testing. Private engineering and release handoffs require future runner integration.
+
+## Original constraints and gaps
 
 - The scene has six desks in two identical rows, six seated people, local procedural artwork, a fixed orthographic camera and selectable workstation outlines. Head turns and typing are the only human motion; there is no walking, handoff path, overhead status badge or office side panel.
 - The public page supplies the canonical visible stations: **Strategy, Design, Engineering, Quality, Release, Feedback**. `Office.jsx` has different fallback names. Preserve the six lifecycle steps and use one naming source for scene, navigation and panel.

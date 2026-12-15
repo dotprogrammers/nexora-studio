@@ -3,15 +3,21 @@ import {build} from 'vite'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 
-const main=readFileSync('src/main.jsx','utf8')
-const samples=main.match(/const samples=\[[\s\S]*?\]\]\nfunction Brand/)[0].split('\nfunction Brand')[0]
+const architecture=process.argv.includes('--architecture')
 const moduleId=resolve('src/offline-entry.jsx')
-const entry=[
+const entry=architecture?[
+  "import React from 'react'",
+  "import {createRoot} from 'react-dom/client'",
+  "import './studio.css'",
+  "import './responsive.css'",
+  "import Architecture from './Architecture.jsx'",
+  "createRoot(document.getElementById('floor')).render(<div className='wrap'><Architecture standalone offline/></div>)"
+].join('\n'):[
   "import React,{useState} from 'react'",
   "import {createRoot} from 'react-dom/client'",
   "import './studio.css'",
   "import TeamFloor from './TeamFloor.jsx'",
-  samples,
+  readFileSync('src/main.jsx','utf8').match(/const samples=\[[\s\S]*?\]\]\nfunction Brand/)[0].split('\nfunction Brand')[0],
   "function Local(){const [i,set]=useState(0);return <TeamFloor samples={samples} selected={i} select={set}/>}",
   "createRoot(document.getElementById('floor')).render(<Local/>)"
 ].join('\n')
@@ -28,16 +34,18 @@ const script=scripts[0].code.replace(/<\/script/gi,'<\\/script')
 function data(file,mime){return 'data:'+mime+';base64,'+readFileSync('public/'+file).toString('base64')}
 const css=items.filter(item=>item.fileName.endsWith('.css')).map(item=>item.source).join('\n')
   .replace(/url\(["']?\/([a-z-]+\.woff2|office\.jpg)["']?\)/g,(_,file)=>'url('+data(file,file.endsWith('jpg')?'image/jpeg':'font/woff2')+')')
-if(!css.includes('.office-stage')||css.includes('url(/')) throw new Error('Unembedded office styles')
+if(!css.includes(architecture?'.arch-grid':'.office-stage')||css.includes('url(/')) throw new Error('Unembedded office styles')
 const notices=['three','react','react-dom','scheduler','lucide-react'].map(name=>
   name+'\n'+readFileSync('node_modules/'+name+'/LICENSE','utf8')).join('\n\n')
 const ambientCSS=readFileSync('public/ambient.css','utf8')
 const ambientJS=readFileSync('public/ambient.js','utf8')
-const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+let html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
   '<title>Team floor • Riseup Labs Studio</title><style>'+css+ambientCSS+
   '.offline button{margin-right:6px}.offline{color:#ffbe90;font-size:14px}.offline a{color:#ece9e5} @media(max-width:600px){.offline a{display:none}.offline{font-size:12px}.offline button{margin-right:2px}.bar{gap:4px}.bar .brand{font-size:15px;gap:6px}}</style>'+
   '<body><header class="top"><div class="wrap bar"><div class="brand"><img alt="Riseup Labs" src="'+data('logo.png','image/png')+'"><i></i>Studio</div>'+
   '<div class="offline"><button type="button" data-motion-control aria-label="Background motion"></button> Offline demo &nbsp; <a href="https://studio.rultest5.com/office">Online office ↗</a></div></div></header>'+
   '<main id="floor" class="studio-home"></main><script>'+ambientJS+'</script><script>'+script+'</script><template id="library-notices">'+notices.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></body></html>'
-writeFileSync(process.argv[2]||'dist/office-demo.html',html)
-console.log('Offline office',Buffer.byteLength(html),'bytes')
+if(architecture) html=html.replace('Team floor •','Architecture •').replace('Offline demo','AI-DLC').replace('/office">Online office','/architecture">Live architecture')
+const destination=architecture?'dist/studio-flow.html':(process.argv[2]||'dist/office-demo.html')
+writeFileSync(destination,html)
+console.log(destination,Buffer.byteLength(html),'bytes')

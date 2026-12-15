@@ -9,13 +9,7 @@ import {providerOptions,validateSource} from './directory.mjs'
 import TeamFloor from './TeamFloor.jsx'
 import ProjectRuns from './ProjectRuns.jsx'
 
-const stages=[
- ['Inception','Shape the brief','Intake → Connector → Architect','React intake · Laravel queue','The owner supplies a PRD, SOP, SOW or design. The planner opens a private workspace, checks the source and proposes assignments. The owner can hold or approve the scope.','Workspace and proposed scope','Live planner'],
- ['Inception','Design the experience','UI/UX → Owner review','Figma connector · Design files','The design team maps user journeys, accessibility and responsive layouts. A design file can be attached now. Reading a private Figma document requires an authorized connector.','Design review and decision','Planned connection'],
- ['Construction','Build the software','Architect → Web, API and apps','Cindy → Scoped tools → GitHub','The Connector assigns approved tasks to specialists. The proposed Cindy connection resolves the chosen model and invokes approved plugins with project-scoped access. Changes need review before merge.','Code changes and build evidence','Awaiting Cindy'],
- ['Construction','Verify the release','SQA → Security → Compliance','Test runners · Evidence store','Independent reviewers check acceptance criteria, permissions, privacy and applicable obligations. Each finding returns to its owner for a fix and retest. Missing evidence stays visible in reports.','Test results and open risks','Planned checks'],
- ['Operations','Promote a build','DevOps → Owner → Reliability','Development → Staging → Production','Each promotion needs a named target, exact build, approval and recovery plan. Production is a separate decision. Report exports can be downloaded before deployment.','Release receipt and handover','Planned gates'],
- ['Operations','Route feedback','Feedback → Connector → Owner','Project memory · Skill review','The feedback agent records the change. The planner invalidates the previous approval and returns affected tasks for review. A candidate skill needs a source, license and review before reuse.','Revised scope and assignments','Live replanning']]
+import Architecture from './Architecture.jsx'
 const samples=[
  ['Booking portal','Map appointment rules and time zones','Design the availability calendar','Connect reservations to the API','Check double-booking prevention','Review the staging calendar','Route a request for waitlists'],
  ['Field inspection app','Define offline inspection forms','Sketch a one-handed photo capture flow','Queue changes for the next connection','Replay an interrupted upload','Prepare a mobile pilot build','Route feedback about conflict resolution'],
@@ -46,24 +40,23 @@ function Top({user}) {
      <button ref={toggle} aria-label="Toggle menu" aria-expanded={menu} aria-controls="site-nav" className="menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
    </div>
    <nav id="site-nav" aria-label="Main" className={menu?'open':''} onClick={()=>setMenu(false)}>
-     {user?<><a href="/app">Projects</a><a href="/profile">Profile</a>{user.admin&&<a href="/admin">Admin</a>}</>:<><a href="/#office">Office</a><a href="/#architecture">Architecture</a><a href="/#team">Agents</a><a href="/#tour">Video tour</a></>}
+     {user?<><a href="/app">Projects</a><a href="/profile">Profile</a><a href="/architecture">Architecture</a>{user.admin&&<a href="/admin">Admin</a>}</>:<><a href="/#office">Office</a><a href="/#architecture">Architecture</a><a href="/#team">Agents</a><a href="/#tour">Video tour</a></>}
      <a href="/progress">Progress</a>
    </nav></div></header>
 }
-function Flow({i,choose}){const row=stages[i];return <section id="architecture" className="section"><div className="eyebrow"><Network/>01 / System map</div><h2>The AI development lifecycle</h2><p className="intro">Follow a project from brief to release. Select a step to see who owns it, what runs underneath and where a person decides.</p><div className="actions" style={{marginBottom:22}}><a className="small" href="/architecture.html">Animated flowchart <ArrowUpRight/></a><a download="Riseup-Labs-Studio-Architecture.html" href="/architecture.html"><Download/>Save offline HTML</a></div>
-<div className="grid flow">{stages.map(([phase,title,agents,engine],index)=><button key={title} className={i===index?'node hit':'node'} style={{'--tone':['#ff945c','#ffc66b','#93ceff','#bda7ff','#73e2bb','#ffa0bb'][index]}} onClick={()=>choose(index)}><small>0{index+1} · {phase}</small><strong>{title}</strong><span>{agents}</span><em>{engine}</em></button>)}</div>
-<div className="flowdetail"><div><small>{row[6]}</small><h3>{row[1]}</h3><p>{row[4]}</p></div><div><small>Handoff</small><h4>{row[5]}</h4><button onClick={()=>choose((i+1)%6)} className="textbutton">{i===5?'Back to inception':'Next step'} <ArrowRight/></button></div></div>
-<div className="rails"><span><Box/>React apps</span><ChevronRight/><span>Laravel API</span><ChevronRight/><span>PostgreSQL + private storage</span><ChevronRight/><span>Cindy connection pending</span><a href="/swagger.html">API explorer <ArrowUpRight/></a></div></section>}
-function Team(){return <section className="section" id="team"><div className="eyebrow"><Workflow/>02 / Agent directory</div><h2>{roles.length} roles, {Object.keys(skills).length} selected skills</h2><p className="intro">Open a role for responsibilities, handoffs and the original MIT-licensed skill files. These are the roles configured for Studio. Live execution depends on the Cindy connection.</p><Directory label="Agents" rows={roles} group={r=>r.group} filterName="group" text={r=>[r.name,r.group,r.description,r.handoff,...r.skills].join(' ')} placeholder="Search agents or skills" searchLabel="Filter agents and skills" className="directory"
+function Team(){return <section className="section" id="team"><div className="eyebrow"><Workflow/>02 / Agent directory</div><h2>{roles.length} roles, {Object.keys(skills).length} selected skills</h2><p className="intro">Open a role for responsibilities, handoffs and the original MIT-licensed skill files. These are the roles configured for Studio. AI review requires a verified model. Automated engineering and release tasks are planned.</p><Directory label="Agents" rows={roles} group={r=>r.group} filterName="group" text={r=>[r.name,r.group,r.description,r.handoff,...r.skills].join(' ')} placeholder="Search agents or skills" searchLabel="Filter agents and skills" className="directory"
  columns={['Role','Group','Description','Skills','Handoff','Sources']} values={r=>[r.name,r.group,r.description,r.skills.join(', '),r.handoff,r.skills.map(key=>skills[key]).join(' ')]}>
  {r=><details key={r.id}><summary><div><small>{r.group}</small><strong>{r.name}</strong></div><ChevronDown/></summary><p>{r.description}</p><ol>{r.steps.map(t=><li key={t}>{t}</li>)}</ol><small>Handoff</small><p>{r.handoff}</p><div className="chips">{r.skills.map(k=><a key={k} href={skills[k]} rel="noopener noreferrer" target="_blank">{k.replaceAll('-',' ')} ↗</a>)}</div></details>}</Directory></section>}
 function Home(){
  const [i,choose]=useState(0)
+ useEffect(()=>{
+  if(location.hash==='#architecture')document.getElementById('architecture')?.scrollIntoView({behavior:'instant'})
+ },[])
  return <><Top/><main className="studio-home">
  <TeamFloor samples={samples} selected={i} select={choose}/>
  <a className="case-launch" href="/project-runs"><MonitorPlay/><span><strong>Replay three recorded projects</strong><small>Follow a PDF procedure, a Word statement of work and a Markdown product brief through the office.</small></span><ArrowUpRight/></a>
  <div className="wrap">
- <Flow i={i} choose={choose}/><Team/>
+ <Architecture/><Team/>
  <section className="section video" id="tour"><div><div className="eyebrow"><MonitorPlay/>03 / Walkthrough</div><h2>See Studio in motion</h2><p>Tour a sample project, explore the engineering flow and check the delivery report. Captions are available in English.</p><a href="/progress" className="small">Track delivery <ArrowUpRight/></a></div><video controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4"><track kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/></video></section>
  <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/progress">Delivery report</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
 let token=''
@@ -169,4 +162,8 @@ function Private(){const [session,update]=useState(),[error,err]=useState('');us
  if(!session)return <main className="wrap private">{error||'Opening Studio…'}</main>
  if(!session.user)return <Login admin={admin}/>
  return <><Top user={session.user}/><main className="wrap private">{admin?(session.user.admin?<Admin/>:<p>Administrator access required. <a href="/app">Open your projects</a></p>):path==='/profile'?<Profile session={session} update={update}/>:<Projects session={session}/>}</main></>}
-createRoot(document.getElementById('root')).render(['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>)
+function ArchitecturePage(){
+ useEffect(()=>{document.title='Software delivery architecture · Riseup Labs Studio'},[])
+ return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a><a href="/progress">Delivery report ↗</a></footer></main></>
+}
+createRoot(document.getElementById('root')).render(['/architecture','/architecture/'].includes(location.pathname)?<ArchitecturePage/>:['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>)

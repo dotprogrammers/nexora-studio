@@ -1,80 +1,173 @@
 {
   "items": [
     [
-      "Private repository",
+      "Private repository & checkpoints",
       "verified",
-      "Isolated workspace and first checkpoint pushed."
+      "The dedicated GitHub repository contains the Studio source and versioned implementation checkpoints. The deployed application was compared with the local build.",
+      ""
     ],
     [
-      "Hosting & recovery",
+      "Hosting, database & backups",
       "verified",
-      "HTTPS, isolated PostgreSQL and daily backups enabled. A test database was restored successfully."
+      "The VPS serves Studio over HTTPS with a dedicated PostgreSQL database. A database dump and private-file archive are present. The earlier restore exercise passed.",
+      ""
     ],
     [
-      "Interactive office",
+      "Animated office & headcounts",
       "verified",
-      "The animated office leads the homepage and private project view. 24 production browser checks passed. One real briefing showed 0 → 1 → 0 agents. Local tests covered up to 23 simultaneous people."
+      "The public simulation and private project office show seated 3D agents, status badges and handoffs. A private briefing showed the headcount change from zero to one and back to zero. The 23-person check used a local fixture.",
+      ""
     ],
     [
-      "Three project tests",
+      "SOP, SOW & PRD test projects",
       "verified",
-      "ShelfRelay resumed after a hold, AtlasWalk added DevOps after feedback, and Canopy Log reached the Cindy provider gate. Each run produced nine files. Only the presentation worker occupied a desk during the recorded briefings."
+      "Three fictional projects exercised hold and resume, feedback-driven replanning and scope approval. The test package contains 27 verified exports and three narrated office captures.",
+      ""
     ],
     [
-      "Sign-in & admin",
+      "Invite-only accounts & private admin",
       "verified",
-      "Private administrator, invitation provisioning and immediate member session revocation passed live tests."
+      "Members need an invitation. Admin access checks, user provisioning and session revocation passed in the pilot. The public demo uses separate examples.",
+      ""
     ],
     [
-      "Project intake",
+      "Briefs, procedures & documents",
       "verified",
-      "Live file intake created an isolated private workspace and assigned ten tasks from a test brief."
+      "Text, Markdown, CSV, JSON, PDF and DOCX sources enter a private, queued workflow. The three project tests verified extraction from PDF, Word and Markdown.",
+      ""
     ],
     [
-      "Decisions & feedback",
+      "Approvals, holds & feedback",
       "verified",
-      "Hold, resume, scope approval and feedback replanning passed. Approved packets wait for Cindy."
+      "An owner can approve scope, hold or resume a project. Feedback invalidates previous approval and recalculates assignments. A test request added DevOps to the plan.",
+      ""
     ],
     [
-      "Cindy runtime",
+      "Fresh Cindy Host",
       "verified",
-      "Fresh official Cindy Host installed. Google sign-in, encrypted keyring, loopback health and the authorized provider catalog were verified."
+      "The isolated Host, project queue, review service and media worker are running. The account was connected through Google. Model execution has a separate check below.",
+      ""
     ],
     [
-      "Agent skills",
+      "Curated roles & skills",
       "verified",
-      "23 roles, 37 MIT skills and 47 assignments. All 107 upstream file hashes and eight negative tests passed on the VPS."
+      "The selected pack contains 23 roles, 37 MIT-licensed skills and 47 assignments. All 107 source files matched their hashes. Eight rejection tests passed on the VPS.",
+      ""
     ],
     [
-      "Usage & secrets",
+      "Provider, tokens & work hours",
       "building",
-      "Vault, encrypted feedback, role selection and local work duration passed. No successful model usage receipt is available."
+      "Studio shows the provider, model and recorded work duration for each project. Missing token usage is shown as unavailable.",
+      "Confirm token totals against successful provider receipts, including retries and parallel work."
     ],
     [
-      "Reports & documentation",
+      "Project documentation & video",
       "building",
-      "All nine Linux export tests passed. Four PDFs, slides, captions, a manifest and narrated video are verified. Full application screen recording is pending."
+      "Each test generated four PDFs, slides, narration captions, a manifest, a narrated briefing and its captions. The separate office walkthroughs are real test recordings.",
+      "Generate application-specific API and user guides, verified reports and automatic full-screen recordings of completed software. Review the narration quality."
     ],
     [
-      "Client apps",
+      "Android, iOS & desktop apps",
       "building",
-      "Android rebuild passed and the APK was verified. iOS simulator launch remains unverified. Release signing and device tests are pending."
+      "Checksums matched the Android debug APK, unsigned iOS and macOS packages, Windows installer and Linux AppImage. The macOS desktop smoke test passed.",
+      "Complete device login and download tests, Windows and Linux runtime checks, signing, notarization where needed and installable release distribution."
     ],
     [
-      "QA & security",
-      "verified",
-      "Chrome, Firefox and WebKit passed 40 checks each. Live Markdown intake and seven exports passed. Desktop Safari pagination passed. Native Safari dropdown and physical device checks remain open."
+      "Responsive interface & browser QA",
+      "building",
+      "Chrome, WebKit and Firefox passed prior responsive UI checks including filters, imports and exports. Native desktop Safari passed pagination. The replay tests covered widths from 320 to 1440 pixels.",
+      "Finish native Safari dropdown checks and physical mobile and tablet testing. WebKit alone cannot verify those devices."
     ],
     [
-      "Real AI execution",
+      "AI review through Cindy",
       "blocked",
-      "Cindy connected. The provider declined the test for model access and budget. New reviews stay paused until a successful check."
+      "The Host is connected. The provider previously declined the model and budget check. No verified model is recorded on the VPS.",
+      "Restore access and budget on an authorized Cindy route, then obtain a completed review with a matching model and usage receipt."
     ],
     [
-      "Release automation",
+      "Development, staging & production",
       "pending",
-      "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
+      "The three deployment targets are part of the design. Studio itself is hosted on the VPS.",
+      "Implement and test isolated runners, environment-specific approvals, artifact verification, rollback and deployment receipts for user projects."
+    ],
+    [
+      "Riseup Labs frontend & public demo",
+      "verified",
+      "The branded React site has interactive backgrounds, an animated 3D office, sample projects, an architecture view, downloadable examples and a captioned tour.",
+      ""
+    ],
+    [
+      "Figma files & images",
+      "building",
+      "A Figma upload adds UI/UX to the plan. Image routing depends on the project name and brief. Unparsed files need written feedback before approval.",
+      "Read approved design data and verify visual requirements without relying on a manually supplied description."
+    ],
+    [
+      "Separate project workspaces",
+      "verified",
+      "Each project gets its own source, input, memory, tasks, skills and artifacts folders. Assigned roles get selected skill references with checked source hashes.",
+      ""
+    ],
+    [
+      "Skill discovery & learning",
+      "pending",
+      "The project pack contains review instructions and a skill proposal template.",
+      "Collect candidates after each stage, review provenance and safety, version accepted skills and test project-specific reuse."
+    ],
+    [
+      "Encrypted project secrets",
+      "verified",
+      "The vault encrypts Git and server values. Briefs, feedback metadata and source files are encrypted. The interface checks for common credential patterns in briefs.",
+      ""
+    ],
+    [
+      "Full administrative control",
+      "building",
+      "Administrators can provision or disable members, inspect projects, change intake and upload settings, manage model lists and export reports.",
+      "Add per-role and per-plugin permissions, quotas, runtime policies, audit reports, approval rules and deployment controls."
+    ],
+    [
+      "Independent project QA & compliance",
+      "pending",
+      "The planner assigns SQA, security and compliance responsibilities. A report can summarize supplied evidence.",
+      "Run project-specific checks, map applicable controls, preserve findings and obtain independent acceptance before release."
+    ],
+    [
+      "Plugins & external connectors",
+      "pending",
+      "The architecture describes six permission and evidence flows. The current review service accepts a limited role packet.",
+      "Bind approved tools and accounts to each workspace, enforce action permissions and record verified results."
+    ],
+    [
+      "React, Laravel, PostgreSQL & Swagger",
+      "verified",
+      "The user interface and admin are React. Laravel exposes the session and project API with PostgreSQL persistence. The OpenAPI document and Swagger explorer are published.",
+      ""
+    ],
+    [
+      "Animated engineering architecture",
+      "verified",
+      "The five gates connect agent work, engineering systems and Cindy permissions. The original atlas, 33 lifecycle stages, 11 work types and selected role instructions are accessible from the frontend.",
+      ""
+    ],
+    [
+      "End-to-end software delivery",
+      "pending",
+      "The local planner suggests specialist assignments. The limited Cindy review is designed to return a checklist. Neither operation produces a software build.",
+      "Implement isolated coding workspaces, change review, build and test loops, acceptance gates and verified handover for each project."
+    ],
+    [
+      "Profiles & model selection",
+      "verified",
+      "Members can update their profile and choose a provider and model from the approved list. A saved preference does not authorize inference.",
+      ""
+    ],
+    [
+      "Live activity & decision prompts",
+      "building",
+      "Project panels show activity, scope decisions, feedback and running workers for planning, review and video jobs.",
+      "Connect each engineering, testing and release job to the same activity and decision history. Confirm recovery after interrupted jobs."
     ]
   ],
-  "at": "2026-12-15T07:38:26.929999+00:00"
+  "at": "2026-12-15T07:51:40.268210+00:00"
 }
