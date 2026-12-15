@@ -38,7 +38,7 @@
     [
       "Agent skills",
       "verified",
-      "23 roles and 37 selected MIT skills validated. The project includes their licenses and source records."
+      "23 roles, 37 MIT skills and 47 assignments. All 107 upstream file hashes and eight negative tests passed on the VPS."
     ],
     [
       "Usage & secrets",
@@ -48,12 +48,12 @@
     [
       "Reports & documentation",
       "building",
-      "Four PDFs, slides, captions, manifest and a narrated MP4 passed. Full recordings of completed apps still need a capture environment."
+      "All nine Linux export tests passed. Four PDFs, slides, captions, a manifest and narrated video are verified. Full application screen recording is pending."
     ],
     [
       "Client apps",
       "building",
-      "Android debug APK, iOS device build, macOS bundle, Windows installer and Linux packages built. Signing and device tests remain."
+      "Android rebuild passed and the APK was verified. iOS simulator launch remains unverified. Release signing and device tests are pending."
     ],
     [
       "QA & security",
@@ -71,5 +71,5 @@
       "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
     ]
   ],
-  "at": "2026-12-15T06:09:20.164986+00:00"
+  "at": "2026-12-15T06:24:11.321564+00:00"
 }

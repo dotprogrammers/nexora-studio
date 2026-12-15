@@ -1,6 +1,6 @@
 # Export verification
 
-Verified locally on 2026-12-15 with Python 3.9.6 and ReportLab 5.0.1. No server access, deployment or global installation was used.
+On 2026-12-15 the same nine export tests passed on macOS with Python 3.9.6 and ReportLab 5.0.1 and on the Studio Linux VPS with Python 3.12.14 and ReportLab 4.5.1. The VPS run used the application service account and temporary test fixtures.
 
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s delivery -v` — **9 tests passed**.
 - `python3 delivery/render.py delivery/example.json delivery/sample-output` — exited **0**, generated all **7** artifacts. The synthetic sample needed **0** redaction matches.
@@ -12,4 +12,6 @@ Verified locally on 2026-12-15 with Python 3.9.6 and ReportLab 5.0.1. No server 
 
 `pypdf` and PyMuPDF were used only for independent local inspection; the generator and standard tests require neither. The generated sample is synthetic, not project QA evidence.
 
-Linux execution was **not available** in this workstream. The CLI uses portable Python/ReportLab without system fonts or native command dependencies; run the documented tests in the target Linux environment before deployment. Heuristic privacy redaction, compact OpenAPI summaries, unsupported PDF Unicode and the absence of actual application/QA evidence remain documented limitations.
+The private media worker separately generated a narrated MP4 and WebVTT track after scope approval. The sample MP4 contained H.264 video, AAC audio and embedded timed text. It presents project evidence. Full-screen recording of a completed application is a separate capability.
+
+Privacy redaction is heuristic. Reviewers should check exported files for sensitive material and unsupported PDF glyphs before sharing them. The API reference summarizes the supplied contract and the reports flag missing project evidence.
