@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 src = Path(sys.argv[1])
 target = Path(sys.argv[2])
 data = json.loads((src/'result.json').read_text())
-if data['errors'] or len(data['checks']) != 21 or data['origin'] != 'https://studio.rultest5.com':
+if data['errors'] or len(data['checks']) != 24 or data['origin'] != 'https://studio.rultest5.com':
     raise SystemExit('A complete, passing production run is required.')
 created = datetime.fromtimestamp((src/'result.json').stat().st_mtime, timezone.utc).strftime('%d %b %Y · %H:%M UTC')
 
@@ -44,14 +44,14 @@ aside{border-left:4px solid #ff9d66;margin:26px 0}aside p{margin:6px 0}
 <h1>Team floor <em>verification</em></h1>
 <p>Chrome checked the public simulation on the production site. Select a station to inspect its task, follow the arrow to the receiving team, or step through a correction one handoff at a time.</p>
 <nav><a href="https://studio.rultest5.com/office">Open the 3D team floor ↗</a><a href="https://studio.rultest5.com/progress">Live checklist ↗</a><a href="https://studio.rultest5.com/#tour">Captioned tour ↗</a></nav>
-<div class="grid"><div><b>21 / 21</b>Checks passed</div><div><b>6</b>Screen widths</div><div><b>7</b>Work states</div></div>
-"""+evidence('desktop','A walking Connector carries the scope brief from Strategy to Design.')+"""
+<div class="grid"><div><b>24 / 24</b>Checks passed</div><div><b>6</b>Screen widths</div><div><b>7</b>Work states</div></div>
+"""+evidence('desktop','Four people at desks and one walking Connector match the five active agents.')+"""
 <h2>Follow a change request</h2>
 <p>Quality returns a test build to Engineering. The arrow reverses, the work appears in the handoff log and the corrected build goes back for retesting. The public example uses sample data.</p>
 <div class="figures"><div>"""+evidence('revision','The Quality review returns work to Engineering.')+evidence('detail','Desk view isolates one workstation and its current task.')+"""</div>"""+evidence('width-390','The same simulation at a 390-pixel viewport.')+"""</div>
 <h2>Browser checklist</h2>
 <details open><summary>Interaction and workflow · 11 passed</summary><ul>"""+checks(0,11)+"""</ul></details>
 <details open><summary>Responsive layout · 6 passed</summary><ul>"""+checks(11,17)+"""</ul></details>
-<details open><summary>Motion and runtime · 4 passed</summary><ul>"""+checks(17,21)+"""</ul></details>
-<aside><strong>What the tests cover</strong><p>These are browser viewport tests. Device performance and private model execution require separate checks. The private view uses project records. A separate local test used synthetic records to verify review, pending and blocked states, including feedback and a 320-pixel layout.</p></aside>
+<details open><summary>Motion and runtime · 7 passed</summary><ul>"""+checks(17,24)+"""</ul></details>
+<aside><strong>What the tests cover</strong><p>These are browser viewport tests. In a separate invite-only test on the VPS, the count changed from zero to one during a real narrated briefing and returned to zero when the video and captions were ready. Local tests used synthetic records for 0, 1, 3 and 23 concurrent agents. No provider inference or physical-device performance was tested.</p></aside>
 </html>""", encoding='utf-8')

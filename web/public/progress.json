@@ -13,7 +13,7 @@
     [
       "Interactive office",
       "verified",
-      "21 production checks passed on the new 3D team floor. Six desks, a walking Connector, seven work states, a reversible handoff and close-ups were checked at browser widths from 320 to 1440 pixels."
+      "The animated office leads the homepage and private project view. 24 production browser checks passed. One real briefing showed 0 → 1 → 0 agents. Local tests covered up to 23 simultaneous people."
     ],
     [
       "Sign-in & admin",
@@ -71,5 +71,5 @@
       "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
     ]
   ],
-  "at": "2026-12-15T06:41:54.206383+00:00"
+  "at": "2026-12-15T06:53:57.610420+00:00"
 }

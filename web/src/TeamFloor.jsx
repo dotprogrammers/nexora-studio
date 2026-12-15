@@ -1,11 +1,10 @@
 import React,{lazy,Suspense,useEffect,useId,useRef,useState} from 'react'
-import {ArrowRight, ArrowRightLeft, Box, Check, CircleDashed, CirclePause, CircleStop, Clock3, Coffee, ZoomIn, ZoomOut, Focus, History, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square, Zap} from 'lucide-react'
-import {demonstration,projectFloor,route,stations,states} from './floorState.mjs'
+import {UsersRound,ArrowRight, ArrowRightLeft, Box, Check, CircleDashed, CirclePause, CircleStop, Clock3, Coffee, ZoomIn, ZoomOut, Focus, History, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square, Zap} from 'lucide-react'
+import {demonstration,projectFloor,route,stations,states,teamNames} from './floorState.mjs'
 import './floor.css'
 
 const Office=lazy(()=>import('./Office.jsx'))
 const glyphs={Active:Zap,Inactive:Power,Idle:Coffee,Paused:CirclePause,Stopped:CircleStop,Completed:Check,Pending:Clock3}
-const personalities=['Project planner','UI/UX agent','Software engineer','SQA agent','DevOps agent','Feedback agent']
 const colors=['#ff9960','#eaabfc','#81baff','#a694ff','#5be4bf','#fe91a7']
 const stepMs=10500
 
@@ -49,24 +48,33 @@ function Transfer({points,source,target,clock,paused}) {
   </svg>
 }
 
-export default function TeamFloor({samples,project,stale,selected,select}) {
+export default function TeamFloor({samples,project,stale,selected:choice,select,projects,onSwitch,onNew}) {
   const demo=!project
   const [sample,setSample]=useState(0),[step,setStep]=useState(0)
   const [reduce,setReduce]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [mode,setMode]=useState(reduce?'paused':'running')
-  const [follow,setFollow]=useState(demo),[points,setPoints]=useState(null)
+  const [follow,setFollow]=useState(true),[points,setPoints]=useState(null)
   const [focus,setFocus]=useState(false),[visible,setVisible]=useState(true)
   const [still,setStill]=useState(false)
   const [zoomed,setZoomed]=useState(false)
+  const [courierSelected,setCourierSelected]=useState(false)
   const [staticView,setStatic]=useState(false)
   const root=useRef(), timeline=useRef(), clock=useRef({fraction:0}), courier=useRef()
   const data=demo?demonstration(step,mode,samples[sample]):projectFloor(project,stale)
-  const {current,next,finished,title,badges,jobs,log,artifact}=data
+  const {current,next,finished,title,badges,jobs,log,artifact,seating,walking,roster}=data
+  const selected=choice<seating.length?choice:current
+  const occupied=seating.map(worker=>worker?'1':'0').join('')
+  const deskLabels=seating.map((worker,i)=>stations[i]||worker?.name||'Desk '+(i+1))
+  const labelKey=deskLabels.join('\u0001')
+  const labels=React.useMemo(()=>labelKey.split('\u0001'),[labelKey])
+  const showCourier=courierSelected&&walking
+  const worker=showCourier?roster.at(-1):seating[selected]
+  const working=roster.length
   const paused=Boolean(reduce||!visible||staticView||still||(demo&&(mode!=='running'||finished))||stale)
-  const inspect=i=>{ setFollow(false);select(i) }
+  const inspect=i=>{ setCourierSelected(false);setFollow(false);select(i) }
   const chooseStep=(n,run=mode)=>{
     clock.current.fraction=0
-    setStep(n); setMode(run); setFollow(true); select(route[Math.min(n,route.length-1)])
+    setStep(n);setCourierSelected(false); setMode(run); setFollow(true); select(route[Math.min(n,route.length-1)])
   }
   useEffect(()=>{
     const q=matchMedia('(prefers-reduced-motion: reduce)')
@@ -105,15 +113,25 @@ export default function TeamFloor({samples,project,stale,selected,select}) {
     frame=requestAnimationFrame(tick)
     return ()=>cancelAnimationFrame(frame)
   },[demo,mode,step,finished,visible,Boolean(points),staticView,sample])
+  useEffect(()=>{
+    if(!demo||!finished||mode!=='running'||reduce||!visible)return
+    const replay=setTimeout(()=>{setStep(0);clock.current.fraction=0},6500)
+    return ()=>clearTimeout(replay)
+  },[demo,finished,mode,reduce,visible])
   const runLabel=finished?'Replay':mode==='running'?'Pause':mode==='paused'?'Resume':'Restart'
   const stateLabel=finished?'Completed':mode==='running'?'Running':mode==='paused'?'Paused':'Stopped'
   const arrow=demo && next!==undefined && mode!=='stopped' && !finished
   const sceneKey=badges.join(',')
-  return <section id="office" ref={root} className={'team-floor'+(focus?' floor-focus':'')+(demo?'':' private-floor')} aria-label="Interactive team floor" data-motion={paused?'still':'moving'}>
+  return <section id="office" ref={root} className={'team-floor'+(focus?' floor-focus':'')+(demo?'':' private-floor')} aria-label="Interactive team floor" data-working={working} data-expanded={seating.length>6} data-motion={paused||!working?'still':'moving'}>
     <div className="floor-bar">
-      <div className="floor-heading"><h1>Team floor</h1><span className="floor-source"><i/>{demo?'Simulation':stale?'Offline':'Project activity'}</span></div>
+      <div className="floor-heading">
+        <h1>{demo?'Virtual':'Project'} <b>office</b></h1>
+        <span className="floor-source"><i/>{demo?'Simulation':stale?'Offline':'Project activity'}</span>
+        <span className="headcount" role="status"><UsersRound/>{stale?'Status unavailable':working+' '+(working===1?'agent':'agents')+' working'}</span>
+      </div>
       <div className="floor-picker">
-        {demo?<label><span>Sample project</span><select aria-label="Sample project" value={sample} onChange={e=>{setSample(Number(e.target.value));chooseStep(0,reduce?'paused':'running')}}>{samples.map(([name],i)=><option key={name} value={i}>{name}</option>)}</select></label>:<span>{project.name}</span>}
+        {demo?<label><span>Sample project</span><select aria-label="Sample project" value={sample} onChange={e=>{setSample(Number(e.target.value));chooseStep(0,reduce?'paused':'running')}}>{samples.map(([name],i)=><option key={name} value={i}>{name}</option>)}</select></label>:<><select aria-label="Active project" value={project.id} onChange={e=>onSwitch(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select>
+          <button className="new-project" onClick={onNew}>New project</button></>}
         <button title={focus?'Exit full view':'Expand office'} aria-label={focus?'Exit full view':'Expand office'} onClick={()=>setFocus(!focus)}>{focus?<Minimize2/>:<Maximize2/>}</button>
       </div>
     </div>
@@ -121,17 +139,17 @@ export default function TeamFloor({samples,project,stale,selected,select}) {
       <div className="floor-main">
         <div className="office-stage" data-zoom={zoomed}>
           <Suspense fallback={<div className="floor-loading"><Box/>Furnishing the office…</div>}>
-            <Office zoomed={zoomed} stations={stations} active={selected} onSelect={inspect} statuses={sceneKey} paused={paused} layout={setPoints} clock={clock} transfer={arrow?[current,next].join('-'):''} courier={courier} onFallback={setStatic}/>
+            <Office key={seating.length} occupied={occupied} zoomed={zoomed} stations={labels} active={selected} onSelect={inspect} statuses={sceneKey} paused={paused} layout={setPoints} clock={clock} transfer={walking?[current,next].join('-'):''} courier={courier} onFallback={setStatic}/>
           </Suspense>
           {staticView&&<div className="floor-poster"><strong>Static office preview</strong><p>3D is unavailable. Select a workstation below.</p></div>}
           {!staticView&&points&&<>
             {arrow&&!zoomed&&<Transfer points={points} source={current} target={next} paused={paused} clock={clock}/>}
             {data.recorded&&!zoomed&&<Transfer points={points} source={5} target={0} paused clock={clock}/>}
-            <button className="look-closer" aria-pressed={zoomed} aria-label={zoomed?'Show whole floor':'Zoom to selected desk'} onClick={()=>setZoomed(!zoomed)}>{zoomed?<ZoomOut/>:<ZoomIn/>}<span>{zoomed?'Whole floor':'Desk view'}</span></button>
-            {points.map(({x,y},i)=>(!zoomed||i===selected)&&<button key={i} className="agent-tag" style={{left:x+'%',top:y+'%'}} data-status={badges[i]} aria-pressed={selected===i} aria-label={stations[i]+', '+badges[i]} onClick={()=>inspect(i)}>
-              <strong>{stations[i]}</strong><Status value={badges[i]}/>
+            <button className="look-closer" aria-pressed={zoomed} aria-label={zoomed?'Show whole floor':'Zoom to selected desk'} onClick={()=>{setCourierSelected(false);setZoomed(!zoomed)}}>{zoomed?<ZoomOut/>:<ZoomIn/>}<span>{zoomed?'Whole floor':'Desk view'}</span></button>
+            {points.map(({x,y},i)=>i<seating.length&&(!zoomed||i===selected)&&<button key={i} className="agent-tag" style={{left:x+'%',top:y+'%'}} data-status={badges[i]} aria-pressed={selected===i} data-occupied={Boolean(seating[i])} title={seating[i]?.name||labels[i]} aria-label={labels[i]+', '+badges[i]} onClick={()=>inspect(i)}>
+              <strong>{seating.length>6&&!zoomed?i+1:!demo&&seating[i]?seating[i].name:labels[i]}</strong><Status value={badges[i]}/>
             </button>)}
-            <div className="runner-tag" ref={courier} hidden={!arrow||zoomed}><ArrowRightLeft/><b>Connector</b><Status value={mode==='paused'?'Paused':'Active'}/></div>
+            <div className="runner-tag" ref={courier} hidden={!walking||zoomed}><ArrowRightLeft/><b>Connector</b><Status value={mode==='paused'?'Paused':'Active'}/></div>
           </>}
         </div>
       </div>
@@ -139,14 +157,21 @@ export default function TeamFloor({samples,project,stale,selected,select}) {
         <div className="floor-now">
           <div className="rail-title"><small>{demo?'Current task':'Project status'}</small>{demo&&<span>{String(Math.min(step+1,route.length)).padStart(2,'0')} / 08</span>}</div>
           <h2>{title}</h2>
-          <button className="follow-job" onClick={()=>{setFollow(true);select(current)}}><Focus/>{demo?stateLabel+' · ':''}{stations[current]}</button>
+          {!demo&&<a className="project-link" href="#project-details" onClick={()=>setFocus(false)}>{project.stage==='scope_review'?'Review scope':'View project'} <ArrowRight/></a>}
+          <button className="follow-job" onClick={()=>{setCourierSelected(false);setFollow(true);select(current)}}><Focus/>{demo?stateLabel+' · ':''}{labels[current]}</button>
         </div>
         <div className="floor-detail">
-          <div className="rail-title"><small>Selected agent</small><Status value={badges[selected]}/></div>
-          <div aria-live="polite" className="agent-card"><span style={{'--accent':colors[selected]}}>{String(selected+1).padStart(2,'0')}</span>
-            <div><strong>{demo?personalities[selected]:stations[selected]}</strong><p>{demo?stations[selected]+' station':'Workstation '+(selected+1)}</p></div>
+          {working>0&&<div className="crew" aria-label="Working agents">{roster.map((member,i)=>
+            <button key={member.id} title={member.name+' · '+member.detail} aria-label={'Inspect '+member.name}
+              style={{'--accent':colors[(member.desk??0)%6]}} aria-pressed={showCourier?member.desk===null:member.desk===selected}
+              onClick={()=>{if(member.desk===null){setZoomed(false);setCourierSelected(true);setFollow(true);select(current)}else inspect(member.desk)}}>
+              {member.name.split(/[ /&]+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+            </button>)}</div>}
+          <div className="rail-title"><small>{worker?'Working agent':'Selected desk'}</small><Status value={showCourier?'Active':badges[selected]}/></div>
+          <div aria-live="polite" className="agent-card"><span style={{'--accent':colors[selected%6]}}>{showCourier?<ArrowRightLeft/>:String(selected+1).padStart(2,'0')}</span>
+            <div><strong>{worker?.name||(demo?teamNames[selected]:labels[selected])}</strong><p>{showCourier?'Moving between desks':labels[selected]+' · Desk '+(selected+1)}</p></div>
           </div>
-          <p className="job-copy">{demo&&selected===current&&!finished&&mode==='running'?'Preparing '+artifact.toLowerCase()+' for '+(next===undefined?'the owner':stations[next])+'.':jobs[selected]}</p>
+          <p className="job-copy">{demo&&!showCourier&&selected===current&&!finished&&mode==='running'?'Preparing '+artifact.toLowerCase()+' for '+(next===undefined?'the owner':stations[next])+'.':worker?.detail||jobs[selected]}</p>
         </div>
         <div className="floor-log"><div className="rail-title"><small>{demo?'Handoff log':'Recent activity'}</small><History/></div>
           {!log.length&&<p>No activity recorded yet.</p>}
@@ -167,7 +192,7 @@ export default function TeamFloor({samples,project,stale,selected,select}) {
         </div>
       </div>
     </div>
-    <div className="station-strip" aria-label="Workstations">{stations.map((name,i)=><button key={name} aria-pressed={selected===i} onClick={()=>inspect(i)}><b>{name}</b><Status value={badges[i]}/></button>)}</div>
+    <div className="station-strip" aria-label="Workstations">{labels.map((name,i)=><button key={i} aria-pressed={selected===i} onClick={()=>inspect(i)}><b>{!demo&&seating[i]?seating[i].name:name}</b><Status value={badges[i]}/></button>)}</div>
     <div className="floor-key">{states.map(value=><Status key={value} value={value}/>)}</div>
   </section>
 }

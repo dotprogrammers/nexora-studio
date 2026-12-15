@@ -76,6 +76,11 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     props.current.onFallback(true);
     return { dispose() {}, select() {}, labels() {}, sync() {} };
   }
+  const seatCount=initialLabels.length;
+  const expanded=seatCount>6;
+  const columns=expanded?Math.ceil(Math.sqrt(seatCount*1.5)):3;
+  const rows=Math.ceil(seatCount/columns);
+  const unitScale=expanded?Math.min(3/columns,2/rows)*.94:1;
   const mobile = matchMedia('(max-width: 700px)').matches;
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let reducedMotion = motionQuery.matches;
@@ -90,7 +95,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y;outline:none;';
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'application');
-  canvas.setAttribute('aria-label', 'Interactive office. Use left and right arrows to explore six workstations; Enter to select.');
+  canvas.setAttribute('aria-label', 'Interactive office. Use the arrow keys to explore '+seatCount+' workstations. Press Enter to select.');
   host.appendChild(canvas);
 
   const scene = new THREE.Scene();
@@ -318,7 +323,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   box(staticRoot,leather,[0,.55,-4.22],[4.65,.59,.8]);
   box(staticRoot,leather,[0,.92,-4.52],[4.65,.87,.25]);
   for(const x of [-1.7,1.65])box(staticRoot,orange,[x,1.05,-4.1],[.52,.53,.19],[-.22,0,x*.13]);
-  for (const x of [-2.29,2.29]){
+  if(!expanded) for (const x of [-2.29,2.29]){
     for (const z of [3.47,-2.95]){
       box(staticRoot,walnut,[x,.34,z],[.54,.59,1.81]);
       box(staticRoot,dark,[x,.63,z],[.47,.06,1.74]);
@@ -335,6 +340,8 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   const shirts = ['#4576bc', '#bc6491', '#d76531', '#7864b3', '#258473', '#b15c43'];
   function person(x, z, index, staticRoot, living) {
     const base = new THREE.Group(); base.position.set(x, 0, z); staticRoot.add(base);
+    const figure=new THREE.Group(), torso=new THREE.Group();
+    living.add(figure);figure.add(torso);torso.position.set(x,0,z);
     const skin = mat(skins[index], .88), shirt = mat(shirts[index], .92);
     const pants = mat(index % 2 ? '#3b4647' : '#333a39', .95);
     // Five-star chair, upholstered seat, curved back and arm rests.
@@ -352,29 +359,29 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
       rod(base, [side * .43, .72, .15], [side * .43, 1.01, .09], .028, charcoal);
       box(base, charcoal, [side * .43, 1.04, -.04], [.13, .075, .45]);
       // Bent legs with tapered trouser cuffs and low shoes on the floor.
-      rod(base, [side * .16, .85, -.02], [side * .2, .7, -.43], .135, pants);
-      rod(base, [side * .2, .7, -.43], [side * .21, .24, -.48], .10, pants);
-      ball(base, mat('#e2ded2'), [side * .21, .19, -.49], [.083, .1, .085]);
-      box(base, mat(index % 2 ? '#ded9c8' : '#252c2a'), [side * .21, .13, -.57], [.19, .16, .34]);
-      box(base, cream, [side * .21, .073, -.57], [.2, .035, .34]);
+      rod(torso, [side * .16, .85, -.02], [side * .2, .7, -.43], .135, pants);
+      rod(torso, [side * .2, .7, -.43], [side * .21, .24, -.48], .10, pants);
+      ball(torso, mat('#e2ded2'), [side * .21, .19, -.49], [.083, .1, .085]);
+      box(torso, mat(index % 2 ? '#ded9c8' : '#252c2a'), [side * .21, .13, -.57], [.19, .16, .34]);
+      box(torso, cream, [side * .21, .073, -.57], [.2, .035, .34]);
     });
-    ball(base, pants, [0, .87, -.02], [.29, .17, .22]);
-    ball(base, shirt, [0, 1.22, -.055], [.345, .45, .225]);
-    box(base, shirt, [0, 1.04, -.075], [.55, .33, .38]);
-    rod(base, [0, 1.53, -.08], [0, 1.69, -.105], .10, skin);
+    ball(torso, pants, [0, .87, -.02], [.29, .17, .22]);
+    ball(torso, shirt, [0, 1.22, -.055], [.345, .45, .225]);
+    box(torso, shirt, [0, 1.04, -.075], [.55, .33, .38]);
+    rod(torso, [0, 1.53, -.08], [0, 1.69, -.105], .10, skin);
     // Seated anatomy: fabric sleeves, exposed forearms, and fingers at the keyboard.
     const hands = [];
     [-1, 1].forEach(side => {
       const shoulder = [side * .29, 1.45, -.06], elbow = [side * .36, 1.324, -.38];
-      ball(base, shirt, shoulder, [.15, .19, .16]);
-      rod(base, shoulder, elbow, .105, shirt);
-      const arm = new THREE.Group(); arm.position.set(x + elbow[0], elbow[1], z + elbow[2]); living.add(arm);
+      ball(torso, shirt, shoulder, [.15, .19, .16]);
+      rod(torso, shoulder, elbow, .105, shirt);
+      const arm = new THREE.Group(); arm.position.set(x + elbow[0], elbow[1], z + elbow[2]); figure.add(arm);
       rod(arm, [0, 0, 0], [-side * .09, .075, -.34], .064, skin);
       ball(arm, skin, [-side * .09, .075, -.36], [.082, .037, .095]);
       for (let f = 0; f < 4; f++) rod(arm, [-side * .09 - .045 + f * .029, .075, -.39], [-side * .09 - .045 + f * .029, .069, -.455], .011, skin);
       hands.push(arm);
     });
-    const head = new THREE.Group(); head.position.set(x, 1.9, z - .105); living.add(head);
+    const head = new THREE.Group(); head.position.set(x, 1.9, z - .105); figure.add(head);
     head.rotation.set(-.08, index===0||index===4||index===5 ? .22 : -.22, 0);
     ball(head, skin, [0, 0, 0], [.225, .28, .215]);
     ball(head, skin, [0, -.06, -.182], [.15, .17, .085]);
@@ -409,7 +416,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
       [-1, 1].forEach(side => ball(head, charcoal, [side * .245, .01, .01], [.065, .103, .074]));
       rod(head, [.25, -.02, -.03], [.16, -.13, -.23], .013, charcoal);
     }
-    animatedPeople.push({ head, hands, phase: index * 1.71, rotation: head.rotation.clone() });
+    animatedPeople.push({ figure, torso, head, hands, phase: animatedPeople.length * 1.71, rotation: head.rotation.clone() });
   }
 
   function roundedPath(width, depth, radius) {
@@ -422,11 +429,17 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   const ringShape = roundedPath(3.3, 3.02, .24);
   ringShape.holes.push(new THREE.Path(roundedPath(3.08, 2.8, .17).getPoints()));
   const ringGeometry = new THREE.ShapeGeometry(ringShape);
-  const layout = [
+  const layout = expanded ? Array.from({length:seatCount},(_,i)=>{
+    const col=i%columns,row=Math.floor(i/columns);
+    const x=((col+.5)/columns-.5)*12.5;
+    const z=((row+.5)/rows-.5)*8.4+.4;
+    return [x,z,col%2?-1.32:1.32]
+  }) : [
     [-4.58,-2.41,1.13], [0,-2.37,-1.94], [4.58,-2.41,-1.15],
     [4.47,2.77,-2.03], [0,2.75,1.07], [-4.47,2.77,2.03]
   ];
-  function desk(index,staticRoot,living) {
+  function desk(slot,staticRoot,living) {
+    const index=slot%6;
     const x=0,z=-.43;
     // A woven rug, black steel desk legs, warm timber top, and cable management.
     box(staticRoot, mat(['#48617a','#956469','#597d73','#6d6189','#4c6e70','#a76447'][index], .99), [x, .061, z + .43], [3.16, .04, 2.87], null, false);
@@ -481,12 +494,13 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     mesh(staticRoot, 'plane', new THREE.MeshBasicMaterial({ map: label, transparent: true, toneMapped: false }), [x - .06, 1.19, z + .684], [1.38, .24, 1], null, false);
     person(x - .24, z + 1.10, index, staticRoot, living);
     const target = mesh(living, 'box', hitMaterial, [x, 1.15, z + .4], [3.16, 2.3, 2.8], null, false);
-    target.userData.station = index; hits.push(target);
+    target.userData.station = slot; hits.push(target);
   }
 
   layout.forEach(([x,z,yaw],i)=>{
     const fixed=new THREE.Group(),moving=new THREE.Group();
-    fixed.position.set(x,0,z);fixed.rotation.y=yaw;
+    fixed.position.set(x,.045*(1-unitScale),z);fixed.rotation.y=yaw;
+    fixed.scale.setScalar(unitScale);moving.scale.copy(fixed.scale);
     moving.position.copy(fixed.position);moving.rotation.copy(fixed.rotation);
     staticRoot.add(fixed);living.add(moving);desk(i,fixed,moving);
   });
@@ -517,7 +531,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     }
   }
   batchGroup(staticRoot);
-  animatedPeople.forEach(({ head, hands }) => { batchGroup(head); hands.forEach(batchGroup); });
+  animatedPeople.forEach(({ torso, head, hands }) => { batchGroup(torso);batchGroup(head); hands.forEach(batchGroup); });
 
   // Independent walking rig. The courier stays in the open central aisle.
   const runner = new THREE.Group(), body = new THREE.Group(), limbs = [];
@@ -579,7 +593,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     cancelAnimationFrame(pan);
     const desk=props.current.zoomed ? active : -1;
     framedDesk=desk;
-    const scale=desk<0?1:2.24, point=overview[desk];
+    const scale=desk<0?1:2.24/unitScale, point=overview[desk];
     const aim=[scale,point?point.x*scale/100-.5:0,point?point.y*scale/100-.32:0];
     const start=performance.now(),from=frame;
     if(!smooth||reducedMotion||stopped||!inView) {frameScene(aim);return;}
@@ -597,14 +611,14 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     camera.clearViewOffset();camera.aspect=width/height;
     camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.max(4.47,7.22/camera.aspect)/28.6));
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    overview=animatedPeople.map(({head})=>project(head,.49));
+    overview=animatedPeople.map(({head})=>project(head,.49*unitScale));
     reframe(false);
   }
   function updateSelection() {
     selections.forEach((s, i) => {
       const selected = i === active, pointed = i === hover || i === focused;
       s.ringMaterial.color.set(selected ? EMBER : MINT);
-      s.ringMaterial.opacity = selected ? .88 : pointed ? .64 : .13;
+      s.ringMaterial.opacity = selected ? .88 : pointed ? .64 : animatedPeople[i]?.figure.visible ? .58 : .09;
       s.accentMaterial.color.set(selected ? EMBER : pointed ? MINT : '#668476');
       s.accentMaterial.emissive.copy(s.accentMaterial.color);
       s.accentMaterial.emissiveIntensity = selected ? .7 : pointed ? .45 : .14;
@@ -655,21 +669,25 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
       event.preventDefault();
       const current = focused < 0 ? Math.max(0, active) : focused;
       const across=current<3?1:-1;
+      if(expanded) {
+        const delta={ArrowDown:columns,ArrowUp:-columns,ArrowRight:1,ArrowLeft:-1}[event.key]||0;
+        focused=event.key==='Home'?0:event.key==='End'?seatCount-1:(current+seatCount+delta)%seatCount
+      } else
       focused = event.key === 'Home' ? 0 : event.key === 'End' ? 5
         : event.key==='ArrowDown'||event.key==='ArrowUp' ? 5-current
         : (current+(event.key==='ArrowLeft'?-1:1)*across+6)%6;
-      canvas.setAttribute('aria-label', `${String(currentLabels?.[focused] ?? DEFAULT_LABELS[focused])}, workstation ${focused + 1} of 6. Press Enter to select.`);
+      canvas.setAttribute('aria-label', `${String(currentLabels?.[focused] ?? DEFAULT_LABELS[focused])}, workstation ${focused + 1} of ${seatCount}. Press Enter to select.`);
       updateSelection();
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault(); onSelect(focused < 0 ? Math.max(0, active) : focused);
     }
   }
   function blur() { focused = -1; updateSelection(); }
-  function focus() { focused = active >= 0 && active < 6 ? active : 0; updateSelection(); }
+  function focus() { focused = active >= 0 && active < seatCount ? active : 0; updateSelection(); }
   let elapsed=0, states=[], transfer='', stopped=true, previous='';
   function locateCourier() {
     const label=props.current.courier.current;
-    runner.visible=Boolean(transfer)&&!props.current.zoomed;
+    runner.visible=Boolean(transfer);
     if(!runner.visible) {if(label&&label.style.visibility!=='hidden')label.style.visibility='hidden';return;}
     const [a,b]=transfer.split('-').map(Number);
     const start=layout[a][0]*.75, end=layout[b][0]*.75;
@@ -694,7 +712,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
       knee.rotation.x=Math.max(0,side*Math.cos(step))*(moving?.49:0);
       arm.rotation.x=-side*stride*.44-.13;
     });
-    if(label) {
+    if(label&&!props.current.zoomed) {
       const pos=project(body,2.38);
       // Keep the moving tag clear of seated faces and point its tail at the courier.
       const w=host.clientWidth, h=host.clientHeight;
@@ -716,19 +734,19 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     if(disposed||stopped||reducedMotion||document.hidden||!inView)return;
     if(now-lastFrame >= (mobile?1000/30:1000/45)){
       elapsed+=Math.min(.1,(now-lastFrame)/1000);lastFrame=now;
-      animatedPeople.forEach(({head,hands,phase,rotation},i)=>{
-        const working=states[i]==='Active', idle=states[i]==='Idle', done=states[i]==='Completed';
-        if(!working&&!idle&&!done)return;
-        const t=elapsed, speed=working?1.5:.68;
-        head.rotation.x=rotation.x+Math.sin(t*speed+phase)*(working?.083:.029);
-        head.rotation.y=rotation.y+Math.sin(t*speed*.71+phase)*(idle?.42:.16);
+      animatedPeople.forEach(({figure,head,hands,phase,rotation},i)=>{
+        if(!figure.visible)return;
+        const t=elapsed, speed=1.4+(i%4)*.13;
+        const glance=Math.max(0,Math.sin(.92*t+phase))**6;
+        head.rotation.x=rotation.x+Math.sin(t*speed+phase)*.078+glance*.095;
+        head.rotation.y=rotation.y+Math.sin(t*speed*.71+phase)*.18+glance*(i%2?.37:-.37);
         head.position.y=1.9+Math.sin(t*1.56+phase)*.014;
         hands.forEach((arm,j)=>{
-          arm.rotation.x=working?.049+Math.sin(t*10.7+phase+j*2.9)*.056:0;
-          arm.rotation.y=working?Math.sin(t*3.7+phase+j*1.4)*.092:0;
+          arm.rotation.x=.06+Math.sin(t*(10.7+i%4)+phase+j*2.9)*.073+glance*.11;
+          arm.rotation.y=Math.sin(t*3.7+phase+j*1.4)*.11;
         });
       });
-      selections.forEach((item,i)=>{if(i===active)item.ringMaterial.opacity=.82+Math.sin(elapsed*2.5)*.12;});
+      selections.forEach((item,i)=>{if(i===active||animatedPeople[i].figure.visible)item.ringMaterial.opacity=(i===active?.82:.62)+Math.sin(elapsed*2.5+i)*.14;});
       locateCourier();
       render();
     }
@@ -745,12 +763,19 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   function sync(){
     const data=props.current;
     if(framedDesk!==(data.zoomed?active:-1))reframe();
-    const identity=[data.statuses,data.transfer,data.paused,data.zoomed].join('/');
+    const identity=[data.statuses,data.transfer,data.paused,data.zoomed,data.occupied].join('/');
     if(identity===previous){if(data.courier.current&&!data.courier.current.style.visibility)locateCourier();return;}
     previous=identity;states=data.statuses.split(',');transfer=data.transfer;stopped=data.paused;
-    if(!stopped)animatedPeople.forEach(({hands},i)=>{
-      if(states[i]!=='Active') hands.forEach(arm=>arm.rotation.set(0,0,0));
-    });
+    const occupied=data.occupied.split('');
+    animatedPeople.forEach(({figure},i)=>{figure.visible=occupied[i]==='1';});
+    renderer.shadowMap.needsUpdate=true;
+    locateCourier();
+    const present=animatedPeople.filter(person=>person.figure.visible).length+Number(runner.visible);
+    canvas.dataset.people=String(present);
+    canvas.dataset.occupied=occupied.join('');
+    canvas.dataset.courier=String(runner.visible);
+    stopped=Boolean(stopped||!present);
+    updateSelection();
     resume();
   }
   function motionChange() { reducedMotion = motionQuery.matches; resume(); }
@@ -775,7 +800,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   // Static shadows are recalculated only when needed, rather than for every key tap.
   renderer.shadowMap.autoUpdate = false;
   return {
-    select(value) { active = Number.isInteger(value) && value >= 0 && value < 6 ? value : -1; if(props.current.zoomed&&framedDesk!==active)reframe(); updateSelection(); },
+    select(value) { active = Number.isInteger(value) && value >= 0 && value < seatCount ? value : -1; if(props.current.zoomed&&framedDesk!==active)reframe(); updateSelection(); },
     labels, sync,
     dispose() {
       disposed = true; cancelAnimationFrame(raf); cancelAnimationFrame(pan);

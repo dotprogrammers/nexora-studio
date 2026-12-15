@@ -50,18 +50,17 @@ const duration=ms=>ms<1000?ms+' ms':ms<60000?(ms/1000).toFixed(1)+' s':(ms/36000
 function Usage({p}){return <div className="chips"><span>{p.provider} · {p.model}</span><span><Clock3/>{duration(p.duration_ms)} work</span><span>{p.tokens===null?'No AI usage recorded':p.tokens+' tokens'}</span></div>}
 function Profile({session,update}){const {user:u,settings:{providers}}=session;const [prov,set]=useState(providers[u.provider]?u.provider:Object.keys(providers)[0]);return <Form cls="panel narrow" label="Save profile" done="Profile saved" action={async f=>{update(await api('profile','PATCH',fields(f)));for(const el of f.querySelectorAll('input[type=password]'))el.value=''}}><h2>Profile</h2><p>{u.email}</p><Field label="Display name" name="name" defaultValue={u.name}/><Field label="Job title" name="title" defaultValue={u.title} required={false}/><label>Provider<select name="provider" value={prov} onChange={e=>set(e.target.value)}>{Object.keys(providers).map(x=><option key={x}>{x}</option>)}</select></label><label>Model<select name="model" key={prov} defaultValue={providers[prov].includes(u.model)?u.model:providers[prov][0]}>{providers[prov].map(x=><option key={x}>{x}</option>)}</select></label><p>Preferences apply to new projects. Planning runs locally. Only administrator-verified Cindy routes can receive assignment reviews.</p><details><summary>Change password<ChevronDown/></summary><Field label="Current password" type="password" name="current_password" autoComplete="current-password" required={false}/><Field label="New password · at least 14 characters" type="password" minLength={14} maxLength={72} autoComplete="new-password" name="password" required={false}/><Field label="Repeat new password" type="password" name="password_confirmation" autoComplete="new-password" required={false}/></details></Form>}
 const files=['project-brief.pdf','api-reference.pdf','user-guide.pdf','qa-security-compliance.pdf','presentation.html','narration.vtt','manifest.json']
-function Detail({p,refresh,settings,stale}){
- const [msg,set]=useState(''),[desk,select]=useState(0)
+function Detail({p,refresh,settings}){
+ const [msg,set]=useState('')
  const root='projects/'+p.id+'/',m=p.meta
  async function decide(choice){set('');try{await api(root+'decision','POST',{choice,revision:m.revision});await refresh()}catch(e){set(e.message)}}
- return <div className="stack"><div className="panel"><div className="eyebrow">Revision {m.revision} · {nice(p.stage)}</div><h2>{p.name}</h2><Usage p={p}/><p className="pre">{p.brief||'Attached source file'}</p>{m.source&&<small>{m.source} · {m.source_chars||0} characters of working context</small>}
+ return <div className="stack" id="project-details"><div className="panel"><div className="eyebrow">Revision {m.revision} · {nice(p.stage)}</div><h2>{p.name}</h2><Usage p={p}/><p className="pre">{p.brief||'Attached source file'}</p>{m.source&&<small>{m.source} · {m.source_chars||0} characters of working context</small>}
  {p.stage==='planning'&&<p role="status">Preparing assignments. This page updates automatically.</p>}
  {p.stage==='scope_review'&&<div className="notice"><strong>Review the proposed scope</strong><p>{m.requires_review?'The file is stored. Add a description in feedback before approving.':'If the route is verified, approval sends role and skill names to Cindy for a handoff review. Briefs, uploads and secrets stay private. It also creates a narrated summary here.'}</p><div className="actions"><button disabled={m.requires_review} className="primary" onClick={()=>decide('approve')}><Check/>Approve scope</button><button onClick={()=>decide('hold')}>Hold</button></div></div>}
  {p.stage==='held'&&<button onClick={()=>decide('resume')}>Resume review</button>}
  {p.stage==='awaiting_harness'&&<div className="notice">{m.review_status==='queued'?<p>Assignment review queued. Waiting for a completed Cindy response.</p>:settings.allow_ai&&settings.verified_model===p.model&&p.provider==='Cindy'?<Form label="Request Cindy review" action={async()=>{await api(root+'review','POST',{revision:m.revision});await refresh()}}><p>Send only the selected role and skill names for a review.</p></Form>:<p>Approved and held locally. This route needs a successful model and budget check before a review can run.</p>}</div>}{m.review&&<div className="notice"><strong>Cindy · Handoff review</strong><p className="pre">{m.review}</p></div>}
  {p.stage==='sensitive_hold'&&<p className="error">Possible credentials detected. Submit a redacted source in a new workspace.</p>}
  {msg&&<p className="error" role="alert">{msg}</p>}</div>
- <TeamFloor project={p} stale={stale} selected={desk} select={select}/>
  <div className="panel"> <h3>Assignments</h3>{m.tasks.map(t=><div className="task" key={t.name}><div><strong>{t.name}</strong><p>{t.detail}</p>{t.skills?.length>0&&<div className="chips">{t.skills.map(k=><span key={k}>{k.replaceAll('-',' ')}</span>)}</div>}</div><small>{t.status}</small></div>)}</div>
  <div className="panel"><h3>Activity</h3>{[...m.events].reverse().map((e,n)=><div className="event" key={n}><small>{e.actor} · {new Date(e.created_at).toLocaleString()}</small><p>{e.message}</p></div>)}</div>
  {!['planning','sensitive_hold'].includes(p.stage)&&<><Form cls="panel" label="Send feedback" action={async f=>{await api(root+'feedback','POST',fields(f));f.reset();await refresh()}}><h3>Request a change</h3><label>Feedback for the Connector<textarea name="text" placeholder="Describe the change or clarify an attachment…" minLength={5} maxLength={4000} required/></label><p>Changes reopen the plan for approval.</p></Form>
@@ -69,11 +68,34 @@ function Detail({p,refresh,settings,stale}){
  <details className="panel"><summary><span><ShieldCheck/>Encrypted project vault</span><ChevronDown/></summary><p>Only labels are shown after saving. Reusing a label replaces its value. Keep credentials out of briefs and feedback.</p><div className="chips">{p.vault_labels?.map(v=><span key={v}>{v}</span>)}</div><Form label="Store securely" done="Encrypted and stored" action={async f=>{await api(root+'vault','POST',fields(f));f.reset();await refresh()}}><Field label="Label" name="label" placeholder="Staging access" maxLength={48}/><Field type="password" name="value" autoComplete="new-password" label="Secret value"/></Form></details></div>}
 function Projects({session}){
  const [projects,set]=useState([]),[id,choose]=useState(null),[message,err]=useState(''),[ready,loaded]=useState(false)
- async function refresh(){try{let d=await api('projects');set(d);loaded(true);err('')}catch(e){err(e.message)}}
- useEffect(()=>{refresh();const t=setInterval(()=>{if(!document.hidden)refresh()},5000);return()=>clearInterval(t)},[])
+ const [desk,select]=useState(0)
+ const sequence=useRef(0)
+ function switchProject(value){select(0);choose(value);window.scrollTo(0,0)}
+ async function refresh(){
+   const ticket=++sequence.current
+   try{
+     const d=await api('projects')
+     if(ticket!==sequence.current)return
+     set(d);loaded(true);err('')
+     choose(current=>current??d[0]?.id??null)
+   }catch(e){if(ticket===sequence.current)err(e.message)}
+ }
  const active=id===null?projects[0]:projects.find(x=>x.id===id)
- return <><div className="between"><h1>Projects</h1><button className="primary" onClick={()=>choose('new')}><Plus/>New project</button></div>{message&&<p role="alert">{message}</p>}<div className="workspace"><aside><small>Private workspaces</small>{projects.map(p=><button key={p.id} onClick={()=>choose(p.id)} className={p.id===active?.id?'chosen':''}><FolderKanban/><div>{p.name}<small>{nice(p.stage)}</small></div></button>)}{!projects.length&&<p>{ready?'No projects yet':'Loading…'}</p>}</aside>
- {active?<Detail key={active.id} p={active} stale={Boolean(message)} refresh={refresh} settings={session.settings}/>:ready&&<Form cls="panel" label="Create workspace" action={async f=>{const p=await api('projects','POST',new FormData(f));await refresh();choose(p.id)}}><h2>Start a project</h2><p>Supply a brief, a file or both. A local planner will suggest assignments and ask for your approval.</p><Field name="name" label="Project name" placeholder="What are you building?" maxLength={100}/><label>Brief or design link<textarea name="brief" maxLength={30000} placeholder="Describe the software, acceptance criteria and constraints. Omit credentials."/></label><Field name="source" type="file" required={false} label={'PRD, SOP, SOW or reference · up to '+session.settings.max_mb+' MB'} accept=".txt,.md,.csv,.json,.pdf,.docx,.fig,.png,.jpg,.jpeg,.webp"/><p>Text, PDF and DOCX extraction depends on the source. For images and Figma files, include a description. Links are saved as references.</p><a href="/profile">Model preference · {session.user.provider} / {session.user.model} ↗</a>{!session.settings.intake&&<p className="error">Intake is paused by the administrator.</p>}</Form>}</div></>}
+ const busy=active&&(active.active_workers?.length||active.stage==='planning'||active.meta.video==='queued'||active.meta.review_status==='queued'||active.meta.tasks?.some(t=>['running','active'].includes(t.status)))
+ useEffect(()=>{
+   let disposed=false,handle
+   const tick=async()=>{
+     clearTimeout(handle)
+     if(!document.hidden)await refresh()
+     if(!disposed)handle=setTimeout(tick,busy?1200:5000)
+   }
+   tick()
+   document.addEventListener('visibilitychange',tick)
+   return ()=>{disposed=true;clearTimeout(handle);document.removeEventListener('visibilitychange',tick)}
+ },[Boolean(busy)])
+ return <>{active&&<TeamFloor key={active.id} project={active} projects={projects} onSwitch={switchProject} onNew={()=>switchProject('new')} stale={Boolean(message)} selected={desk} select={select}/>}
+ <div className="between"><h1>Projects</h1><button className="primary" onClick={()=>choose('new')}><Plus/>New project</button></div>{message&&<p role="alert">{message}</p>}<div className="workspace"><aside><small>Private workspaces</small>{projects.map(p=><button key={p.id} onClick={()=>switchProject(p.id)} className={p.id===active?.id?'chosen':''}><FolderKanban/><div>{p.name}<small>{nice(p.stage)}</small></div></button>)}{!projects.length&&<p>{ready?'No projects yet':'Loading…'}</p>}</aside>
+ {active?<Detail key={active.id} p={active} refresh={refresh} settings={session.settings}/>:ready&&<Form cls="panel" label="Create workspace" action={async f=>{const p=await api('projects','POST',new FormData(f));await refresh();switchProject(p.id);window.scrollTo(0,0)}}><h2>Start a project</h2><p>Supply a brief, a file or both. A local planner will suggest assignments and ask for your approval.</p><Field name="name" label="Project name" placeholder="What are you building?" maxLength={100}/><label>Brief or design link<textarea name="brief" maxLength={30000} placeholder="Describe the software, acceptance criteria and constraints. Omit credentials."/></label><Field name="source" type="file" required={false} label={'PRD, SOP, SOW or reference · up to '+session.settings.max_mb+' MB'} accept=".txt,.md,.csv,.json,.pdf,.docx,.fig,.png,.jpg,.jpeg,.webp"/><p>Text, PDF and DOCX extraction depends on the source. For images and Figma files, include a description. Links are saved as references.</p><a href="/profile">Model preference · {session.user.provider} / {session.user.model} ↗</a>{!session.settings.intake&&<p className="error">Intake is paused by the administrator.</p>}</Form>}</div></>}
 function Admin(){
  const [d,set]=useState(null),[error,err]=useState('')
  const reload=async()=>{try{set(await api('admin'))}catch(e){err(e.message)}}

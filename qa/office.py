@@ -50,7 +50,9 @@ def run(origin, out):
         press('Zoom to selected desk')
         page.wait_for_function("document.querySelectorAll('.agent-tag').length===1")
         check(tags.first.get_attribute('aria-label').startswith('Engineering'), 'Close-up isolates the selected desk')
+        press('Resume simulation')
         frame('detail')
+        press('Pause simulation')
         press('Show whole floor')
         press('Expand office')
         page.keyboard.press('Escape')
@@ -59,7 +61,9 @@ def run(origin, out):
             press('Next handoff')
         check(page.locator('.handoff').get_attribute('data-from')=='Quality' and
               page.locator('.handoff').get_attribute('data-to')=='Engineering','Correction reverses the handoff')
+        press('Resume simulation')
         frame('revision')
+        press('Pause simulation')
         for n in range(5):
             press('Next handoff')
         check(statuses()==['Completed']*6 and page.locator('.handoff').count()==0,'All six complete after final receipt')
@@ -99,6 +103,20 @@ def run(origin, out):
         page.wait_for_timeout(400)
         check(frozen==runner.get_attribute('style'),'Walking Connector stays still on pause')
         check(not errors,'No page exceptions, console errors or writes')
+        def people(n):
+            page.wait_for_function('''n=>document.querySelector('canvas').dataset.people===String(n)
+                &&document.querySelector('.team-floor').dataset.working===String(n)
+                &&document.querySelectorAll('.crew button').length===n''',arg=n,timeout=12000)
+        press('Stop simulation')
+        people(0)
+        check(True, 'Stopped demo leaves all desks empty')
+        press('Restart simulation')
+        people(5)
+        check(canvas.get_attribute('data-courier')=='true' and page.locator('.agent-tag[data-occupied=true]').count()==4,
+              'Four seated agents and one Connector match the five-person counter')
+        press('Next handoff')
+        people(3)
+        check(not errors,'Design handoff updates to exactly three people without errors')
         browser.close()
     (out/'result.json').write_text(json.dumps({'origin':origin,'checks':checks,'errors':errors},indent=2))
 

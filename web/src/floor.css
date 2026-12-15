@@ -179,3 +179,52 @@ body:has(.studio-home) .bar {height:72px}
   .runner-tag .floor-status {font-size:0;gap:0}
   .runner-tag>svg {display:none}
 }
+
+/* Office hero and the project’s live roster. */
+body:has(.private-floor) .private {padding-top:0;width:min(95%,1680px);max-width:none}
+.private-floor {margin-bottom:38px}
+.private:has(.private-floor)>.workspace,.private:has(.private-floor)>.between {max-width:1220px;margin-inline:auto}
+.team-floor .floor-heading h1 {font-size:clamp(29px,2.8vw,46px);letter-spacing:-.055em}
+.floor-heading {flex-wrap:wrap;gap:10px 16px}
+.floor-heading .headcount {color:#86edc1;font-size:14px;line-height:1.25;font-weight:590;gap:7px}
+.headcount svg {width:17px;height:17px}
+[data-working="0"] .headcount {color:#c4c4c9}
+.floor-picker select[aria-label="Active project"] {max-width:24vw;width:auto}
+.floor-picker .new-project {padding:0 14px}
+.private-floor .project-link {display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:#ffb66b1c;font-size:14px;font-weight:580;color:#ffbd84;margin-right:12px}
+.crew {display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px;max-height:80px;overflow:auto;padding:3px}
+.crew button {min-width:32px;height:32px;padding:0 7px;border-radius:50%;border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 11%,#201f23);color:var(--accent);font:550 11px/1 Martian,monospace}
+.crew button[aria-pressed=true],.crew button:hover {box-shadow:0 0 0 2px var(--accent)}
+.agent-card strong,.station-strip b {overflow-wrap:anywhere}
+.agent-card strong {font-size:17px}
+.station-strip {grid-auto-rows:minmax(67px,auto)}
+.office-stage .agent-tag[data-occupied=false]:not([aria-pressed=true]) {background:#1e2128d6;box-shadow:0 2px 5px #1b140d40;border-color:#ffffff36}
+.agent-tag strong {max-width:14cqw;text-overflow:ellipsis;overflow:hidden}
+[data-expanded=true] .office-stage:not([data-zoom=true]) .agent-tag {padding:3px 7px;min-height:24px;display:flex;gap:3px}
+[data-expanded=true] .office-stage:not([data-zoom=true]) .agent-tag .floor-status {font-size:0;gap:0}
+.office-stage[data-zoom=true] .agent-tag strong {max-width:54cqw}
+.floor-poster {background:linear-gradient(140deg,#313239,#202224);align-content:center;justify-items:center}
+@container (min-width:1121px) {
+ .floor-detail .agent-card {margin:10px 0 7px}
+ .floor-rail .floor-detail {padding-block:14px}
+ .floor-rail .floor-now h2 {margin:11px 0 8px}
+}
+@container (max-width:900px) {
+ .floor-picker select[aria-label="Active project"] {max-width:45cqw}
+ .floor-heading .headcount {font-size:13px}
+}
+@container (max-width:560px) {
+ .floor-heading {gap:9px 12px}
+ .team-floor .floor-heading h1 {font-size:26px}
+ .floor-heading .headcount {font-size:12px}
+ .floor-picker {gap:7px}
+ .floor-picker select[aria-label="Active project"] {max-width:none;flex:1;min-width:0}
+ .floor-picker .new-project {font-size:13px;padding:0 9px}
+ .floor-key {padding:10px 0}
+ .floor-rail .floor-detail {display:flex;flex-direction:column}
+ .agent-tag strong {max-width:17cqw}
+ .private-floor {margin-bottom:24px}
+}
+@container (max-width:400px) {
+ .floor-heading .headcount {flex-basis:100%}
+}

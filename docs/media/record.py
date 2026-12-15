@@ -10,8 +10,8 @@ def run(*args): subprocess.run([ff,'-hide_banner','-y','-loglevel','error',*map(
 def stamp(n):
  ms=round(n*1000);return f'00:{ms//60000:02d}:{ms//1000%60:02d}.{ms%1000:03d}'
 chapters=[
- 'Welcome to Riseup Labs Studio. Follow each handoff across the team floor.',
- 'Here, the design team maps a field inspection app for people on the move.',
+ 'Welcome to Riseup Labs Studio. Each person represents one working agent.',
+ 'Watch the headcount change as the design team takes over the field inspection app.',
  'At the engineering desk, the team plans how to sync work after a connection drops.',
  'The system map connects each team to its tools. Private work starts with a brief and your approval.',
  'Quality, security and compliance checks need evidence. Production has its own approval step.',
