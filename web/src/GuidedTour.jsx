@@ -1,4 +1,4 @@
-import React,{useRef,useState} from 'react'
+import React,{useEffect,useRef,useState} from 'react'
 import {MonitorPlay,Download,ArrowUpRight} from 'lucide-react'
 import chapters from './tour-chapters.json'
 
@@ -9,6 +9,24 @@ function clock(t){
 export default function GuidedTour(){
  const player=useRef(null)
  const [current,select]=useState(0)
+ const [subtitles,setSubtitles]=useState(true)
+ const english=useRef(null)
+ useEffect(()=>{
+  const video=player.current, track=english.current?.track
+  if(!video||!track)return
+  // WebKit may keep a default text track disabled until its mode is selected explicitly.
+  const sync=()=>setSubtitles(track.mode==='showing')
+  track.mode='showing'
+  sync()
+  video.textTracks.addEventListener('change',sync)
+  return ()=>video.textTracks.removeEventListener('change',sync)
+ },[])
+ function toggleCaptions(){
+  const track=english.current?.track
+  if(!track)return
+  track.mode=track.mode==='showing'?'hidden':'showing'
+  setSubtitles(track.mode==='showing')
+ }
  function jump(index){
   const video=player.current
   select(index)
@@ -27,11 +45,11 @@ export default function GuidedTour(){
       {chapters.map(({id,start,title},i)=><option key={id} value={i}>{clock(start)} · {title}</option>)}
      </select>
     </label>
-    <div className="tour-links"><a href="/studio-tour.mp4" download><Download/>Video</a><a href="/studio-tour.vtt" download><Download/>Captions</a><a href="/progress">Progress<ArrowUpRight/></a></div>
+    <div className="tour-links"><button type="button" aria-label="English captions" aria-pressed={subtitles} onClick={toggleCaptions}>CC · {subtitles?'On':'Off'}</button><a href="/studio-tour.mp4" download><Download/>Video</a><a href="/studio-tour.vtt" download><Download/>Captions</a><a href="/progress">Progress<ArrowUpRight/></a></div>
    </div>
    <div><video ref={player} controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4" aria-label="Riseup Labs Studio walkthrough"
       onTimeUpdate={e=>{const t=e.currentTarget.currentTime;const i=chapters.findIndex(c=>t>=c.start&&t<c.end);if(i>=0)select(i)}}>
-      <track kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/>
+      <track ref={english} kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/>
     </video>
     <div className="tour-index"><button disabled={!current} onClick={()=>jump(current-1)}>← Previous</button><span>{current+1} / {chapters.length}</span><button disabled={current===chapters.length-1} onClick={()=>jump(current+1)}>Next →</button></div>
    </div>

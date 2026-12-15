@@ -23,3 +23,6 @@ html[data-site-motion=off] .ambient{animation:none!important}
 .tour-index button:disabled{opacity:.6}
 
 .private h3[id]{scroll-margin-top:100px}
+
+.guided-tour .tour-links button{min-height:44px;padding:9px 13px;font-size:14px;border:1px solid #ffffff38;border-radius:10px}
+.guided-tour .tour-links button[aria-pressed=true]{background:#18332e;color:#a5f2d7;border-color:#528b78}

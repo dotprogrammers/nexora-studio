@@ -1,0 +1,7 @@
+Final isolated Vite session: 2026-12-15
+Command: ./web/node_modules/.bin/vite web/src/engineering/fixture --config web/src/engineering/fixture/vite.config.mjs --host 127.0.0.1 --port 5278 --strictPort
+Vite v8.4.3 ready in 296 ms; loopback-only at http://127.0.0.1:5278/
+Final desktop, phone and reduced-motion/catalog-fallback runs: 33/33 each.
+No additional stdout/stderr was emitted during these 99 checks (final session read on shutdown was empty).
+An earlier key-spread development warning was corrected by explicitly passing React keys before these final runs.
+Server stopped after verification (SIGINT exit 130); no web/dist build was run.

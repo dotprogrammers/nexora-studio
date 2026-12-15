@@ -60,14 +60,14 @@ For phone layout, click **Open 320px phone preview** and run the same suite insi
 | Verification | Result | Measured detail |
 | --- | --- | --- |
 | Node validation/model tests | 18/18 passed | 131.77 ms test-run duration |
-| Desktop component interactions | 33/33 passed | 1280 × 720; 4,790 ms suite; page width 1280 |
-| Phone component interactions | 33/33 passed | 320 × 1100; 4,295 ms suite; page width 320 |
-| Reduced-motion + catalog fallback | 33/33 passed | 1280 × 720; 4,036 ms suite |
+| Desktop component interactions | 33/33 passed | 1280 × 720; 4,177 ms suite; page width 1280 |
+| Phone component interactions | 33/33 passed | 320 × 1100; 4,091 ms suite; page width 320 |
+| Reduced-motion + catalog fallback | 33/33 passed | 1280 × 720; 4,008 ms suite |
 | Large design | Passed in every interaction run | 40 selectable services, 100 event routes, End-key navigation and internal scrolling |
 | Local analysis benchmark | 100 maximum-size designs | 29.49 ms total; 0.295 ms mean on this Mac |
 | Browser console | No messages | Cindy built-in browser, rsb-webview |
 
-Full receipts: [interaction-results.json](fixture/evidence/interaction-results.json) and [node-tests.txt](fixture/evidence/node-tests.txt). Visual review captures: [desktop reduced-motion map](fixture/evidence/desktop.webp), [320px map viewport](fixture/evidence/phone-320.webp).
+Full receipts: [interaction-results.json](fixture/evidence/interaction-results.json), [node-tests.txt](fixture/evidence/node-tests.txt) and [clean final development log](fixture/evidence/vite-log.txt). Visual review captures: [desktop reduced-motion map](fixture/evidence/desktop.webp), [320px map viewport](fixture/evidence/phone-320.webp). The fixture server was stopped after verification.
 
 The normalized sample digest matches `678153751a45d16ba19ae59d112ff41f143b0afc320d8d31e76797936e57d503`. Both accepted and rejected cases cover collection/identifier limits, reserved Windows service IDs, unexpected executable fields, dependency cycles, event-cycle review, dangling/duplicate references, defaults, custom stacks/targets, safe imports, export normalization and parent-form recovery.
 
