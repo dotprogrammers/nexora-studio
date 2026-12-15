@@ -1,6 +1,6 @@
 {
   "origin": "https://studio.rultest5.com",
-  "generated_at": "2026-12-15T05:54:45.712362+00:00",
+  "generated_at": "2026-12-15T06:41:18.866703+00:00",
   "passed": true,
   "total": 143,
   "failed": 0,
@@ -73,7 +73,7 @@
     {
       "name": "desktop / content",
       "passed": true,
-      "detail": "Visible text characters: 2704"
+      "detail": "Visible text characters: 2980"
     },
     {
       "name": "desktop / landing canvas",
@@ -238,7 +238,7 @@
     {
       "name": "desktop /progress content",
       "passed": true,
-      "detail": "Visible text characters: 1933"
+      "detail": "Visible text characters: 2247"
     },
     {
       "name": "desktop /progress route content",
@@ -293,7 +293,7 @@
     {
       "name": "mobile / content",
       "passed": true,
-      "detail": "Visible text characters: 2631"
+      "detail": "Visible text characters: 2908"
     },
     {
       "name": "mobile / landing canvas",
@@ -458,7 +458,7 @@
     {
       "name": "mobile /progress content",
       "passed": true,
-      "detail": "Visible text characters: 1933"
+      "detail": "Visible text characters: 2247"
     },
     {
       "name": "mobile /progress route content",
@@ -513,7 +513,7 @@
     {
       "name": "narrow / content",
       "passed": true,
-      "detail": "Visible text characters: 2631"
+      "detail": "Visible text characters: 2908"
     },
     {
       "name": "narrow / landing canvas",
@@ -678,7 +678,7 @@
     {
       "name": "narrow /progress content",
       "passed": true,
-      "detail": "Visible text characters: 1933"
+      "detail": "Visible text characters: 2247"
     },
     {
       "name": "narrow /progress route content",

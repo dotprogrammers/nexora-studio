@@ -174,3 +174,8 @@ body:has(.studio-home) .bar {height:72px}
  .office-stage[data-zoom=true] .agent-tag {display:flex;gap:8px;min-height:31px}
  .office-stage[data-zoom=true] .agent-tag strong,.office-stage[data-zoom=true] .agent-tag .floor-status {font-size:12px;gap:5px}
 }
+.runner-tag:after {left:clamp(6px,calc(50% + var(--lead,0px)),100% - 6px)}
+@container (min-width:561px) and (max-width:820px){
+  .runner-tag .floor-status {font-size:0;gap:0}
+  .runner-tag>svg {display:none}
+}

@@ -10,7 +10,7 @@ def run(*args): subprocess.run([ff,'-hide_banner','-y','-loglevel','error',*map(
 def stamp(n):
  ms=round(n*1000);return f'00:{ms//60000:02d}:{ms//1000%60:02d}.{ms%1000:03d}'
 chapters=[
- 'Welcome to Riseup Labs Studio. Pick a sample project to explore the office.',
+ 'Welcome to Riseup Labs Studio. Follow each handoff across the team floor.',
  'Here, the design team maps a field inspection app for people on the move.',
  'At the engineering desk, the team plans how to sync work after a connection drops.',
  'The system map connects each team to its tools. Private work starts with a brief and your approval.',
@@ -38,26 +38,45 @@ with tempfile.TemporaryDirectory() as td:
  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),handler)
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as pw:
-  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
-  viewport={'width':1440,'height':810}
-  ctx=b.new_context(viewport=viewport,record_video_dir=td,record_video_size=viewport)
-  p=ctx.new_page();p.goto('http://127.0.0.1:'+str(server.server_port)+'/');p.wait_for_selector('canvas');p.wait_for_timeout(1600)
+  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--window-size=1440,1000'])
+  viewport={'width':1280,'height':720}
+  ctx=b.new_context(viewport=viewport)
+  p=ctx.new_page();p.goto('http://127.0.0.1:'+str(server.server_port)+'/');p.wait_for_selector('.agent-tag');p.wait_for_timeout(2400)
   p.screenshot(path=str(public/'tour-cover.jpg'),quality=93)
+  # Take complete viewport frames. The system Chrome screencast may crop the bottom
+  # of the window on a HiDPI display. Use capture timestamps to preserve speech sync.
+  import base64
+  capture=ctx.new_cdp_session(p)
+  frames=[]
   zero=time.monotonic()
   for i,(start,end,_) in enumerate(parts):
    print('Chapter',i,round(start,1),flush=True)
    if i==1:
-    p.select_option('select','1');p.locator('.desks button').nth(1).click()
-   elif i==2:p.locator('.desks button').nth(2).click()
+    p.select_option('select','1');p.get_by_role('button',name='Next handoff').evaluate('el=>el.click()')
+   elif i==2:
+    p.get_by_role('button',name='Next handoff').evaluate('el=>el.click()')
+    p.get_by_role('button',name='Zoom to selected desk').evaluate('el=>el.click()')
    elif i==3:p.evaluate("document.querySelector('#architecture h2').scrollIntoView({behavior:'smooth'})")
    elif i==4:p.locator('.node').nth(3).evaluate('(el)=>el.click()');p.evaluate("document.querySelector('.flowdetail').scrollIntoView({behavior:'smooth',block:'center'})")
    elif i==5:p.evaluate("document.querySelector('.directory details').open=true; document.querySelector('#team h2').scrollIntoView({behavior:'smooth'})")
    elif i==6:p.goto('http://127.0.0.1:'+str(server.server_port)+'/progress.html')
-   p.wait_for_timeout(max(30,(end-(time.monotonic()-zero))*1000))
-  p.wait_for_timeout(500);v=p.video;ctx.close();source=v.path();b.close()
+   while time.monotonic()-zero<end:
+    stamp_now=time.monotonic()-zero
+    jpeg=capture.send('Page.captureScreenshot',{'format':'jpeg','quality':93,'fromSurface':True,
+          'clip':dict(x=0,y=0 if i<3 else p.evaluate('Math.round(window.scrollY)'),width=viewport['width'],height=viewport['height'],scale=1),'captureBeyondViewport':True})
+    file=temp/f'frame{len(frames):06d}.jpg'
+    file.write_bytes(base64.b64decode(jpeg['data']))
+    frames.append((stamp_now,file))
+    remaining=(.04 if i<3 or stamp_now-start<1.15 else .25)-(time.monotonic()-zero-stamp_now)
+    if remaining>0:p.wait_for_timeout(remaining*1000)
+  ctx.close();b.close()
  server.shutdown()
- info=subprocess.run([ff,'-i',str(source)],capture_output=True,text=True).stderr
- m=re.search(r'Duration: (\d+):(\d+):([\d.]+)',info)
- length=int(m[1])*3600+int(m[2])*60+float(m[3])
- run('-ss',max(0,length-end-.6),'-i',source,'-i',temp/'track.wav','-map','0:v','-map','1:a','-vf','fps=25,format=yuv420p','-c:v','libx264','-preset','fast','-crf',18,'-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',public/'studio-tour.mp4')
- print('Recorded',round(end,2),'seconds',flush=True)
+ manifest=temp/'capture.ffconcat'
+ with manifest.open('w') as out:
+  out.write('ffconcat version 1.0\n')
+  for idx,(pts,image) in enumerate(frames):
+   stop=frames[idx+1][0] if idx+1<len(frames) else end
+   out.write(f"file '{image.name}'\nduration {max(.001,stop-pts):.6f}\n")
+  out.write(f"file '{frames[-1][1].name}'\n")
+ run('-f','concat','-safe',0,'-i',manifest,'-i',temp/'track.wav','-map','0:v','-map','1:a','-vf','fps=25,format=yuv420p','-c:v','libx264','-preset','fast','-crf',18,'-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',public/'studio-tour.mp4')
+ print('Recorded',round(end,2),'seconds from',len(frames),'full frames',flush=True)

@@ -10,7 +10,7 @@ Open [the office](https://studio.rultest5.com/office) or the home page to follow
 
 The public demonstration has an animated Connector and six workstation groups. Its script never starts a provider request. Signed-in workspaces derive their labels from the project stage, task records and event history. The arrow from Feedback to Strategy shows a recorded change request. A completed planning review says nothing about production deployment. The private motion control only freezes the display.
 
-The scene and its textures are generated locally with Three.js. See [the verification guide](qa/README.md#team-floor) for the browser and state checks. The initial [art direction](docs/office-art-direction.md) is a proposal. The seven shipped status labels are Active, Inactive, Idle, Paused, Stopped, Completed and Pending.
+The production build also creates a [single-file offline office](https://studio.rultest5.com/office-demo.html). Save the HTML locally to show the public simulation without a network connection. The scene and its textures are generated locally with Three.js. See [the verification guide](qa/README.md#team-floor) for the browser and state checks. The initial [art direction](docs/office-art-direction.md) is a proposal. The seven shipped status labels are Active, Inactive, Idle, Paused, Stopped, Completed and Pending.
 
 ## Working with the pilot
 

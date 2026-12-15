@@ -683,7 +683,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     const stride=moving?Math.sin(step):0;
     const heading=vertical?(b<a?Math.PI:0):dir*Math.PI/2;
     runner.position.x=THREE.MathUtils.lerp(start,end,t);
-    runner.position.z=vertical?-.37+t*.79:.11;
+    runner.position.z=vertical?-.14+t*.54:.30;
     runner.rotation.y=THREE.MathUtils.lerp(layout[a][1]<0?dir*Math.PI:0,heading,Math.min(1,f/.12));
     if(f>.88)runner.rotation.y=THREE.MathUtils.lerp(heading,layout[b][1]<0?dir*Math.PI:0,(f-.88)/.12);
     if(vertical)runner.rotation.y=heading;
@@ -695,7 +695,19 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
       arm.rotation.x=-side*stride*.44-.13;
     });
     if(label) {
-      const pos=project(body,2.4);
+      const pos=project(body,2.38);
+      // Keep the moving tag clear of seated faces and point its tail at the courier.
+      const w=host.clientWidth, h=host.clientHeight;
+      const half=(w>820?73:w>560?48:12)*100/w;
+      let shift=0;
+      for(const head of overview.slice(0,3)){
+        const gap=half+2.2, dx=pos.x-head.x;
+        if(pos.y-2600/h<head.y+7.4 && Math.abs(dx)<gap){
+          shift=(dx<0?-1:1)*(gap-Math.abs(dx));
+        }
+      }
+      label.style.setProperty('--lead',(-shift*w/100)+'px');
+      pos.x+=shift;
       label.style.left=pos.x+'%';label.style.top=pos.y+'%';label.style.visibility='visible';
     }
   }

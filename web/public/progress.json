@@ -13,7 +13,7 @@
     [
       "Interactive office",
       "verified",
-      "Six selectable 3D desks, three sample projects and a guided tour tested on desktop and mobile."
+      "21 production checks passed on the new 3D team floor. Six desks, a walking Connector, seven work states, a reversible handoff and close-ups were checked at browser widths from 320 to 1440 pixels."
     ],
     [
       "Sign-in & admin",
@@ -58,7 +58,7 @@
     [
       "QA & security",
       "verified",
-      "143 anonymous browser and API checks passed. Private workflow, export and mobile admin checks also passed."
+      "143 public browser and API checks passed. The private office was tested separately with synthetic records. Physical-device testing remains open."
     ],
     [
       "Real AI execution",
@@ -71,5 +71,5 @@
       "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
     ]
   ],
-  "at": "2026-12-15T06:24:11.321564+00:00"
+  "at": "2026-12-15T06:41:54.206383+00:00"
 }
