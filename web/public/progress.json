@@ -12,28 +12,28 @@
     ],
     [
       "Interactive office",
-      "building",
-      "Six animated desks, workstation selection and mobile view."
+      "verified",
+      "Six selectable 3D desks, three sample projects and a guided tour tested on desktop and mobile."
     ],
     [
       "Sign-in & admin",
-      "building",
-      "Private administrator provisioned. Verified invite-only account creation and member access restrictions."
+      "verified",
+      "Private administrator, invitation provisioning and immediate member session revocation passed live tests."
     ],
     [
       "Project intake",
-      "building",
-      "Uploaded a sample brief on the live server. The background planner created ten assignments."
+      "verified",
+      "Live file intake created an isolated private workspace and assigned ten tasks from a test brief."
     ],
     [
       "Decisions & feedback",
-      "building",
-      "Tested hold, resume, approval and replanning on the live API. The agent connection is still pending."
+      "verified",
+      "Hold, resume, scope approval and feedback replanning passed. Approved packets wait for Cindy."
     ],
     [
       "Cindy runtime",
       "building",
-      "Checking official Linux support and isolated deployment options."
+      "Downloading the official Linux Host. The installation is isolated from personal profiles and other sites."
     ],
     [
       "Agent skills",
@@ -48,17 +48,17 @@
     [
       "Reports & documentation",
       "building",
-      "Testing four PDF exports, presentation slides, subtitle tracks and a manifest."
+      "Four PDFs, slides, captions and manifest downloaded successfully from a private test project. Recording the public walkthrough."
     ],
     [
       "Client apps",
       "building",
-      "Android, iOS, macOS, Windows and Linux packaging."
+      "Unsigned macOS and iOS builds compiled. Desktop packaging and Android verification are still open."
     ],
     [
       "QA & security",
       "building",
-      "Independent checks of the public site and private flows."
+      "Live API permissions and workflow checks passed. Browser review in progress."
     ],
     [
       "Real AI execution",
@@ -71,5 +71,5 @@
       "Separate dev, staging and production approvals and release evidence."
     ]
   ],
-  "at": "2026-12-15T05:46:56.574947+00:00"
+  "at": "2026-12-15T05:51:44.369762+00:00"
 }

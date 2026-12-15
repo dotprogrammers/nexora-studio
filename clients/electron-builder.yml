@@ -1,0 +1,36 @@
+appId: com.riseuplabs.studio
+productName: Riseup Labs Studio
+artifactName: Riseup-Labs-Studio-${version}-${os}-${arch}.${ext}
+directories:
+  output: dist
+  buildResources: assets
+files:
+  - desktop/**
+  - www/**
+  - assets/icon.png
+  - package.json
+  - '!node_modules/@capacitor/**'
+asar: true
+forceCodeSigning: false
+mac:
+  icon: assets/icon.png
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  darkModeSupport: true
+  target:
+    - dmg
+    - zip
+win:
+  icon: assets/icon.png
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+linux:
+  icon: assets/icon.png
+  category: Development
+  target:
+    - AppImage
+    - tar.gz
+  synopsis: Riseup Labs Studio workspace

@@ -1,0 +1,57 @@
+{
+  "observedOn": "2026-12-15",
+  "scope": "Public upstream research and isolated local installer/configuration checks only",
+  "officialRuntime": "makecindy/cindy apps/host",
+  "pinnedCommit": "83a718079b9f664e40aa5bbf4c470def83ef7168",
+  "additionalResearchedCommit": "34cd3e5022c5800f5a3f5dc8a997d244520d7e5a",
+  "upstream": {
+    "runId": 49458143318,
+    "url": "https://github.com/makecindy/cindy/actions/runs/49458143318",
+    "name": "Nightly Host package smoke",
+    "createdAt": "2026-12-15T03:49:59Z",
+    "conclusion": "success",
+    "nativeLinuxJobs": [
+      {"name": "Build Host (linux-x64)", "conclusion": "success"},
+      {"name": "Verify unpacked Host (linux-x64)", "conclusion": "success"}
+    ],
+    "artifactId": 16841234269,
+    "artifactName": "cindy-host-unversioned-linux-x64",
+    "artifactSha256": "acbcce462ce849841e286dbaf6967ebfb218a85dec51d640ef9cb7e8b1bedf82",
+    "artifactBytes": 1596552335,
+    "artifactExpiredAtObservation": false,
+    "artifactExpiresAt": "2026-12-22T04:01:00Z",
+    "source": "GitHub plugin: list_workflow_runs, list_workflow_run_jobs, list_workflow_run_artifacts"
+  },
+  "local": {
+    "python": "3.9.6",
+    "node": "26.10.0",
+    "pnpm": "10.33.2",
+    "platform": "Darwin arm64",
+    "testsCommand": "python3 -m unittest discover -s harness/runtime -p 'test_*.py' -v",
+    "testsPassed": 10,
+    "testsFailed": 0,
+    "testType": "Offline synthetic package/SSE fixtures; not a real package or model test",
+    "configure": "passed; created only dedicated ignored .state/profile and configuration receipt",
+    "profileMode": "0700",
+    "configurationMode": "0600",
+    "serveGuard": "expected exit 2 on Darwin; no process started",
+    "secretToolAvailable": false,
+    "realPackageDownloaded": false,
+    "sourceBuildAttempted": false,
+    "linuxRuntimeStarted": false,
+    "loginAttempted": false,
+    "privateConfigRead": false,
+    "modelInferenceAttempted": false,
+    "serverAccessed": false,
+    "serviceInstalled": false,
+    "deployed": false,
+    "optionalResearchDownloads": "Full source archive timed out; optional filtered checkout stopped; disposable partial downloads removed"
+  },
+  "gaps": [
+    "Authorized operator must obtain and retain the original pinned artifact ZIP before expiry",
+    "Native Linux x64 ordinary-user installation and unpacked runtime acceptance remain to be run locally",
+    "Same-user unlocked Secret Service with Cindy key entry must be provisioned",
+    "One-time browser authorization and account-enabled model selection are operator actions",
+    "Real task inference and deployment are unverified; no multi-tenant public dispatch API is implemented"
+  ]
+}

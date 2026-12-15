@@ -1,0 +1,35 @@
+{
+  "name": "riseuplabs-studio-clients",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native mobile and desktop shells for Riseup Labs Studio",
+  "author": "Riseup Labs",
+  "license": "UNLICENSED",
+  "homepage": "https://studio.rultest5.com",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "setup:electron": "node node_modules/electron/install.js",
+    "test": "node --test tests/*.test.cjs",
+    "sync": "cap sync",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios",
+    "build:android": "node scripts/build-native.cjs android",
+    "build:ios": "node scripts/build-native.cjs ios",
+    "pack:mac": "electron-builder --mac dir --config electron-builder.yml",
+    "package:mac": "electron-builder --mac dmg zip --config electron-builder.yml",
+    "package:windows": "electron-builder --win nsis --x64 --config electron-builder.yml",
+    "package:linux": "electron-builder --linux AppImage tar.gz --x64 --config electron-builder.yml",
+    "smoke:desktop": "electron . --studio-smoke-test"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

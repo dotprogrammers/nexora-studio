@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riseup Labs Studio · Cindy Host readiness</title>
+<style>
+:root{color-scheme:dark;--bg:#161819;--panel:#202325;--text:#f3f0e9;--muted:#b9bcb8;--ember:#ff792f;--gold:#e7c873;--mint:#a8dfc3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}main{max-width:1050px;padding:48px 24px 64px;margin:auto}.eyebrow{color:var(--ember);letter-spacing:.13em;font-size:12px;font-weight:750;text-transform:uppercase}h1{font-size:clamp(32px,5vw,55px);line-height:1.1;margin:12px 0 20px;letter-spacing:-.04em}h2{font-size:22px;margin-top:0}p{color:var(--muted)}.lead{max-width:760px;font-size:18px}.badge{display:inline-block;padding:7px 12px;border:1px solid var(--gold);border-radius:30px;color:var(--gold);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}.card{background:var(--panel);border:1px solid #34383a;border-radius:16px;padding:22px}.value{font-size:34px;font-weight:760;line-height:1.2}.mint{color:var(--mint)}.gold{color:var(--gold)}.label{font-size:13px;color:var(--muted);margin-top:10px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{color:var(--ember);text-underline-offset:3px}code{font-size:.86em;overflow-wrap:anywhere;color:var(--gold)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#141617;padding:18px;border-radius:10px;font-size:13px}ul,ol{padding-left:22px}li{margin:9px 0}.rule{height:1px;background:#34383a;margin:32px 0}.small{font-size:13px;color:var(--muted)}footer{margin-top:32px;color:var(--muted);font-size:13px}@media(max-width:640px){main{padding:28px 18px}.grid,.split{grid-template-columns:1fr}.card{padding:20px}.grid{gap:10px}}
+</style>
+<main>
+  <div class="eyebrow">Riseup Labs Studio / Harness</div>
+  <h1>Official Cindy Host.<br>Prepared, pinned, isolated.</h1>
+  <p class="lead">A practical Linux installation handoff using Cindy’s own persistent Host runtime. The installer is verified locally; Linux execution and real model inference still require operator acceptance.</p>
+  <span class="badge">Operator setup pending · 15 December 2026</span>
+  <div class="grid">
+    <section class="card"><div class="value mint">10 / 10</div><div class="label">Offline integrity, isolation and stream checks passed</div></section>
+    <section class="card"><div class="value mint">Passed</div><div class="label">Official Linux x64 native build + unpacked Host smoke</div></section>
+    <section class="card"><div class="value gold">Not run</div><div class="label">Local Linux runtime, browser login and real inference</div></section>
+  </div>
+  <div class="split">
+    <section class="card"><h2>What is ready</h2><ul>
+      <li>Exact source and original artifact ZIP identity locked.</li>
+      <li>Offline installer checks the ZIP, regional package and every file.</li>
+      <li>Dedicated mode-0700 profile; explicit lifecycle commands.</li>
+      <li>Official first-reply client and integration notes included.</li>
+      <li>Optional user-service template, left uninstalled.</li>
+    </ul></section>
+    <section class="card"><h2>What the operator supplies</h2><ol>
+      <li>Original 1.6 GB Linux artifact ZIP from the official workflow.</li>
+      <li>A native Linux x64 ordinary user with an unlocked Secret Service keyring.</li>
+      <li>One-time browser approval and an account-enabled Codex model.</li>
+      <li>Foreground readiness and first-reply acceptance before service/deployment work.</li>
+    </ol></section>
+  </div>
+  <div class="rule"></div>
+  <h2>Reproduce the local checks</h2>
+  <pre>python3 harness/runtime/runtime.py doctor
+python3 harness/runtime/runtime.py configure
+python3 -m unittest discover -s harness/runtime -p 'test_*.py' -v</pre>
+  <p class="small">These checks use synthetic package and SSE fixtures. They verify installer behavior and completion parsing; they do not prove live inference. On this Mac, the Linux launcher correctly refuses to start.</p>
+  <h2>Pinned official package</h2>
+  <p>Source <code>83a718079b9f664e40aa5bbf4c470def83ef7168</code><br>
+  <a href="https://github.com/makecindy/cindy/actions/runs/49458143318">Official workflow run 49458143318</a> · artifact <code>16841234269</code><br>
+  ZIP SHA-256 <code>acbcce462ce849841e286dbaf6967ebfb218a85dec51d640ef9cb7e8b1bedf82</code></p>
+  <p class="gold">Artifact expiry: 22 December 2026, 04:01 UTC. Retain the original verified ZIP. The setup never silently follows a newer build.</p>
+  <div class="split">
+    <section class="card"><h2>Integration boundary</h2><p>Same-machine loopback HTTP with a profile-owned bearer token and instance identity. <code>POST /chat</code> streams SSE; completion requires matching input/session identity, a foreground terminal event and the stream end frame.</p><p>The Studio worker must own authorization, workspace policy, queueing and result storage. Browser clients must not receive the Host token.</p></section>
+    <section class="card"><h2>Support boundary</h2><p>Cindy Host is officially documented for headless Linux x64. The public monorepo does not include Cindy’s separate cloud backend. The Harbor benchmark CLI is a distinct runtime and was not substituted here.</p><p>No server, private profile, credentials, sign-in, global tool installation, commit, push or deployment was used.</p></section>
+  </div>
+  <footer>Read <a href="README.md">the installation handoff</a>, <a href="evidence.json">verification evidence</a> and <a href="runtime.lock.json">the exact runtime lock</a>. All work in this handoff is contained in <code>harness/runtime/</code>.</footer>
+</main>
+</html>

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/makecindy/cindy",
+  "commit": "83a718079b9f664e40aa5bbf4c470def83ef7168",
+  "researchedCommit": "34cd3e5022c5800f5a3f5dc8a997d244520d7e5a",
+  "runtime": "Cindy Host",
+  "target": "linux-x64",
+  "region": "global",
+  "workflowRun": 49458143318,
+  "workflowUrl": "https://github.com/makecindy/cindy/actions/runs/49458143318",
+  "artifactId": 16841234269,
+  "artifactName": "cindy-host-unversioned-linux-x64",
+  "artifactBytes": 1596552335,
+  "artifactSha256": "acbcce462ce849841e286dbaf6967ebfb218a85dec51d640ef9cb7e8b1bedf82",
+  "artifactExpiresAt": "2026-12-22T04:01:00Z",
+  "verifiedAt": "2026-12-15",
+  "buildNode": "22.22.3",
+  "buildPnpm": "11.28.9",
+  "upstreamSmoke": "success; native Ubuntu 24.04 Linux x64 build and unpacked package smoke",
+  "localRuntimeSmoke": "not run; no Linux runtime or account login used"
+}

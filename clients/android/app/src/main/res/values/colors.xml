@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#171717</color>
+    <color name="colorPrimaryDark">#171717</color>
+    <color name="colorAccent">#ff792f</color>
+    <color name="studioMint">#9ae5c4</color>
+    <color name="studioGold">#cfb97f</color>
+</resources>

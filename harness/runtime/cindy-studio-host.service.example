@@ -1,0 +1,20 @@
+# Operator template only. Replace /ABSOLUTE/STUDIO with the actual Linux path.
+# Install as a user service only after keyring, login and foreground task acceptance.
+# See README.md; this file is never installed/enabled by runtime.py.
+[Unit]
+Description=Riseup Labs Studio — isolated official Cindy Host
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/ABSOLUTE/STUDIO
+ExecStart=/usr/bin/python3 /ABSOLUTE/STUDIO/harness/runtime/runtime.py serve
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=default.target
