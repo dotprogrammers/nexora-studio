@@ -68,6 +68,21 @@ final class ControlTest extends TestCase
         return json_decode(DB::table('settings')->where('name', $name)->value('value') ?? 'null', true, flags: JSON_THROW_ON_ERROR);
     }
 
+    public function test_only_a_recent_assignment_worker_report_counts_as_local_availability(): void
+    {
+        $this->administrator();
+        $key = 'studio:review-worker:socket-access';
+        $this->getJson(self::URL)->assertJsonPath('cindy.available', false);
+        event(new \Illuminate\Queue\Events\Looping('database', 'media'));
+        $this->assertNull(\Illuminate\Support\Facades\Cache::get($key));
+        event(new \Illuminate\Queue\Events\Looping('database', 'default'));
+        $this->assertSame(Studio::reviewAvailable(), \Illuminate\Support\Facades\Cache::get($key));
+        \Illuminate\Support\Facades\Cache::put($key, true, 210);
+        $this->getJson(self::URL)->assertJsonPath('cindy.available', true)->assertJsonPath('cindy.reviewReady', false);
+        $this->travel(211)->seconds();
+        $this->getJson(self::URL)->assertJsonPath('cindy.available', false)->assertJsonPath('cindy.reviewReady', false);
+    }
+
     public function test_public_site_is_minimal_and_only_enabled_admins_can_read_or_patch_controls(): void
     {
         $this->getJson('/api/site')->assertOk()->assertExactJson([

@@ -168,7 +168,7 @@ function Cindy({ saved, enabled, update }) {
         <p>Allow assignment reviews through a verified Cindy model. This switch controls permission only.</p></div>
       <Switch label="Allow Cindy reviews" value={enabled} onChange={update}
         hint={enabled === saved.enabled ? 'Matches the saved policy' : 'Pending until saved'} />
-      <p>Connection availability reflects local access to Cindy. Saving does not test the connection, verify a model or send a review.</p>
+      <p>The background worker reports its local access to Cindy. Its status expires after 3½ minutes. Saving these settings never contacts a model.</p>
     </div>
     <div className="cc-health">
       <h4>Last reported status</h4>
@@ -179,7 +179,7 @@ function Cindy({ saved, enabled, update }) {
         <div><dt>Assignment reviews</dt><dd>{saved.reviewReady ? 'Ready' : 'Paused'}</dd></div>
       </dl>
       <p>{!saved.verifiedModel ? 'No model has been verified. This panel does not test the live connection.' :
-        !saved.available ? 'The verified model is unavailable on this route. Check the provider settings.' :
+        !saved.available ? 'The assignment worker has no recent connection report. Check the worker and its local Cindy connection.' :
         !saved.enabled ? 'Review permission is off.' :
         saved.reviewReady ? 'The service reports that the verified route is ready.' : 'The service has not marked this route ready.'}</p>
     </div>

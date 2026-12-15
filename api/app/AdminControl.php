@@ -72,7 +72,7 @@ final class AdminControl
         ])->pluck('value', 'name')->map(fn ($raw) => json_decode($raw, true, flags: JSON_THROW_ON_ERROR));
         $settings = Studio::settings();
         $verified = $settings['verified_model'];
-        $available = Studio::reviewAvailable();
+        $available = ReviewHeartbeat::available();
         $enabled = $rows->get(self::CINDY, true) === true;
         $integrations = [];
         foreach (self::CONNECTORS as $id => $label) {
