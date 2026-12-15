@@ -1,0 +1,565 @@
+{
+  "reviewedAt": "2026-12-15",
+  "checkpoint": "f797b09",
+  "browser": "Cindy built-in browser / rsb-webview",
+  "syntheticOnly": true,
+  "sampleDigest": "678153751a45d16ba19ae59d112ff41f143b0afc320d8d31e76797936e57d503",
+  "limits": [
+    "320px iframe viewport, not physical touch hardware",
+    "Reduced-motion matchMedia mocked in the isolated fixture only",
+    "Synthetic API callback; no authenticated backend or real ZIP download exercised",
+    "No web/dist build or source runtime execution"
+  ],
+  "desktop": {
+    "accessibility": {
+      "nestedForms": 0,
+      "shortTargets": [],
+      "visibleControls": 47
+    },
+    "durationMs": 4790,
+    "ok": true,
+    "passed": 33,
+    "reducedMotion": false,
+    "results": [
+      {
+        "ms": 63,
+        "name": "ordinary form remains opt-in with no nested form",
+        "ok": true
+      },
+      {
+        "ms": 107,
+        "name": "enable friendly builder with one normalized service",
+        "ok": true
+      },
+      {
+        "ms": 89,
+        "name": "sample retains exact six services and canonical digest",
+        "ok": true
+      },
+      {
+        "ms": 62,
+        "name": "programming stack selection edits the submitted design",
+        "ok": true
+      },
+      {
+        "ms": 68,
+        "name": "renaming rewires existing startup references",
+        "ok": true
+      },
+      {
+        "ms": 462,
+        "name": "startup cycle blocks parent submit and is recoverable",
+        "ok": true
+      },
+      {
+        "ms": 149,
+        "name": "custom stack stays an explicit implementation decision",
+        "ok": true
+      },
+      {
+        "ms": 145,
+        "name": "custom target is retained and removable",
+        "ok": true
+      },
+      {
+        "ms": 94,
+        "name": "adding and removing services preserves a valid design",
+        "ok": true
+      },
+      {
+        "ms": 400,
+        "name": "event cycle warns without becoming a startup cycle",
+        "ok": true
+      },
+      {
+        "ms": 150,
+        "name": "invalid JSON stays editable and blocks export",
+        "ok": true
+      },
+      {
+        "ms": 98,
+        "name": "unexpected executable fields are rejected",
+        "ok": true
+      },
+      {
+        "ms": 156,
+        "name": "local synthetic file import validates without any upload",
+        "ok": true
+      },
+      {
+        "ms": 60,
+        "name": "export creates normalized JSON blob without executing input",
+        "ok": true
+      },
+      {
+        "ms": 58,
+        "name": "visual map exposes every service as a named button",
+        "ok": true
+      },
+      {
+        "ms": 151,
+        "name": "keyboard arrows and Home/End navigate real service nodes",
+        "ok": true
+      },
+      {
+        "ms": 94,
+        "name": "text fallback selects the same service and event details",
+        "ok": true
+      },
+      {
+        "ms": 47,
+        "name": "connection motion can be paused",
+        "ok": true
+      },
+      {
+        "ms": 93,
+        "name": "build-wave preview is visibly planned, not execution",
+        "ok": true
+      },
+      {
+        "ms": 0,
+        "name": "regular project panel has a clear unavailable archive state",
+        "ok": true
+      },
+      {
+        "ms": 259,
+        "name": "starter request has a separately confirmed and cancellable step",
+        "ok": true
+      },
+      {
+        "ms": 141,
+        "name": "request uses exact API path, revision, digest and confirm body",
+        "ok": true
+      },
+      {
+        "ms": 55,
+        "name": "ready receipt enables only the current authenticated download URL",
+        "ok": true
+      },
+      {
+        "ms": 103,
+        "name": "stale starter suppresses obsolete download links",
+        "ok": true
+      },
+      {
+        "ms": 103,
+        "name": "unapproved scope suppresses request and download",
+        "ok": true
+      },
+      {
+        "ms": 194,
+        "name": "failed archive retry needs a new separate confirmation",
+        "ok": true
+      },
+      {
+        "ms": 344,
+        "name": "409 request error is recoverable without an automatic retry",
+        "ok": true
+      },
+      {
+        "ms": 290,
+        "name": "changing revision invalidates pending confirmation",
+        "ok": true
+      },
+      {
+        "ms": 243,
+        "name": "already-ready response renders an exact current receipt",
+        "ok": true
+      },
+      {
+        "ms": 356,
+        "name": "maximum design renders 40 selectable services and 100 event routes",
+        "ok": true
+      },
+      {
+        "ms": 0,
+        "name": "capability directory has a useful fallback on fetch failure",
+        "ok": true
+      },
+      {
+        "ms": 103,
+        "name": "disabled editor returns an empty ordinary-project field without losing the draft",
+        "ok": true
+      },
+      {
+        "ms": 4,
+        "name": "wide map stays inside its own scroll region at the current viewport",
+        "ok": true
+      }
+    ],
+    "total": 33,
+    "viewport": {
+      "documentWidth": 1280,
+      "height": 720,
+      "width": 1280
+    }
+  },
+  "phone320": {
+    "accessibility": {
+      "nestedForms": 0,
+      "shortTargets": [],
+      "visibleControls": 47
+    },
+    "durationMs": 4295,
+    "ok": true,
+    "passed": 33,
+    "reducedMotion": false,
+    "results": [
+      {
+        "ms": 52,
+        "name": "ordinary form remains opt-in with no nested form",
+        "ok": true
+      },
+      {
+        "ms": 53,
+        "name": "enable friendly builder with one normalized service",
+        "ok": true
+      },
+      {
+        "ms": 48,
+        "name": "sample retains exact six services and canonical digest",
+        "ok": true
+      },
+      {
+        "ms": 53,
+        "name": "programming stack selection edits the submitted design",
+        "ok": true
+      },
+      {
+        "ms": 50,
+        "name": "renaming rewires existing startup references",
+        "ok": true
+      },
+      {
+        "ms": 266,
+        "name": "startup cycle blocks parent submit and is recoverable",
+        "ok": true
+      },
+      {
+        "ms": 115,
+        "name": "custom stack stays an explicit implementation decision",
+        "ok": true
+      },
+      {
+        "ms": 149,
+        "name": "custom target is retained and removable",
+        "ok": true
+      },
+      {
+        "ms": 93,
+        "name": "adding and removing services preserves a valid design",
+        "ok": true
+      },
+      {
+        "ms": 353,
+        "name": "event cycle warns without becoming a startup cycle",
+        "ok": true
+      },
+      {
+        "ms": 145,
+        "name": "invalid JSON stays editable and blocks export",
+        "ok": true
+      },
+      {
+        "ms": 98,
+        "name": "unexpected executable fields are rejected",
+        "ok": true
+      },
+      {
+        "ms": 132,
+        "name": "local synthetic file import validates without any upload",
+        "ok": true
+      },
+      {
+        "ms": 60,
+        "name": "export creates normalized JSON blob without executing input",
+        "ok": true
+      },
+      {
+        "ms": 47,
+        "name": "visual map exposes every service as a named button",
+        "ok": true
+      },
+      {
+        "ms": 160,
+        "name": "keyboard arrows and Home/End navigate real service nodes",
+        "ok": true
+      },
+      {
+        "ms": 94,
+        "name": "text fallback selects the same service and event details",
+        "ok": true
+      },
+      {
+        "ms": 48,
+        "name": "connection motion can be paused",
+        "ok": true
+      },
+      {
+        "ms": 95,
+        "name": "build-wave preview is visibly planned, not execution",
+        "ok": true
+      },
+      {
+        "ms": 0,
+        "name": "regular project panel has a clear unavailable archive state",
+        "ok": true
+      },
+      {
+        "ms": 244,
+        "name": "starter request has a separately confirmed and cancellable step",
+        "ok": true
+      },
+      {
+        "ms": 143,
+        "name": "request uses exact API path, revision, digest and confirm body",
+        "ok": true
+      },
+      {
+        "ms": 48,
+        "name": "ready receipt enables only the current authenticated download URL",
+        "ok": true
+      },
+      {
+        "ms": 100,
+        "name": "stale starter suppresses obsolete download links",
+        "ok": true
+      },
+      {
+        "ms": 99,
+        "name": "unapproved scope suppresses request and download",
+        "ok": true
+      },
+      {
+        "ms": 194,
+        "name": "failed archive retry needs a new separate confirmation",
+        "ok": true
+      },
+      {
+        "ms": 348,
+        "name": "409 request error is recoverable without an automatic retry",
+        "ok": true
+      },
+      {
+        "ms": 296,
+        "name": "changing revision invalidates pending confirmation",
+        "ok": true
+      },
+      {
+        "ms": 240,
+        "name": "already-ready response renders an exact current receipt",
+        "ok": true
+      },
+      {
+        "ms": 306,
+        "name": "maximum design renders 40 selectable services and 100 event routes",
+        "ok": true
+      },
+      {
+        "ms": 1,
+        "name": "capability directory has a useful fallback on fetch failure",
+        "ok": true
+      },
+      {
+        "ms": 109,
+        "name": "disabled editor returns an empty ordinary-project field without losing the draft",
+        "ok": true
+      },
+      {
+        "ms": 7,
+        "name": "wide map stays inside its own scroll region at the current viewport",
+        "ok": true
+      }
+    ],
+    "total": 33,
+    "viewport": {
+      "documentWidth": 320,
+      "height": 1100,
+      "width": 320
+    }
+  },
+  "reducedAndCatalogFallback": {
+    "accessibility": {
+      "nestedForms": 0,
+      "shortTargets": [],
+      "visibleControls": 47
+    },
+    "durationMs": 4036,
+    "ok": true,
+    "passed": 33,
+    "reducedMotion": true,
+    "results": [
+      {
+        "ms": 53,
+        "name": "ordinary form remains opt-in with no nested form",
+        "ok": true
+      },
+      {
+        "ms": 62,
+        "name": "enable friendly builder with one normalized service",
+        "ok": true
+      },
+      {
+        "ms": 60,
+        "name": "sample retains exact six services and canonical digest",
+        "ok": true
+      },
+      {
+        "ms": 52,
+        "name": "programming stack selection edits the submitted design",
+        "ok": true
+      },
+      {
+        "ms": 54,
+        "name": "renaming rewires existing startup references",
+        "ok": true
+      },
+      {
+        "ms": 148,
+        "name": "startup cycle blocks parent submit and is recoverable",
+        "ok": true
+      },
+      {
+        "ms": 108,
+        "name": "custom stack stays an explicit implementation decision",
+        "ok": true
+      },
+      {
+        "ms": 152,
+        "name": "custom target is retained and removable",
+        "ok": true
+      },
+      {
+        "ms": 96,
+        "name": "adding and removing services preserves a valid design",
+        "ok": true
+      },
+      {
+        "ms": 346,
+        "name": "event cycle warns without becoming a startup cycle",
+        "ok": true
+      },
+      {
+        "ms": 144,
+        "name": "invalid JSON stays editable and blocks export",
+        "ok": true
+      },
+      {
+        "ms": 97,
+        "name": "unexpected executable fields are rejected",
+        "ok": true
+      },
+      {
+        "ms": 126,
+        "name": "local synthetic file import validates without any upload",
+        "ok": true
+      },
+      {
+        "ms": 57,
+        "name": "export creates normalized JSON blob without executing input",
+        "ok": true
+      },
+      {
+        "ms": 47,
+        "name": "visual map exposes every service as a named button",
+        "ok": true
+      },
+      {
+        "ms": 147,
+        "name": "keyboard arrows and Home/End navigate real service nodes",
+        "ok": true
+      },
+      {
+        "ms": 95,
+        "name": "text fallback selects the same service and event details",
+        "ok": true
+      },
+      {
+        "ms": 1,
+        "name": "connection motion can be paused",
+        "ok": true
+      },
+      {
+        "ms": 46,
+        "name": "build-wave preview is visibly planned, not execution",
+        "ok": true
+      },
+      {
+        "ms": 0,
+        "name": "regular project panel has a clear unavailable archive state",
+        "ok": true
+      },
+      {
+        "ms": 241,
+        "name": "starter request has a separately confirmed and cancellable step",
+        "ok": true
+      },
+      {
+        "ms": 140,
+        "name": "request uses exact API path, revision, digest and confirm body",
+        "ok": true
+      },
+      {
+        "ms": 48,
+        "name": "ready receipt enables only the current authenticated download URL",
+        "ok": true
+      },
+      {
+        "ms": 99,
+        "name": "stale starter suppresses obsolete download links",
+        "ok": true
+      },
+      {
+        "ms": 98,
+        "name": "unapproved scope suppresses request and download",
+        "ok": true
+      },
+      {
+        "ms": 193,
+        "name": "failed archive retry needs a new separate confirmation",
+        "ok": true
+      },
+      {
+        "ms": 343,
+        "name": "409 request error is recoverable without an automatic retry",
+        "ok": true
+      },
+      {
+        "ms": 294,
+        "name": "changing revision invalidates pending confirmation",
+        "ok": true
+      },
+      {
+        "ms": 240,
+        "name": "already-ready response renders an exact current receipt",
+        "ok": true
+      },
+      {
+        "ms": 297,
+        "name": "maximum design renders 40 selectable services and 100 event routes",
+        "ok": true
+      },
+      {
+        "ms": 0,
+        "name": "capability directory has a useful fallback on fetch failure",
+        "ok": true
+      },
+      {
+        "ms": 103,
+        "name": "disabled editor returns an empty ordinary-project field without losing the draft",
+        "ok": true
+      },
+      {
+        "ms": 0,
+        "name": "wide map stays inside its own scroll region at the current viewport",
+        "ok": true
+      }
+    ],
+    "total": 33,
+    "viewport": {
+      "documentWidth": 1280,
+      "height": 720,
+      "width": 1280
+    }
+  }
+}

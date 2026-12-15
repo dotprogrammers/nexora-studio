@@ -36,6 +36,7 @@ sections=[
  ('Members','/admin#members','Search, filter, page through or export the member list. Suspend access when appropriate.'),
  ('Project activity','/admin#reports','Review status, time, providers and measured usage. Export matching rows. Missing AI usage is not a zero-token receipt.')]),
  ('Engineering and verification','engineering',[
+ ('Engineering verification','/engineering-verification.html','Compare Linux and macOS template checks, project approval evidence and test gaps.'),
  ('Offline service editor','/service-lab.html','Save the self-contained HTML file and open it locally to edit the sample without a network connection.'),
  ('Service architecture lab','/engineering','Edit a public six-service example, inspect build order and export the JSON locally. Use the Projects menu after sign-in to attach a design and request starter code.'),
  ('Fieldwork blueprint','/examples/fieldwork-blueprint.json','Reimport this synthetic example in the service builder. It contains six services for seven targets.'),

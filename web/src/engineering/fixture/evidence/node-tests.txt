@@ -1,0 +1,27 @@
+{"benchmark":"40 services / 100 events / 100 local analyses","totalMs":29.49,"meanMs":0.295,"mapWidth":10432}
+✔ normalized fieldwork sample matches shared digest and four build waves (19.329333ms)
+✔ optional fields receive canonical defaults and ordered keys (0.196708ms)
+✔ malformed JSON, nonobjects and oversized input are recoverable findings (0.129417ms)
+✔ unexpected fields cannot become commands, files or endpoints (0.162041ms)
+✔ non-list collections and invalid service members are rejected (0.117167ms)
+✔ service, target and event cardinality limits hold (0.362625ms)
+✔ identifiers reject commands, paths, uppercase and oversized values (0.188416ms)
+✔ all Windows reserved service filenames are rejected (0.18175ms)
+✔ duplicate identifiers and dependencies are rejected (0.115833ms)
+✔ dangling and self startup references are rejected (0.108834ms)
+✔ startup cycles reject while event cycles become human-review warnings (0.252542ms)
+✔ duplicate, dangling and self event routes are rejected (0.166667ms)
+✔ custom stacks and targets remain designs with explicit warnings (0.10475ms)
+✔ rename follows both dependency and event references without mutating the original (0.170209ms)
+✔ remove prunes connected references and leaves unrelated routes intact (0.0775ms)
+✔ malformed collections use JSON recovery rather than crashing the builder (0.08425ms)
+✔ catalog accepts only bounded, unique identifier/name lists (0.118958ms)
+✔ maximum supported design yields bounded, complete map coordinates (29.985416ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.767959

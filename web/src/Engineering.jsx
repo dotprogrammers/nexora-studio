@@ -9,7 +9,7 @@ const pretty = value => JSON.stringify(value, null, 2);
 const fallbackCatalog = {stacks:STACKS.map(([id,name]) => ({id,name})),targets:TARGETS.map(([id,name]) => ({id,name}))};
 const eligibleStages = new Set(['awaiting_harness','handoff_review']);
 const hashPattern = /^[a-f0-9]{64}$/;
-const button = (children, props = {}) => <button type="button" {...props}>{children}</button>;
+const button = (children, {key, ...props} = {}) => <button key={key} type="button" {...props}>{children}</button>;
 const labelFor = (rows,id) => rows.find(row => row.id === id)?.name || id;
 const protocolLabel = value => ({http:'HTTP',grpc:'gRPC',worker:'Worker'})[value] || value;
 

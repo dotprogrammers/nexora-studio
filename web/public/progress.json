@@ -195,9 +195,9 @@
     [
       "Programming stacks and operating systems",
       "building",
-      "77 stacks and 28 targets have planning guidance. Four sample services ran together on macOS using PHP, Python, Node.js and Ruby. They passed 68 HTTP checks and three handoffs.",
-      "Run the remaining templates on supported runners. Validate each deployment target, device and operating system against a specific project."
+      "Planning guidance covers 77 stacks and 28 targets. The Linux run started eight generated HTTP services, passed 136 contract checks and verified seven handoffs. Four services on macOS passed 68 checks and three handoffs.",
+      "Verify each customer workload, Windows and mobile targets, container deployments, worker services and gRPC against their actual environments."
     ]
   ],
-  "at": "2026-12-15T08:50:45.904683+00:00"
+  "at": "2026-12-15T08:54:14.954553+00:00"
 }
