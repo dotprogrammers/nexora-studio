@@ -1,3 +1,59 @@
 # Riseup Labs Studio
 
-Software delivery workspace with a React office, Laravel API, PostgreSQL, and isolated agent dispatch.
+[Public office](https://studio.rultest5.com/) · [Private sign-in](https://studio.rultest5.com/login) · [Administrator](https://studio.rultest5.com/admin) · [Delivery checklist](https://studio.rultest5.com/progress) · [Verification](https://studio.rultest5.com/verification/) · [Architecture](https://studio.rultest5.com/architecture.html) · [Swagger](https://studio.rultest5.com/swagger.html)
+
+Studio is an invite-only software delivery pilot. Three public sample projects demonstrate six animated workstations. Private projects run on Laravel, PostgreSQL and dedicated workers. The public site reads only static examples and a manually maintained milestone file. The React project console polls the authenticated API for changes every five seconds.
+
+## Working with the pilot
+
+1. An administrator creates an account in Studio controls. Share the initial password through a private channel. Members can change their password and routing preference in Profile.
+2. Start a project from a brief or reference file. Plain text, Markdown, CSV and JSON are inspected directly. DOCX and PDF extraction depends on the file and installed readers. Images, native Figma files and links are references that may require a written summary.
+3. The local planner matches requirement terms to roles, checks the selected skill files against their manifests, and creates a private plan. The owner may hold, resume or approve it. Feedback supersedes the old approval and creates another revision.
+4. The project vault encrypts submitted values and shows labels only. Put no credentials into descriptions or documents. Sensitive-pattern detection is a secondary safeguard and cannot detect everything.
+5. Approval queues a narrated overview. The private media worker uses a local Piper voice and FFmpeg. PDFs, slides and captions are available for review. Documents distinguish supplied evidence from missing checks. The video is a presentation of project records. A deployed-app screen capture still needs a test environment and a recording workflow.
+6. Cindy reviews are disabled until an approved model completes the provider check. Only approved role identifiers and a whitelisted model can pass the local socket. The broker constructs a prompt from the reviewed role descriptions and skill names. It never forwards arbitrary prompts, project briefs, uploaded files or vault contents. A successful review returns a checklist for the owner. It gives no release permission.
+
+## Operational boundaries
+
+The fresh Linux Host is separate from the web application user. Its OS keyring, API bearer, profile and account stay private. The Host has no public ingress. The 23-role pack is available to the planner and the review adapter. It is separate from a collection of 23 independently running workers. The app does not currently implement autonomous coding, authenticated third-party project connectors, automatic release promotion, or installation of newly discovered skills. Keep those capabilities disabled until scoped runners and approval receipts have been verified. The broader lifecycle in the animated map describes intended delivery.
+
+The first authorized background test received provider access and budget denials. No provider billing changes were made. Model choices are preferences. A visible catalog entry does not indicate successful inference. Project time counts measured processing time and excludes idle queue time. Unknown usage stays null. The review adapter accepts only a reported terminal total and leaves it absent otherwise.
+
+For the operator, after the account has authorized a listed model and its usage budget is available, run the following from the deployed API directory. The route command sends one minimal provider check and enables only a verified response. The separate pause command disables reviews. Previous approvals need an explicit review request from their owner.
+
+```sh
+runuser -u rulstudio -- /usr/local/bin/php artisan studio:route "$APPROVED_MODEL_ID"
+runuser -u rulstudio -- /usr/local/bin/php artisan studio:route --pause
+```
+
+Run the Host's local status and account tools from its dedicated installation. The account helper uses the same private D-Bus session as the Host. Never publish account links or bearer credentials.
+
+## Development and checks
+
+Use Node 24+, PHP 8.3+ with Composer, PostgreSQL, and Python 3.12 for the Linux workers. The API uses a secure, first-party, database-backed session in production. Use a separate development environment and database. Keep APP_KEY stable and backed up separately from project archives.
+
+```sh
+cd api
+composer install
+if [ ! -f .env ]; then cp .env.example .env && php artisan key:generate; fi
+# Configure the development database and session settings before migrating.
+php artisan migrate
+php artisan test
+cd ../web
+npm ci
+npm run build
+cd ..
+python3 harness/pack/validate_pack.py
+python3 -m unittest discover -s harness/runtime -p 'test_*.py'
+python3 qa/acceptance.py --origin https://studio.rultest5.com --timeout-ms 60000 --settle-ms 2600
+```
+
+Serve web/dist and pass only /api/ requests to Laravel on the same origin. Run the default queue and a separate media queue. See infra for the deployment units. The service account cannot administer the Host. Keep model checks, PostgreSQL credentials and application encryption keys outside the repository. The backup job covers the PostgreSQL database and private project storage with a 14-day local retention policy. Full recovery also needs the original encryption key and secure re-pairing of the provider account. Production details and test limits are in docs/03-production-report.
+
+## Artifacts
+
+- web/public/architecture.html is the self-contained animated map. Regenerate it with the web build.
+- docs/media/record.py records the public walkthrough using a clean browser context, macOS narration and FFmpeg.
+- clients contains Capacitor and Electron projects. See clients/VERIFICATION.md for target-specific checks, signing gaps and the Android CI run. Local packages are under clients/dist and intentionally excluded from Git.
+- harness/pack includes the curated licenses and upstream file digests. The review adapter accepts only known role IDs.
+- Update a public milestone using infra/progress.py, commit progress.json, and deploy it. The report refreshes every 30 seconds. It never reads customer workspace data.
