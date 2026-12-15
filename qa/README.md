@@ -42,3 +42,9 @@ The tests run the actual installed Chrome against a local HTTP fixture. A valid 
 ## Review gaps
 
 This suite does not authenticate, perform CRUD, exercise AI tools, mutate billing/credits, test background jobs, or run a penetration test. Canvas assertions prove presence and size, not WebGL frame quality; inspect screenshots for the charcoal/orange/gold/mint appearance and artwork. Only Chrome is covered, without physical-device testing. Async work beyond the configured settle time may need a longer `--settle-ms`. A production pass is only established by running the suite against the deployed URL; passing the local fixture validates the harness, not the deployment.
+
+## Team floor
+
+- Run `node --test qa/office-state.test.mjs` for the seven badge states, the revision loop, private job mapping and stale data.
+- With `npm run dev -- --host 127.0.0.1 --port 5217` running in `web/`, use `python3 qa/office_project.py` to feed synthetic session and project records into the real React view. It checks the polling transition from owner review to queue and blocked states. It uses no credentials and accepts loopback origins only.
+- Run `python3 qa/office.py` against the production office or pass `--origin http://127.0.0.1:5217` to test the local build. The default output folder is `qa/artifacts/office`. It records browser evidence for the six station badges, transfer direction, motion, playback, keyboard use, close-ups and screen widths of 320, 390, 768, 1024, 1280 and 1440 pixels. Mobile sizes are desktop Chrome viewports. Hardware and WebView performance require separate testing.

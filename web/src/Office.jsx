@@ -450,7 +450,7 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     ball(staticRoot, mint, [x + 1.01, .82, z + .203], [.02, .02, .012]);
     // Monitor: aluminium stand, sculpted bezel, emissive crisp local artwork.
     box(staticRoot, charcoal, [x - .24, 1.33, z - .29], [.58, .035, .35]);
-    rod(staticRoot, [x - .24, 1.34, z - .29], [x - .24, 1.7, z - .35], .044, silver);
+    rod(staticRoot, [x - .24, 1.34, z - .43], [x - .24, 1.7, z - .445], .044, silver);
     box(staticRoot, black, [x - .24, 1.87, z - .36], [1.53, .91, .095]);
     const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture(index), toneMapped: false });
     mesh(staticRoot, 'plane', screenMat, [x - .24, 1.88, z - .307], [1.416, .797, 1], null, false);
@@ -466,8 +466,8 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
       for(let j=0;j<4;j++) box(staticRoot,[orange,walnut,leather,charcoal][j],[-1.14+j*.095,1.33+j*.012,-.32],[.24,.02,.36],[0,j*.18,0]);
     }
     if(index===2||index===4){
-      box(staticRoot,black,[.87,1.57,-.28],[.6,.43,.055],[-.24,0,0]);
-      mesh(staticRoot,'plane',new THREE.MeshBasicMaterial({map:screenTexture(2),toneMapped:false}),[.87,1.57,-.246],[.55,.38,1],[-.24,0,0]);
+      box(staticRoot,black,[.87,1.57,-.47],[.6,.43,.055],[-.24,0,0]);
+      mesh(staticRoot,'plane',new THREE.MeshBasicMaterial({map:screenTexture(2),toneMapped:false}),[.87,1.57,-.436],[.55,.38,1],[-.24,0,0]);
     }
     // Open notebook / tablet, pen, a little green companion, and coffee.
     box(staticRoot, mat('#decba4'), [x + .98, 1.331, z + .2], [.41, .025, .51], [0, -.12, 0]);
@@ -565,16 +565,40 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   let currentLabels = initialLabels;
   let hover = -1, focused = -1, raf = 0, disposed = false, inView = true, lastFrame = 0;
   const pointer = new THREE.Vector2(), raycaster = new THREE.Raycaster();
+  let overview=[], frame=[1,0,0], pan=0, framedDesk=-1;
+  function frameScene(next) {
+    frame=next;
+    const [scale,left,top]=frame;
+    camera.setViewOffset(camera.aspect*scale,scale,left*camera.aspect,top,camera.aspect,1);
+    props.current.layout(overview.map(({x,y})=>({x:x*scale-left*100,y:y*scale-top*100})));
+    locateCourier();
+    if(stopped||!raf||reducedMotion)render();
+  }
+  function reframe(smooth=true) {
+    if(!overview.length)return;
+    cancelAnimationFrame(pan);
+    const desk=props.current.zoomed ? active : -1;
+    framedDesk=desk;
+    const scale=desk<0?1:2.24, point=overview[desk];
+    const aim=[scale,point?point.x*scale/100-.5:0,point?point.y*scale/100-.32:0];
+    const start=performance.now(),from=frame;
+    if(!smooth||reducedMotion||stopped||!inView) {frameScene(aim);return;}
+    function slide(now){
+      const f=Math.min(1,(now-start)/550),mix=f*f*(3-2*f);
+      frameScene(aim.map((v,i)=>from[i]+(v-from[i])*mix));
+      if(f<1)pan=requestAnimationFrame(slide);
+    }
+    pan=requestAnimationFrame(slide);
+  }
   function fit() {
     const {width,height}=host.getBoundingClientRect();
     if(!width||!height||disposed)return;
     renderer.setSize(width,height,false);
-    camera.aspect=width/height;
+    camera.clearViewOffset();camera.aspect=width/height;
     camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.max(4.47,7.22/camera.aspect)/28.6));
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    props.current.layout(animatedPeople.map(({head})=>project(head,.49)));
-    locateCourier();
-    render();
+    overview=animatedPeople.map(({head})=>project(head,.49));
+    reframe(false);
   }
   function updateSelection() {
     selections.forEach((s, i) => {
@@ -645,16 +669,16 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   let elapsed=0, states=[], transfer='', stopped=true, previous='';
   function locateCourier() {
     const label=props.current.courier.current;
-    runner.visible=Boolean(transfer);
-    if(!runner.visible) {if(label)label.style.visibility='hidden';return;}
+    runner.visible=Boolean(transfer)&&!props.current.zoomed;
+    if(!runner.visible) {if(label&&label.style.visibility!=='hidden')label.style.visibility='hidden';return;}
     const [a,b]=transfer.split('-').map(Number);
-    const start=layout[a][0]*.83, end=layout[b][0]*.83;
+    const start=layout[a][0]*.75, end=layout[b][0]*.75;
     let f=props.current.clock.current.fraction;
     const vertical=Math.abs(end-start)<1;
     if(vertical && b<a) f=1-f;
     const dir=Math.sign(end-start)||1;
     const t=THREE.MathUtils.clamp((f-.12)/.76,0,1);
-    const step=(vertical?1:4)*t*Math.PI*2;
+    const step=(vertical?1:3)*t*Math.PI*2;
     const moving=t>0&&t<1;
     const stride=moving?Math.sin(step):0;
     const heading=vertical?(b<a?Math.PI:0):dir*Math.PI/2;
@@ -708,8 +732,9 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   }
   function sync(){
     const data=props.current;
-    const identity=[data.statuses,data.transfer,data.paused].join('/');
-    if(identity===previous)return;
+    if(framedDesk!==(data.zoomed?active:-1))reframe();
+    const identity=[data.statuses,data.transfer,data.paused,data.zoomed].join('/');
+    if(identity===previous){if(data.courier.current&&!data.courier.current.style.visibility)locateCourier();return;}
     previous=identity;states=data.statuses.split(',');transfer=data.transfer;stopped=data.paused;
     if(!stopped)animatedPeople.forEach(({hands},i)=>{
       if(states[i]!=='Active') hands.forEach(arm=>arm.rotation.set(0,0,0));
@@ -717,6 +742,10 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
     resume();
   }
   function motionChange() { reducedMotion = motionQuery.matches; resume(); }
+  function contextLost(e) {e.preventDefault();inView=false;resume();props.current.onFallback(true);}
+  function contextRestored(){inView=true;renderer.shadowMap.needsUpdate=true;props.current.onFallback(false);fit();resume();}
+  canvas.addEventListener('webglcontextlost',contextLost);
+  canvas.addEventListener('webglcontextrestored',contextRestored);
   canvas.addEventListener('pointermove', pointerMove);
   canvas.addEventListener('pointerdown', pointerDown);
   canvas.addEventListener('pointerup', pointerUp);
@@ -734,13 +763,15 @@ function buildOffice(host, onSelect, initialLabels, initialActive, props) {
   // Static shadows are recalculated only when needed, rather than for every key tap.
   renderer.shadowMap.autoUpdate = false;
   return {
-    select(value) { active = Number.isInteger(value) && value >= 0 && value < 6 ? value : -1; updateSelection(); },
+    select(value) { active = Number.isInteger(value) && value >= 0 && value < 6 ? value : -1; if(props.current.zoomed&&framedDesk!==active)reframe(); updateSelection(); },
     labels, sync,
     dispose() {
-      disposed = true; cancelAnimationFrame(raf);
+      disposed = true; cancelAnimationFrame(raf); cancelAnimationFrame(pan);
       resizeObserver.disconnect(); intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', resume);
       motionQuery.removeEventListener('change', motionChange);
+      canvas.removeEventListener('webglcontextlost',contextLost);
+      canvas.removeEventListener('webglcontextrestored',contextRestored);
       canvas.removeEventListener('pointermove', pointerMove);
       canvas.removeEventListener('pointerdown', pointerDown);
       canvas.removeEventListener('pointerup', pointerUp);

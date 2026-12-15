@@ -1,5 +1,5 @@
 import React,{lazy,Suspense,useEffect,useId,useRef,useState} from 'react'
-import {ArrowRight, ArrowRightLeft, Box, Check, CircleDashed, CirclePause, CircleStop, Clock3, Coffee, Expand, Focus, History, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square, Zap} from 'lucide-react'
+import {ArrowRight, ArrowRightLeft, Box, Check, CircleDashed, CirclePause, CircleStop, Clock3, Coffee, ZoomIn, ZoomOut, Focus, History, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square, Zap} from 'lucide-react'
 import {demonstration,projectFloor,route,stations,states} from './floorState.mjs'
 import './floor.css'
 
@@ -57,6 +57,7 @@ export default function TeamFloor({samples,project,stale,selected,select}) {
   const [follow,setFollow]=useState(demo),[points,setPoints]=useState(null)
   const [focus,setFocus]=useState(false),[visible,setVisible]=useState(true)
   const [still,setStill]=useState(false)
+  const [zoomed,setZoomed]=useState(false)
   const [staticView,setStatic]=useState(false)
   const root=useRef(), timeline=useRef(), clock=useRef({fraction:0}), courier=useRef()
   const data=demo?demonstration(step,mode,samples[sample]):projectFloor(project,stale)
@@ -118,18 +119,19 @@ export default function TeamFloor({samples,project,stale,selected,select}) {
     </div>
     <div className="floor-grid">
       <div className="floor-main">
-        <div className="office-stage">
+        <div className="office-stage" data-zoom={zoomed}>
           <Suspense fallback={<div className="floor-loading"><Box/>Furnishing the office…</div>}>
-            <Office stations={stations} active={selected} onSelect={inspect} statuses={sceneKey} paused={paused} layout={setPoints} clock={clock} transfer={arrow?[current,next].join('-'):''} courier={courier} onFallback={setStatic}/>
+            <Office zoomed={zoomed} stations={stations} active={selected} onSelect={inspect} statuses={sceneKey} paused={paused} layout={setPoints} clock={clock} transfer={arrow?[current,next].join('-'):''} courier={courier} onFallback={setStatic}/>
           </Suspense>
           {staticView&&<div className="floor-poster"><strong>Static office preview</strong><p>3D is unavailable. Select a workstation below.</p></div>}
           {!staticView&&points&&<>
-            {arrow&&<Transfer points={points} source={current} target={next} paused={paused} clock={clock}/>}
-            {data.recorded&&<Transfer points={points} source={5} target={0} paused clock={clock}/>}
-            {points.map(({x,y},i)=><button key={i} className="agent-tag" style={{left:x+'%',top:y+'%'}} data-status={badges[i]} aria-pressed={selected===i} aria-label={stations[i]+', '+badges[i]} onClick={()=>inspect(i)}>
+            {arrow&&!zoomed&&<Transfer points={points} source={current} target={next} paused={paused} clock={clock}/>}
+            {data.recorded&&!zoomed&&<Transfer points={points} source={5} target={0} paused clock={clock}/>}
+            <button className="look-closer" aria-pressed={zoomed} aria-label={zoomed?'Show whole floor':'Zoom to selected desk'} onClick={()=>setZoomed(!zoomed)}>{zoomed?<ZoomOut/>:<ZoomIn/>}<span>{zoomed?'Whole floor':'Desk view'}</span></button>
+            {points.map(({x,y},i)=>(!zoomed||i===selected)&&<button key={i} className="agent-tag" style={{left:x+'%',top:y+'%'}} data-status={badges[i]} aria-pressed={selected===i} aria-label={stations[i]+', '+badges[i]} onClick={()=>inspect(i)}>
               <strong>{stations[i]}</strong><Status value={badges[i]}/>
             </button>)}
-            <div className="runner-tag" ref={courier} hidden={!arrow}><ArrowRightLeft/><b>Connector</b><Status value={mode==='paused'?'Paused':'Active'}/></div>
+            <div className="runner-tag" ref={courier} hidden={!arrow||zoomed}><ArrowRightLeft/><b>Connector</b><Status value={mode==='paused'?'Paused':'Active'}/></div>
           </>}
         </div>
       </div>

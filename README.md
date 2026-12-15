@@ -4,6 +4,14 @@
 
 Studio is an invite-only software delivery pilot. Three public sample projects demonstrate six animated workstations. Private projects run on Laravel, PostgreSQL and dedicated workers. The public site reads only static examples and a manually maintained milestone file. The React project console polls the authenticated API for changes every five seconds.
 
+## 3D team floor
+
+Open [the office](https://studio.rultest5.com/office) or the home page to follow a sample project. Select a person or a workstation, then use **Desk view** to zoom in. **Next handoff** steps through the work, including a revision from Quality back to Engineering. **Pause** keeps the current position and **Stop** ends the run. Reduced motion starts paused. The diagram, ledger and accessible station list remain usable without movement.
+
+The public demonstration has an animated Connector and six workstation groups. Its script never starts a provider request. Signed-in workspaces derive their labels from the project stage, task records and event history. The arrow from Feedback to Strategy shows a recorded change request. A completed planning review says nothing about production deployment. The private motion control only freezes the display.
+
+The scene and its textures are generated locally with Three.js. See [the verification guide](qa/README.md#team-floor) for the browser and state checks. The initial [art direction](docs/office-art-direction.md) is a proposal. The seven shipped status labels are Active, Inactive, Idle, Paused, Stopped, Completed and Pending.
+
 ## Working with the pilot
 
 1. An administrator creates an account in Studio controls. Share the initial password through a private channel. Members can change their password and routing preference in Profile.

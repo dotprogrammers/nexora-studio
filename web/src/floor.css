@@ -165,3 +165,12 @@ body:has(.studio-home) .bar {height:72px}
  .agent-tag .floor-status svg {width:9px;height:9px}
 }
 .handoff[data-freeze=true] path {animation-play-state:paused!important}
+.look-closer {position:absolute;top:13px;right:13px;z-index:4;font-size:13px;padding:10px 13px;border-radius:11px;background:#11191eea;color:#fff;border:1px solid #ffffff54;box-shadow:0 3px 8px #25190735}
+.look-closer:hover {background:#16191b}
+.look-closer:focus-visible {outline-color:#ff813a}
+@container (max-width:620px) {
+ .look-closer {top:6px;right:6px;border-radius:9px;padding:7px;min-height:32px}
+ .look-closer span {display:none}
+ .office-stage[data-zoom=true] .agent-tag {display:flex;gap:8px;min-height:31px}
+ .office-stage[data-zoom=true] .agent-tag strong,.office-stage[data-zoom=true] .agent-tag .floor-status {font-size:12px;gap:5px}
+}
