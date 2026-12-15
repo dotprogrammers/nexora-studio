@@ -58,7 +58,7 @@
     [
       "QA & security",
       "verified",
-      "143 public browser and API checks passed. The private office was tested separately with synthetic records. Physical-device testing remains open."
+      "Chrome, Firefox and WebKit passed 40 checks each. Live Markdown intake and seven exports passed. Desktop Safari pagination passed. Native Safari dropdown and physical device checks remain open."
     ],
     [
       "Real AI execution",
@@ -71,5 +71,5 @@
       "Dev, staging and production promotions still require isolated build runners, approved targets and rollback tests."
     ]
   ],
-  "at": "2026-12-15T06:53:57.610420+00:00"
+  "at": "2026-12-15T07:22:58.364781+00:00"
 }

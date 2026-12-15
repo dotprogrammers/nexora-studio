@@ -52,3 +52,9 @@ This suite does not authenticate, perform CRUD, exercise AI tools, mutate billin
 Generate the self-contained office evidence page after a passing public run with `python3 qa/office_report.py qa/artifacts/office docs/03-production-report/office.html`. Refresh the general evidence separately with the acceptance suite above.
 
 After building the web app, run `python3 qa/office_offline.py` to check the standalone HTML in Chrome with networking disabled.
+
+### Responsive and interaction checks
+
+Build the production files from the web directory with `npm run build`. Run `python3 qa/responsive.py --browser chrome` from the repository root and repeat with `webkit` and `firefox`. Use the Chrome channel and matching Playwright browser binaries. The runner starts a loopback preview and uses synthetic private records. File bodies are checked at the receiving server. Screenshots and JSON go to `qa/artifacts/responsive`. An optional `--axe /path/to/axe.min.js` records automated accessibility findings alongside functional checks.
+
+To check public routes only, add `--origin https://studio.rultest5.com`. That mode uses a fresh browser context and does not submit any forms. WebKit engine testing and native Safari interaction are separate checks.

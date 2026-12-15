@@ -65,3 +65,9 @@ Serve web/dist and pass only /api/ requests to Laravel on the same origin. Run t
 - clients contains Capacitor and Electron projects. See clients/VERIFICATION.md for target-specific checks, signing gaps and the Android CI run. Local packages are under clients/dist and intentionally excluded from Git.
 - harness/pack includes the curated licenses and upstream file digests. The review adapter accepts only known role IDs.
 - Update a public milestone using infra/progress.py, commit progress.json, and deploy it. The report refreshes every 30 seconds. It never reads customer workspace data.
+
+### Motion and directories
+
+Use the waveform button in the header to pause the decorative background. The device’s reduced-motion preference takes priority. Pausing background motion does not change a project or its working-agent count.
+
+The directory view returns lightweight project summaries and one authorized project revision. Search and filter before paging. CSV exports include every matching row across pages and omit private briefs, vault data and account passwords. Administrator provider JSON imports stay in a local draft until settings are saved. See [browser verification](docs/03-production-report/responsive.html) and [test instructions](qa/README.md).
