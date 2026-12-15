@@ -21,7 +21,9 @@ with sync_playwright() as pw:
                if args.browser == "chrome" else pw.webkit.launch())
     page = browser.new_page(viewport={"width":1440,"height":940}, service_workers="block")
     page.set_default_timeout(20000)
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("pageerror", lambda error: errors.append((str(error),error.stack)))
+    page.on("requestfailed",lambda req:print("Module request failed",req.url,req.failure,flush=True)
+            if req.resource_type=="script" else None)
     page.on("response",lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
     page.goto(origin+"/project-runs",wait_until="domcontentloaded")
     stage = page.locator(".team-floor")
@@ -82,10 +84,15 @@ with sync_playwright() as pw:
     assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
     expect(toggle).to_have_text("Play replay", timeout=12000)
     expect(stage).to_have_attribute("data-motion","still")
+    # Confirm the lazy 3D import has finished in both documents. Navigating
+    # mid-import can cancel the request before WebKit creates the scene.
+    scene = stage.locator(".agent-tag, .floor-poster").first
+    scene.wait_for()
     page.reload(wait_until="domcontentloaded")
     expect(toggle).to_have_text("Play replay", timeout=12000)
     expect(stage).to_have_attribute("data-motion","still")
     expect(stage).to_have_attribute("data-working","1")
+    scene.wait_for()
     browser.close()
     assert not errors, errors[:5]
     print("PASS",args.browser,"3 projects, 5 widths, 15 assets, controls and captions")
