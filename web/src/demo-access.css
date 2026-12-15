@@ -1,0 +1,217 @@
+.demo-access,
+.demo-banner {
+  --demo-copper: #ffae78;
+  --demo-mint: #9ae4c3;
+  --demo-ink: #fbf6f1;
+  --demo-muted: #cac4c0;
+  --demo-edge: #ffffff21;
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  color: var(--demo-ink);
+  font: 400 15px/1.45 Host, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.demo-access *,
+.demo-banner * { box-sizing: border-box; }
+
+.demo-access {
+  container-name: demo-access;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid #ff9c593f;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 0 0, #ff792f10, transparent 64%), #1d1c20;
+}
+
+.demo-access .demo-access__head,
+.demo-banner .demo-banner__body,
+.demo-banner .demo-banner__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.demo-access .demo-access__head h2 {
+  margin: 0;
+  font: 630 23px/1.2 Hubot, Host, system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.demo-access .demo-access__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid #9ae4c333;
+  background: #9ae4c30a;
+  color: var(--demo-mint);
+  border-radius: 20px;
+  font: 500 11px/1.35 Martian, ui-monospace, monospace;
+}
+
+.demo-access .demo-access__note,
+.demo-banner .demo-banner__message > div {
+  margin: 6px 0 0;
+  color: var(--demo-muted);
+  font-size: 14px;
+}
+
+.demo-access .demo-access__roles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.demo-access .demo-access__role {
+  --demo-role: var(--demo-copper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  padding: 6px;
+  background: #141417;
+  border: 1px solid var(--demo-edge);
+  border-radius: 15px;
+}
+.demo-access .demo-access__role--admin { --demo-role: var(--demo-mint); }
+
+.demo-access button,
+.demo-banner button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font: 600 15px/1.3 Host, system-ui, sans-serif;
+  border-radius: 10px;
+  border: 1px solid var(--demo-edge);
+  color: var(--demo-ink);
+  background: #ffffff06;
+  touch-action: manipulation;
+}
+
+.demo-access svg,
+.demo-banner svg { width: 17px; height: 17px; flex: none; }
+.demo-access .demo-access__tag svg { width: 14px; height: 14px; }
+.demo-access .demo-access__quick {
+  justify-content: flex-start;
+  color: #1d1816;
+  background: var(--demo-role);
+  border-color: transparent;
+}
+.demo-access .demo-access__quick svg:last-child { margin-left: auto; }
+.demo-access .demo-access__role dl { min-width: 0; margin: 0; }
+.demo-access .demo-access__value {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 8px;
+  padding-left: 7px;
+}
+.demo-access .demo-access__value + .demo-access__value { border-top: 1px solid #ffffff12; }
+.demo-access .demo-access__value dt {
+  text-transform: capitalize;
+  color: var(--demo-muted);
+  font-size: 13px;
+}
+.demo-access .demo-access__value dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+}
+.demo-access .demo-access__value code {
+  color: var(--demo-ink);
+  font: 400 12px/1.55 Martian, ui-monospace, monospace;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.demo-access .demo-access__copy {
+  min-height: 36px;
+  width: 36px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--demo-role);
+  background: transparent;
+}
+.demo-access .demo-access__copy svg { width: 15px; height: 15px; }
+.demo-access button:disabled { opacity: .62; cursor: default; }
+.demo-access button:focus-visible,
+.demo-banner button:focus-visible { outline: 3px solid #ffcc88; outline-offset: 2px; }
+.demo-access .demo-access__status:not(:empty),
+.demo-access .demo-access__error {
+  margin-top: 10px;
+  color: var(--demo-mint);
+  font-size: 14px;
+}
+.demo-access .demo-access__error { color: #ffb8b8; }
+
+.demo-banner { container-name: demo-banner; margin-bottom: 20px; }
+.demo-banner .demo-banner__body {
+  padding: 14px 16px;
+  background: #1a2523;
+  border: 1px solid #9ae4c345;
+  border-radius: 15px;
+}
+.demo-banner .demo-banner__message strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--demo-mint);
+  font-weight: 600;
+}
+.demo-banner .demo-banner__message > div { margin-top: 3px; }
+.demo-banner .demo-banner__actions { gap: 8px; }
+.demo-banner .demo-banner__actions button { font-size: 14px; }
+.demo-banner .demo-banner__actions button:last-child { color: var(--demo-copper); }
+
+@container demo-access (min-width: 740px) {
+  .demo-access .demo-access__roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container demo-access (max-width: 364px) {
+  .demo-access .demo-access__value {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    padding-block: 6px;
+    padding-right: 44px;
+  }
+  .demo-access .demo-access__value dd { display: block; }
+  .demo-access .demo-access__value dt { font-size: 12px; }
+  .demo-access .demo-access__value:first-child code {
+    font: 450 14px/1.4 Host, system-ui, sans-serif;
+    letter-spacing: -.02em;
+  }
+  .demo-access .demo-access__copy { position: absolute; top: 50%; right: 0; transform: translateY(-50%); }
+}
+@container demo-banner (max-width: 610px) {
+  .demo-banner .demo-banner__actions { width: 100%; }
+  .demo-banner .demo-banner__actions button { flex: 1 1 auto; }
+}
+@media (pointer: coarse) {
+  .demo-access .demo-access__copy { width: 44px; min-height: 44px; }
+}
+@media (hover: hover) {
+  .demo-access .demo-access__quick:hover:not(:disabled) { filter: brightness(1.1); }
+  .demo-access .demo-access__copy:hover:not(:disabled),
+  .demo-banner button:hover { background: #ffffff10; border-color: #ffffff45; }
+}
+@media (forced-colors: active) {
+  .demo-access .demo-access__quick,
+  .demo-access .demo-access__copy { border-color: ButtonText; }
+}

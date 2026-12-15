@@ -1,8 +1,8 @@
 import React, { Component, Suspense, lazy, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowRight, ArrowUpRight, Check, CirclePause, CircleStop, Clock3, Coffee, CornerDownRight,
+  ArrowRight, Check, CirclePause, CircleStop, Clock3, Coffee, CornerDownRight,
   Crosshair, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square,
-  UsersRound, Zap, Plus, Minus, RotateCw, Scan, Footprints, ChevronLeft, ChevronRight, X, ListTree,
+  Search, ChevronDown, Zap, Plus, Minus, RotateCw, Scan, Footprints, ChevronLeft, ChevronRight, X, ListTree,
 } from 'lucide-react'
 import './full-office.css'
 
@@ -171,7 +171,7 @@ class SceneBoundary extends Component {
 
 function HoverCard({ person, seat, current, size, tooltipId }) {
   const card = useRef(null)
-  const task = current?.team.includes(person.id) ? current.task : person.description.split(/(?<=[.!?])\s+/)[0]
+  const task = current?.team.includes(person.id) ? current.task : person.description.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] || person.description
   useLayoutEffect(() => {
     const el = card.current
     const { offsetWidth: width, offsetHeight: height } = el
@@ -270,17 +270,58 @@ function CameraTools({ camera, command, disabled, focus, setFocus, expand, rooms
   </>
 }
 
+const initialRoster = { query: '', department: '', status: '', size: 'all', page: 0 }
+const searchable = text => text.toLowerCase().replace(/[-_/&.]+/g, ' ').trim()
+
+function RosterSelect({ label, value, onChange, children }) {
+  return <div className="fo-select">
+    <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>{children}</select>
+    <ChevronDown aria-hidden="true"/>
+  </div>
+}
+
 function Inspector({ person, byId, numbers, rooms, inspect, current, mode, stageIndex, steps, open }) {
   const parent = byId.get(person.parentId)
-  const roster = useRef(null)
-  const details = useRef(null)
-  const selectedRow = useRef(null)
-  useEffect(() => {
-    const list = roster.current, item = selectedRow.current
-    if (!open || !item || !list) return
-    details.current.scrollTop = 0
-    const row = item.getBoundingClientRect(), rect = list.getBoundingClientRect()
-    if (row.top < rect.top || row.bottom > rect.bottom) list.scrollTop += row.top - rect.top - list.clientHeight / 3
+  const roster = useRef(null), details = useRef(null), selectedRow = useRef(null)
+  const [view, setView] = useState(initialRoster)
+  const { query, department, status, size } = view
+  const ordered = useMemo(() => rooms.flatMap(room => room.members), [rooms])
+  const matches = useMemo(() => {
+    const terms = searchable(query).replace(/^#/, '').split(/\s+/).filter(Boolean)
+    return ordered.filter(member => {
+      if (department && member.department !== department || status && member.status !== status) return false
+      if (!terms.length) return true
+      const text = searchable([number(numbers.get(member.id)), member.name, member.id, member.department, ...member.skills].join(' '))
+      return terms.every(term => text.includes(term))
+    })
+  }, [ordered, query, department, status, numbers])
+  const limit = size === 'all' ? ordered.length : Number(size)
+  const pages = Math.max(1, Math.ceil(matches.length / limit))
+  const page = Math.min(view.page, pages - 1)
+  const shown = new Set(matches.slice(page * limit, (page + 1) * limit).map(member => member.id))
+  const filtered = Boolean(query || department || status || size !== 'all')
+  const update = changes => setView({ ...view, page: 0, reveal: false, focus: false, ...changes })
+
+  // Explicit navigation can reveal a seat outside the results. A running
+  // simulation changing ownership must never clear a search in progress.
+  function reveal(id, focus = true) {
+    const index = matches.findIndex(member => member.id === id)
+    const position = index < 0 ? ordered.findIndex(member => member.id === id) : index
+    update({ ...(index < 0 ? initialRoster : {}), size, page: Math.floor(position / limit), reveal: true, focus })
+  }
+  useLayoutEffect(() => {
+    if (open) reveal(person.id, false)
+  }, [open])
+  useLayoutEffect(() => {
+    if (!open) return
+    const list = roster.current, row = selectedRow.current
+    if (!view.reveal || !row) { list.scrollTop = 0; return }
+    const rect = list.getBoundingClientRect(), target = row.getBoundingClientRect()
+    list.scrollTop += target.top - rect.top - (list.clientHeight - target.height) / 2
+    if (view.focus) row.focus({ preventScroll: true })
+  }, [open, view, page])
+  useLayoutEffect(() => {
+    if (open) details.current.scrollTop = 0
   }, [person.id, open])
   const assigned = current?.team.includes(person.id)
   const past = steps.slice(0, stageIndex).findLast(step => step.team.includes(person.id))
@@ -292,7 +333,7 @@ function Inspector({ person, byId, numbers, rooms, inspect, current, mode, stage
     <div className="fo-inspect" ref={details} tabIndex={0} role="region" aria-label="Selected agent" aria-live="polite" aria-atomic="true">
       <div className="fo-kicker"><span>{person.department}</span><Status value={person.status}/></div>
       <h2><span>{number(numbers.get(person.id))}</span>{person.name}</h2>
-      {parent && <button type="button" className="fo-parent" onClick={() => inspect(parent.id)}>
+      {parent && <button type="button" className="fo-parent" onClick={() => { inspect(parent.id); reveal(parent.id) }}>
         <CornerDownRight/>Reports to {shortName(parent)}</button>}
       <dl>
         <dt>{taskLabel}</dt><dd>{task}</dd>
@@ -301,26 +342,71 @@ function Inspector({ person, byId, numbers, rooms, inspect, current, mode, stage
           <span key={skill} title={skill}>{skill.replaceAll('-', ' ')}</span>)}</dd>
       </dl>
     </div>
-    <div className="fo-roster-title"><h2>Team roster</h2><span>{byId.size} seats</span></div>
-    <div className="fo-roster" ref={roster} tabIndex={0} role="region" aria-label="All employees by department">
-      {rooms.map(room => <section key={room.name} style={{ '--room': room.color }} data-department={room.name}>
-        <h3>{room.name}<span>{room.members.length}</span></h3>
-        {room.members.map(member => {
-          const boss = byId.get(member.parentId)
-          return <button type="button" key={member.id} data-seat-id={member.id} data-parent-id={member.parentId || undefined}
-            ref={member.id === person.id ? selectedRow : null} aria-pressed={member.id === person.id}
-            onClick={() => inspect(member.id)}>
-            <span className="fo-index">{number(numbers.get(member.id))}</span>
-            <span className="fo-name">{member.name}{boss && <span><CornerDownRight/>{shortName(boss)}</span>}</span>
-            <Status value={member.status}/>
-          </button>
+    <div className="fo-directory">
+      <div className="fo-roster-title">
+        <h2>Team roster</h2>
+        <span role="status" aria-atomic="true">{matches.length} of {byId.size}</span>
+        <button type="button" className="fo-find" onClick={() => reveal(person.id)}
+          aria-label="Find selected agent in roster" title={`Find ${person.name} in the roster`}>
+          <Crosshair/>Find #{number(numbers.get(person.id))}
+        </button>
+      </div>
+      <div className="fo-filters" role="search" aria-label="Filter team roster">
+        <div className="fo-query">
+          <Search aria-hidden="true"/>
+          <input type="search" aria-label="Search roster" placeholder="Name, skill or desk #" autoComplete="off"
+            value={query} onChange={event => update({ query: event.target.value })}/>
+        </div>
+        <button type="button" className="fo-clear" disabled={!filtered}
+          aria-label="Reset roster filters" onClick={() => setView(initialRoster)}>Reset</button>
+        <div className="fo-dropdowns">
+          <RosterSelect label="Filter by department" value={department} onChange={department => update({ department })}>
+            <option value="">All departments</option>
+            {rooms.map(room => <option key={room.name}>{room.name}</option>)}
+          </RosterSelect>
+          <RosterSelect label="Filter by status" value={status} onChange={status => update({ status })}>
+            <option value="">All statuses</option>
+            {Object.keys(states).map(state => <option key={state}>{state}</option>)}
+          </RosterSelect>
+        </div>
+      </div>
+      <div className="fo-roster" ref={roster} tabIndex={0} role="region" aria-label="All employees by department">
+        {!matches.length && <p className="fo-empty">No matching agents. Try a different search or reset the filters.</p>}
+        {rooms.map(room => {
+          const members = room.members.filter(member => shown.has(member.id))
+          if (!members.length) return null
+          return <section key={room.name} style={{ '--room': room.color }} data-department={room.name}>
+            <h3>{room.name}<span>{members.length}</span></h3>
+            {members.map(member => {
+              const boss = byId.get(member.parentId)
+              return <button type="button" key={member.id} data-seat-id={member.id} data-parent-id={member.parentId || undefined}
+                ref={member.id === person.id ? selectedRow : null} aria-pressed={member.id === person.id}
+                onClick={() => inspect(member.id)}>
+                <span className="fo-index">{number(numbers.get(member.id))}</span>
+                <span className="fo-name">{member.name}{boss && <span><CornerDownRight/>{shortName(boss)}</span>}</span>
+                <Status value={member.status}/>
+              </button>
+            })}
+          </section>
         })}
-      </section>)}
+      </div>
+      <div className="fo-pager" role="group" aria-label="Roster pagination">
+        <span>Per page</span>
+        <RosterSelect label="Employees per page" value={size} onChange={size => update({ size })}>
+          <option value="all">All</option>
+          {[5, 10, 20].map(count => <option key={count}>{count}</option>)}
+        </RosterSelect>
+        <button type="button" aria-label="Previous roster page" disabled={!page}
+          onClick={() => update({ page: page - 1 })}><ChevronLeft/></button>
+        <span aria-live="polite" aria-atomic="true">Page {page + 1} of {pages}</span>
+        <button type="button" aria-label="Next roster page" disabled={page + 1 === pages}
+          onClick={() => update({ page: page + 1 })}><ChevronRight/></button>
+      </div>
     </div>
   </aside>
 }
 
-export default function FullOffice({ employees = [], onWorkingView, hero, intro }) {
+export default function FullOffice({ employees = [], hero, intro }) {
   const headingId = useId()
   const drawerId = useId()
   const root = useRef(null), stage = useRef(null), expand = useRef(null)
@@ -380,8 +466,16 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
   function closeDrawer() {
     setDrawerOpen(false)
     const target = returnFocus.current
-    if (target?.isConnected && target !== document.body) target.focus({ preventScroll: true })
+    if (target === stage.current) (target.querySelector('canvas') || target).focus({ preventScroll: true })
+    else if (target?.isConnected && target !== document.body) target.focus({ preventScroll: true })
     else rosterButton.current?.focus({ preventScroll: true })
+  }
+  function showDesk() {
+    command('reset')
+    setChosen(person.id)
+    returnFocus.current = stage.current
+    drawer.current.close()
+    stage.current.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   }
   const onHover = useCallback(id => {
     if (!drawer.current?.open) setHovered(id)
@@ -501,10 +595,6 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
       </div>
       <div className="fo-head-tools">
         <div className="fo-counts"><span><b>{working}</b> active</span><span><b>{people.length}</b> total</span><span><b>{rooms.length}</b> departments</span></div>
-        <button type="button" className="fo-working" aria-label="Working view" title="Switch to the sample project floor"
-          onClick={() => { setFocus(false); onWorkingView?.() }}>
-          <UsersRound/><span>Working view<small>Sample projects</small></span><ArrowUpRight/>
-        </button>
       </div>
     </header>
     <div className="fo-grid">
@@ -520,7 +610,7 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
           </div>
           <CameraTools {...{ camera, command, focus, setFocus, expand, rooms }} disabled={fallback || !visibleTeam.length}/>
         </div>
-        <div className="fo-stage" ref={stage} data-zoomed={camera.zoom !== 1} onPointerLeave={() => onHover(null)}>
+        <div className="fo-stage" ref={stage} tabIndex={-1} data-zoomed={camera.zoom !== 1} onPointerLeave={() => onHover(null)}>
           {activeOnly && !visibleTeam.length ? <div className="fo-wait" role="status">No active agents · {finished ? 'Complete' : mode === 'paused' ? 'Paused' : 'Stopped'}</div> :
           fallback ? <FloorPlan {...{ rooms: displayedRooms, selectedId: displayedId, numbers, inspect: openInspector }}/> :
           people.length ? <SceneBoundary onFallback={handleFallback}>
@@ -557,6 +647,8 @@ export default function FullOffice({ employees = [], onWorkingView, hero, intro 
       <dialog className="fo-drawer" id={drawerId} ref={drawer} onClose={closeDrawer}
         onClick={event => { if (event.target === event.currentTarget) drawer.current.close() }} aria-label="Team roster and agent details">
         <div className="fo-drawer-bar"><span><ListTree/>Agent details</span>
+          <button type="button" className="fo-show-desk" onClick={showDesk} disabled={!person}>
+            <Crosshair/>View desk</button>
           <button type="button" aria-label="Close roster" onClick={() => drawer.current.close()}><X/></button>
         </div>
         {person && <Inspector {...{ person, byId, numbers, rooms, inspect, current, mode, stageIndex: index, steps, open: drawerOpen }}/>}

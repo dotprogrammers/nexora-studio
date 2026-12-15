@@ -1,0 +1,60 @@
+/* Shared directory controls only; caller-owned row/card layouts stay intact. */
+.records{container-name:directory-controls;min-width:0;max-width:100%}
+.records:focus-visible{outline:2px solid var(--orange,#ffad76);outline-offset:5px;border-radius:8px}
+.records>.directory-controls-toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;min-width:0}
+.records .directory-search-control{display:grid;gap:6px;flex:1 1 220px;min-width:0;max-width:none}
+.records .directory-control{display:grid;gap:6px;flex:1 1 155px;min-width:0;max-width:245px}
+.records .directory-control-caption{display:block;color:#c8c1bb;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.01em}
+.records .directory-search-control>.find{display:block;position:relative;width:100%;max-width:none;min-width:0}
+.records .directory-search-control .find>svg{position:absolute;top:50%;left:13px;transform:translateY(-50%);width:17px;height:17px;color:#c3b6ac;pointer-events:none}
+.records .directory-search-control input{width:100%;max-width:none;height:46px;min-height:44px;padding:10px 12px 10px 39px;font-size:16px;line-height:1.4;border:1px solid #ffffff32;border-radius:10px;background:#151418;color:var(--ink,#f7f4ef);-webkit-appearance:none;appearance:none}
+.records .directory-select-shell{display:block;position:relative;min-width:0;width:100%;max-width:100%}
+.records .directory-select-shell>select{display:block;width:100%;max-width:100%;min-width:0;height:46px;min-height:44px;padding:10px 39px 10px 12px;border:1px solid #ffffff32;border-radius:10px;background-color:#151418;background-image:none;color:var(--ink,#f7f4ef);font-size:16px;font-weight:400;line-height:normal;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;-webkit-appearance:none;appearance:none}
+.records .directory-select-shell>svg{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#f5c9a7;pointer-events:none}
+.records .directory-select-shell>select:disabled{opacity:.6;cursor:not-allowed}
+.records .directory-controls-toolbar>.csv{min-height:46px;height:46px;min-width:74px;max-width:100%;padding:10px 13px;flex:0 0 auto;font-size:13px;border-color:#e4ac744f;background:#d39a5510;color:#ffd0a5}
+.records>.directory-results{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;min-height:52px;margin:3px 0 6px;font-size:13px;font-variant-numeric:tabular-nums;color:#e1d9d2}
+.records .directory-results>[role=status]{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.records .directory-total{color:#c2b8b1}
+.records .directory-results>.reset-list{min-height:44px;height:44px;padding:8px 3px;font-size:13px;flex:none}
+.records>.directory-empty{border:1px dashed #ffffff2b;border-radius:10px;padding:20px 16px;margin:6px 0 0;color:#c8c1bd;font-size:14px;line-height:1.6}
+.records>.directory-pagination{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid var(--edge,#ffffff24);padding-top:15px;margin-top:18px;min-width:0;max-width:100%}
+.records .directory-page-size{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-width:0;font-size:12px;line-height:1.4;color:#c8c1bb}
+.records .directory-page-size>.directory-select-shell{width:82px;min-width:0}
+.records .directory-page-size select{padding-left:10px;padding-right:31px;min-width:0;height:44px;min-height:44px;font-size:16px}
+.records .directory-page-size .directory-select-shell>svg{right:9px;width:14px}
+.records .directory-page-summary{min-width:0;font-size:12px;color:#c8c1bb;line-height:1.5;text-align:right;font-variant-numeric:tabular-nums}
+.records .directory-pagination-main{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center;min-width:0;width:100%;max-width:100%}
+.records .directory-page-numbers{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%}
+.records .directory-pagination-main button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;max-width:100%;height:44px;min-height:44px;padding:0;border:1px solid #ffffff29;border-radius:9px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;background:#ffffff04;color:#e6ddd5;transition:background .15s,border-color .15s}
+.records .directory-pagination-main button:hover:not(:disabled){border-color:#edbd9166;background:#a7754e1c}
+.records .directory-pagination-main button[aria-current=page]{border-color:#e7aa78;background:#eab27d;color:#25190f;font-weight:750;box-shadow:0 2px 9px #0002}
+.records .directory-pagination-main button:disabled{cursor:not-allowed;opacity:.4}
+.records .directory-pagination-main button svg{width:18px;height:18px}
+.records .directory-page-numbers>.directory-page-gap{display:inline-block;min-width:12px;width:12px;max-width:12px;line-height:44px;text-align:center;color:#baa99b;font-size:14px}
+.records .directory-controls-toolbar input:focus-visible,.records .directory-controls-toolbar select:focus-visible,.records .directory-pagination select:focus-visible,.records .directory-pagination button:focus-visible,.records .directory-results button:focus-visible{outline:2px solid var(--orange,#ffad76);outline-offset:3px}
+@container directory-controls (max-width:540px){
+ .records>.directory-controls-toolbar{gap:10px}
+ .records .directory-search-control{flex-basis:100%;max-width:100%}
+ .records .directory-control{flex:1 1 135px;max-width:none}
+ .records .directory-pagination-main{gap:7px}
+ .records .directory-page-numbers{gap:4px}
+}
+@container directory-controls (max-width:340px){
+ .records .directory-control{flex-basis:100%}
+ .records .directory-controls-toolbar>.csv{margin-left:auto}
+ .records>.directory-results{font-size:12px}
+ .records .directory-pagination-main{grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;align-items:start}
+ .records .directory-page-numbers{gap:4px}
+ .records .directory-page-summary{font-size:11px}
+}
+@media(max-width:540px){
+ .records .directory-select-shell>select,.records .directory-search-control input{font-size:16px}
+ .records .directory-control-caption{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.records .directory-pagination-main button{transition:none}}
+@media(forced-colors:active){
+ .records .directory-select-shell>select{appearance:auto!important;-webkit-appearance:auto!important;padding-right:9px;background-image:none}
+ .records .directory-select-shell>svg{display:none}
+ .records .directory-pagination-main button[aria-current=page]{border:2px solid Highlight;color:Highlight;background:Canvas}
+}

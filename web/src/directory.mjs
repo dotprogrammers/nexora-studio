@@ -1,19 +1,77 @@
 export const normalized = value => String(value ?? '').trim().toLowerCase().replace(/[-_\s]+/g,' ')
 
 export function matching(rows, query, filter, text, group) {
-  const terms = normalized(query).split(' ')
-  return rows.filter(row => {
-    if (filter && group(row) !== filter) return false
-    const record = normalized(text(row))
+  const terms = normalized(query).split(' ').filter(Boolean)
+  const readText = typeof text === 'function' ? text : row => row && typeof row === 'object' ? Object.values(row).join(' ') : row
+  const readGroup = typeof group === 'function' ? group : () => ''
+  return (Array.isArray(rows) ? rows : []).filter(row => {
+    if (selectionValue(filter) && selectionValue(readGroup(row)) !== selectionValue(filter)) return false
+    const record = normalized(readText(row))
     return terms.every(word => record.includes(word))
   })
 }
 
+// Empty and absent values mean no selection, not a stringified "undefined" filter.
+export const selectionValue = value => ['string','number','boolean'].includes(typeof value)
+  && (typeof value !== 'number' || Number.isFinite(value)) ? String(value).trim() : ''
+
+const positiveInteger = (value, fallback) => {
+  const number = typeof value === 'number' || typeof value === 'string' ? Number(value) : NaN
+  return Number.isFinite(number) && number >= 1 ? Math.min(Math.floor(number),Number.MAX_SAFE_INTEGER) : fallback
+}
+
+export function pageSizes(size = 6) {
+  const base = positiveInteger(size,6)
+  return [...new Set([base,base*2,base*4].map(number => Math.min(number,Number.MAX_SAFE_INTEGER)))]
+}
+
 export function paginate(rows, size, wanted) {
-  const pages = Math.max(1, Math.ceil(rows.length/size))
-  const page = Math.min(Math.max(wanted, 1), pages)
-  const start = (page-1)*size
-  return {page, pages, start, visible: rows.slice(start, start+size)}
+  const records = Array.isArray(rows) ? rows : []
+  const perPage = positiveInteger(size,6)
+  const pages = Math.max(1, Math.ceil(records.length/perPage))
+  const page = Math.min(positiveInteger(wanted,1), pages)
+  const start = (page-1)*perPage
+  const visible = records.slice(start, start+perPage)
+  return {page, pages, start, visible, end:start+visible.length, total:records.length}
+}
+
+// Always expose the first/last page; gaps are stable tokens rather than fake buttons.
+export function pageNumbers(page, count) {
+  const pages = positiveInteger(count,1)
+  const current = Math.min(positiveInteger(page,1),pages)
+  if (pages <= 7) return Array.from({length:pages},(_,index) => index+1)
+  const start = Math.max(2,Math.min(current-1,pages-3))
+  const end = Math.min(pages-1,Math.max(current+1,4))
+  const numbers = [1]
+  if (start > 2) numbers.push('before')
+  for (let value=start;value<=end;value++) numbers.push(value)
+  if (end < pages-1) numbers.push('after')
+  numbers.push(pages)
+  return numbers
+}
+
+export function filterOptions(rows, value) {
+  if (!Array.isArray(rows) || typeof value !== 'function') return []
+  return [...new Set(rows.map(row => selectionValue(value(row))).filter(Boolean))]
+    .sort((a,b) => a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}))
+}
+
+export function directoryFacets(facets) {
+  const seen = new Set()
+  return (Array.isArray(facets) ? facets : []).filter(facet => {
+    if (!facet || typeof facet.label !== 'string' || !facet.label.trim() || typeof facet.value !== 'function') return false
+    const key = normalized(facet.label)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  }).map(facet => ({label:facet.label.trim(),value:facet.value}))
+}
+
+export function withFacets(rows, facets, selections) {
+  const selected = directoryFacets(facets).filter(facet => selections &&
+    Object.prototype.hasOwnProperty.call(selections,facet.label) && selectionValue(selections[facet.label]))
+  return (Array.isArray(rows) ? rows : []).filter(row => selected.every(facet =>
+    selectionValue(facet.value(row)) === selectionValue(selections[facet.label])))
 }
 
 // CSV files may be opened in a spreadsheet. Never treat a user-entered cell as a formula.

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { officeCamera } from './department-scene/camera.js';
 import { furnish } from './department-scene/furnish.js';
 import { officePlan } from './department-scene/plan.js';
@@ -83,6 +84,7 @@ function handoff(scene, from, to, camera) {
 function releaseScene(scene) {
   const geometries = new Set();
   const materials = new Set();
+  const textures = new Set();
   scene.traverse(item => {
     if (item.isInstancedMesh) item.dispose();
     if (item.geometry) geometries.add(item.geometry);
@@ -90,9 +92,10 @@ function releaseScene(scene) {
   });
   for (const geometry of geometries) geometry.dispose();
   for (const material of materials) {
-    material.map?.dispose();
+    if (material.map) textures.add(material.map);
     material.dispose();
   }
+  for (const texture of textures) texture.dispose();
 }
 
 function landscapeFloor(width, height) {
@@ -111,11 +114,11 @@ function startOffice(host, current, ids, departments, consumed) {
   let landscape = landscapeFloor(host.clientWidth, host.clientHeight);
   let plan = officePlan(departments, landscape);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#203238');
+  scene.background = new THREE.Color('#263330');
   const camera = new THREE.PerspectiveCamera(38, 1, .10, Math.max(150, Math.hypot(plan.width, plan.depth) * 5));
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = .99;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -127,19 +130,29 @@ function startOffice(host, current, ids, departments, consumed) {
   canvas.setAttribute('aria-label', '3D office. Drag to rotate, use plus or minus to zoom, and use the arrow keys and Enter to select a desk.');
   host.append(canvas);
 
-  scene.add(new THREE.HemisphereLight('#f4f9ff', '#857566', 2.35));
-  const daylight = new THREE.DirectionalLight('#fff0d9', 2.65);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const interior = new RoomEnvironment();
+  const environment = pmrem.fromScene(interior, .035);
+  interior.dispose();
+  pmrem.dispose();
+  scene.environment = environment.texture;
+  scene.environmentIntensity = .30;
+  scene.add(new THREE.HemisphereLight('#e3f4ff', '#886858', 1.53));
+  const fill = new THREE.DirectionalLight('#e2efff', .78);
+  fill.position.set(9, 11, 16);
+  scene.add(fill);
+  const daylight = new THREE.DirectionalLight('#ffe6c5', 3.45);
   daylight.castShadow = true;
-  const shadowSize = host.clientWidth <= 560 ? 1024 : 1536;
+  const shadowSize = host.clientWidth <= 560 ? 1024 : 2048;
   daylight.shadow.mapSize.set(shadowSize, shadowSize);
-  daylight.shadow.normalBias = .024;
-  daylight.shadow.bias = -.0003;
-  daylight.shadow.radius = 2;
+  daylight.shadow.normalBias = .021;
+  daylight.shadow.bias = -.00018;
+  daylight.shadow.radius = 3;
   scene.add(daylight);
 
   function lightFloor() {
     const span = Math.hypot(plan.width, plan.depth) / 2 + 1.9;
-    daylight.position.set(-span * .59, span * 1.92, span * .76);
+    daylight.position.set(-span * .71, span * 1.61, -span * .70);
     Object.assign(daylight.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: span * 3.4 });
     daylight.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
@@ -163,8 +176,9 @@ function startOffice(host, current, ids, departments, consumed) {
   const pointer = new THREE.Vector2();
   const hit = new THREE.Vector3();
   const raycaster = new THREE.Raycaster();
-  const makeDeskBounds = () => people.map(({ x, z }) => new THREE.Box3(
-    new THREE.Vector3(x - .83, .045, z - .43), new THREE.Vector3(x + .83, 1.78, z + 1.08)));
+  const makeDeskBounds = () => people.map(({ deskX, deskZ, stationYaw }) => new THREE.Box3(
+    new THREE.Vector3(-.83, .045, -.43), new THREE.Vector3(.83, 1.78, 1.08))
+    .applyMatrix4(new THREE.Matrix4().makeRotationY(stationYaw).setPosition(deskX, 0, deskZ)));
   let deskBounds = makeDeskBounds();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const projectedHeads = [];
@@ -300,7 +314,10 @@ function startOffice(host, current, ids, departments, consumed) {
   function placeMark(marker, index) {
     const seat = people[index];
     marker.visible = Boolean(seat);
-    if (seat) marker.position.set(seat.x, 0, seat.z);
+    if (seat) {
+      marker.position.set(seat.deskX, .008, seat.deskZ);
+      marker.rotation.y = seat.stationYaw;
+    }
   }
 
   function orientRim() {
@@ -621,6 +638,7 @@ function startOffice(host, current, ids, departments, consumed) {
       route?.dispose();
       releaseScene(scene);
       daylight.shadow.dispose();
+      environment.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

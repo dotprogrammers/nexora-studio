@@ -36,6 +36,7 @@ export function officeCamera(camera, plan, people) {
           corners.push(new THREE.Vector3(x, y, z));
         }
       }
+      corners.push(new THREE.Vector3(x, 3.46, -plan.depth / 2 + .1));
     }
     stops = plan.rooms.map(room => ({
       name: room.name,

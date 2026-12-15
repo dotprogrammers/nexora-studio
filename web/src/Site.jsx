@@ -1,12 +1,15 @@
 import React,{createContext,useContext,useEffect,useState,useCallback} from 'react'
 import './site.css'
+import {demoApi} from './demoApi.mjs'
 const defaults={brand:'Studio',hero:'Virtual office',intro:'Follow projects and the people working on them.',accent:'#ff792f',backgroundMotion:true,showArchitecture:true,showAgents:true,showTour:true,showRuns:true,defaultOffice:'full'}
 const context=createContext({site:defaults,reload:()=>{}})
 export const useSite=()=>useContext(context)
-export function Site({children}){
+export function Site({children,demo=false}){
  const [site,update]=useState(defaults)
  const reload=useCallback(async()=>{
   try{
+   if(demo){update(await demoApi('site'));return}
+   if(location.pathname.startsWith('/demo/'))return
    const r=await fetch('/api/site',{headers:{Accept:'application/json'},cache:'no-store',credentials:'omit'})
    if(!r.ok||!r.headers.get('Content-Type')?.includes('application/json'))return
    const data=await r.json()
@@ -14,16 +17,17 @@ export function Site({children}){
     update(prev=>JSON.stringify(prev)===JSON.stringify(data)?prev:data)
    }
   }catch{/* Retain the last loaded public layout if the connection drops. */}
- },[])
+ },[demo])
  useEffect(()=>{
   if(location.protocol==='file:')return
   reload()
+  if(demo)return
   const refresh=()=>{if(!document.hidden)reload()}
   const timer=setInterval(refresh,30000)
   window.addEventListener('focus',refresh)
   document.addEventListener('visibilitychange',refresh)
   return ()=>{clearInterval(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh)}
- },[reload])
+ },[reload,demo])
  useEffect(()=>{
   const root=document.documentElement
   root.style.setProperty('--studio-accent',site.accent)

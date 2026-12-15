@@ -40,6 +40,12 @@
   letter-spacing: .09em; text-transform: uppercase; color: var(--cc-warm);
 }
 .cc .cc-tools > span { color: var(--cc-soft); font-size: 13px; font-variant-numeric: tabular-nums }
+.cc .cc-demo {
+  margin: 0 var(--cc-gap) 18px; padding: 14px 18px;
+  border: 1px solid #97dfbe42; background: #80d6b10c; border-radius: 14px;
+}
+.cc .cc-demo strong { color: #9fe6c4; font-size: 15px }
+.cc .cc-demo p { margin-top: 3px; color: #d5ddd7 }
 .cc .cc-status {
   display: grid;
   grid-template-columns: 1.3fr repeat(3, 1fr);
@@ -125,8 +131,39 @@
 .cc .cc-connectors { grid-template-columns: minmax(255px, .85fr) minmax(0, 2fr); gap: 24px }
 .cc .cc-search { position: relative; display: block }
 .cc .cc-search svg { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); pointer-events: none; color: var(--cc-soft) }
-.cc .cc-search input { padding-left: 42px; max-width: none }
-.cc .cc-count { margin: 10px 0; font-size: 13px }
+.cc .cc-search input {
+  display: block; width: 100%; min-width: 0; max-width: 100%;
+  appearance: none; -webkit-appearance: none; padding-left: 42px; height: 46px;
+}
+.cc .cc-connector-filters, .cc .cc-audit-filters { display: grid; align-items: end; gap: 12px }
+.cc .cc-connector-filters { grid-template-columns: minmax(0, 1fr) 78px; margin-top: 12px }
+.cc .cc-audit-filters { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr) 90px }
+.cc .cc-filter {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px;
+  color: #d8d4d2; font-size: 13px; line-height: 1.4;
+  /* WebKit counts the longest native option in the label's scrollable width. */
+  overflow: hidden; overflow: clip;
+}
+.cc .cc-filter select:focus-visible { outline-offset: -3px }
+/* Keep iOS's native picker and a readable, bounded closed state even for long actions. */
+.cc .cc-filter select {
+  display: block; margin: 0; width: 100%; max-width: 100%; min-width: 0; min-inline-size: 0;
+  height: 46px; font-size: 16px; line-height: normal; white-space: nowrap; text-overflow: ellipsis;
+  padding: 0 9px; color-scheme: dark; color: #f7f4ef; background: #141316;
+  -webkit-appearance: menulist; appearance: auto;
+}
+.cc .cc-results, .cc .cc-pages {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 6px 12px; font-variant-numeric: tabular-nums;
+}
+.cc .cc-results { min-height: 44px }
+.cc .cc-count, .cc .cc-pages span { margin: 0; font-size: 13px; color: #cbc7cc }
+.cc .cc-results button { padding: 6px; border: 0; background: transparent; color: var(--cc-warm) }
+.cc .cc-pages { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--cc-edge) }
+.cc .cc-pages button { width: 44px; height: 44px; padding: 0 }
+.cc .cc-pages button:disabled { opacity: .45 }
+.cc .cc-audit-filters + .cc-results { margin-block: -8px }
+.cc .cc-audit + .cc-pages { margin-top: 0 }
 .cc .cc-list { display: grid; gap: 4px }
 .cc .cc-list button { justify-content: flex-start; text-align: left; border-color: transparent; background: transparent; padding: 10px; gap: 12px }
 .cc .cc-list button > svg:last-child { margin-left: auto; width: 15px; color: var(--cc-soft) }
@@ -159,6 +196,7 @@
   .cc .cc-status { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px }
   .cc .cc-status > div:nth-child(3) { border-left: none }
   .cc .cc-connectors { grid-template-columns: minmax(215px, .85fr) minmax(0, 1.55fr); gap: 16px }
+  .cc .cc-audit-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
   .cc .cc-nav button { padding-inline: 10px }
 }
 @container controls (max-width: 670px) {
@@ -186,7 +224,19 @@
   .cc .cc-status { margin-inline: 14px }
   .cc .cc-nav { padding-inline: 14px }
   .cc .cc-editor { padding: 13px }
+  .cc .cc-audit-filters { grid-template-columns: minmax(0, 1fr) }
+  .cc .cc-audit-filters .cc-filter:last-child { display: flex; align-items: center; gap: 10px }
+  .cc .cc-audit-filters .cc-filter:last-child select { width: 90px }
+  .cc .cc-demo { margin-inline: 14px; padding: 12px }
   .cc .cc-list button { padding: 9px 8px }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 900px) {
+    .cc .cc-site, .cc .cc-grid, .cc .cc-connectors, .cc .cc-audit-filters { grid-template-columns: minmax(0, 1fr) }
+    .cc .cc-status { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px }
+    .cc .cc-status > div { padding-inline: 10px }
+    .cc .cc-status > div:nth-child(3) { border-left: 0 }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .cc button, .cc .cc-switch input::before { transition: none }
