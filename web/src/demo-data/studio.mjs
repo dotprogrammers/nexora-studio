@@ -54,6 +54,50 @@ const connectors = [
 
 const iso = ms => new Date(ms).toISOString()
 
+// Fictional prompt sessions, seeded per demo-user project. User and assistant
+// messages alternate; the variant index drives canned-reply regeneration in
+// the demo API and is never exposed as part of a message.
+const sessionModels = ['Workflow planner', 'Demo planner', 'Demo reviewer']
+const sessionPrompts = [
+  name => 'Summarise the first release flow for ' + name + ' and list the open questions.',
+  name => 'Draft a short checklist for the ' + name + ' board with a fallback for a busy day.',
+  name => 'Check the accessibility notes for ' + name + ' and suggest a smaller first step.',
+  name => 'Write a short welcome message for visitors using ' + name + '.'
+]
+const sessionReplies = [
+  'Demo summary: the main journey is clear, the next step is a small prototype, and the open questions are ready for the owner.',
+  'Here is a compact plan built only from the fictional brief: confirm the goal, sketch the main screen, then rehearse the handover.',
+  'Noted. I grouped the request into goal, steps and open questions so the owner can approve the scope without extra detail.',
+  'A gentle first version would cover the core flow, show one helpful empty state and keep the fallback visible on small screens.'
+]
+const estimateTokens = text => Math.max(1, Math.ceil(String(text).trim().length / 4))
+
+function seedSession(project, index, number, created) {
+  const model = sessionModels[(index + number) % sessionModels.length]
+  const count = 2 + 2 * ((index + number) % 2)
+  const messages = []
+  for (let m = 0; m < count; m++) {
+    const ts = iso(created + m * 60000)
+    if (m % 2 === 0) {
+      const text = sessionPrompts[(index + number + m) % sessionPrompts.length](project.name)
+      const attachments = (index + number + m) % 5 === 3
+        ? [{name: 'sketch.png', kind: 'image', size: 2048}] : []
+      const imageTokens = attachments.filter(a => a.kind === 'image').length * 256
+      messages.push({role: 'user', text, attachments, model, variant: 0, ts,
+        usage: {tokens_in: estimateTokens(text) + attachments.length * 16, tokens_out: 0, image_tokens: imageTokens}})
+    } else {
+      const text = sessionReplies[(index + number + m) % sessionReplies.length]
+      const previous = messages[m - 1]
+      messages.push({role: 'assistant', text, attachments: [], model, variant: 0, ts,
+        usage: {tokens_in: previous.usage.tokens_in, tokens_out: estimateTokens(text),
+          image_tokens: previous.usage.image_tokens}})
+    }
+  }
+  return {id: 'demo-session-' + number, project_id: project.id,
+    title: 'Plan for ' + project.name, model, created_at: iso(created),
+    updated_at: messages.at(-1).ts, variant: 0, messages}
+}
+
 export function makeProject(owner, number, name, brief, time, stage = 'scope_review') {
   const scope = brief.length > 160 ? brief.slice(0, 157).trimEnd() + '…' : brief
   const tasks = assignments.map(([role, agent, detail, skill], i) => ({
@@ -107,6 +151,11 @@ export function seedDemo(accounts) {
     makeProject(users[i + 2], i * 3 + 3, name + ' · accessibility', brief + ' Test with a screen reader.',
       now - i * 86400000 - 7200000, stages[(i + 1) % 4])
   ])
+  // Each of the demo user's 16 projects starts with 1-2 prompt sessions.
+  let sessionNumber = 0
+  const sessions = projects.filter(p => p.user_id === users[0].id)
+    .flatMap((project, i) => Array.from({length: 1 + (i % 2)}, (_, s) =>
+      seedSession(project, i, ++sessionNumber, Date.parse(project.created_at) + (s + 1) * 3600000)))
   const integrations = connectors.map(([id, label], i) => ({
     id, label, enabled: i % 3 === 0, account: '', scope: '', configured: false, updatedAt: null
   }))
@@ -115,7 +164,7 @@ export function seedDemo(accounts) {
   const audit = [...integrations.map(row => row.label + ' policy ' + (row.enabled ? 'enabled' : 'disabled')), ...actions]
     .map((action, i) => ({action, actor: i % 2 ? 'Demo administrator' : 'Studio setup', at: iso(now - (i + 1) * 3600000)}))
   return {
-    users, projects, settings: {intake: true, max_mb: 16, providers},
+    users, projects, sessions, session_counter: sessionNumber, settings: {intake: true, max_mb: 16, providers},
     control: {
       revision: audit.length, integrations, audit,
       site: {

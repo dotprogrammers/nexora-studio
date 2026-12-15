@@ -1,0 +1,35 @@
+/* Prompt workspace beside the office simulation (see PromptWorkspace in
+   main.jsx). Layout only; the console itself carries prompt-console.css. */
+.prompt-workspace {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.prompt-workspace .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt-workspace .eyebrow svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Desktop: simulation floor on top, prompt console full-width below it.
+   The two never overlap; both stay fully visible in normal flow. */
+@media (min-width: 900px) {
+  .workspace-prompt {
+    display: grid;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 899px) {
+  .prompt-workspace .pc-actions,
+  .prompt-workspace [class*="action"] {
+    flex-wrap: wrap;
+  }
+}

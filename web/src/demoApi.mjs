@@ -63,7 +63,7 @@ function flag(value) {
 }
 
 // Never echo rejected inputs. Keep the demo text-only, including provider labels.
-const sensitive = /[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\/\/|www\.|@|(?:password|passwd|secret|api[ _-]?key|authorization|token)\s*[:=]\s*\S|bearer\s+\S|gh[pousr]_[\w-]{12,}|github_pat_|sk-[a-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|BEGIN .*PRIVATE KEY|Studio(?:User|Admin)Demo!/i
+const sensitive = /[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\/\/|www\.|@|(?:password|passwd|secret|api[ _-]?key|authorization|token)\s*[:=]\s*\S|bearer\s+\S|gh[pousr]_[\w-]{12,}|github_pat_|sk-[a-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|BEGIN .*PRIVATE KEY|Studio(?:User|Admin)Demo!|(?:password|passwd|secret|api[ _-]?key|access[ _-]?token|auth[ _-]?token)\s+is\s+\S+|xox[bpas]-[\w-]{8,}|AIza[\w-]{10,}|\b\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}\b/i
 function plain(value, max, min = 1, multiline = false) {
   if (typeof value !== 'string' || value.length > max || value.trim().length < min ||
       sensitive.test(value) || (!multiline && /[\r\n\t]/.test(value))) {
@@ -251,6 +251,145 @@ function access(id, body) {
   return target
 }
 
+// --- Project-scoped prompt sessions (synthetic, offline) ---
+// Sessions live flat in state.sessions and are always reached through an
+// owned project, so another member's session ids are indistinguishable
+// from a session that does not exist.
+const estimateTokens = text => Math.max(1, Math.ceil(String(text).trim().length / 4))
+const oneLine = text => String(text).replace(/\s+/g, ' ').trim().slice(0, 80)
+
+function ownedProject(user, id) {
+  const project = state.projects.find(p => p.id === id && p.user_id === user.id)
+  if (!project) fail(404, 'Demo project not found.')
+  return project
+}
+
+function ownedSession(project, id) {
+  const found = (state.sessions ?? []).find(s => s.project_id === project.id && s.id === id)
+  if (!found) fail(404, 'Demo session not found.')
+  return found
+}
+
+function publicMessage(m) {
+  return {role: m.role, text: m.text, attachments: copy(m.attachments ?? []), model: m.model,
+    usage: {tokens_in: m.usage.tokens_in, tokens_out: m.usage.tokens_out, image_tokens: m.usage.image_tokens ?? 0}, ts: m.ts}
+}
+
+function sessionSummary(s) {
+  const last = s.messages.at(-1)
+  return {id: s.id, project_id: s.project_id, title: s.title, model: s.model,
+    created_at: s.created_at, updated_at: s.updated_at, message_count: s.messages.length,
+    last_preview: last ? last.text.slice(0, 120) : ''}
+}
+
+function sessionDetail(s) {
+  return {...sessionSummary(s), messages: s.messages.map(publicMessage)}
+}
+
+function sessionModel(value, fallback) {
+  return value === undefined ? fallback : plain(value, 100)
+}
+
+function sessionAttachments(value) {
+  if (value === undefined) return []
+  if (!Array.isArray(value) || value.length > 5) fail(422, 'Attach up to five demo files by name, kind and size.')
+  const max = state.settings.max_mb * 1024 * 1024
+  return value.map(item => {
+    fields(item, ['name', 'kind', 'size'])
+    if (typeof item.kind !== 'string' || !/^[a-z][a-z-]*$/.test(item.kind) || item.kind.length > 30 ||
+        !Number.isInteger(item.size) || item.size < 0 || item.size > max) {
+      fail(422, 'Attach demo files with a kind such as image or document and a size in bytes.')
+    }
+    return {name: plain(item.name, 120), kind: item.kind, size: item.size}
+  })
+}
+
+function cannedReply(variant, model, text, attachments) {
+  const summary = oneLine(text)
+  const names = attachments.map(a => a.name)
+  const noted = names.length ? ', and noted ' + names.length + ' attachment' + (names.length === 1 ? '' : 's') +
+    ' (' + names.join(', ').slice(0, 80) + ')' : ''
+  const images = attachments.filter(a => a.kind === 'image').length
+  const meter = images ? ' Image meter: ' + images * 256 + ' image tokens.' : ''
+  return [
+    'Demo reply from ' + model + ': I noted your request to "' + summary + '". I summarised the goal, the next steps and any open questions using only the fictional demo data' + noted + '.' + meter,
+    'Another take from ' + model + ': begin with "' + summary + '", confirm the smallest useful step, then list anything still open for the owner. This stays inside the fictional demo' + noted + '.' + meter,
+    'Checklist from ' + model + ' — goal: "' + summary + '"; next: draft the main flow, add one fallback, and rehearse the handover. Nothing was sent anywhere' + noted + '.' + meter
+  ][variant]
+}
+
+function sessionRoute(user, route, method, body) {
+  const match = /^projects\/(demo-project-\d+)\/sessions(?:\/(demo-session-\d+)(?:\/(messages|regenerate))?)?$/.exec(route)
+  if (!match) return false
+  const [, projectId, sessionId, action] = match
+  const project = ownedProject(user, projectId)
+  if (!sessionId) {
+    if (method === 'GET') return (state.sessions ?? []).filter(s => s.project_id === project.id).map(sessionSummary)
+    if (method !== 'POST') fail(404, 'This session action is unavailable in the browser demo.')
+    const input = fields(body ?? {}, ['title', 'model'])
+    const now = new Date().toISOString()
+    const created = {id: 'demo-session-' + (++state.session_counter), project_id: project.id,
+      title: input.title === undefined ? 'Untitled session' : plain(input.title, 120),
+      model: sessionModel(input.model, project.model ?? user.model),
+      created_at: now, updated_at: now, variant: 0, messages: []}
+    state.sessions.push(created)
+    return sessionSummary(created)
+  }
+  const sess = ownedSession(project, sessionId)
+  if (action === 'messages' && method === 'POST') {
+    const input = fields(body ?? {}, ['text', 'attachments', 'model'])
+    const text = plain(input.text, 4000, 1, true)
+    const attachments = sessionAttachments(input.attachments)
+    const model = sessionModel(input.model, sess.model)
+    const now = new Date().toISOString()
+    const imageTokens = attachments.filter(a => a.kind === 'image').length * 256
+    const userMessage = {role: 'user', text, attachments, model, variant: 0, ts: now,
+      usage: {tokens_in: estimateTokens(text) + attachments.length * 16, tokens_out: 0, image_tokens: imageTokens}}
+    const reply = cannedReply(0, model, text, attachments)
+    const assistantMessage = {role: 'assistant', text: reply, attachments: [], model, variant: 0, ts: now,
+      usage: {tokens_in: userMessage.usage.tokens_in, tokens_out: estimateTokens(reply), image_tokens: imageTokens}}
+    sess.messages.push(userMessage, assistantMessage)
+    sess.model = model
+    sess.updated_at = now
+    return {user: publicMessage(userMessage), assistant: publicMessage(assistantMessage), usage: {...assistantMessage.usage}}
+  }
+  if (action === 'regenerate' && method === 'POST') {
+    const input = fields(body ?? {}, ['model'])
+    let index = -1
+    for (let i = sess.messages.length - 1; i >= 0; i--) {
+      if (sess.messages[i].role === 'assistant') { index = i; break }
+    }
+    if (index < 0) fail(409, 'There is no assistant reply to regenerate yet.')
+    const message = sess.messages[index]
+    const prior = [...sess.messages.slice(0, index)].reverse().find(m => m.role === 'user')
+    const model = sessionModel(input.model, message.model)
+    const variant = ((message.variant ?? 0) + 1) % 3
+    const attachments = prior?.attachments ?? []
+    message.text = cannedReply(variant, model, prior?.text ?? message.text, attachments)
+    message.model = model
+    message.variant = variant
+    message.usage = {tokens_in: message.usage.tokens_in, tokens_out: estimateTokens(message.text),
+      image_tokens: attachments.filter(a => a.kind === 'image').length * 256}
+    message.ts = new Date().toISOString()
+    sess.model = model
+    sess.updated_at = message.ts
+    return {assistant: publicMessage(message), usage: {...message.usage}}
+  }
+  if (action) fail(404, 'This session action is unavailable in the browser demo.')
+  if (method === 'GET') return sessionDetail(sess)
+  if (method === 'DELETE') {
+    state.sessions = state.sessions.filter(s => s !== sess)
+    return {id: sess.id, project_id: sess.project_id, deleted: true}
+  }
+  if (method !== 'PATCH') fail(404, 'This session action is unavailable in the browser demo.')
+  const input = fields(body ?? {}, ['title', 'model'])
+  if (!('title' in input) && !('model' in input)) fail(422, 'Choose a title or a model to update.')
+  if ('title' in input) sess.title = plain(input.title, 120)
+  if ('model' in input) sess.model = sessionModel(input.model, sess.model)
+  sess.updated_at = new Date().toISOString()
+  return sessionSummary(sess)
+}
+
 function dispatch(path, method, body) {
   if (typeof path !== 'string' || !/^[a-z0-9/-]+(?:\?[^#]*)?$/.test(path) || path.startsWith('/')) {
     fail(404, 'Use a relative demo route.')
@@ -272,6 +411,8 @@ function dispatch(path, method, body) {
   }
   const user = currentUser()
   if (!user) fail(401, 'Sign in with a demo account first.')
+  const routed = sessionRoute(user, route, method, body)
+  if (routed !== false) return routed
   if (method === 'PATCH' && route === 'profile') return profile(user, body)
   if (method === 'GET' && route === 'projects') return projects(user, query)
   if (method === 'POST' && route === 'projects') return createProject(user, body)

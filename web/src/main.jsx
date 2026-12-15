@@ -1,6 +1,6 @@
 import {BlueprintEditor,BlueprintPanel} from './Engineering.jsx'
 import {FIELDWORK_SAMPLE as fieldwork,emptyBlueprint} from './engineering/blueprint.mjs'
-import React,{useState,useEffect,useRef} from 'react'
+import React,{useState,useEffect,useRef,useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowUpRight,ArrowRight,Play,Pause,ChevronRight,ChevronDown,ShieldCheck,Network,LockKeyhole,FileText,Plus,LogOut,Settings2,Box,Clock3,Check,Workflow,MonitorPlay,FolderKanban,Download,Menu,X} from 'lucide-react'
 import {roles,skills} from './catalog.json'
@@ -9,6 +9,7 @@ import './responsive.css'
 import {Directory,ProviderImport,SourceFile} from './Directory.jsx'
 import {providerOptions,validateSource} from './directory.mjs'
 import TeamFloor from './TeamFloor.jsx'
+import PromptConsole from './PromptConsole.jsx'
 import ProjectRuns from './ProjectRuns.jsx'
 import GuidedTour from './GuidedTour.jsx'
 
@@ -22,6 +23,7 @@ import {DemoAccess,DemoBanner} from './DemoAccess.jsx'
 import {demoAccounts,demoApi,isDemoPath,resetDemo} from './demoApi.mjs'
 import './homepage.css'
 import './browser-controls.css'
+import './prompt-workspace.css'
 
 const demoRoute=()=>isDemoPath(location.pathname)||/^\/demo(?:\/|$)/.test(location.pathname)
 function visitDemo(path, replace=false) {
@@ -138,6 +140,50 @@ function Login({admin,demo=false}){
 const nice=s=>s.replaceAll('_',' ')
 const duration=ms=>ms<1000?ms+' ms':ms<60000?(ms/1000).toFixed(1)+' s':(ms/3600000).toFixed(2)+' h'
 function Usage({p}){return <div className="chips"><span>{p.provider} · {p.model}</span><span><Clock3/>{duration(p.duration_ms)} work</span><span>{p.tokens===null?'No AI usage recorded':p.tokens+' tokens'}</span></div>}
+// Prompt workspace beside the office simulation. In the demo it speaks to the
+// synthetic project-scoped session endpoints; for real accounts there is no
+// prompt route on the server yet, so sends stop with a clear notice instead
+// of pretending to reach a model. The office above is always a simulation.
+function PromptWorkspace({demo,api,project,settings}){
+ const [boot,setBoot]=useState(null)
+ const models=Object.entries(settings.providers||{}).flatMap(([provider,list])=>list.map(model=>({id:model,label:model+' · '+provider,vision:/vision|vl|gemini|gpt-4o|claude|qwen.*v/i.test(model),tier:provider,contextWindow:128000})))
+ const client=useMemo(()=>{
+  if(!demo)return null
+  const root='projects/'+project.id+'/sessions'
+  const toMessage=m=>({role:m.role,text:m.text,attachments:(m.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.kind==='image'?'image/png':a.kind==='document'?'application/pdf':'text/plain'})),timestamp:m.ts,model:m.model,usage:m.usage})
+  return {
+   async getSessionMessages(sid){const d=await api(root+'/'+sid);return (d.messages||[]).map(toMessage)},
+   async sendPrompt(payload){
+    const attachments=(payload.attachments||[]).map(a=>({name:a.name,kind:/image/.test(a.type||'')||/\.(png|jpe?g|webp)$/i.test(a.name||'')?'image':'document',size:a.size||0}))
+    const r=await api(root+'/'+payload.sessionId+'/messages','POST',{text:payload.text,attachments,model:payload.model})
+    return {text:r.assistant.text,usage:r.assistant.usage,model:r.assistant.model}
+   },
+   async regenerate(payload){const r=await api(root+'/'+payload.sessionId+'/regenerate','POST',{model:payload.model});return {text:r.assistant.text,usage:r.assistant.usage,model:r.assistant.model}},
+  }
+ },[demo,api,project.id])
+ useEffect(()=>{
+  if(!demo)return
+  let alive=true
+  ;(async()=>{
+   const root='projects/'+project.id+'/sessions'
+   try{
+    let list=await api(root)
+    if(!list.length)list=[await api(root,'POST',{})]
+    const details=await Promise.all(list.map(s=>api(root+'/'+s.id)))
+    if(!alive)return
+    const historyBySession={}
+    details.forEach((d,i)=>{historyBySession[list[i].id]=(d.messages||[]).map(m=>({role:m.role,text:m.text,attachments:(m.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.kind==='image'?'image/png':'application/pdf'})),timestamp:m.ts,model:m.model,usage:m.usage}))})
+    setBoot({historyBySession,sessionId:details[0]?.id})
+   }catch{try{const created=await api(root,'POST',{});if(alive)setBoot({historyBySession:{[created.id]:[]},sessionId:created.id})}catch{if(alive)setBoot({historyBySession:{},sessionId:null})}}
+  })()
+  return ()=>{alive=false}
+ },[demo,api,project.id])
+ if(demo&&!boot)return <section className="panel prompt-workspace" aria-label="Prompt workspace"><p role="status">Opening prompt sessions…</p></section>
+ return <section className="prompt-workspace" aria-label="Prompt workspace">
+  <div className="eyebrow"><FileText/>Prompt workspace · beside the simulation</div>
+  <PromptConsole key={project.id} api={client||{sendPrompt:async()=>{throw Error('Prompt sending is not connected for real accounts yet. The office simulation above is illustrative only.')}}} projectId={project.id} models={models} historyBySession={boot?.historyBySession} sessionId={boot?.sessionId||undefined}/>
+ </section>
+}
 function Profile({session,update,api,demo}){const {user:u,settings:{providers}}=session;const [prov,set]=useState(providers[u.provider]?u.provider:Object.keys(providers)[0]);return <Form cls="panel narrow" label="Save profile" done="Profile saved" action={async f=>{update(await api('profile','PATCH',fields(f)));for(const el of f.querySelectorAll('input[type=password]'))el.value=''}}><h2>Profile</h2><p>{u.email}</p><Field label="Display name" name="name" defaultValue={u.name}/><Field label="Job title" name="title" defaultValue={u.title} required={false}/><label>Provider<select name="provider" value={prov} onChange={e=>set(e.target.value)}>{Object.keys(providers).map(x=><option key={x}>{x}</option>)}</select></label><label>Model<select name="model" key={prov} defaultValue={providers[prov].includes(u.model)?u.model:providers[prov][0]}>{providers[prov].map(x=><option key={x}>{x}</option>)}</select></label>{demo?<p>Preferences apply to new sample projects in this tab.</p>:<><p>Preferences apply to new projects. Planning runs locally. Only administrator-verified Cindy routes can receive assignment reviews.</p><details><summary>Change password<ChevronDown/></summary><Field label="Current password" type="password" name="current_password" autoComplete="current-password" required={false}/><Field label="New password · at least 14 characters" type="password" minLength={14} maxLength={72} autoComplete="new-password" name="password" required={false}/><Field label="Repeat new password" type="password" name="password_confirmation" autoComplete="new-password" required={false}/></details></>}</Form>}
 const reportColumns=['Project','Stage','Provider','Model','Tokens','Work time (ms)','Updated']
 const reportValues=p=>[p.name,p.stage,p.provider,p.model,p.tokens,p.duration_ms,p.updated_at]
@@ -155,7 +201,7 @@ function Detail({p,refresh,settings,demo,api}){
  const [msg,set]=useState('')
  const root='projects/'+p.id+'/',m=p.meta
  async function decide(choice){set('');try{await api(root+'decision','POST',{choice,revision:m.revision});await refresh()}catch(e){set(e.message)}}
- return <div className="stack" id="project-details"><div className="panel"><div className="eyebrow">Revision {m.revision} · {nice(p.stage)}</div><h2>{p.name}</h2><Usage p={p}/><p className="pre">{p.brief||'Attached source file'}</p>{m.source&&<small>{m.source} · {m.source_chars||0} characters of working context</small>}
+ return <div className="stack" id="project-details"><PromptWorkspace demo={demo} api={api} project={p} settings={settings}/><div className="panel"><div className="eyebrow">Revision {m.revision} · {nice(p.stage)}</div><h2>{p.name}</h2><Usage p={p}/><p className="pre">{p.brief||'Attached source file'}</p>{m.source&&<small>{m.source} · {m.source_chars||0} characters of working context</small>}
  {p.stage==='planning'&&<p role="status">Preparing assignments. This page updates automatically.</p>}
  {p.stage==='scope_review'&&<div className="notice"><strong>Review the proposed scope</strong><p>{demo?'Approval updates this sample only. No model or server is contacted.':m.requires_review?'The file is stored. Add a description in feedback before approving.':'If the route is verified, approval sends role and skill names to Cindy for a handoff review. Briefs, uploads and secrets stay private. It also creates a narrated summary here.'}</p><div className="actions"><button disabled={m.requires_review} className="primary" onClick={()=>decide('approve')}><Check/>Approve scope</button><button onClick={()=>decide('hold')}>Hold</button></div></div>}
  {p.stage==='held'&&<button onClick={()=>decide('resume')}>Resume review</button>}

@@ -2,6 +2,10 @@
 
 This is the integration contract for an optional path in the invite-only pilot. It describes proposed behavior until acceptance tests pass. Ordinary briefs, SOPs, SOWs and PRDs keep their existing path.
 
+## Stack ownership
+
+Two tracks must not be conflated. The Studio platform itself is Laravel + React + PostgreSQL, fixed and internal only: Laravel is the Studio backend described below, not a client-project stack. Client projects delivered to users have no fixed stack — their stack, database and targets come per project from the PRD/SRS blueprint spec, or from an AI model's suggestion accepted by the user, drawn from the 77 stacks and 28 targets in `harness/engineering/catalog.json`. The eight canonical stacks are the starter-supported set today; every other catalog stack/target combination is design-only until archive manifests and runtime receipts exist for it. Never silently substitute another stack (and never fall back to Laravel) for a client project: an unsupported combination stays design-only.
+
 ## One project format
 
 The owner can attach a JSON blueprint alongside a normal text brief or source document. The same normalized specification feeds the service map, review gates, starter archive and quality checks. See [the sample](../web/public/examples/fieldwork-blueprint.json).
@@ -19,9 +23,9 @@ Canonical service stack IDs are `node`, `python`, `php`, `go`, `java`, `dotnet`,
 
 ## Planning and the web client
 
-Laravel accepts an optional multipart field named `blueprint`, containing a JSON string up to 64 KiB, on POST /api/projects alongside the existing name and brief or source file. Missing or empty means ordinary project. A malformed field produces a 422 without echoing input. The lead wires validation into project creation and the planning job, stores the result inside encrypted project metadata, and handles submitted revisions. No free-form input should be used as executable code.
+Studio's Laravel backend accepts an optional multipart field named `blueprint`, containing a JSON string up to 64 KiB, on POST /api/projects alongside the existing name and brief or source file. Missing or empty means ordinary project. A malformed field produces a 422 without echoing input. The lead wires validation into project creation and the planning job, stores the result inside encrypted project metadata, and handles submitted revisions. No free-form input should be used as executable code.
 
-The planner exposes `App\Engineering\Blueprint::analyze(array $spec): array`, throwing Laravel ValidationException on invalid input. Its result goes in `project.meta.blueprint` and has exactly these required keys.
+Studio's planner exposes `App\Engineering\Blueprint::analyze(array $spec): array`, throwing a Laravel ValidationException on invalid input. Its result goes in `project.meta.blueprint` and has exactly these required keys.
 
 - `spec` holds the normalized fields above. Preserve service order.
 - `digest` is the lowercase SHA-256 of the normalized spec encoded as UTF-8 JSON without whitespace. Output keys in order schema, targets, services, events. Service keys are id, stack, dependsOn, store, protocol. Event keys are from, to, topic.
@@ -37,7 +41,7 @@ For an approved project, a separate user action generates a starter ZIP from the
 
 - POST /api/projects/{project}/starter accepts `{revision, digest, confirm:true}` as JSON and returns 202 with `{status:"queued"}` or 200 when the same artifact is already ready. Use Studio's existing authenticated api(path,method,body) helper with paths relative to /api. The owner can confirm and request a retry after a failure.
 - GET /api/projects/{project}/starter?revision={revision}&digest={digest} downloads the ZIP only when ready, owned and current. Treat missing sessions as 401, other owners as 404 and stale or unapproved requests as 409. Never serve from a public folder.
-- The Laravel job records `project.meta.starter` with `status` (queued, running, ready or failed), `revision`, `digest`, and when ready `sha256` and `bytes`. Discard stale jobs and suppress all obsolete download links. The lead clears stale metadata when scope changes. Never store a password, host path or raw subprocess output in metadata. A revision and digest always refer to the server-side record.
+- Studio's Laravel job records `project.meta.starter` with `status` (queued, running, ready or failed), `revision`, `digest`, and when ready `sha256` and `bytes`. Discard stale jobs and suppress all obsolete download links. The lead clears stale metadata when scope changes. Never store a password, host path or raw subprocess output in metadata. A revision and digest always refer to the server-side record.
 - The queue calls `python3 -B delivery/blueprints/scaffold.py --input INPUT.json --output NEW.zip` with only the normalized spec. It uses a private job directory, server-selected paths and a bounded timeout. The CLI requires Python 3.9+ standard library, refuses an existing output or invalid input, and exits zero only for an intact ZIP.
 - ZIP entries include `blueprint.json`, `manifest.json`, `README.md`, `services/<id>/README.md` for every service and actual starter code for supported combinations. Manifest keys include `schema:"studio.starter/v1"`, `digest` matching the spec, `services` as a list of `{id,stack,mode}` with mode `starter` or `design-only`, and `files` as a map from safe relative filename to SHA-256 for every file except the manifest itself. Never silently substitute languages. External stores and event transports need explicit implementation and testing.
 

@@ -7,10 +7,10 @@ import './architecture.css'
 // Gate order follows the approved role pack. These are design steps, never job receipts.
 const gates=[
  {title:'Prepare & approve',stage:'Initialization · Ideation',icon:FileInput,color:'#ffac72',status:'Available',
-  lanes:['Intake & Connector','React → Laravel','Local planner'],
+  lanes:['Intake & Connector','Project blueprint (PRD/SRS spec)','Selected stack builder'],
   team:['sop-project-analyzer','connector','guardian','project-management','security-compliance'],
   action:'The owner submits a brief, procedure, statement of work or design file. The Connector prepares a role plan in a new private workspace.',
-  system:'Laravel encrypts the source and saves project memory, tasks and selected skill files. PostgreSQL tracks the owner and revision. Unparsed attachments, including Figma and images, need written feedback. Suspected credentials stop intake.',
+  system:'In the Studio platform itself, Laravel encrypts the source and saves project memory, tasks and selected skill files, and PostgreSQL tracks the owner and revision. Unparsed attachments, including Figma and images, need written feedback. Suspected credentials stop intake.',
   permission:'The owner can hold, revise or approve scope. Approval permits a narrated brief and an eligible role review. Starter source requires separate confirmation.',
   output:'Private workspace and proposed assignments'},
  {title:'Define requirements',stage:'Inception',icon:GitBranch,color:'#ffda80',status:'AI review blocked',
@@ -117,6 +117,7 @@ export default function Architecture({standalone=false,offline=false}){
   <div className="arch-kicker"><Network/>{standalone?'Riseup Labs Studio':'01 / System map'} <i/> AI-DLC</div>
   <Heading>Software delivery architecture</Heading>
   <p className="arch-intro">Follow one change through five review gates. Each gate connects the people responsible, the engineering systems and the tools they need.</p>
+  <p className="arch-intro"><strong>Two different tracks.</strong> Studio platform (this system): Laravel + React + PostgreSQL, fixed internally. Every client project: stack, database and targets come from its PRD/SRS blueprint or an approved model suggestion — never assumed.</p>
   <div className="arch-tools">
    <div className="arch-player">
     <button className="arch-play" aria-label={play?'Pause walkthrough':'Play walkthrough'} onClick={()=>{setOpen(false);setPlay(!play)}}>{play?<Pause/>:<Play/>}{play?'Pause':'Play'}</button>

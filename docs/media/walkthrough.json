@@ -159,7 +159,7 @@
     "swagger",
     "27",
     "API documentation",
-    "The Swagger explorer lists the Laravel API operations and their request formats. Protected operations require an authenticated session. Read the contract before connecting a client."
+    "The Swagger explorer lists the Studio platform's own Laravel API operations and their request formats — that contract covers this system only. Protected operations require an authenticated session. Client projects expose their own APIs, defined by each project's PRD/SRS blueprint spec, not by this explorer. Read the applicable contract before connecting a client."
   ],
   [
     "progress",
