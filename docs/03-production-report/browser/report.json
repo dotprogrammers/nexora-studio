@@ -1,0 +1,932 @@
+{
+  "origin": "https://studio.rultest5.com",
+  "generated_at": "2026-12-15T05:54:45.712362+00:00",
+  "passed": true,
+  "total": 143,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "/api/health status",
+      "passed": true,
+      "detail": "Expected 200; received 200"
+    },
+    {
+      "name": "/api/health transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/api/health"
+    },
+    {
+      "name": "/api/health JSON",
+      "passed": true,
+      "detail": "Expected a JSON object (not an HTML fallback)."
+    },
+    {
+      "name": "/api/health healthy",
+      "passed": true,
+      "detail": "status='ok'; ok=None"
+    },
+    {
+      "name": "/api/projects status",
+      "passed": true,
+      "detail": "Expected 401; received 401"
+    },
+    {
+      "name": "/api/projects transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/api/projects"
+    },
+    {
+      "name": "/api/projects JSON",
+      "passed": true,
+      "detail": "Expected a JSON object (not an HTML fallback)."
+    },
+    {
+      "name": "/api/openapi.json status",
+      "passed": true,
+      "detail": "Expected 200; received 200"
+    },
+    {
+      "name": "/api/openapi.json transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/api/openapi.json"
+    },
+    {
+      "name": "/api/openapi.json JSON",
+      "passed": true,
+      "detail": "Expected a JSON object (not an HTML fallback)."
+    },
+    {
+      "name": "OpenAPI document",
+      "passed": true,
+      "detail": "Require OpenAPI 3.x, info, and nonempty paths."
+    },
+    {
+      "name": "desktop / status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "desktop / transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/"
+    },
+    {
+      "name": "desktop / content",
+      "passed": true,
+      "detail": "Visible text characters: 2704"
+    },
+    {
+      "name": "desktop / landing canvas",
+      "passed": true,
+      "detail": "Require at least one visible, nonzero-size canvas."
+    },
+    {
+      "name": "desktop / horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop / page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop / console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop / failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop / http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop / blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop / insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "desktop /login transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/login"
+    },
+    {
+      "name": "desktop /login content",
+      "passed": true,
+      "detail": "Visible text characters: 221"
+    },
+    {
+      "name": "desktop /login route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "desktop /login horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /login insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "desktop /admin transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/admin"
+    },
+    {
+      "name": "desktop /admin content",
+      "passed": true,
+      "detail": "Visible text characters: 221"
+    },
+    {
+      "name": "desktop /admin route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "desktop /admin horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /admin insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "desktop /progress transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/progress"
+    },
+    {
+      "name": "desktop /progress content",
+      "passed": true,
+      "detail": "Visible text characters: 1933"
+    },
+    {
+      "name": "desktop /progress route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "desktop /progress horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop /progress insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "mobile / transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/"
+    },
+    {
+      "name": "mobile / content",
+      "passed": true,
+      "detail": "Visible text characters: 2631"
+    },
+    {
+      "name": "mobile / landing canvas",
+      "passed": true,
+      "detail": "Require at least one visible, nonzero-size canvas."
+    },
+    {
+      "name": "mobile / horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile / insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "mobile /login transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/login"
+    },
+    {
+      "name": "mobile /login content",
+      "passed": true,
+      "detail": "Visible text characters: 174"
+    },
+    {
+      "name": "mobile /login route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "mobile /login horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /login insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "mobile /admin transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/admin"
+    },
+    {
+      "name": "mobile /admin content",
+      "passed": true,
+      "detail": "Visible text characters: 174"
+    },
+    {
+      "name": "mobile /admin route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "mobile /admin horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /admin insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "mobile /progress transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/progress"
+    },
+    {
+      "name": "mobile /progress content",
+      "passed": true,
+      "detail": "Visible text characters: 1933"
+    },
+    {
+      "name": "mobile /progress route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "mobile /progress horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile /progress insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "narrow / transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/"
+    },
+    {
+      "name": "narrow / content",
+      "passed": true,
+      "detail": "Visible text characters: 2631"
+    },
+    {
+      "name": "narrow / landing canvas",
+      "passed": true,
+      "detail": "Require at least one visible, nonzero-size canvas."
+    },
+    {
+      "name": "narrow / horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow / insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "narrow /login transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/login"
+    },
+    {
+      "name": "narrow /login content",
+      "passed": true,
+      "detail": "Visible text characters: 174"
+    },
+    {
+      "name": "narrow /login route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "narrow /login horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /login insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "narrow /admin transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/admin"
+    },
+    {
+      "name": "narrow /admin content",
+      "passed": true,
+      "detail": "Visible text characters: 174"
+    },
+    {
+      "name": "narrow /admin route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "narrow /admin horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /admin insecure requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress status",
+      "passed": true,
+      "detail": "Final status: 200"
+    },
+    {
+      "name": "narrow /progress transport",
+      "passed": true,
+      "detail": "https://studio.rultest5.com/progress"
+    },
+    {
+      "name": "narrow /progress content",
+      "passed": true,
+      "detail": "Visible text characters: 1933"
+    },
+    {
+      "name": "narrow /progress route content",
+      "passed": true,
+      "detail": "Expected route-specific text or an authentication prompt."
+    },
+    {
+      "name": "narrow /progress horizontal overflow",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress http errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress blocked mutations",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "narrow /progress insecure requests",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "viewport": "desktop",
+      "size": [
+        1440,
+        900
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/",
+      "overflow": [],
+      "screenshot": "desktop-landing.png"
+    },
+    {
+      "path": "/login",
+      "viewport": "desktop",
+      "size": [
+        1440,
+        900
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/login",
+      "overflow": [],
+      "screenshot": "desktop-login.png"
+    },
+    {
+      "path": "/admin",
+      "viewport": "desktop",
+      "size": [
+        1440,
+        900
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/admin",
+      "overflow": [],
+      "screenshot": "desktop-admin.png"
+    },
+    {
+      "path": "/progress",
+      "viewport": "desktop",
+      "size": [
+        1440,
+        900
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/progress",
+      "overflow": [],
+      "screenshot": "desktop-progress.png"
+    },
+    {
+      "path": "/",
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/",
+      "overflow": [],
+      "screenshot": "mobile-landing.png"
+    },
+    {
+      "path": "/login",
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/login",
+      "overflow": [],
+      "screenshot": "mobile-login.png"
+    },
+    {
+      "path": "/admin",
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/admin",
+      "overflow": [],
+      "screenshot": "mobile-admin.png"
+    },
+    {
+      "path": "/progress",
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/progress",
+      "overflow": [],
+      "screenshot": "mobile-progress.png"
+    },
+    {
+      "path": "/",
+      "viewport": "narrow",
+      "size": [
+        320,
+        740
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/",
+      "overflow": [],
+      "screenshot": "narrow-landing.png"
+    },
+    {
+      "path": "/login",
+      "viewport": "narrow",
+      "size": [
+        320,
+        740
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/login",
+      "overflow": [],
+      "screenshot": "narrow-login.png"
+    },
+    {
+      "path": "/admin",
+      "viewport": "narrow",
+      "size": [
+        320,
+        740
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/admin",
+      "overflow": [],
+      "screenshot": "narrow-admin.png"
+    },
+    {
+      "path": "/progress",
+      "viewport": "narrow",
+      "size": [
+        320,
+        740
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "blocked_mutations": [],
+      "insecure_requests": [],
+      "final_url": "https://studio.rultest5.com/progress",
+      "overflow": [],
+      "screenshot": "narrow-progress.png"
+    }
+  ],
+  "scope": "Anonymous GET-only smoke checks; no credentials, form submissions, CRUD, or authenticated workflows.",
+  "limitations": "Canvas presence/size is checked, not artistic quality or WebGL rendering. Screenshots need human review. API 401 responses from anonymous pages are expected. Not a penetration test or full OpenAPI schema validation."
+}

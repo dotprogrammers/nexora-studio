@@ -72,7 +72,9 @@ class StudioController extends Controller
      $fs->put($p->path('tasks/dispatch-'.$m['revision'].'.json'),json_encode(['id'=>$p->id,'revision'=>$m['revision'],'provider'=>$p->provider,'model'=>$p->model,'tasks'=>$m['tasks'],'permission'=>'scope only','allowDeployment'=>false],JSON_PRETTY_PRINT));
     }
    }
-   $m['revision']++;$p->meta=$m;$p->logEvent('Owner',match($d['choice']){'approve'=>'Scope approved. Packet queued locally. No external action authorized.','hold'=>'Project placed on hold.',default=>'Returned to scope review.'});
+   $m['revision']++;$m['video']=$d['choice']==='approve'?'queued':null;
+   if($m['video']==='queued')\App\Jobs\RenderBriefing::dispatch($p->id,$m['revision'])->afterCommit();
+   $p->meta=$m;$p->logEvent('Owner',match($d['choice']){'approve'=>'Scope approved. Packet queued locally. No external action authorized.','hold'=>'Project placed on hold.',default=>'Returned to scope review.'});
    $p->save();return $p;
   });
  }
@@ -85,7 +87,7 @@ class StudioController extends Controller
    foreach($fs->files($p->path('tasks')) as $packet){
     if(str_starts_with(basename($packet),'dispatch-'))$fs->move($packet,$p->path('tasks/superseded/'.basename($packet)));
    }
-   $m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
+   $m['video']=null;$m['feedback'][]=$text;$m['revision']++;$m['requires_review']=false;
    $p->brief=mb_substr($p->brief."\nRevision request: ".$text,-60000);
    $p->meta=$m;$p->stage='planning';$p->logEvent('Feedback Agent','Change request recorded. Prior approval superseded.');$p->save();
    PlanProject::dispatch($p->id)->afterCommit();return $p;
@@ -96,7 +98,24 @@ class StudioController extends Controller
   DB::table('vault')->upsert([['project_id'=>$project->id,'label'=>Studio::note($d['label']),'sealed'=>Crypt::encryptString($d['value']),'updated_at'=>now(),'created_at'=>now()]],['project_id','label'],['sealed','updated_at']);
   return ['stored'=>true];
  }
+ public function video(Request $r,Project $project){
+  $this->own($project);
+  $rev=$r->validate(['revision'=>'required|integer'])['revision'];
+  return DB::transaction(function()use($project,$rev){
+   $p=Project::lockForUpdate()->findOrFail($project->id);$m=$p->meta;
+   abort_if(!in_array($p->stage,['scope_review','held','awaiting_harness'])||$m['revision']!==$rev||in_array($m['video']??null,['ready','queued']),409);
+   $m['video']='queued';$p->meta=$m;$p->save();
+   \App\Jobs\RenderBriefing::dispatch($p->id,$rev)->afterCommit();
+   return response()->json($p,202);
+  });
+ }
  public function download(Project $project,string $file){
+  if(in_array($file,['briefing.mp4','briefing.vtt'])){
+   $this->own($project);
+   abort_unless(($project->meta['video']??null)==='ready',404);
+   $path=Storage::disk('local')->path($project->path('artifacts/media-'.$project->meta['revision'].'/'.$file));
+   return response()->file($path,['Cache-Control'=>'private, no-store','Content-Type'=>$file==='briefing.mp4'?'video/mp4':'text/vtt']);
+  }
   $this->own($project);abort_unless(in_array($file,['project-brief.pdf','api-reference.pdf','user-guide.pdf','qa-security-compliance.pdf','presentation.html','narration.vtt','manifest.json']),404);
   abort_if(in_array($project->stage,['planning','sensitive_hold']),409);
   $fs=Storage::disk('local');$dir=$fs->path($project->path('artifacts/v'.$project->meta['revision']));

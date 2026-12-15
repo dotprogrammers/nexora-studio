@@ -9,7 +9,7 @@ use Illuminate\Http\UploadedFile;
 class ExampleTest extends TestCase
 {
  use RefreshDatabase;
- protected function setUp():void{parent::setUp();Storage::fake('local');}
+ protected function setUp():void{parent::setUp();Storage::fake('local');\Illuminate\Support\Facades\Queue::fake([\App\Jobs\RenderBriefing::class]);}
  public function test_anonymous_and_member_access():void{
   $this->getJson('/api/projects')->assertUnauthorized();
   $this->postJson('/api/register')->assertNotFound();
@@ -27,6 +27,8 @@ class ExampleTest extends TestCase
   $this->getJson($prefix.'/exports/user-guide.pdf')->assertNotFound();
   $this->actingAs($owner)->postJson($prefix.'/decision',['revision'=>1,'choice'=>'approve'])->assertOk();
   $this->postJson($prefix.'/decision',['revision'=>1,'choice'=>'approve'])->assertConflict();
+  $this->assertSame('queued',$p->fresh()->meta['video']);
+  $this->postJson($prefix.'/video',['revision'=>2])->assertConflict();
   $this->postJson($prefix.'/feedback',['text'=>'Change layout to compact mode'])->assertOk();
   $fs->assertMissing($p->path('tasks/dispatch-1.json'));
   $this->assertSame('scope_review',$p->fresh()->stage);

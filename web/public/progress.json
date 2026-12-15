@@ -33,7 +33,7 @@
     [
       "Cindy runtime",
       "building",
-      "Dedicated Linux account, blank profile and private Secret Service verified. Checking the official Host archive."
+      "Official Linux Host installed on a private loopback address. Account pairing is pending."
     ],
     [
       "Agent skills",
@@ -48,12 +48,12 @@
     [
       "Reports & documentation",
       "building",
-      "The public tour has English narration and captions. All seven private exports passed. Automatic project videos are still open."
+      "Public video and seven private exports verified. Testing automatic voice, slides and captions for approved projects."
     ],
     [
       "Client apps",
       "building",
-      "Windows and Linux packages built. macOS and iOS compiled unsigned. Android and physical-device checks remain."
+      "Android debug APK, iOS device build, macOS bundle, Windows installer and Linux packages built. Signing and device tests remain."
     ],
     [
       "QA & security",
@@ -71,5 +71,5 @@
       "Separate dev, staging and production approvals and release evidence."
     ]
   ],
-  "at": "2026-12-15T05:56:14.062950+00:00"
+  "at": "2026-12-15T06:02:23.688800+00:00"
 }
