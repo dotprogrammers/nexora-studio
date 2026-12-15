@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "npm run build",
-    "build": "python3 prepare.py && vite build && cp node_modules/swagger-ui-dist/swagger-ui-bundle.js node_modules/swagger-ui-dist/swagger-ui.css dist/",
+    "build": "python3 prepare.py && python3 flow.py && vite build && cp node_modules/swagger-ui-dist/swagger-ui-bundle.js node_modules/swagger-ui-dist/swagger-ui.css dist/",
     "dev": "vite"
   },
   "keywords": [],
@@ -21,5 +21,5 @@
     "three": "^0.187.0",
     "vite": "^8.4.3"
   },
-  "private": "true"
+  "private": true
 }

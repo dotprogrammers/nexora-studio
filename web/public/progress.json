@@ -33,7 +33,7 @@
     [
       "Cindy runtime",
       "building",
-      "Downloading the official Linux Host. The installation is isolated from personal profiles and other sites."
+      "Dedicated Linux account, blank profile and private Secret Service verified. Checking the official Host archive."
     ],
     [
       "Agent skills",
@@ -53,12 +53,12 @@
     [
       "Client apps",
       "building",
-      "Unsigned macOS and iOS builds compiled. Desktop packaging and Android verification are still open."
+      "Windows and Linux packages built. macOS and iOS compiled unsigned. Android and physical-device checks remain."
     ],
     [
       "QA & security",
-      "building",
-      "Live API permissions and workflow checks passed. Browser review in progress."
+      "verified",
+      "143 anonymous production checks passed at 1440, 390 and 320 px. Also tested private permissions and exports separately."
     ],
     [
       "Real AI execution",
@@ -71,5 +71,5 @@
       "Separate dev, staging and production approvals and release evidence."
     ]
   ],
-  "at": "2026-12-15T05:52:44.786069+00:00"
+  "at": "2026-12-15T05:56:14.062950+00:00"
 }
