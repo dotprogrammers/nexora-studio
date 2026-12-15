@@ -14,6 +14,11 @@ def chat_payload(request):
         return model,'Only reply OK. Do not call any tools or access files.'
     if set(request)!={'roles','model'}:raise ValueError('shape')
     agents={r['id']:r for r in json.loads((ROOT.parent/'pack/registry.json').read_text())['agents']}
+    extension_file=ROOT.parent/'extensions/registry.json'
+    if extension_file.is_file():
+        for role in json.loads(extension_file.read_text())['agents']:
+            if role['id'] in agents:raise ValueError('duplicate role')
+            agents[role['id']]=role
     roles=request['roles']
     if type(roles)!=list or not 1<=len(roles)<=len(agents) or len(set(roles))!=len(roles):raise ValueError('roles')
     lines=[]

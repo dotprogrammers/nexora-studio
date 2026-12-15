@@ -1,0 +1,63 @@
+Creative extension offline validation — 2026-12-15
+
+Command:
+PYTHONDONTWRITEBYTECODE=1 ./harness/extensions/creative/tests/test_validation.py
+
+test_cli_invalid_bundle_exits_one_with_twelve_findings (__main__.PackageTests) ... ok
+test_cli_valid_bundle_exits_zero (__main__.PackageTests) ... ok
+test_integrator_can_detect_reserved_skill_collision (__main__.PackageTests) ... ok
+test_missing_skill_fails_package_validation (__main__.PackageTests) ... ok
+test_package_requires_original_authorship_declaration (__main__.PackageTests) ... ok
+test_package_schema_and_provenance (__main__.PackageTests) ... ok
+test_role_registry_must_be_array (__main__.PackageTests) ... ok
+test_all_twelve_workflows_accept_valid_metadata (__main__.WorkflowTests) ... ok
+test_all_twelve_workflows_reject_known_invalid_fixture (__main__.WorkflowTests) ... ok
+test_alpha_store_graphic_is_rejected (__main__.WorkflowTests) ... ok
+test_apple_device_specific_size_is_accepted (__main__.WorkflowTests) ... ok
+test_audit_unknown_rights_needs_review (__main__.WorkflowTests) ... ok
+test_calendar_capacity_is_enforced (__main__.WorkflowTests) ... ok
+test_campaign_url_rejects_personal_data (__main__.WorkflowTests) ... ok
+test_caption_outside_duration_is_rejected (__main__.WorkflowTests) ... ok
+test_click_only_conversion_model_is_enforced (__main__.WorkflowTests) ... ok
+test_complex_graphic_needs_text_equivalent (__main__.WorkflowTests) ... ok
+test_connected_operation_is_always_rejected (__main__.WorkflowTests) ... ok
+test_contrast_threshold_depends_on_text_class (__main__.WorkflowTests) ... ok
+test_destination_specific_approval_is_enforced (__main__.WorkflowTests) ... ok
+test_dst_fold_with_explicit_valid_offset_is_accepted (__main__.WorkflowTests) ... ok
+test_duplicate_export_rows_are_rejected (__main__.WorkflowTests) ... ok
+test_duplicate_utm_is_rejected (__main__.WorkflowTests) ... ok
+test_essential_visuals_need_description (__main__.WorkflowTests) ... ok
+test_experiment_needs_single_controlled_factor (__main__.WorkflowTests) ... ok
+test_held_claim_is_explicitly_not_ready (__main__.WorkflowTests) ... ok
+test_incomparable_attribution_is_rejected (__main__.WorkflowTests) ... ok
+test_malformed_shapes_return_findings (__main__.WorkflowTests) ... ok
+test_metrics_match_hand_calculation (__main__.WorkflowTests) ... ok
+test_mismatched_capture_build_is_rejected (__main__.WorkflowTests) ... ok
+test_missing_attribution_is_rejected (__main__.WorkflowTests) ... ok
+test_negative_spend_is_rejected (__main__.WorkflowTests) ... ok
+test_no_derivatives_adaptation_is_held (__main__.WorkflowTests) ... ok
+test_non_synthetic_manifest_is_rejected (__main__.WorkflowTests) ... ok
+test_nonexistent_dst_local_time_is_rejected (__main__.WorkflowTests) ... ok
+test_nonfinite_metric_is_rejected (__main__.WorkflowTests) ... ok
+test_observed_audience_need_requires_evidence (__main__.WorkflowTests) ... ok
+test_review_cannot_follow_publication (__main__.WorkflowTests) ... ok
+test_revision_specific_approval_is_enforced (__main__.WorkflowTests) ... ok
+test_sharealike_needs_compatibility_review (__main__.WorkflowTests) ... ok
+test_unexplained_frame_rate_change_is_rejected (__main__.WorkflowTests) ... ok
+test_unknown_skill_does_not_run (__main__.WorkflowTests) ... ok
+test_zero_denominators_are_unavailable (__main__.WorkflowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.546s
+
+OK
+
+Additional check:
+PYTHONDONTWRITEBYTECODE=1 ./harness/extensions/creative/validate.py --fixture harness/extensions/creative/fixtures/valid-workflows.json
+{
+  "ok": true,
+  "issues": []
+}
+
+Skill frontmatter validation: all 12 skill directories accepted by the available skill creator's quick_validate.py, exit 0.
+Scope: synthetic metadata and deterministic calculations only; no real media, network, accounts, model operations, uploads or publishing were tested.

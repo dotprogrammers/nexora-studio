@@ -1,0 +1,369 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "artifactId": "synthetic-asset-production-invalid",
+      "skill": "studio-creative-asset-production",
+      "revision": 1,
+      "status": "approved-for-handoff",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "editableMaster": true,
+        "safeAreaReviewed": true,
+        "exports": [
+          {
+            "id": "synthetic-banner",
+            "width": 1199,
+            "height": 630,
+            "specWidth": 1200,
+            "specHeight": 630,
+            "format": "png",
+            "colorSpace": "sRGB",
+            "rightsCleared": true,
+            "alt": "Diagram of a synthetic review handoff."
+          }
+        ]
+      },
+      "approval": {
+        "revision": 1,
+        "reviewer": "Synthetic Reviewer",
+        "destination": "local-review/synthetic-project"
+      },
+      "expectedError": "export does not meet specification"
+    },
+    {
+      "artifactId": "synthetic-store-graphics-invalid",
+      "skill": "studio-creative-store-graphics",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "store": "google-play",
+        "slot": "feature-graphic",
+        "width": 1024,
+        "height": 501,
+        "format": "png",
+        "alpha": false,
+        "captureBuild": "synthetic-1.0",
+        "expectedBuild": "synthetic-1.0",
+        "locale": "en",
+        "specReviewedAt": "2026-12-15"
+      },
+      "expectedError": "feature graphic must be 1024x500"
+    },
+    {
+      "artifactId": "synthetic-rights-accessibility-invalid",
+      "skill": "studio-creative-rights-accessibility",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "commercial": true,
+        "components": [
+          {
+            "source": "original-local-drawing",
+            "creator": "Synthetic artist",
+            "license": "CC-BY-NC-4.0",
+            "modified": false,
+            "attribution": "Synthetic attribution"
+          }
+        ],
+        "contrast": [
+          {
+            "textClass": "normal",
+            "ratio": 7
+          }
+        ],
+        "alt": "Synthetic content coverage chart.",
+        "complexImage": true,
+        "longDescription": "Pillar A has two draft items; pillar B has one."
+      },
+      "expectedError": "noncommercial rights conflict"
+    },
+    {
+      "artifactId": "synthetic-social-campaign-brief-invalid",
+      "skill": "studio-creative-social-campaign-brief",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "destination": "https://example.invalid/demo?utm_source=synthetic&utm_medium=organic",
+        "personalDataIncluded": false,
+        "objective": "Test a synthetic demo interest hypothesis",
+        "conversionDefinition": "One explicit demo request in a supplied aggregate export",
+        "spendCap": 0,
+        "stopCondition": "Stop after the predefined seven-day analysis window"
+      },
+      "expectedError": "UTM values missing"
+    },
+    {
+      "artifactId": "synthetic-campaign-measurement-invalid",
+      "skill": "studio-creative-campaign-measurement",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "model": "click-only",
+        "snapshotAt": "2026-12-10T12:00:00+06:00",
+        "freshnessNote": "Synthetic finalized export, same seven-day windows and click-only attribution",
+        "rows": [
+          {
+            "rowId": "synthetic-a",
+            "currency": "USD",
+            "windowStart": "2026-12-01T00:00:00+00:00",
+            "windowEnd": "2026-12-08T00:00:00+00:00",
+            "attribution": "click-only-seven-day",
+            "spend": 40,
+            "impressions": 1000,
+            "clicks": 20,
+            "conversions": 4
+          },
+          {
+            "rowId": "synthetic-b",
+            "currency": "BDT",
+            "windowStart": "2026-12-01T00:00:00+00:00",
+            "windowEnd": "2026-12-08T00:00:00+00:00",
+            "attribution": "click-only-seven-day",
+            "spend": 30,
+            "impressions": 500,
+            "clicks": 10,
+            "conversions": 1
+          }
+        ]
+      },
+      "expectedError": "mixed currency"
+    },
+    {
+      "artifactId": "synthetic-creative-experiments-invalid",
+      "skill": "studio-creative-creative-experiments",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "variants": [
+          {
+            "id": "a",
+            "allocation": 50,
+            "assetRevision": "synthetic-a@1"
+          },
+          {
+            "id": "b",
+            "allocation": 49,
+            "assetRevision": "synthetic-b@1"
+          }
+        ],
+        "changedFactors": [
+          "headline"
+        ],
+        "primaryMetric": "click-through rate using identical impression definitions",
+        "stopCondition": "Seven days or the approved zero-spend guardrail",
+        "sampleRationale": "Exploratory synthetic exercise; no significance or winner claim"
+      },
+      "expectedError": "allocation must total 100%"
+    },
+    {
+      "artifactId": "synthetic-editorial-package-invalid",
+      "skill": "studio-creative-editorial-package",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "audienceOutcome": "Understand a synthetic approval flow",
+        "claims": [
+          {
+            "text": "The synthetic demo has a review gate",
+            "sources": [],
+            "held": false
+          }
+        ],
+        "storyboard": [
+          "Context",
+          "Review example",
+          "Next action"
+        ],
+        "copyReviewer": "Synthetic Content Writer",
+        "accessibilityPlan": "Caption speech and describe non-narrated workflow transitions",
+        "readyForHandoff": true
+      },
+      "expectedError": "unsupported claim needs sources"
+    },
+    {
+      "artifactId": "synthetic-video-production-invalid",
+      "skill": "studio-creative-video-production",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "duration": 12,
+        "fps": 30,
+        "sourceFps": 30,
+        "profile": "mp4-h264-aac",
+        "speech": true,
+        "transcript": "Synthetic demo: review the draft, then hand it off.",
+        "essentialVisualInformation": true,
+        "audioDescription": "provided",
+        "captions": [
+          {
+            "start": 0.5,
+            "end": 3,
+            "text": "Review the synthetic draft."
+          },
+          {
+            "start": 2,
+            "end": 7,
+            "text": "Send it to the reviewer."
+          }
+        ]
+      },
+      "expectedError": "caption cue overlaps"
+    },
+    {
+      "artifactId": "synthetic-social-repurposing-invalid",
+      "skill": "studio-creative-social-repurposing",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "sourceRevision": 2,
+        "approvedSourceRevision": 2,
+        "derivatives": [
+          {
+            "id": "synthetic-square",
+            "sourceRevision": 1,
+            "sourceLocator": "synthetic-story.md#review",
+            "meaningPreserved": true,
+            "channel": "synthetic-social",
+            "alt": "Synthetic reviewer accepts a draft.",
+            "rightsCleared": true
+          }
+        ]
+      },
+      "expectedError": "stale derivative"
+    },
+    {
+      "artifactId": "synthetic-content-strategy-invalid",
+      "skill": "studio-creative-content-strategy",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "capacity": 6,
+        "pillars": [
+          {
+            "audienceOutcome": "Understand the review boundary",
+            "metric": "Supplied aggregate qualified requests per eligible click",
+            "effort": 3,
+            "basis": "observed",
+            "sources": [
+              "synthetic-needs.md#review"
+            ],
+            "researchNext": ""
+          },
+          {
+            "audienceOutcome": "Explore a proposed reporting tutorial",
+            "metric": "Completed tutorial views per start",
+            "effort": 4,
+            "basis": "hypothesis",
+            "sources": [],
+            "researchNext": "Request owner-approved research before claiming demand"
+          }
+        ]
+      },
+      "expectedError": "strategy exceeds capacity"
+    },
+    {
+      "artifactId": "synthetic-editorial-calendar-invalid",
+      "skill": "studio-creative-editorial-calendar",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "dailyCapacity": {
+          "Synthetic Creator": 2
+        },
+        "items": [
+          {
+            "id": "story",
+            "owner": "Synthetic Creator",
+            "reviewer": "Synthetic Reviewer",
+            "timezone": "Asia/Dhaka",
+            "readyAt": "2027-01-10T10:00:00+06:00",
+            "reviewAt": "2027-01-10T11:00:00+06:00",
+            "publishAt": "2027-01-11T10:00:00+06:00",
+            "dependsOn": [
+              "clip"
+            ]
+          },
+          {
+            "id": "clip",
+            "owner": "Synthetic Creator",
+            "reviewer": "Synthetic Reviewer",
+            "timezone": "Asia/Dhaka",
+            "readyAt": "2027-01-10T12:00:00+06:00",
+            "reviewAt": "2027-01-10T13:00:00+06:00",
+            "publishAt": "2027-01-11T12:00:00+06:00",
+            "dependsOn": [
+              "story"
+            ]
+          }
+        ]
+      },
+      "expectedError": "calendar dependency cycle"
+    },
+    {
+      "artifactId": "synthetic-content-audit-invalid",
+      "skill": "studio-creative-content-audit",
+      "revision": 1,
+      "status": "draft",
+      "destination": "local-review/synthetic-project",
+      "synthetic": true,
+      "connectedOperation": false,
+      "payload": {
+        "items": [
+          {
+            "id": "synthetic-story",
+            "owner": "Synthetic Planner",
+            "evidence": [
+              "synthetic-brief.md#current"
+            ],
+            "rights": "cleared",
+            "disposition": "retain"
+          },
+          {
+            "id": "synthetic-old-story",
+            "owner": "Synthetic Planner",
+            "evidence": [
+              "synthetic-diff.md#duplicate"
+            ],
+            "rights": "cleared",
+            "disposition": "consolidate",
+            "canonicalId": "synthetic-old-story"
+          }
+        ]
+      },
+      "expectedError": "invalid consolidation target"
+    }
+  ]
+}

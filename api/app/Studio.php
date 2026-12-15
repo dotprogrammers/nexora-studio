@@ -4,19 +4,40 @@ use App\Models\Project;
 use Illuminate\Support\Facades\{Storage,DB,Crypt};
 use Illuminate\Validation\ValidationException;
 class Studio {
+ private const REVIEW_SOCKET='/run/rulstudio-review.sock';
  public static function settings():array {
-  $raw=DB::table('settings')->where('name','studio')->value('value');
+  $rows=DB::table('settings')->whereIn('name',['studio','verified_model',AdminControl::CINDY])->pluck('value','name');
+  $raw=$rows['studio']??null;
   $s=$raw?json_decode($raw,true):['intake'=>true,'max_mb'=>16,'providers'=>['Cindy'=>['openai/gpt-5.6-luna','google/gemini-3.6-flash','deepseek/deepseek-v4-flash'],'Local'=>['Workflow planner']]];
-  $s['verified_model']=DB::table('settings')->where('name','verified_model')->value('value');
-  $s['verified_model']=$s['verified_model']?json_decode($s['verified_model'],true):null;
-  $s['allow_ai']=isset($s['verified_model'])&&in_array($s['verified_model'],$s['providers']['Cindy']??[],true);
+  $verified=json_decode($rows['verified_model']??'null',true);
+  $s['verified_model']=is_string($verified)&&$verified!==''?$verified:null;
+  $s['cindy_enabled']=AdminControl::enabled($rows[AdminControl::CINDY]??null);
+  $s['allow_ai']=$s['cindy_enabled']&&isset($s['verified_model'])&&in_array($s['verified_model'],$s['providers']['Cindy']??[],true);
   return $s;
  }
+ private static function canSend(array $packet):bool {
+  $s=self::settings();
+  $model=$packet['model']??null;
+  if(!$s['cindy_enabled']||!is_string($model)||!in_array($model,$s['providers']['Cindy']??[],true))return false;
+  // The operator's existing studio:route probe sends only a fixed OK challenge.
+  if(($packet['check']??false)===true&&count($packet)===2&&app()->runningInConsole())return true;
+  return $s['allow_ai']&&$s['verified_model']===$model&&!array_key_exists('check',$packet);
+ }
+ protected static function openReviewSocket() {
+  return @stream_socket_client('unix://'.self::REVIEW_SOCKET,$error,$message,3);
+ }
+ public static function reviewAvailable():bool {
+  // Only inspect local socket access. Never connect or issue a paid probe from a settings read.
+  clearstatcache(true,self::REVIEW_SOCKET);
+  return @filetype(self::REVIEW_SOCKET)==='socket'&&is_writable(self::REVIEW_SOCKET);
+ }
  public static function review(array $packet):?array {
-  $socket=@stream_socket_client('unix:///run/rulstudio-review.sock',$error,$message,3);
+  if(!self::canSend($packet))return null;
+  $socket=static::openReviewSocket();
   if(!$socket)return null;
   try{
    stream_set_timeout($socket,175);
+   if(!self::canSend($packet))return null;
    fwrite($socket,json_encode($packet,JSON_THROW_ON_ERROR)."\n");
    $reply=fgets($socket,65536);
    if($reply===false)return null;
@@ -57,6 +78,7 @@ class Studio {
   foreach(['UI/UX'=> '/design|figma|interface|screen|mobile|website|frontend/i','Frontend'=>'/react|website|frontend|dashboard|portal|web app/i','Backend'=>'/api|backend|server|service|full.?stack/i','Mobile App Development'=>'/android|ios\b|mobile|flutter/i','Database Management'=>'/database|sql|schema|migration/i','DevOps'=>'/deploy|infrastructure|terraform|pipeline/i'] as $name=>$rx)
    if(preg_match($rx,$text.' '.$p->name.' '.($source==='fig'?'figma':'')))$plan[$name]='Implement and document the agreed changes';
   if(count($plan)===1||preg_match('/desktop|bug|library|sdk|firmware|cli\b|windows|linux/i',$text))$plan['Software Engineer']='Implement the change and supply regression evidence';
+  $plan=ExtensionPack::plan($plan,$text.' '.$p->name);
   $plan+=['Cyber Security'=>'Review access and data handling','Security & Compliance'=>'Map obligations and evidence gaps','SQA'=>'Verify acceptance criteria independently','Report & Documentation'=>'Collect verified outputs and handover notes'];
   $m['tasks']=array_map(fn($n,$why)=>['name'=>$n,'detail'=>$why,'status'=>'planned'],array_keys($plan),array_values($plan));
   $m['tasks']=ProjectPack::assign($p,$m['tasks']);

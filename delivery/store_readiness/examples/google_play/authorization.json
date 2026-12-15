@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "release": {
+    "store": "google_play",
+    "destination": "internal",
+    "action": "upload",
+    "product_id": "org.example.studiofixture",
+    "version": "1.2.0",
+    "build": "42",
+    "binary_sha256": "5c1f6f76e526ed1627258b8b05e6774fcc2d6384f4e18233f854636fabd72a18"
+  },
+  "evidence_sha256": "d4ccc1ab1a9e41ac907167e40519d93fa9c183f3681af8721c4a339fbf3009a0",
+  "approved": true,
+  "actor_type": "human",
+  "decision_id": "fictional-approval-42",
+  "approved_at": "2026-12-15T08:00:00Z",
+  "expires_at": "2026-12-15T14:00:00Z"
+}

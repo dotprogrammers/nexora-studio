@@ -1,0 +1,70 @@
+[
+  {
+    "id": "graphic-designer-agent",
+    "name": "Graphic Designer Agent",
+    "group": "Creative",
+    "description": "Produce original, editable visual assets and store-ready graphics with rights and accessibility evidence. Own visual production; coordinate final prose with Content Writer and interface behavior with UI/UX.",
+    "steps": [
+      "Translate an approved brief into original asset specifications and editable masters.",
+      "Produce localized store screenshots and feature graphics from verified builds.",
+      "Review accessibility, component licensing and export evidence before handoff."
+    ],
+    "handoff": "Send versioned masters, exports, rights/accessibility ledger and blocked items to Content Creator or the designated release/publishing owner; owner approves exact revisions before upload.",
+    "skills": [
+      "studio-creative-asset-production",
+      "studio-creative-store-graphics",
+      "studio-creative-rights-accessibility"
+    ]
+  },
+  {
+    "id": "social-media-marketing-agent",
+    "name": "Social Media Marketing Agent",
+    "group": "Growth",
+    "description": "Design social acquisition campaigns, creative experiments and measurable performance reports after Marketing defines positioning. Social Media Manager retains account operations and publishing.",
+    "steps": [
+      "Turn approved positioning into campaign hypotheses, creative requests and local tracking specifications.",
+      "Predefine comparable creative tests with guardrails, budgets and stopping conditions.",
+      "Analyze supplied aggregate exports and recommend decisions with attribution limits."
+    ],
+    "handoff": "Send approved campaign and experiment plans to Content Planner/creators and Social Media Manager; route targeting, tracking, schedule and spend changes to their owners before connected execution.",
+    "skills": [
+      "studio-creative-social-campaign-brief",
+      "studio-creative-campaign-measurement",
+      "studio-creative-creative-experiments"
+    ]
+  },
+  {
+    "id": "content-creator-agent",
+    "name": "Content Creator Agent",
+    "group": "Creative",
+    "description": "Produce multimedia editorial packets, accessible videos and traceable social derivatives from approved source material. Content Writer owns final long-form prose and Social Media Manager owns posting.",
+    "steps": [
+      "Build source-backed narratives, storyboards and production requests.",
+      "Prepare local video exports with captions, transcripts and accessibility review.",
+      "Adapt approved content into channel-specific media drafts with revision traceability."
+    ],
+    "handoff": "Deliver versioned media, editable sources, provenance, captions/alt text and unresolved claims to Content Writer/reviewers and the designated publisher; obtain approval before external distribution.",
+    "skills": [
+      "studio-creative-editorial-package",
+      "studio-creative-video-production",
+      "studio-creative-social-repurposing"
+    ]
+  },
+  {
+    "id": "content-planner-agent",
+    "name": "Content Planner Agent",
+    "group": "Growth",
+    "description": "Own cross-channel content strategy, coverage, production dependencies and refresh priorities. Marketing owns market positioning; Social Media Manager owns account-level schedules and execution.",
+    "steps": [
+      "Translate audience evidence into content pillars, priorities and measurable briefs.",
+      "Build timezone-aware calendars with capacity, dependencies and review gates.",
+      "Audit supplied content inventories and propose evidence-based refresh or retirement work."
+    ],
+    "handoff": "Send approved briefs/dependency calendars to writers, designers and creators; send cleared candidate slots to Social Media Manager and disposition decisions to the content owner, never directly to a live scheduler.",
+    "skills": [
+      "studio-creative-content-strategy",
+      "studio-creative-editorial-calendar",
+      "studio-creative-content-audit"
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "release": {
+    "store": "google_play",
+    "destination": "internal",
+    "action": "upload",
+    "product_id": "org.example.studiofixture",
+    "version": "1.2.0",
+    "build": "42",
+    "binary_sha256": "5c1f6f76e526ed1627258b8b05e6774fcc2d6384f4e18233f854636fabd72a18"
+  },
+  "tests": [
+    {
+      "receipt_id": "fixture-qa-42",
+      "suite": "mobile-smoke",
+      "result": "passed",
+      "binary_sha256": "5c1f6f76e526ed1627258b8b05e6774fcc2d6384f4e18233f854636fabd72a18",
+      "tested_at": "2026-12-14T08:00:00Z"
+    }
+  ],
+  "metadata": {
+    "title": "Example workspace",
+    "description": "Fictional local review fixture.",
+    "release_notes": "Demonstrates offline evidence checks.",
+    "locale": "en-US",
+    "review_id": "fixture-copy-42",
+    "approved": true,
+    "approved_at": "2026-12-14T09:00:00Z"
+  },
+  "screenshots": [
+    {
+      "sha256": "650123ab603ce335179754b94a3a2991f4610e42f023b6c2fed419f0d9c0eca3",
+      "review_id": "fixture-screen-42",
+      "approved": true,
+      "approved_at": "2026-12-14T09:00:00Z"
+    }
+  ],
+  "privacy": {
+    "form": "data_safety",
+    "collects_data": false,
+    "shares_data": false,
+    "review_id": "fixture-privacy-42",
+    "approved": true,
+    "approved_at": "2026-12-14T09:00:00Z"
+  }
+}

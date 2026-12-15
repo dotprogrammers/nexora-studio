@@ -1,0 +1,50 @@
+{
+  "play": {
+    "target": {
+      "store": "play", "account": "example-developer", "app": "invalid.example.reader",
+      "platform": "android", "build": "204", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "track": "production", "audience": "eligible-users", "territories": ["BD"],
+      "metadata": "listing-07", "timing": "managed", "exposure": "staged", "percent": 10
+    },
+    "approval": {
+      "decision": "approved", "reviewer": "synthetic-owner", "actions": ["submit", "release", "expand"],
+      "target": {
+        "store": "play", "account": "example-developer", "app": "invalid.example.reader",
+        "platform": "android", "build": "204", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "track": "production", "audience": "eligible-users", "territories": ["BD"],
+        "metadata": "listing-07", "timing": "managed", "exposure": "staged", "percent": 10
+      }
+    },
+    "checks": {
+      "signature": "matched", "access": "production", "privacy": "cleared",
+      "qaDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "qa": "pass",
+      "processed": true, "productionAccess": true, "firstLaunch": false,
+      "review": "accepted", "health": "stable", "sampleAdequate": true,
+      "currentPercent": 5, "currentState": "staged"
+    }
+  },
+  "apple": {
+    "target": {
+      "store": "apple", "account": "example-team", "app": "invalid.example.reader",
+      "platform": "ios", "build": "2.3.0/85", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "track": "app-store", "audience": "eligible-users", "territories": ["BD"],
+      "metadata": "product-page-06", "timing": "manual", "exposure": "phased", "percent": null
+    },
+    "approval": {
+      "decision": "approved", "reviewer": "synthetic-owner", "actions": ["submit", "release"],
+      "target": {
+        "store": "apple", "account": "example-team", "app": "invalid.example.reader",
+        "platform": "ios", "build": "2.3.0/85", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "track": "app-store", "audience": "eligible-users", "territories": ["BD"],
+        "metadata": "product-page-06", "timing": "manual", "exposure": "phased", "percent": null
+      }
+    },
+    "checks": {
+      "signature": "matched", "access": "app-manager", "privacy": "cleared",
+      "qaDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "qa": "pass",
+      "processed": true, "firstLaunch": false, "internalOnly": false, "export": "cleared",
+      "review": "accepted", "health": "stable", "sampleAdequate": true,
+      "currentState": "pending-developer-release", "daysPaused": 0
+    }
+  }
+}

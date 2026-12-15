@@ -1,0 +1,212 @@
+.full-office {
+  --fo-line: #ffffff1d;
+  --fo-muted: #b5b5bc;
+  --fo-ember: #ffad76;
+  --fo-surface: #191a1e;
+  width: min(95%, 1680px);
+  margin: auto;
+  padding: 24px 0 12px;
+  color: #f8f5ee;
+  container: office / inline-size;
+  isolation: isolate;
+  scroll-margin-top: 8px;
+}
+.full-office *, .full-office *::before, .full-office *::after { box-sizing: border-box }
+.full-office button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: inherit; background: #ffffff06; border: 1px solid var(--fo-line);
+  border-radius: 9px; padding: 8px 12px; font: 570 14px/1.3 Host, system-ui;
+  min-width: 0; cursor: pointer; transition: background .16s, border-color .16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.full-office button:hover:not(:disabled) { background-color: #ffffff10; border-color: #ffffff50 }
+.full-office button:disabled { cursor: default; opacity: .43 }
+.full-office :focus-visible { outline: 2px solid #ffb074; outline-offset: 2px }
+.full-office svg { width: 16px; height: 16px; stroke-width: 1.9; flex: none }
+.full-office button, .full-office h1, .full-office h2, .full-office h3, .full-office p, .full-office dd { overflow-wrap: anywhere }
+.full-office h1, .full-office h2, .full-office h3, .full-office p, .full-office dl, .full-office dd { margin: 0 }
+.full-office .fo-head, .fo-toolbar, .fo-playback, .fo-roster-title, .fo-kicker,
+.fo-eyeline, .fo-counts, .fo-tools, .fo-transport, .fo-legend, .fo-status {
+  display: flex; align-items: center;
+}
+.full-office .fo-head, .fo-toolbar, .fo-playback, .fo-roster-title, .fo-kicker { justify-content: space-between; gap: 12px }
+.full-office .fo-head { margin-bottom: 19px; gap: 24px }
+.fo-head > div, .fo-step { min-width: 0 }
+.fo-eyeline, .fo-step > span, .fo-kicker > span:first-child, .fo-inspect dt, .fo-roster-title > span, .fo-roster h3 {
+  font: 500 10px/1.5 Martian, ui-monospace, monospace; text-transform: uppercase; letter-spacing: .055em;
+}
+.fo-eyeline { color: #bfb8b5; gap: 12px; margin-bottom: 7px }
+.fo-eyeline > span { display: inline-flex; align-items: center; gap: 6px; color: var(--fo-ember) }
+.fo-eyeline > span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ff792f; box-shadow: 0 0 9px #ff792f70 }
+.fo-eyeline > span::after { content: ''; background: #ffffff36; width: 1px; height: 11px; margin-left: 6px }
+.full-office .fo-head h1 { font: 630 clamp(28px, 3.05cqw, 49px)/1.07 Hubot, Host, system-ui; letter-spacing: -.05em; text-wrap: balance }
+.full-office .fo-head p { color: #bbb8b7; font-size: clamp(14px, 1.09cqw, 17px); line-height: 1.48; margin-top: 7px; max-width: 92ch }
+.full-office .fo-working { flex: none; color: #ffd1af; border-color: #ff9c533d; background: #ff97470d; padding: 12px 15px; border-radius: 12px }
+.full-office .fo-working svg:last-child { margin-left: 6px; color: var(--fo-ember); width: 15px }
+.fo-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 23cqw, 360px); gap: 14px; align-items: stretch }
+.fo-theater, .fo-side {
+  min-width: 0; border-radius: 19px; border: 1px solid var(--fo-line); overflow: hidden;
+  background: var(--fo-surface); box-shadow: 0 16px 50px #05050520;
+}
+.fo-theater { display: flex; flex-direction: column }
+.fo-toolbar { padding: 10px 16px 10px 21px; border-bottom: 1px solid var(--fo-line); background: linear-gradient(105deg, #232428, #1c1d21) }
+.fo-tools, .fo-transport { gap: 7px; flex: none }
+.fo-tools button { min-height: 37px; font-size: 13px; color: #e6e4e1 }
+.fo-tools button[aria-pressed=true] { background: #ff9e5816; color: #ffbf92; border-color: #ffa66344 }
+.fo-counts { flex-wrap: wrap; gap: 4px 15px; color: #bebdc3; font-size: 13px; line-height: 1.35 }
+.fo-counts > span { white-space: nowrap }
+.fo-counts b { color: #faf7f0; font-size: 15px; font-weight: 610; font-variant-numeric: tabular-nums }
+.fo-counts > span:first-child, .fo-counts > span:first-child b { color: #76ebbd }
+.fo-counts > span:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 7px 2px 0; background: currentColor; border-radius: 50% }
+.fo-counts > span + span { border-left: 1px solid #ffffff25; padding-left: 15px }
+.fo-stage {
+  flex: auto; min-width: 0; position: relative; isolation: isolate; overflow: hidden;
+  height: clamp(460px, 43cqw, 745px);
+  background: radial-gradient(ellipse at 53% 30%, #514c41 0%, #343937 42%, #222625 76%, #181b1d 100%);
+  container: fo-stage / inline-size;
+}
+.fo-stage::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .4;
+  background-image: radial-gradient(#ffffff29 .8px, transparent 1px); background-size: 17px 17px;
+  mask-image: radial-gradient(ellipse at center, transparent 48%, #000 100%);
+}
+.fo-scene, .fo-annotations, .fo-wait { position: absolute; inset: 0 }
+.fo-scene { z-index: 1 }
+.fo-scene canvas { display: block; max-width: 100% }
+.fo-wait { display: grid; place-items: center; color: #e6ddd4; font-size: 14px }
+.fo-annotations { z-index: 2; pointer-events: none }
+.fo-annotations .fo-leaders { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #f7eccecc; stroke-width: 1.1; filter: drop-shadow(0 1px 1px #181615); overflow: visible }
+.fo-annotations .fo-badge, .fo-sign {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 7px; font: 600 10px/1 Martian, ui-monospace, monospace;
+  color: #fffbf4; background: #101419f5; border: 1px solid #ffffff47;
+  box-shadow: 0 2px 6px #12100e45; letter-spacing: -.025em; padding: 0;
+}
+.fo-annotations .fo-badge { pointer-events: auto; border-color: color-mix(in srgb, var(--fo-state) 60%, #17191c) }
+.fo-annotations .fo-badge:hover:not(:disabled), .fo-annotations .fo-badge:focus-visible { background: #282a2d; border-color: white; z-index: 3 }
+.fo-annotations .fo-badge[aria-pressed=true] { z-index: 2; outline: 2px solid #ff924a; outline-offset: 1px; box-shadow: 0 0 13px #ff792f96; background: #2e211e }
+.fo-annotations .fo-badge .fo-status svg { width: 12px; height: 12px; stroke-width: 2.5 }
+.fo-annotations .fo-sign {
+  background: #171b1ee8; color: var(--room); border-radius: 4px; border: 1px solid #ffffff32;
+  font: 620 11px/1.1 Host, system-ui; overflow: hidden; text-overflow: ellipsis; display: block;
+  text-align: center; align-content: center; padding-inline: 4px; letter-spacing: .01em;
+}
+.full-office [data-status=Active] { --fo-state: #70f0bd }
+.full-office [data-status=Idle] { --fo-state: #a5d6ff }
+.full-office [data-status=Inactive] { --fo-state: #c2c4cc }
+.full-office [data-status=Paused] { --fo-state: #ffdb78 }
+.full-office [data-status=Stopped] { --fo-state: #ff9393 }
+.full-office [data-status=Completed] { --fo-state: #c7adff }
+.full-office [data-status=Pending] { --fo-state: #ffb17f }
+.full-office .fo-status { display: inline-flex; flex: none; color: var(--fo-state); gap: 5px; font: 550 12px/1.35 Host, system-ui; white-space: nowrap; letter-spacing: 0 }
+.full-office .fo-status svg { width: 13px; height: 13px; stroke-width: 2.2 }
+.full-office .fo-status[data-status=Active] svg { fill: currentColor }
+.fo-playback { position: relative; min-height: 102px; padding: 14px 18px 16px 21px; border-top: 1px solid var(--fo-line); background: linear-gradient(115deg, #252326, #1c1d21) }
+.fo-step > span { color: #ffb887; display: block; margin-bottom: 3px }
+.fo-step strong { display: block; font: 610 clamp(18px, 1.5cqw, 24px)/1.2 Hubot, Host, system-ui; letter-spacing: -.025em; overflow-wrap: anywhere }
+.full-office .fo-transfer, .full-office .fo-parent { display: flex; width: fit-content; justify-content: flex-start; text-align: left; color: #c9c6c5; font-size: 13px; padding: 4px 0; border: 0; background: none; border-radius: 3px }
+.full-office .fo-transfer:hover:not(:disabled), .full-office .fo-parent:hover:not(:disabled) { color: #ffba87; background: transparent }
+.fo-transfer svg, .fo-parent svg { color: var(--fo-ember); width: 14px; height: 14px }
+.fo-transport button { width: 40px; height: 40px; padding: 0; border-radius: 11px }
+.fo-transport .fo-play { width: auto; min-width: 91px; padding: 0 14px; font-weight: 670; color: #29170e; background: linear-gradient(115deg, #ff8742, #ffc177); border: 0 }
+.fo-transport .fo-play:hover:not(:disabled) { filter: brightness(1.1) }
+.fo-transport .fo-play svg { fill: currentColor; width: 15px }
+.fo-progress { height: 3px; position: absolute; bottom: 0; left: 0; right: 0; background: #ffffff13 }
+.fo-progress i { display: block; height: 100%; background: linear-gradient(90deg, #ff792f, #ffd484); width: 0 }
+.fo-side { display: flex; flex-direction: column; min-height: 0; max-height: none; padding: 0; gap: 0; position: relative; contain: size }
+.fo-inspect { padding: 18px 19px; background: radial-gradient(ellipse at 12% 0%, #ff8e4220, transparent 72%), #202024; max-height: 61%; overflow: auto }
+.fo-kicker { color: var(--fo-ember); overflow-wrap: anywhere }
+.full-office .fo-inspect h2 { display: flex; gap: 10px; align-items: center; font: 615 clamp(19px, 1.55cqw, 25px)/1.14 Hubot, Host, system-ui; margin: 12px 0 6px; letter-spacing: -.035em }
+.fo-inspect h2 > span { background: #ff8f4615; color: #ffb784; flex: none; display: grid; place-content: center; border: 1px solid #ff9f573c; width: 36px; height: 36px; border-radius: 10px; font: 550 13px Martian, monospace }
+.fo-inspect dt { margin: 13px 0 3px; color: #bdb7b6; font-size: 9px }
+.fo-inspect dd { color: #e5e1df; font: 400 13px/1.43 Host, system-ui }
+.fo-inspect .fo-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px }
+.fo-skills span { border: 1px solid #ffffff14; border-radius: 6px; padding: 4px 7px; background: #ffffff07; color: #dad7d5; font-size: 12px; line-height: 1.25; max-width: 100% }
+.fo-roster-title { padding: 13px 18px 10px; border-top: 1px solid var(--fo-line) }
+.full-office .fo-roster-title h2 { font: 590 17px/1.3 Hubot, Host, system-ui; letter-spacing: -.025em }
+.fo-roster-title > span { color: var(--fo-muted); font-size: 9px }
+.fo-roster, .fo-inspect { scrollbar-width: thin; scrollbar-color: #676469 transparent; overscroll-behavior: contain }
+.fo-roster { padding: 0 9px 12px; overflow-y: auto; flex: 1; min-height: 0 }
+.fo-roster:focus-visible { outline-offset: -3px }
+.full-office .fo-roster h3 { display: flex; justify-content: space-between; align-items: center; padding: 9px 9px 6px; color: var(--room) }
+.fo-roster h3 span { color: #a5a6ad; font-size: 10px }
+.fo-roster section + section { margin-top: 7px; border-top: 1px solid #ffffff10 }
+.fo-roster button { display: grid; grid-template-columns: 19px minmax(0, 1fr) auto; padding: 8px; width: 100%; text-align: left; background: transparent; border-color: transparent; font-size: 13px; gap: 7px; min-height: 39px; color: #e6e3e0 }
+.fo-roster button[aria-pressed=true], .fo-plan button[aria-pressed=true] { background: #ff954714; border-color: #ff924745; color: #fff3e6 }
+.fo-roster .fo-index { font: 500 10px Martian, monospace; color: #aaa9b0 }
+.fo-roster button[aria-pressed=true] .fo-index { color: var(--fo-ember) }
+.fo-roster .fo-name > span { display: flex; align-items: center; font-size: 11px; font-weight: 430; color: #b4b0b1; gap: 3px; margin-top: 3px }
+.fo-name svg { width: 11px; height: 11px; color: var(--room) }
+.fo-roster .fo-status { font-size: 11px; gap: 3px }
+.fo-roster .fo-status svg { width: 11px; height: 11px }
+.fo-legend { grid-column: 1 / -1; flex-wrap: wrap; justify-content: center; gap: 9px 22px; padding: 1px 0 6px }
+.fo-plan { padding: 15px; height: 100%; overflow-y: auto; position: relative }
+.fo-plan > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px }
+.fo-plan p { margin-bottom: 12px; text-align: center; font-size: 14px; color: #f7e8d7 }
+.fo-plan section { padding: 12px; border: 1px solid #ffffff22; border-radius: 12px; background: #141719c9 }
+.fo-plan h3 { color: var(--room); font-size: 15px; letter-spacing: -.02em; margin: 0 0 9px }
+.fo-plan button { font: 500 11px Martian, monospace; margin: 3px; padding: 8px; gap: 5px }
+.full-office.fo-expanded { position: fixed; inset: 0; width: 100%; max-width: none; margin: 0; z-index: 30; overflow: auto; padding: 14px 2.4% 24px; background: #101113; overscroll-behavior: contain }
+.fo-expanded .fo-head p, .fo-expanded .fo-eyeline { display: none }
+.fo-expanded .fo-head { margin-bottom: 10px }
+.fo-expanded .fo-head h1 { font-size: 25px }
+.fo-expanded .fo-stage { height: max(410px, calc(100dvh - 295px)) }
+@container office (max-width: 1080px) {
+  .fo-grid { grid-template-columns: minmax(0, 1fr) }
+  .fo-legend { grid-row: 2; padding-bottom: 1px }
+  .fo-side { display: grid; contain: none; grid-template-columns: 1fr 1.1fr; grid-template-rows: auto 1fr; max-height: 340px }
+  .fo-inspect { grid-row: 1 / -1; max-height: 100%; border-right: 1px solid var(--fo-line) }
+  .fo-roster-title { border: 0 }
+  .fo-roster { min-height: 210px }
+  .fo-stage { height: clamp(400px, 60cqw, 650px) }
+  .fo-expanded .fo-stage { height: max(385px, calc(100dvh - 260px)) }
+}
+@container office (max-width: 730px) {
+  .full-office .fo-head { flex-wrap: wrap; gap: 12px; margin-bottom: 14px }
+  .full-office .fo-working { font-size: 13px; padding: 8px 11px }
+  .fo-toolbar { padding: 8px 12px; gap: 8px }
+  .fo-counts { gap: 3px 9px; font-size: 12px }
+  .fo-counts > span + span { padding-left: 9px }
+  .fo-tools button { width: 37px; height: 37px; padding: 0 }
+  .fo-tools button > span { display: none }
+  .fo-playback { padding: 13px 14px 16px; flex-wrap: wrap; gap: 10px }
+  .fo-legend { gap: 8px 15px }
+  .fo-stage { height: clamp(310px, 68cqw, 500px) }
+  .fo-expanded .fo-stage { height: min(76cqw, 66dvh) }
+  .fo-expanded .fo-head { flex-wrap: nowrap }
+  .fo-expanded .fo-head h1 { font-size: 20px }
+  .fo-expanded .fo-working { display: none }
+}
+@container office (max-width: 580px) {
+  .fo-side { display: flex; max-height: none }
+  .fo-inspect { border-right: 0; max-height: none; overflow: visible }
+  .fo-roster { flex: auto; max-height: 360px; min-height: 0 }
+  .fo-roster-title { border-top: 1px solid var(--fo-line) }
+  .fo-roster button { min-height: 44px }
+  .fo-roster .fo-status { font-size: 12px }
+  .fo-head .fo-eyeline { font-size: 9px }
+  .fo-theater, .fo-side { border-radius: 15px }
+  .fo-playback { display: grid; grid-template-columns: minmax(0, 1fr) }
+  .fo-transport { width: 100% }
+  .fo-transport .fo-play { flex: auto }
+  .fo-transport button { height: 42px; width: 42px }
+  .fo-counts { gap: 2px 7px }
+  .fo-counts > span + span { padding-left: 7px }
+  .fo-counts b { font-size: 14px }
+  .fo-counts > span:last-child { flex-basis: 100%; border-left: 0; padding: 0; font-size: 11px }
+  .fo-counts > span:last-child b { font-size: 11px; color: inherit }
+  .fo-stage { height: max(300px, 82cqw) }
+  .fo-expanded .fo-stage { height: max(310px, 87cqw) }
+  .fo-legend { gap: 8px 12px }
+  .fo-legend .fo-status { font-size: 11px }
+}
+@container fo-stage (max-width: 529px) {
+  .fo-annotations .fo-badge { font-size: 9px; gap: 1px; border-radius: 5px }
+  .fo-annotations .fo-badge .fo-status svg { width: 9px; height: 9px }
+  .fo-annotations .fo-sign { font-size: 9px; padding: 2px 3px; border-radius: 4px }
+  .fo-annotations .fo-badge[aria-pressed=true] { outline-width: 1px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .full-office *, .full-office *::before, .full-office *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}

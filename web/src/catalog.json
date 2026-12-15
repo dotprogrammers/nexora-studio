@@ -440,6 +440,114 @@
         "After authorized application, verify the original failure and a relevant regression case, record before/after evidence and a rollback reference, then close only the items actually verified."
       ],
       "handoff": "Feedback triage record, assigned correction, verification results and a proposed/approved/rejected learning record."
+    },
+    {
+      "id": "graphic-designer-agent",
+      "name": "Graphic Designer Agent",
+      "group": "Creative",
+      "description": "Produce original, editable visual assets and store-ready graphics with rights and accessibility evidence. Own visual production; coordinate final prose with Content Writer and interface behavior with UI/UX.",
+      "steps": [
+        "Translate an approved brief into original asset specifications and editable masters.",
+        "Produce localized store screenshots and feature graphics from verified builds.",
+        "Review accessibility, component licensing and export evidence before handoff."
+      ],
+      "handoff": "Send versioned masters, exports, rights/accessibility ledger and blocked items to Content Creator or the designated release/publishing owner; owner approves exact revisions before upload.",
+      "skills": [
+        "studio-creative-asset-production",
+        "studio-creative-store-graphics",
+        "studio-creative-rights-accessibility"
+      ]
+    },
+    {
+      "id": "social-media-marketing-agent",
+      "name": "Social Media Marketing Agent",
+      "group": "Growth",
+      "description": "Design social acquisition campaigns, creative experiments and measurable performance reports after Marketing defines positioning. Social Media Manager retains account operations and publishing.",
+      "steps": [
+        "Turn approved positioning into campaign hypotheses, creative requests and local tracking specifications.",
+        "Predefine comparable creative tests with guardrails, budgets and stopping conditions.",
+        "Analyze supplied aggregate exports and recommend decisions with attribution limits."
+      ],
+      "handoff": "Send approved campaign and experiment plans to Content Planner/creators and Social Media Manager; route targeting, tracking, schedule and spend changes to their owners before connected execution.",
+      "skills": [
+        "studio-creative-social-campaign-brief",
+        "studio-creative-campaign-measurement",
+        "studio-creative-creative-experiments"
+      ]
+    },
+    {
+      "id": "content-creator-agent",
+      "name": "Content Creator Agent",
+      "group": "Creative",
+      "description": "Produce multimedia editorial packets, accessible videos and traceable social derivatives from approved source material. Content Writer owns final long-form prose and Social Media Manager owns posting.",
+      "steps": [
+        "Build source-backed narratives, storyboards and production requests.",
+        "Prepare local video exports with captions, transcripts and accessibility review.",
+        "Adapt approved content into channel-specific media drafts with revision traceability."
+      ],
+      "handoff": "Deliver versioned media, editable sources, provenance, captions/alt text and unresolved claims to Content Writer/reviewers and the designated publisher; obtain approval before external distribution.",
+      "skills": [
+        "studio-creative-editorial-package",
+        "studio-creative-video-production",
+        "studio-creative-social-repurposing"
+      ]
+    },
+    {
+      "id": "content-planner-agent",
+      "name": "Content Planner Agent",
+      "group": "Growth",
+      "description": "Own cross-channel content strategy, coverage, production dependencies and refresh priorities. Marketing owns market positioning; Social Media Manager owns account-level schedules and execution.",
+      "steps": [
+        "Translate audience evidence into content pillars, priorities and measurable briefs.",
+        "Build timezone-aware calendars with capacity, dependencies and review gates.",
+        "Audit supplied content inventories and propose evidence-based refresh or retirement work."
+      ],
+      "handoff": "Send approved briefs/dependency calendars to writers, designers and creators; send cleared candidate slots to Social Media Manager and disposition decisions to the content owner, never directly to a live scheduler.",
+      "skills": [
+        "studio-creative-content-strategy",
+        "studio-creative-editorial-calendar",
+        "studio-creative-content-audit"
+      ]
+    },
+    {
+      "id": "google-play-publisher-agent",
+      "name": "Google Play Publisher Agent",
+      "group": "Publishing",
+      "description": "Prepares Android releases, checks Play Console eligibility and privacy, and coordinates approved test tracks, production review and staged recovery.",
+      "steps": [
+        "Match the signed Android App Bundle to the package, developer account, upload certificate, version code and independent QA evidence.",
+        "Review localized listings, app access, SDK data flows and policy declarations. Resolve discrepancies with the privacy owner.",
+        "Choose the authorized internal, closed, open or production track. Check tester and production eligibility before requesting a specific upload or submission decision.",
+        "Reconcile Play review and publishing states with the approved audience, territories and release timing. Stop any unapproved public submission.",
+        "Monitor Android vitals against the previous version. Route incidents to SQA and engineering, then verify an approved halt, correction or expansion."
+      ],
+      "handoff": "Return the package and version code, bundle digest, account reference, track and audience, approved actions, sanitized QA and policy findings, observed store state, rollout metrics and next owner. Label every unexecuted action as a draft.",
+      "skills": [
+        "play-release-preflight",
+        "play-listing-privacy",
+        "play-track-review",
+        "play-rollout-recovery"
+      ]
+    },
+    {
+      "id": "app-store-publisher-agent",
+      "name": "App Store Publisher Agent",
+      "group": "Publishing",
+      "description": "Checks signed Apple builds, TestFlight distribution, App Store disclosures and review readiness, then coordinates approved releases and corrective versions.",
+      "steps": [
+        "Match the archive, bundle ID, platform, team, marketing version and build number to signing, entitlements, device tests and the intended App Store Connect record.",
+        "Reconcile product page metadata, app privacy, third-party SDK behavior, export compliance and reviewer access with accountable owners.",
+        "Check processing and TestFlight eligibility for the approved group. Separate beta review from public App Review and verify the precise selected build.",
+        "Bind each submission and release decision to the team, build digest, target, metadata revision, territories and timing. Prohibit public submission without explicit approval.",
+        "Track review messages, phased distribution and build-specific crash trends. Prepare a verified corrective version when necessary."
+      ],
+      "handoff": "Return the team reference, app, platform, version and build, archive digest, TestFlight or App Store destination, approved actions, review status, release mode, QA and monitoring evidence, unresolved issues and next owner.",
+      "skills": [
+        "ios-store-preflight",
+        "ios-listing-privacy",
+        "ios-testflight-review",
+        "ios-rollout-recovery"
+      ]
     }
   ],
   "skills": {
@@ -479,6 +587,26 @@
     "task-coordination-strategies": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/agent-teams/skills/task-coordination-strategies",
     "threat-mitigation-mapping": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/security-scanning/skills/threat-mitigation-mapping",
     "verification-before-completion": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion",
-    "wcag-audit-patterns": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/accessibility-compliance/skills/wcag-audit-patterns"
+    "wcag-audit-patterns": "https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/accessibility-compliance/skills/wcag-audit-patterns",
+    "studio-creative-asset-production": "https://www.w3.org/WAI/tutorials/images/complex/",
+    "studio-creative-store-graphics": "https://support.google.com/googleplay/android-developer/answer/9866151?hl=en",
+    "studio-creative-rights-accessibility": "https://creativecommons.org/cc-licenses/",
+    "studio-creative-social-campaign-brief": "https://support.google.com/analytics/answer/10917952?hl=en",
+    "studio-creative-campaign-measurement": "https://support.google.com/analytics/answer/11198161?hl=en",
+    "studio-creative-creative-experiments": "https://support.google.com/analytics/answer/10917952?hl=en",
+    "studio-creative-editorial-package": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "studio-creative-video-production": "https://support.google.com/youtube/answer/1722171?hl=en",
+    "studio-creative-social-repurposing": "https://www.w3.org/WAI/media/av/planning/",
+    "studio-creative-content-strategy": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "studio-creative-editorial-calendar": "https://docs.python.org/3/library/zoneinfo.html",
+    "studio-creative-content-audit": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "play-release-preflight": "https://developer.android.com/studio/publish/app-signing",
+    "play-listing-privacy": "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+    "play-track-review": "https://support.google.com/googleplay/android-developer/answer/9845334?hl=en",
+    "play-rollout-recovery": "https://support.google.com/googleplay/android-developer/answer/6346149?hl=en",
+    "ios-store-preflight": "https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/",
+    "ios-listing-privacy": "https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/",
+    "ios-testflight-review": "https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/",
+    "ios-rollout-recovery": "https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/"
   }
 }

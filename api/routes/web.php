@@ -1,10 +1,12 @@
 <?php
 use App\Http\Controllers\StudioController as S;
+use App\Http\Controllers\ControlController;
 use Illuminate\Support\Facades\Route;
 Route::prefix('api')->group(function(){
  Route::get('health',fn()=>['status'=>DB::selectOne('select 1 as ok')->ok?'ok':'error']);
  Route::get('openapi.json',fn()=>response()->file(base_path('openapi.json'),['Content-Type'=>'application/json']));
  Route::get('session',[S::class,'session']);
+ Route::get('site',[ControlController::class,'site']);
  Route::post('login',[S::class,'login'])->middleware('throttle:8,1,signin-');
  Route::post('logout',[S::class,'logout']);
  Route::middleware(['auth','throttle:120,1'])->group(function(){
@@ -21,5 +23,7 @@ Route::prefix('api')->group(function(){
   Route::post('admin/users',[S::class,'invite']);
   Route::patch('admin/users/{user}',[S::class,'access']);
   Route::patch('admin/settings',[S::class,'settings']);
+  Route::get('admin/control',[ControlController::class,'show']);
+  Route::patch('admin/control',[ControlController::class,'update']);
  });
 });

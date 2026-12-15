@@ -12,7 +12,8 @@ final class ProjectPack
         $disk = Storage::disk('local');
         $root = base_path('../harness/pack');
         $registry = json_decode(file_get_contents($root.'/registry.json'), true, flags: JSON_THROW_ON_ERROR);
-        $roles = collect($registry['agents'])->keyBy('name');
+        $extra = ExtensionPack::registry();
+        $roles = collect(array_merge($registry['agents'], $extra['agents']))->keyBy('name');
         $active = ['Connector Agent', 'Feedback Agent', 'Guardial Agent', 'Skill Creator Agent'];
         foreach ($tasks as &$task) {
             $role = $roles->get($task['name'].' Agent');
@@ -25,11 +26,19 @@ final class ProjectPack
         $used = [];
         foreach (array_unique($active) as $name) {
             $role = $roles->get($name);
-            $disk->put($project->path('skills/'.$role['instructions']), file_get_contents($root.'/'.$role['instructions']));
+            if (isset($role['instructions'])) {
+                $disk->put($project->path('skills/'.$role['instructions']), file_get_contents($root.'/'.$role['instructions']));
+            } else {
+                ExtensionPack::writeRole($project, $role);
+            }
             foreach ($role['skills'] as $id) $used[$id] = true;
         }
         foreach (array_keys($used) as $id) {
             if (!preg_match('/^[a-z0-9-]+$/D', $id)) throw new \LogicException('Invalid library entry');
+            if (isset($extra['skills'][$id])) {
+                ExtensionPack::writeSkill($project, $id, $extra['skills'][$id]);
+                continue;
+            }
             $path = 'skills/'.$id;
             $record = json_decode(file_get_contents($root.'/'.$path.'/PROVENANCE.json'), true, flags: JSON_THROW_ON_ERROR);
             if ($record['license'] !== 'MIT' || $record['skillId'] !== $id) throw new \LogicException('Missing skill approval');

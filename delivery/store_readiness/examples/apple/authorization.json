@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "release": {
+    "store": "apple",
+    "destination": "testflight",
+    "action": "internal_testing",
+    "product_id": "org.example.studiofixture",
+    "version": "1.2.0",
+    "build": "42",
+    "binary_sha256": "5c1f6f76e526ed1627258b8b05e6774fcc2d6384f4e18233f854636fabd72a18"
+  },
+  "evidence_sha256": "b93aef904ad2b06395521d268a5000f280d81941c0099133b609c62fe6984625",
+  "approved": true,
+  "actor_type": "human",
+  "decision_id": "fictional-approval-42",
+  "approved_at": "2026-12-15T08:00:00Z",
+  "expires_at": "2026-12-15T14:00:00Z"
+}

@@ -1,6 +1,9 @@
 import json
 api={'openapi':'3.0.3','info':{'title':'Riseup Labs Studio','version':'0.1.0','description':'Invite-only. Start with GET /session. Send the returned csrf value as X-CSRF-TOKEN on writes. Keep the returned cookie and refresh the token after login and logout. Interactive requests are disabled in the public viewer.'},'servers':[{'url':'/api'}],'paths':{},'components':{'securitySchemes':{'session':{'type':'apiKey','in':'cookie','name':'rulstudio_session'}}}}
 for entry in '''GET health|Check database health
+GET site|Read public branding, motion, office and section visibility
+GET admin/control|Read current revision, site, Cindy readiness, integration policy and recent audit events
+PATCH admin/control|Apply a revision-checked control change as administrator
 GET session|Get signed-in account and CSRF token
 GET openapi.json|Read API schema
 POST login|Sign in|email password
@@ -20,7 +23,7 @@ PATCH admin/users/{user}|Enable or suspend a member|enabled
 PATCH admin/settings|Update project intake and provider options|intake max_mb providers'''.splitlines():
  import re
  req,title,*fields=entry.split('|');method,path=req.split();params=[{'in':'path','name':v,'required':True,'schema':{'type':'string'}} for v in re.findall(r'{(\w+)}',path)]
- auth=path.split('/')[0] not in ['login','health','session','openapi.json']
+ auth=path.split('/')[0] not in ['login','health','site','session','openapi.json']
  if method=='GET' and path in ['projects','admin']:
   params.append({'in':'query','name':'view','schema':{'type':'string','enum':['directory']},'description':'Return the full lightweight directory for client pagination, filters and exports. The default returns the latest 100 member projects or 500 admin rows.'})
   if path=='projects':params.append({'in':'query','name':'selected','schema':{'type':'string','format':'uuid'},'description':'When view=directory, load private details only for this owned project. Defaults to the latest project.'})
@@ -34,4 +37,19 @@ PATCH admin/settings|Update project intake and provider options|intake max_mb pr
    if k=='choice':props[k]['enum']=['approve','hold','resume']
   op['requestBody']={'required':True,'content':{('multipart/form-data' if 'source' in props else 'application/json'):{'schema':{'type':'object','required':[k for k in names if not k.endswith('?')],'properties':props}}}}
  api['paths'].setdefault('/'+path,{})[method.lower()]=op
+bo={'type':'boolean'}
+def string(n):return {'type':'string','maxLength':n}
+def obj(fields,required=None):
+ out={'type':'object','additionalProperties':False,'properties':fields}
+ if required:out['required']=required
+ return out
+site=obj({'brand':string(32),'hero':string(80),'intro':string(260),'accent':{'type':'string','pattern':'^#[a-fA-F0-9]{6}$'},'defaultOffice':{'type':'string','enum':['full','working']},**{key:bo for key in ['backgroundMotion','showArchitecture','showTour','showAgents','showRuns']}})
+integrations=obj({'id':{'type':'string','enum':['github','figma','apifox','google-drive','google-sheets','gmail','google-play','app-store','elevenlabs','device-simulator']},'enabled':bo,'account':{**string(100),'writeOnly':True,'nullable':True,'description':'Blank retains the saved account.'},'scope':{**string(250),'nullable':True},'secret':{**string(12000),'writeOnly':True,'format':'password'},'clearSecret':{**bo,'enum':[True]}},['id','enabled','account','scope'])
+control=obj({'revision':{'type':'integer','minimum':0},'site':site,'cindy':obj({'enabled':bo},['enabled']),'integrations':{'type':'array','minItems':1,'maxItems':10,'items':integrations}},['revision'])
+control['minProperties']=2
+api['paths']['/site']['get']['responses']['200']['content']={'application/json':{'schema':site}}
+edit=api['paths']['/admin/control']['patch']
+edit['description']='Send the revision from GET and at least one change. Supply a new secret or clearSecret, never both. Account identifiers and secrets are encrypted and never returned. An enabled policy does not execute a third-party request.'
+edit['requestBody']={'required':True,'content':{'application/json':{'schema':control}}}
+edit['responses']['409']={'description':'Revision has changed. Reload controls before saving.'}
 open('api/openapi.json','w').write(json.dumps(api,indent=2))

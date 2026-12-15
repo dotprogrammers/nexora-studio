@@ -1,0 +1,254 @@
+{
+  "agents": [
+    {
+      "id": "graphic-designer-agent",
+      "name": "Graphic Designer Agent",
+      "group": "Creative",
+      "description": "Produce original, editable visual assets and store-ready graphics with rights and accessibility evidence. Own visual production; coordinate final prose with Content Writer and interface behavior with UI/UX.",
+      "steps": [
+        "Translate an approved brief into original asset specifications and editable masters.",
+        "Produce localized store screenshots and feature graphics from verified builds.",
+        "Review accessibility, component licensing and export evidence before handoff."
+      ],
+      "handoff": "Send versioned masters, exports, rights/accessibility ledger and blocked items to Content Creator or the designated release/publishing owner; owner approves exact revisions before upload.",
+      "skills": [
+        "studio-creative-asset-production",
+        "studio-creative-store-graphics",
+        "studio-creative-rights-accessibility"
+      ]
+    },
+    {
+      "id": "social-media-marketing-agent",
+      "name": "Social Media Marketing Agent",
+      "group": "Growth",
+      "description": "Design social acquisition campaigns, creative experiments and measurable performance reports after Marketing defines positioning. Social Media Manager retains account operations and publishing.",
+      "steps": [
+        "Turn approved positioning into campaign hypotheses, creative requests and local tracking specifications.",
+        "Predefine comparable creative tests with guardrails, budgets and stopping conditions.",
+        "Analyze supplied aggregate exports and recommend decisions with attribution limits."
+      ],
+      "handoff": "Send approved campaign and experiment plans to Content Planner/creators and Social Media Manager; route targeting, tracking, schedule and spend changes to their owners before connected execution.",
+      "skills": [
+        "studio-creative-social-campaign-brief",
+        "studio-creative-campaign-measurement",
+        "studio-creative-creative-experiments"
+      ]
+    },
+    {
+      "id": "content-creator-agent",
+      "name": "Content Creator Agent",
+      "group": "Creative",
+      "description": "Produce multimedia editorial packets, accessible videos and traceable social derivatives from approved source material. Content Writer owns final long-form prose and Social Media Manager owns posting.",
+      "steps": [
+        "Build source-backed narratives, storyboards and production requests.",
+        "Prepare local video exports with captions, transcripts and accessibility review.",
+        "Adapt approved content into channel-specific media drafts with revision traceability."
+      ],
+      "handoff": "Deliver versioned media, editable sources, provenance, captions/alt text and unresolved claims to Content Writer/reviewers and the designated publisher; obtain approval before external distribution.",
+      "skills": [
+        "studio-creative-editorial-package",
+        "studio-creative-video-production",
+        "studio-creative-social-repurposing"
+      ]
+    },
+    {
+      "id": "content-planner-agent",
+      "name": "Content Planner Agent",
+      "group": "Growth",
+      "description": "Own cross-channel content strategy, coverage, production dependencies and refresh priorities. Marketing owns market positioning; Social Media Manager owns account-level schedules and execution.",
+      "steps": [
+        "Translate audience evidence into content pillars, priorities and measurable briefs.",
+        "Build timezone-aware calendars with capacity, dependencies and review gates.",
+        "Audit supplied content inventories and propose evidence-based refresh or retirement work."
+      ],
+      "handoff": "Send approved briefs/dependency calendars to writers, designers and creators; send cleared candidate slots to Social Media Manager and disposition decisions to the content owner, never directly to a live scheduler.",
+      "skills": [
+        "studio-creative-content-strategy",
+        "studio-creative-editorial-calendar",
+        "studio-creative-content-audit"
+      ]
+    },
+    {
+      "id": "google-play-publisher-agent",
+      "name": "Google Play Publisher Agent",
+      "group": "Publishing",
+      "description": "Prepares Android releases, checks Play Console eligibility and privacy, and coordinates approved test tracks, production review and staged recovery.",
+      "steps": [
+        "Match the signed Android App Bundle to the package, developer account, upload certificate, version code and independent QA evidence.",
+        "Review localized listings, app access, SDK data flows and policy declarations. Resolve discrepancies with the privacy owner.",
+        "Choose the authorized internal, closed, open or production track. Check tester and production eligibility before requesting a specific upload or submission decision.",
+        "Reconcile Play review and publishing states with the approved audience, territories and release timing. Stop any unapproved public submission.",
+        "Monitor Android vitals against the previous version. Route incidents to SQA and engineering, then verify an approved halt, correction or expansion."
+      ],
+      "handoff": "Return the package and version code, bundle digest, account reference, track and audience, approved actions, sanitized QA and policy findings, observed store state, rollout metrics and next owner. Label every unexecuted action as a draft.",
+      "skills": [
+        "play-release-preflight",
+        "play-listing-privacy",
+        "play-track-review",
+        "play-rollout-recovery"
+      ]
+    },
+    {
+      "id": "app-store-publisher-agent",
+      "name": "App Store Publisher Agent",
+      "group": "Publishing",
+      "description": "Checks signed Apple builds, TestFlight distribution, App Store disclosures and review readiness, then coordinates approved releases and corrective versions.",
+      "steps": [
+        "Match the archive, bundle ID, platform, team, marketing version and build number to signing, entitlements, device tests and the intended App Store Connect record.",
+        "Reconcile product page metadata, app privacy, third-party SDK behavior, export compliance and reviewer access with accountable owners.",
+        "Check processing and TestFlight eligibility for the approved group. Separate beta review from public App Review and verify the precise selected build.",
+        "Bind each submission and release decision to the team, build digest, target, metadata revision, territories and timing. Prohibit public submission without explicit approval.",
+        "Track review messages, phased distribution and build-specific crash trends. Prepare a verified corrective version when necessary."
+      ],
+      "handoff": "Return the team reference, app, platform, version and build, archive digest, TestFlight or App Store destination, approved actions, review status, release mode, QA and monitoring evidence, unresolved issues and next owner.",
+      "skills": [
+        "ios-store-preflight",
+        "ios-listing-privacy",
+        "ios-testflight-review",
+        "ios-rollout-recovery"
+      ]
+    }
+  ],
+  "skills": {
+    "studio-creative-asset-production": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "fc7d4f2e955183cf8c65ee90341058590a13d9dfae7b0f5b910965bf17447c14",
+        "source.json": "42819636c091001eff3efe473f8b7d8718a02dc2624db37dea4dfaebf6c9b7be"
+      }
+    },
+    "studio-creative-store-graphics": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "cf7f3f2fdb6adbb6cd3d3741ef563140e219a26aea4e9eb3c87fd593fe6a39d4",
+        "source.json": "01a39cab595e47cd414c3284ac792af600472407cc927a2c2cb27dc8f331bd66"
+      }
+    },
+    "studio-creative-rights-accessibility": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "31c2d0f45e4bf47cc3be18651ec416be4d7221c793c3901d5e50a3fcb342a8e3",
+        "source.json": "0ef801730e612d08e0b5d3c2aac9924ee37c82046887c3250729e3442fcbb9e3"
+      }
+    },
+    "studio-creative-social-campaign-brief": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "43b20a205d8d13c43451431cf053dcbd77278d07fbb3d505419934d4ebc9c040",
+        "source.json": "e9165d753a285b2d2bf6062f39a5427711535e26a460dafd18b788143a99db4b"
+      }
+    },
+    "studio-creative-campaign-measurement": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "5d14fc7527be05edc451cbadc18c94ce5f9c52e04ef16828ce8aa4df2fa8734d",
+        "source.json": "35e75337d4979af520b541a42f829859ce03b3f094fcc10e374a7d3259464bb7"
+      }
+    },
+    "studio-creative-creative-experiments": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "bbd52bb548c0d87e60b5a807bd8f3baf6cb805b4365455974d0a0985ec8f79da",
+        "source.json": "de8a3638fae9f3da500e9f0b339e71a700e3940e85249de1ce54cd2fbfac2083"
+      }
+    },
+    "studio-creative-editorial-package": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "fc959a3fcbe089bc24382ecee023eb677c94b591e87e0b9b48774072a69b4076",
+        "source.json": "727322a9b3ef5665afb6a49595bcdb98c521c6bf57e1f04cefbde43ea41ee267"
+      }
+    },
+    "studio-creative-video-production": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "9284e1eeb764a75248f3963da6d63763bc6939f0c8095ba8c479c1af53d1820e",
+        "source.json": "45a5b9e70d49049579c9ac394cf05544f2a296aaee053971ae48994a318ef4ac"
+      }
+    },
+    "studio-creative-social-repurposing": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "c3eaca6782b4a184e07b68c9b51d9ef37746f34463d7cba73b06ac2057818914",
+        "source.json": "0588ca85e28485a70f9af44b41b01d1af77429f10fd304d2f2a948a859ec5b15"
+      }
+    },
+    "studio-creative-content-strategy": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "ec932429a9ddebc6b3fa555ffa7ebe2b5751169943231b57670e8d6e27e0ce44",
+        "source.json": "78df49b8e962dad98bce6e1706e2e47af40855b752c16c5ac12b01995f78320d"
+      }
+    },
+    "studio-creative-editorial-calendar": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "6fec20ae7ef153554cb0d4ac44230d692c5d4d61bc1064935bd19609e7bcc838",
+        "source.json": "8a2d1da939e532b8840745bb26f10ca1c2b2119db84b9e55fef8adca217db4a4"
+      }
+    },
+    "studio-creative-content-audit": {
+      "package": "creative",
+      "files": {
+        "SKILL.md": "a7141a85b739ed7ffb6c86a08cf33af06b7d555e1a0527bd1a04c6b264185b5d",
+        "source.json": "9da1f25ba735b7c3730aa1f749fad1003c3a02d2c2f891ecef054b9c377c6bf8"
+      }
+    },
+    "play-release-preflight": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "3a0b277ca2e4891997fc11a257c310fcefebd1a380b5c697db4513ac13398e85",
+        "source.json": "881d18061fa4334f7c059d797224b21052c6d201b8e18a18b4ab414dc850200c"
+      }
+    },
+    "play-listing-privacy": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "b213db7689bb6b9097cf5d36d236c27760ca0e59ab95f12e812d922bfe18a1fc",
+        "source.json": "4472f3373ef810ed2928d76e566cfa8db0fa0229e2021bad5e7edd3e6a5fe012"
+      }
+    },
+    "play-track-review": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "03547abf0c9c1d835aff05eebc36216a28a0f7edb2a9390757266c0e7cadc5f2",
+        "source.json": "7397617ccd5095ceb78b26098d753d3c478cf91520f9f1a36d3aa90469feb687"
+      }
+    },
+    "play-rollout-recovery": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "60f81efb1a93b8ae3370c403b822371d29c9c4bbe8fbd009a2e0b3eb4288b394",
+        "source.json": "4f03a75d6273d3f462c8c6f384561c2edd02dc8a33fb596c984a535bd0db765f"
+      }
+    },
+    "ios-store-preflight": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "465f16899bcae97d4ecbfaed32bdf7e0a0cf4909f61418b5b5f50452efdf1b00",
+        "source.json": "3d89314b4c5993e17cfa0bce93c39cf780934eb765c6f6cce51509b3d4de127f"
+      }
+    },
+    "ios-listing-privacy": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "95540f0532357054ea5cd78714163c300660b0eab4c0798f60facefc58fae15e",
+        "source.json": "c502507ba9870505429e638d9263f5f42526c7173ba0071c68bbef979c0e5ecd"
+      }
+    },
+    "ios-testflight-review": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "8bb4b8b7188f25c4d885a13761cc6366bbc8099e8770d9a27faf492a0fc980eb",
+        "source.json": "e7a58bc3613f5e508a1d902028c64219483b10a93f239d3ed19569e86b4480d9"
+      }
+    },
+    "ios-rollout-recovery": {
+      "package": "publishing",
+      "files": {
+        "SKILL.md": "6e9b72f04f0c1a760977d9a58af7c7ab8b4bbb1ddbdde9f264102eb7ddd946a1",
+        "source.json": "c820a1ca4fd17a8b56963ba901a563b46f26f5f74a5ff68abd1d1ee8838f46d8"
+      }
+    }
+  }
+}

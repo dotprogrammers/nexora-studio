@@ -1,0 +1,416 @@
+import React, { Component, Suspense, lazy, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import {
+  ArrowRight, ArrowUpRight, Check, CirclePause, CircleStop, Clock3, Coffee, CornerDownRight,
+  Crosshair, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square,
+  UsersRound, Zap, ZoomIn, ZoomOut,
+} from 'lucide-react'
+import './full-office.css'
+
+const DepartmentScene = lazy(() => import('./DepartmentScene.jsx'))
+const states = { Active: Zap, Idle: Coffee, Inactive: Power, Paused: CirclePause, Stopped: CircleStop, Completed: Check, Pending: Clock3 }
+const roomColors = { direction: '#ffbd83', engineering: '#8adae8', assurance: '#d4b7f5', comms: '#ffb09f', knowledge: '#bed99b', creative: '#ffabbc', growth: '#8be5c8', publishing: '#ffda82' }
+const roomColor = (name, i) => roomColors[name.toLowerCase()] || ['#7fe1c5', '#ffcd7a', '#ceb8f7'][i % 3]
+const number = i => String(i + 1).padStart(2, '0')
+const shortName = person => person.name.replace(/\s+agent$/i, '')
+const beatDuration = 9000
+const motionPreference = '(prefers-reduced-motion: reduce)'
+
+// This fictional booking flow only references people in the supplied directory.
+const storyboard = [
+  ['Route the booking brief', 'Assign owners for the workshop calendar and reservation rules.', /connector/, /project.management|analy[sz]er/],
+  ['Set the booking rules', 'Define capacity limits, time zones and waitlist requirements.', /analy[sz]er|project.management/, /architect|project.management/],
+  ['Design the calendar', 'Map available dates and the confirmation screen.', /ui.?ux|product.design/, /design|content.writer/],
+  ['Build the booking form', 'Connect the calendar to the reservation form.', /frontend|front.end/, /ui.?ux|accessib|react/],
+  ['Protect the last seat', 'Prevent two requests from claiming the same seat.', /backend|back.end/, /database|api.specialist|software.engineer/],
+  ['Review access', 'Check which reservation details each visitor can see.', /cyber.security|security|guardian/, /compliance|guardian/],
+  ['Test the waitlist', 'Confirm that a cancellation offers the seat to the next visitor.', /sqa|quality|test/, /automation|test|mobile/],
+  ['Prepare the preview', 'Check the mobile preview package and both app store listings.', /devops|reliability/, /reliability|publisher/],
+  ['Plan the launch', 'Draft the workshop announcement and schedule the campaign.', /marketing|growth/, /content.planner|social.media/],
+  ['Record the feedback', 'Return the requested reminder change to the planning team.', /feedback|report.documentation/, /project.management|connector/],
+]
+
+function workflow(people) {
+  const matches = (p, rule) => rule.test((p.id + ' ' + p.name).toLowerCase())
+  const steps = storyboard.flatMap(([title, task, role, support]) => {
+    const owner = people.find(p => matches(p, role))
+    if (!owner) return []
+    const helpers = people.filter(p => p.id !== owner.id && (p.parentId === owner.id || matches(p, support)))
+      .sort((a, b) => Number(b.parentId === owner.id) - Number(a.parentId === owner.id))
+    return [{ owner, title, task, team: [owner.id, ...helpers.slice(0, 3).map(p => p.id)] }]
+  })
+  // A custom organization may use entirely different titles.
+  if (new Set(steps.map(s => s.owner.id)).size < 2) {
+    return people.map(owner => ({
+      owner, title: shortName(owner), task: owner.description,
+      team: [owner.id, ...people.filter(p => p.parentId === owner.id).map(p => p.id)],
+    }))
+  }
+  return steps.filter((s, i) => s.owner.id !== steps[i + 1]?.owner.id)
+}
+
+function groupByRoom(people) {
+  const groups = new Map()
+  people.forEach(person => {
+    if (!groups.has(person.department)) groups.set(person.department, [])
+    groups.get(person.department).push(person)
+  })
+  return Array.from(groups, ([name, members], index) => {
+    const ordered = [], seen = new Set()
+    function add(person) {
+      if (seen.has(person.id)) return
+      seen.add(person.id)
+      ordered.push(person)
+      members.filter(p => p.parentId === person.id).forEach(add)
+    }
+    members.filter(p => !members.some(parent => parent.id === p.parentId)).forEach(add)
+    members.forEach(add)
+    return { name, members: ordered, color: roomColor(name, index) }
+  })
+}
+
+function Status({ value, compact = false }) {
+  const Icon = states[value] || Power
+  return <span className="fo-status" data-status={value}>
+    <Icon aria-hidden="true"/>{!compact && value}
+  </span>
+}
+
+// Try nearby positions first. Reuse the search order when the camera moves.
+function markerOffsets(step) {
+  const list = []
+  for (let i = -24; i <= 24; i++) {
+    for (let j = -24; j <= 24; j++) list.push([i * step, j * step, Math.hypot(i, j) * step])
+  }
+  return list.sort((a, b) => a[2] - b[2])
+}
+const compactOffsets = markerOffsets(4), desktopOffsets = markerOffsets(6)
+
+// Keep callouts anchored to heads without piling up on a narrow projection.
+function annotationLayout(points, rooms, width, height, zoomed, chosen) {
+  if (!width || !height || !points.length) return { seats: [], signs: [] }
+  const compact = width < 530
+  const w = compact ? 26 : 40, h = compact ? 16 : 22
+  const occupied = [], seats = [], signs = []
+  const project = new Map(points.map(p => [p.id, { x: p.x * width / 100, y: p.y * height / 100 }]))
+  for (const [id, point] of project) {
+    // The scene clamps off-camera projections to the edge during a zoom.
+    if (zoomed && id !== chosen && (point.x <= 0 || point.x >= width || point.y <= 0 || point.y >= height)) {
+      project.delete(id)
+    } else occupied.push({ ...point, w: compact ? 6 : 13, h: compact ? 6 : 13 })
+  }
+  const clamp = (n, size, edge) => Math.max(size / 2 + 2, Math.min(edge - size / 2 - 2, n))
+  function place(x, y, bw, bh) {
+    x = clamp(x, bw, width)
+    y = clamp(y, bh, height)
+    let best, score = Infinity
+    for (const [dx, dy, distance] of shifts) {
+      if (distance >= score) break
+      const cx = x + dx, cy = y + dy
+      if (cx < bw / 2 + 2 || cx > width - bw / 2 - 2 || cy < bh / 2 + 2 || cy > height - bh / 2 - 2) continue
+      let cost = distance
+      for (const item of occupied) {
+        const overlapX = (item.w + bw) / 2 + 1.5 - Math.abs(cx - item.x)
+        const overlapY = (item.h + bh) / 2 + 1.5 - Math.abs(cy - item.y)
+        if (overlapX > 0 && overlapY > 0) cost += 200 + overlapX * overlapY
+        if (cost >= score) break
+      }
+      if (cost < score) { score = cost; best = { x: cx, y: cy, w: bw, h: bh } }
+      if (cost === 0) break
+    }
+    occupied.push(best)
+    return best
+  }
+  const shifts = compact ? compactOffsets : desktopOffsets
+  for (const room of rooms) {
+    for (const p of room.members) {
+      const head = project.get(p.id)
+      if (!head) continue
+      const pos = place(head.x, head.y - h / 2 - (compact ? 5 : 9), w, h)
+      seats.push({ id: p.id, ...pos, head })
+    }
+  }
+  if (!zoomed) {
+    for (const room of rooms) {
+      const heads = room.members.map(p => project.get(p.id)).filter(Boolean)
+      if (!heads.length) continue
+      const x = heads.reduce((sum, p) => sum + p.x, 0) / heads.length
+      const y = Math.min(...heads.map(p => p.y)) - (compact ? 36 : 50)
+      const signWidth = Math.min(width - 6, compact ? 100 : 155, 21 + room.name.length * (compact ? 5.4 : 6.6))
+      const pos = place(x, y, signWidth, compact ? 17 : 21)
+      const anchorY = heads.reduce((sum, p) => sum + p.y, 0) / heads.length
+      signs.push({ ...pos, name: room.name, color: room.color, anchorX: x, anchorY, displaced: Math.hypot(x - pos.x, y - pos.y) > 25 })
+    }
+  }
+  return { seats, signs }
+}
+
+class SceneBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onFallback(true) }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
+function SceneBadges({ rooms, byId, numbers, selectedId, inspect, zoomed, points, size }) {
+  const { seats, signs } = useMemo(() => annotationLayout(points, rooms, size.width, size.height, zoomed, selectedId),
+    [points, rooms, size, zoomed, selectedId])
+  if (!seats.length) return null
+  return <div className="fo-annotations" aria-label="Workstation markers">
+    <svg className="fo-leaders" aria-hidden="true" width={size.width} height={size.height}>
+      {signs.filter(s => s.displaced).map(s => <path key={s.name} stroke={s.color} strokeDasharray="2 3" opacity=".8"
+        d={`M${s.x},${s.y} L${s.anchorX},${s.anchorY}`}/>)}
+      {seats.map(s => <line key={s.id} x1={s.x} y1={s.y} x2={s.head.x} y2={s.head.y}/>)}
+    </svg>
+    {signs.map(s => <span key={s.name} className="fo-sign" title={s.name}
+      style={{ left: s.x, top: s.y, width: s.w, height: s.h, '--room': s.color }}>{s.name}</span>)}
+    {seats.map(s => {
+      const person = byId.get(s.id)
+      const label = number(numbers.get(s.id)) + ' · ' + person.name + ' · ' + person.status
+      return <button type="button" key={s.id} className="fo-badge" data-status={person.status} data-employee={s.id}
+        aria-label={label} title={label} aria-pressed={selectedId === s.id}
+        style={{ left: s.x, top: s.y, width: s.w, height: s.h }} onClick={() => inspect(s.id)}>
+        {number(numbers.get(s.id))}<Status value={person.status} compact/>
+      </button>
+    })}
+  </div>
+}
+
+function FloorPlan({ rooms, selectedId, numbers, inspect }) {
+  return <div className="fo-plan">
+    <p>3D view unavailable. Explore the department map.</p>
+    <div>{rooms.map(room => <section key={room.name} style={{ '--room': room.color }}>
+      <h3>{room.name}</h3>
+      {room.members.map(person => <button type="button" key={person.id} aria-pressed={selectedId === person.id}
+        title={person.name + ' · ' + person.status} aria-label={person.name + ' · ' + person.status}
+        data-employee={person.id} data-status={person.status} onClick={() => inspect(person.id)}>
+        {number(numbers.get(person.id))}<Status value={person.status} compact/>
+      </button>)}
+    </section>)}</div>
+  </div>
+}
+
+function Inspector({ person, byId, numbers, rooms, inspect, current, mode, stageIndex, steps }) {
+  const parent = byId.get(person.parentId)
+  const roster = useRef(null)
+  const selectedRow = useRef(null)
+  useEffect(() => {
+    const list = roster.current, item = selectedRow.current
+    if (!item || !list) return
+    const row = item.getBoundingClientRect(), rect = list.getBoundingClientRect()
+    if (row.top < rect.top || row.bottom > rect.bottom) list.scrollTop += row.top - rect.top - list.clientHeight / 3
+  }, [person.id])
+  const assigned = current?.team.includes(person.id)
+  const past = steps.slice(0, stageIndex).findLast(step => step.team.includes(person.id))
+  const next = steps.slice(stageIndex + 1).find(step => step.team.includes(person.id))
+  const task = assigned ? current.task : person.status === 'Completed' && past ? past.task : person.description
+  const taskLabel = assigned ? (mode === 'paused' ? 'Paused task' : mode === 'stopped' ? 'Stopped task' : 'Current task')
+    : person.status === 'Completed' && past ? 'Completed task' : next ? 'Upcoming role' : 'Responsibility'
+  return <aside className="fo-side" aria-label="Agent details and roster">
+    <div className="fo-inspect" aria-live="polite" aria-atomic="true">
+      <div className="fo-kicker"><span>{person.department}</span><Status value={person.status}/></div>
+      <h2><span>{number(numbers.get(person.id))}</span>{person.name}</h2>
+      {parent && <button type="button" className="fo-parent" onClick={() => inspect(parent.id)}>
+        <CornerDownRight/>Reports to {shortName(parent)}</button>}
+      <dl>
+        <dt>{taskLabel}</dt><dd>{task}</dd>
+        <dt>Handoff</dt><dd>{person.handoff}</dd>
+        <dt>Skills</dt><dd className="fo-skills">{person.skills.map(skill =>
+          <span key={skill} title={skill}>{skill.replaceAll('-', ' ')}</span>)}</dd>
+      </dl>
+    </div>
+    <div className="fo-roster-title"><h2>Team roster</h2><span>{byId.size} seats</span></div>
+    <div className="fo-roster" ref={roster} tabIndex={0} role="region" aria-label="All employees by department">
+      {rooms.map(room => <section key={room.name} style={{ '--room': room.color }} data-department={room.name}>
+        <h3>{room.name}<span>{room.members.length}</span></h3>
+        {room.members.map(member => {
+          const boss = byId.get(member.parentId)
+          return <button type="button" key={member.id} data-seat-id={member.id} data-parent-id={member.parentId || undefined}
+            ref={member.id === person.id ? selectedRow : null} aria-pressed={member.id === person.id}
+            onClick={() => inspect(member.id)}>
+            <span className="fo-index">{number(numbers.get(member.id))}</span>
+            <span className="fo-name">{member.name}{boss && <span><CornerDownRight/>{shortName(boss)}</span>}</span>
+            <Status value={member.status}/>
+          </button>
+        })}
+      </section>)}
+    </div>
+  </aside>
+}
+
+export default function FullOffice({ employees = [], onWorkingView, hero, intro }) {
+  const headingId = useId()
+  const root = useRef(null), stage = useRef(null), expand = useRef(null)
+  const [points, setPoints] = useState([]), [size, setSize] = useState({ width: 0, height: 0 })
+  const [fallback, setFallback] = useState(false), [zoomed, setZoomed] = useState(false), [focus, setFocus] = useState(false)
+  const [reduce, setReduce] = useState(() => window.matchMedia(motionPreference).matches)
+  const [mode, setMode] = useState(reduce ? 'paused' : 'running')
+  const [visible, setVisible] = useState(true), [index, setIndex] = useState(0), [chosen, setChosen] = useState(null)
+  const [run, setRun] = useState(0)
+  const elapsed = useRef(0), progress = useRef(null)
+  const steps = useMemo(() => workflow(employees), [employees])
+  const finished = index >= steps.length
+  const current = steps[index], next = steps[index + 1]
+  const selectedId = employees.some(p => p.id === chosen) ? chosen : (current || steps.at(-1))?.owner.id
+  const transfer = useMemo(() => current && next && mode !== 'stopped' ? { from: current.owner.id, to: next.owner.id } : null,
+    [current, next, mode])
+  const running = mode === 'running' && !finished && visible
+  const people = useMemo(() => {
+    const previous = new Set(steps.slice(0, index).flatMap(s => s.team))
+    const pending = new Set(steps.slice(index + 1, index + 3).flatMap(s => s.team))
+    const scheduled = new Set(steps.flatMap(s => s.team))
+    return employees.map(p => {
+      const assigned = current?.team.includes(p.id)
+      let status = p.status === 'Active' ? 'Idle' : p.status
+      if (assigned) status = mode === 'paused' ? 'Paused' : mode === 'stopped' ? 'Stopped' : 'Active'
+      else if (previous.has(p.id)) status = 'Completed'
+      else if (pending.has(p.id)) status = 'Pending'
+      else if (!scheduled.has(p.id) && status === 'Idle') status = 'Inactive'
+      return { ...p, status }
+    })
+  }, [employees, current, mode, index, steps])
+  const byId = useMemo(() => new Map(people.map(p => [p.id, p])), [people])
+  const numbers = useMemo(() => new Map(employees.map((p, i) => [p.id, i])), [employees])
+  const rooms = useMemo(() => groupByRoom(people), [people])
+  const working = people.filter(p => p.status === 'Active').length
+  const inspect = useCallback(id => setChosen(id), [])
+  const reportLayout = useCallback(layout => {
+    setPoints(before => before.length === layout.length && before.every((p, i) =>
+      p.id === layout[i].id && Math.abs(p.x - layout[i].x) < .025 && Math.abs(p.y - layout[i].y) < .025)
+      ? before : layout.map(({ id, x, y }) => ({ id, x, y })))
+  }, [])
+  const handleFallback = useCallback(value => { setFallback(value); if (value) setZoomed(false) }, [])
+
+  useEffect(() => {
+    const query = window.matchMedia(motionPreference)
+    const motion = () => { setReduce(query.matches); if (query.matches) setMode('paused') }
+    let onScreen = true
+    const visibility = () => setVisible(onScreen && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; visibility() })
+    observer.observe(root.current)
+    const resize = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      setSize({ width, height })
+    })
+    resize.observe(stage.current)
+    visibility()
+    query.addEventListener('change', motion)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      observer.disconnect(); resize.disconnect()
+      document.removeEventListener('visibilitychange', visibility)
+      query.removeEventListener('change', motion)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!focus) return
+    const prior = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    expand.current?.focus({ preventScroll: true })
+    function keys(event) {
+      if (event.key === 'Escape') { setFocus(false); return }
+      if (event.key !== 'Tab') return
+      const controls = [...root.current.querySelectorAll('button:enabled,[tabindex="0"]')].filter(el => el.getClientRects().length)
+      const first = controls[0], last = controls.at(-1)
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
+    }
+    document.addEventListener('keydown', keys)
+    return () => {
+      document.body.style.overflow = prior
+      document.removeEventListener('keydown', keys)
+      expand.current?.focus({ preventScroll: true })
+    }
+  }, [focus])
+
+  useEffect(() => {
+    const paint = () => {
+      if (progress.current) progress.current.style.width = 100 * Math.min(1, (index + elapsed.current / beatDuration) / (steps.length || 1)) + '%'
+    }
+    paint()
+    if (!running) return
+    const started = performance.now() - elapsed.current
+    const clock = window.setInterval(() => {
+      elapsed.current = performance.now() - started
+      if (!reduce) paint()
+      if (elapsed.current >= beatDuration) {
+        window.clearInterval(clock)
+        elapsed.current = 0
+        setIndex(i => i + 1)
+      }
+    }, reduce ? 250 : 80)
+    return () => window.clearInterval(clock)
+  }, [running, index, steps.length, reduce, run])
+
+  function replay() {
+    elapsed.current = 0
+    setZoomed(false); setChosen(null); setIndex(0); setMode('running'); setRun(n => n + 1)
+  }
+  const ended = finished || mode === 'stopped'
+  const action = ended ? 'Replay' : mode === 'running' ? 'Pause' : 'Play'
+  const ActionIcon = ended ? RotateCcw : mode === 'running' ? Pause : Play
+  const person = byId.get(selectedId)
+  const currentOwner = current?.owner
+  const zoomLabel = zoomed ? 'Overview' : 'Zoom in'
+  const focusLabel = focus ? 'Exit focus' : 'Focus'
+  return <section id="office" ref={root} className={'full-office' + (focus ? ' fo-expanded' : '')}
+    aria-labelledby={headingId} data-playback={finished ? 'finished' : mode} data-reduced-motion={reduce}>
+    <header className="fo-head">
+      <div>
+        <div className="fo-eyeline"><span>Simulation</span>Riseup Labs Studio</div>
+        <h1 id={headingId}>{hero || 'The whole studio, in motion'}</h1>
+        <p>{intro || 'Follow a sample booking project across departments. Select a numbered seat to explore a role.'}</p>
+      </div>
+      <button type="button" className="fo-working" onClick={() => { setFocus(false); onWorkingView?.() }}>
+        <UsersRound/>Working view<ArrowUpRight/>
+      </button>
+    </header>
+    <div className="fo-grid">
+      <div className="fo-theater">
+        <div className="fo-toolbar">
+          <div className="fo-counts"><span><b>{working}</b> active</span><span><b>{people.length}</b> total</span><span><b>{rooms.length}</b> departments</span></div>
+          <div className="fo-tools">
+            <button type="button" aria-pressed={zoomed} disabled={fallback || !person} title={zoomLabel} aria-label={zoomLabel}
+              onClick={() => { if (!zoomed) setChosen(selectedId); setZoomed(v => !v) }}>
+              {zoomed ? <ZoomOut/> : <ZoomIn/>}<span>{zoomLabel}</span>
+            </button>
+            <button type="button" ref={expand} aria-pressed={focus} title={focusLabel} aria-label={focusLabel}
+              onClick={() => setFocus(v => !v)}>{focus ? <Minimize2/> : <Maximize2/>}<span>{focusLabel}</span></button>
+          </div>
+        </div>
+        <div className="fo-stage" ref={stage} data-zoomed={zoomed}>
+          {fallback ? <FloorPlan {...{ rooms, selectedId, numbers, inspect }}/> :
+          people.length ? <SceneBoundary onFallback={handleFallback}>
+            <Suspense fallback={<div className="fo-wait" role="status">Preparing the studio…</div>}>
+              <div className="fo-scene"><DepartmentScene employees={people} selectedId={selectedId} onSelect={inspect}
+                paused={!running || reduce} zoomed={zoomed} onLayout={reportLayout} onFallback={handleFallback} transfer={transfer}/></div>
+              <SceneBadges {...{ rooms, byId, numbers, selectedId, inspect, zoomed, points, size }}/>
+            </Suspense>
+          </SceneBoundary> : <div className="fo-wait" role="status">No roles configured.</div>}
+        </div>
+        <div className="fo-playback">
+          <div className="fo-step">
+            <span>{finished ? 'Complete' : mode === 'stopped' ? 'Stopped' : mode === 'paused' ? 'Paused' : 'Simulation'} · {Math.min(index + 1, steps.length)} / {steps.length}</span>
+            <strong>{finished ? 'All handoffs complete' : current.title}</strong>
+            {currentOwner && <button type="button" className="fo-transfer" data-from={transfer?.from} data-to={transfer?.to}
+              onClick={() => setChosen(null)} title="Follow the current task"><Crosshair/>{shortName(currentOwner)}
+              {transfer && <><ArrowRight/>{shortName(next.owner)}</>}</button>}
+          </div>
+          <div className="fo-transport">
+            <button type="button" className="fo-play" aria-label={action + ' simulation'} disabled={!people.length}
+              onClick={() => ended ? replay() : setMode(mode === 'running' ? 'paused' : 'running')}><ActionIcon/>{action}</button>
+            <button type="button" title="Next step" aria-label="Next step" disabled={ended}
+              onClick={() => { elapsed.current = 0; setIndex(i => i + 1) }}><SkipForward/></button>
+            <button type="button" title="Stop simulation" aria-label="Stop simulation" disabled={ended}
+              onClick={() => setMode('stopped')}><Square/></button>
+            <button type="button" title="Replay from the start" aria-label="Replay from the start" disabled={!people.length}
+              onClick={replay}><RotateCcw/></button>
+          </div>
+          <div className="fo-progress" aria-hidden="true"><i ref={progress}/></div>
+        </div>
+      </div>
+      {person && <Inspector {...{ person, byId, numbers, rooms, inspect, current, mode, stageIndex: index, steps }}/>}
+      <div className="fo-legend" aria-label="Status legend">{Object.keys(states).map(value => <Status key={value} value={value}/>)}</div>
+    </div>
+  </section>
+}

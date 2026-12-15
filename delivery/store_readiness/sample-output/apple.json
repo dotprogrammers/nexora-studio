@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "synthetic_pass",
+  "offline_only": true,
+  "synthetic": true,
+  "checked_at": "2026-12-15T12:00:00Z",
+  "selection": {
+    "store": "apple",
+    "destination": "testflight",
+    "action": "internal_testing"
+  },
+  "evidence_sha256": "b93aef904ad2b06395521d268a5000f280d81941c0099133b609c62fe6984625",
+  "issues": [],
+  "upload_manifest": {
+    "purpose": "review_only",
+    "executable": false,
+    "release": {
+      "product_id": "org.example.studiofixture",
+      "version": "1.2.0",
+      "build": "42",
+      "binary_sha256": "5c1f6f76e526ed1627258b8b05e6774fcc2d6384f4e18233f854636fabd72a18",
+      "store": "apple",
+      "destination": "testflight",
+      "action": "internal_testing"
+    },
+    "artifacts": [
+      {
+        "file": "fixture.bin",
+        "sha256": "5c1f6f76e526ed1627258b8b05e6774fcc2d6384f4e18233f854636fabd72a18",
+        "bytes": 38
+      },
+      {
+        "file": "screenshot-01.png",
+        "sha256": "650123ab603ce335179754b94a3a2991f4610e42f023b6c2fed419f0d9c0eca3",
+        "width": 320,
+        "height": 560
+      }
+    ],
+    "evidence_file": "release.json",
+    "authorization_file": "authorization.json"
+  },
+  "external_checks": {
+    "signing": "unverified",
+    "store_status": "unverified",
+    "human_identity": "unverified",
+    "test_execution": "unverified"
+  },
+  "performed": {
+    "upload": false,
+    "internal_testing": false,
+    "submission": false,
+    "production": false
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "blocked",
+  "offline_only": true,
+  "synthetic": true,
+  "checked_at": "2026-12-16T12:00:00Z",
+  "selection": {
+    "store": "apple",
+    "destination": "app_store",
+    "action": "production"
+  },
+  "evidence_sha256": "b93aef904ad2b06395521d268a5000f280d81941c0099133b609c62fe6984625",
+  "issues": [
+    {
+      "field": "release.destination",
+      "reason": "mismatched_selection"
+    },
+    {
+      "field": "release.action",
+      "reason": "mismatched_selection"
+    },
+    {
+      "field": "prior.event",
+      "reason": "wrong_stage"
+    },
+    {
+      "field": "prior.destination",
+      "reason": "mismatched_selection"
+    },
+    {
+      "field": "authorization.release.action",
+      "reason": "mismatched_release"
+    },
+    {
+      "field": "authorization.release.destination",
+      "reason": "mismatched_release"
+    },
+    {
+      "field": "authorization.expires_at",
+      "reason": "expired"
+    }
+  ],
+  "upload_manifest": {
+    "purpose": "review_only",
+    "executable": false,
+    "release": null,
+    "artifacts": [],
+    "evidence_file": null,
+    "authorization_file": null
+  },
+  "external_checks": {
+    "signing": "unverified",
+    "store_status": "unverified",
+    "human_identity": "unverified",
+    "test_execution": "unverified"
+  },
+  "performed": {
+    "upload": false,
+    "internal_testing": false,
+    "submission": false,
+    "production": false
+  }
+}

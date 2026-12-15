@@ -35,7 +35,7 @@
     if (!frame) frame = requestAnimationFrame(render)
   }
   function sync() {
-    const off = query.matches || preference
+    const off = query.matches || preference || document.documentElement.dataset.siteMotion === 'off'
     const paused = off || document.hidden
     layer.dataset.paused = String(paused)
     document.documentElement.dataset.still = String(off)

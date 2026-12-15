@@ -10,12 +10,18 @@ import TeamFloor from './TeamFloor.jsx'
 import ProjectRuns from './ProjectRuns.jsx'
 
 import Architecture from './Architecture.jsx'
+import {Site,useSite} from './Site.jsx'
+import {departmentRoster} from './workforce.mjs'
+import FullOffice from './FullOffice.jsx'
+import ControlCenter from './ControlCenter.jsx'
+const employees=departmentRoster(roles)
 const samples=[
  ['Booking portal','Map appointment rules and time zones','Design the availability calendar','Connect reservations to the API','Check double-booking prevention','Review the staging calendar','Route a request for waitlists'],
  ['Field inspection app','Define offline inspection forms','Sketch a one-handed photo capture flow','Queue changes for the next connection','Replay an interrupted upload','Prepare a mobile pilot build','Route feedback about conflict resolution'],
  ['Developer toolkit','Agree on command-line inputs','Design readable terminal output','Publish a local parser package','Run cross-platform fixtures','Review a signed release candidate','Route a request for JSON output']]
-function Brand(){return <a href="/" className="brand"><img alt="Riseup Labs" src="/logo.png"/><i/>Studio</a>}
+function Brand(){const {site}=useSite();return <a href="/" className="brand"><img alt="Riseup Labs" src="/logo.png"/><i/><span className="brand-name" title={site.brand}>{site.brand}</span></a>}
 function Top({user}) {
+ const {site}=useSite()
  const [menu,setMenu]=useState(false)
  const toggle=useRef(null), bar=useRef(null)
  useEffect(()=>{document.dispatchEvent(new Event('studio:motion'))},[])
@@ -40,24 +46,28 @@ function Top({user}) {
      <button ref={toggle} aria-label="Toggle menu" aria-expanded={menu} aria-controls="site-nav" className="menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
    </div>
    <nav id="site-nav" aria-label="Main" className={menu?'open':''} onClick={()=>setMenu(false)}>
-     {user?<><a href="/app">Projects</a><a href="/profile">Profile</a><a href="/architecture">Architecture</a>{user.admin&&<a href="/admin">Admin</a>}</>:<><a href="/#office">Office</a><a href="/#architecture">Architecture</a><a href="/#team">Agents</a><a href="/#tour">Video tour</a></>}
+     {user?<><a href="/app">Projects</a><a href="/profile">Profile</a><a href="/architecture">Architecture</a>{user.admin&&<a href="/admin">Admin</a>}</>:<><a href="/#office">Office</a>{site.showArchitecture&&<a href="/#architecture">Architecture</a>}{site.showAgents&&<a href="/#team">Agents</a>}{site.showTour&&<a href="/#tour">Video tour</a>}</>}
      <a href="/progress">Progress</a>
    </nav></div></header>
 }
-function Team(){return <section className="section" id="team"><div className="eyebrow"><Workflow/>02 / Agent directory</div><h2>{roles.length} roles, {Object.keys(skills).length} selected skills</h2><p className="intro">Open a role for responsibilities, handoffs and the original MIT-licensed skill files. These are the roles configured for Studio. AI review requires a verified model. Automated engineering and release tasks are planned.</p><Directory label="Agents" rows={roles} group={r=>r.group} filterName="group" text={r=>[r.name,r.group,r.description,r.handoff,...r.skills].join(' ')} placeholder="Search agents or skills" searchLabel="Filter agents and skills" className="directory"
+function Team(){return <section className="section" id="team"><div className="eyebrow"><Workflow/>02 / Agent directory</div><h2>{roles.length} roles, {Object.keys(skills).length} selected skills</h2><p className="intro">Open a role for responsibilities, handoffs and skill references and source documentation. These are the roles configured for Studio. AI review requires a verified model. Automated engineering and release tasks are planned.</p><Directory label="Agents" rows={roles} group={r=>r.group} filterName="group" text={r=>[r.name,r.group,r.description,r.handoff,...r.skills].join(' ')} placeholder="Search agents or skills" searchLabel="Filter agents and skills" className="directory"
  columns={['Role','Group','Description','Skills','Handoff','Sources']} values={r=>[r.name,r.group,r.description,r.skills.join(', '),r.handoff,r.skills.map(key=>skills[key]).join(' ')]}>
  {r=><details key={r.id}><summary><div><small>{r.group}</small><strong>{r.name}</strong></div><ChevronDown/></summary><p>{r.description}</p><ol>{r.steps.map(t=><li key={t}>{t}</li>)}</ol><small>Handoff</small><p>{r.handoff}</p><div className="chips">{r.skills.map(k=><a key={k} href={skills[k]} rel="noopener noreferrer" target="_blank">{k.replaceAll('-',' ')} ↗</a>)}</div></details>}</Directory></section>}
 function Home(){
  const [i,choose]=useState(0)
+ const {site}=useSite()
+ const [view,setView]=useState(()=>location.pathname.startsWith('/office')?'working':null)
+ const working=(view||site.defaultOffice)==='working'
  useEffect(()=>{
   if(location.hash==='#architecture')document.getElementById('architecture')?.scrollIntoView({behavior:'instant'})
  },[])
  return <><Top/><main className="studio-home">
- <TeamFloor samples={samples} selected={i} select={choose}/>
- <a className="case-launch" href="/project-runs"><MonitorPlay/><span><strong>Replay three recorded projects</strong><small>Follow a PDF procedure, a Word statement of work and a Markdown product brief through the office.</small></span><ArrowUpRight/></a>
+ {working?<><div className="floor-return"><button onClick={()=>setView('full')}><Workflow/>Full office</button><span>Working view · Only active agents appear</span></div>
+ <TeamFloor samples={samples} selected={i} select={choose}/></>:<FullOffice employees={employees} onWorkingView={()=>setView('working')} hero={site.hero} intro={site.intro}/>}
+ {site.showRuns&&<a className="case-launch" href="/project-runs"><MonitorPlay/><span><strong>Replay three recorded projects</strong><small>Follow a PDF procedure, a Word statement of work and a Markdown product brief through the office.</small></span><ArrowUpRight/></a>}
  <div className="wrap">
- <Architecture/><Team/>
- <section className="section video" id="tour"><div><div className="eyebrow"><MonitorPlay/>03 / Walkthrough</div><h2>See Studio in motion</h2><p>Tour a sample project, explore the engineering flow and check the delivery report. Captions are available in English.</p><a href="/progress" className="small">Track delivery <ArrowUpRight/></a></div><video controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4"><track kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/></video></section>
+ {site.showArchitecture&&<Architecture/>}{site.showAgents&&<Team/>}
+ {site.showTour&&<section className="section video" id="tour"><div><div className="eyebrow"><MonitorPlay/>03 / Walkthrough</div><h2>See Studio in motion</h2><p>Tour a sample project, explore the engineering flow and check the delivery report. Captions are available in English.</p><a href="/progress" className="small">Track delivery <ArrowUpRight/></a></div><video controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4"><track kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/></video></section>}
  <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/progress">Delivery report</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
 let token=''
 async function api(path,method='GET',body){
@@ -144,12 +154,13 @@ function Projects({session}){
    switchProject(p.id)
  }}><h2>Start a project</h2><p>Supply a brief, a file or both. A local planner will suggest assignments and ask for your approval.</p><Field name="name" label="Project name" placeholder="What are you building?" maxLength={100}/><label>Brief or design link<textarea name="brief" maxLength={30000} placeholder="Describe the software, acceptance criteria and constraints. Omit credentials."/></label><SourceFile limit={session.settings.max_mb}/><p>Text, PDF and DOCX extraction depends on the source. For images and Figma files, include a description. Links are saved as references.</p><a href="/profile">Model preference · {session.user.provider} / {session.user.model} ↗</a>{!session.settings.intake&&<p className="error">Intake is paused by the administrator.</p>}</Form>)}</div></>}
 function Admin(){
+ const {update:saveSite}=useSite()
  const [d,set]=useState(null),[error,err]=useState('')
  const reload=async()=>{try{set(await api('admin?view=directory'));err('')}catch(e){err(e.message)}}
  useEffect(()=>{reload();const t=setInterval(()=>{if(!document.hidden)reload()},15000);return()=>clearInterval(t)},[])
  if(!d)return <p>{error||'Loading…'}</p>
  const owners=new Map(d.users.map(u=>[u.id,u.name]))
- return <><div className="eyebrow"><Settings2/>Private administrator</div><h1>Studio controls</h1><div className="cols"><Form cls="panel" label="Create account" done="Member added" action={async f=>{await api('admin/users','POST',fields(f));f.reset();await reload()}}><h3>Invite a member</h3><p>Share the initial sign-in details privately. No automatic email is sent.</p><Field label="Full name" name="name"/><Field label="Email" name="email" type="email"/><Field label="Initial password · 14–72 characters" name="password" type="password" autoComplete="new-password" minLength={14} maxLength={72}/></Form>
+ return <><div className="eyebrow"><Settings2/>Private administrator</div><h1>Studio controls</h1><ControlCenter api={api} onSaved={saveSite}/><div className="cols"><Form cls="panel" label="Create account" done="Member added" action={async f=>{await api('admin/users','POST',fields(f));f.reset();await reload()}}><h3>Invite a member</h3><p>Share the initial sign-in details privately. No automatic email is sent.</p><Field label="Full name" name="name"/><Field label="Email" name="email" type="email"/><Field label="Initial password · 14–72 characters" name="password" type="password" autoComplete="new-password" minLength={14} maxLength={72}/></Form>
  <Form cls="panel" label="Save settings" done="Settings updated" action={async f=>{const v=fields(f);await api('admin/settings','PATCH',{intake:!!v.intake,max_mb:+v.max_mb,providers:providerOptions(v.providers)});await reload()}}><h3>Project settings</h3><label className="check"><input name="intake" type="checkbox" defaultChecked={d.settings.intake}/>Accept new projects</label><Field name="max_mb" label="Maximum upload size in MB" type="number" min={1} max={20} defaultValue={d.settings.max_mb}/><ProviderImport initial={d.settings.providers}/><p>These preferences do not grant access to a provider. {d.settings.allow_ai?'Verified for review · '+d.settings.verified_model:'Model checks pending. External execution is paused.'}</p></Form></div>
  <div className="panel"><h3>Members · {d.users.length}</h3>{error&&<p role="alert">{error}</p>}<Directory label="Members" rows={d.users} group={u=>u.admin?'Administrator':u.enabled?'Enabled':'Disabled'} text={u=>u.name+' '+u.email}
  columns={['Member','Email','Role','Status']} values={u=>[u.name,u.email,u.admin?'Administrator':'Member',u.enabled?'Enabled':'Disabled']}>
@@ -166,4 +177,4 @@ function ArchitecturePage(){
  useEffect(()=>{document.title='Software delivery architecture · Riseup Labs Studio'},[])
  return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a><a href="/progress">Delivery report ↗</a></footer></main></>
 }
-createRoot(document.getElementById('root')).render(['/architecture','/architecture/'].includes(location.pathname)?<ArchitecturePage/>:['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>)
+createRoot(document.getElementById('root')).render(<Site>{['/architecture','/architecture/'].includes(location.pathname)?<ArchitecturePage/>:['/project-runs','/project-runs/'].includes(location.pathname)?<><Top/><ProjectRuns/></>:['/','/office','/office/'].includes(location.pathname)?<Home/>:<Private/>}</Site>)

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "google-play-publisher-agent",
+    "name": "Google Play Publisher Agent",
+    "group": "Publishing",
+    "description": "Prepares Android releases, checks Play Console eligibility and privacy, and coordinates approved test tracks, production review and staged recovery.",
+    "steps": [
+      "Match the signed Android App Bundle to the package, developer account, upload certificate, version code and independent QA evidence.",
+      "Review localized listings, app access, SDK data flows and policy declarations. Resolve discrepancies with the privacy owner.",
+      "Choose the authorized internal, closed, open or production track. Check tester and production eligibility before requesting a specific upload or submission decision.",
+      "Reconcile Play review and publishing states with the approved audience, territories and release timing. Stop any unapproved public submission.",
+      "Monitor Android vitals against the previous version. Route incidents to SQA and engineering, then verify an approved halt, correction or expansion."
+    ],
+    "handoff": "Return the package and version code, bundle digest, account reference, track and audience, approved actions, sanitized QA and policy findings, observed store state, rollout metrics and next owner. Label every unexecuted action as a draft.",
+    "skills": [
+      "play-release-preflight",
+      "play-listing-privacy",
+      "play-track-review",
+      "play-rollout-recovery"
+    ]
+  },
+  {
+    "id": "app-store-publisher-agent",
+    "name": "App Store Publisher Agent",
+    "group": "Publishing",
+    "description": "Checks signed Apple builds, TestFlight distribution, App Store disclosures and review readiness, then coordinates approved releases and corrective versions.",
+    "steps": [
+      "Match the archive, bundle ID, platform, team, marketing version and build number to signing, entitlements, device tests and the intended App Store Connect record.",
+      "Reconcile product page metadata, app privacy, third-party SDK behavior, export compliance and reviewer access with accountable owners.",
+      "Check processing and TestFlight eligibility for the approved group. Separate beta review from public App Review and verify the precise selected build.",
+      "Bind each submission and release decision to the team, build digest, target, metadata revision, territories and timing. Prohibit public submission without explicit approval.",
+      "Track review messages, phased distribution and build-specific crash trends. Prepare a verified corrective version when necessary."
+    ],
+    "handoff": "Return the team reference, app, platform, version and build, archive digest, TestFlight or App Store destination, approved actions, review status, release mode, QA and monitoring evidence, unresolved issues and next owner.",
+    "skills": [
+      "ios-store-preflight",
+      "ios-listing-privacy",
+      "ios-testflight-review",
+      "ios-rollout-recovery"
+    ]
+  }
+]

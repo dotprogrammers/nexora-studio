@@ -35,6 +35,281 @@
         }
       }
     },
+    "/site": {
+      "get": {
+        "summary": "Read public branding, motion, office and section visibility",
+        "tags": [
+          "site"
+        ],
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "brand": {
+                      "type": "string",
+                      "maxLength": 32
+                    },
+                    "hero": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "intro": {
+                      "type": "string",
+                      "maxLength": 260
+                    },
+                    "accent": {
+                      "type": "string",
+                      "pattern": "^#[a-fA-F0-9]{6}$"
+                    },
+                    "defaultOffice": {
+                      "type": "string",
+                      "enum": [
+                        "full",
+                        "working"
+                      ]
+                    },
+                    "backgroundMotion": {
+                      "type": "boolean"
+                    },
+                    "showArchitecture": {
+                      "type": "boolean"
+                    },
+                    "showTour": {
+                      "type": "boolean"
+                    },
+                    "showAgents": {
+                      "type": "boolean"
+                    },
+                    "showRuns": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "422": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/admin/control": {
+      "get": {
+        "summary": "Read current revision, site, Cindy readiness, integration policy and recent audit events",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "422": {
+            "description": "Invalid input"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Apply a revision-checked control change as administrator",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "422": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Revision has changed. Reload controls before saving."
+          }
+        },
+        "description": "Send the revision from GET and at least one change. Supply a new secret or clearSecret, never both. Account identifiers and secrets are encrypted and never returned. An enabled policy does not execute a third-party request.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "site": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "brand": {
+                        "type": "string",
+                        "maxLength": 32
+                      },
+                      "hero": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "intro": {
+                        "type": "string",
+                        "maxLength": 260
+                      },
+                      "accent": {
+                        "type": "string",
+                        "pattern": "^#[a-fA-F0-9]{6}$"
+                      },
+                      "defaultOffice": {
+                        "type": "string",
+                        "enum": [
+                          "full",
+                          "working"
+                        ]
+                      },
+                      "backgroundMotion": {
+                        "type": "boolean"
+                      },
+                      "showArchitecture": {
+                        "type": "boolean"
+                      },
+                      "showTour": {
+                        "type": "boolean"
+                      },
+                      "showAgents": {
+                        "type": "boolean"
+                      },
+                      "showRuns": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "cindy": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "enabled"
+                    ]
+                  },
+                  "integrations": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "enum": [
+                            "github",
+                            "figma",
+                            "apifox",
+                            "google-drive",
+                            "google-sheets",
+                            "gmail",
+                            "google-play",
+                            "app-store",
+                            "elevenlabs",
+                            "device-simulator"
+                          ]
+                        },
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "account": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "writeOnly": true,
+                          "nullable": true,
+                          "description": "Blank retains the saved account."
+                        },
+                        "scope": {
+                          "type": "string",
+                          "maxLength": 250,
+                          "nullable": true
+                        },
+                        "secret": {
+                          "type": "string",
+                          "maxLength": 12000,
+                          "writeOnly": true,
+                          "format": "password"
+                        },
+                        "clearSecret": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "enabled",
+                        "account",
+                        "scope"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "minProperties": 2
+              }
+            }
+          }
+        }
+      }
+    },
     "/session": {
       "get": {
         "summary": "Get signed-in account and CSRF token",
