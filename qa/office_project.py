@@ -48,10 +48,10 @@ with sync_playwright() as w:
     print('PASS private fixture has recorded feedback, paused review, pending roles and no simulation controls',flush=True)
     model['stage']='awaiting_harness'
     model['meta']['review_status']='queued'
-    page.wait_for_selector('.agent-tag[aria-label="Strategy, Pending"]',timeout=16000)
+    page.wait_for_selector('.agent-tag[data-station="Strategy"][data-status="Pending"]',timeout=16000)
     assert page.locator('.handoff,.agent-tag[data-status="Active"]').count()==0
     model['meta']['review_status']='blocked'
-    page.wait_for_selector('.agent-tag[aria-label="Strategy, Stopped"]',timeout=16000)
+    page.wait_for_selector('.agent-tag[data-station="Strategy"][data-status="Stopped"]',timeout=16000)
     assert page.locator('.agent-tag[data-status="Inactive"]').count()==5
     print('PASS real polling loop responds to queued and blocked fixture data without replaying handoffs',flush=True)
     def verify_people(expected):

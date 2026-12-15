@@ -1,0 +1,119 @@
+/* The same list controls are used in the wide directory and the narrow project rail. */
+.bar-tools,.file-actions,.pager,.pager>div,.pager label,.results,.tools{display:flex;align-items:center;gap:10px}
+.bar-tools{order:3;flex:none}
+.bar nav{order:2}
+.bar nav a{padding-block:10px}
+.records{container-type:inline-size;min-width:0;scroll-margin-top:18px;outline:none}
+.records .tools{min-width:0;flex-wrap:wrap}
+.records .find{position:relative;flex:1 1 190px;min-width:0}
+.find svg{position:absolute;top:50%;left:14px;transform:translateY(-50%);width:17px;color:#bbb8b8;pointer-events:none}
+.records .find input{max-width:none;padding-left:40px}
+input::placeholder,textarea::placeholder{color:#aaa7ab;opacity:1}
+.records input,.records select,.records button{height:44px;min-width:0;padding:9px 13px;font-size:15px}
+.records input{appearance:none;-webkit-appearance:none}
+.records select{width:auto;max-width:100%;text-overflow:ellipsis}
+.tools select{flex:0 1 210px}
+.records .csv{background:#fab57410;border-color:#ffb47c44;color:#ffbf89}
+.records .results{justify-content:space-between;min-height:40px;color:#c8c5c4;font-size:13px;font-variant-numeric:tabular-nums}
+.records button{align-items:center;justify-content:center}
+.records .reset-list{border:0;background:none;color:#ffb777;font-size:14px;height:38px;padding:0 4px}
+.reset-list svg{width:14px}
+.records .directory{margin-top:0}
+.records summary{min-height:42px}
+.records .empty{margin:0 0 8px}
+.records button:disabled{cursor:default;opacity:.5}
+.pager,.pager>div,.pager label{display:flex;align-items:center;gap:9px}
+.pager{justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:16px;margin-top:18px;font-size:14px}
+.pager label{font-size:14px;color:#cac6c5}
+.pager span{font-variant-numeric:tabular-nums;text-align:center;min-width:44px}
+.pager button{padding:0;width:44px}
+.pager select{min-width:64px}
+.pager select,.tools select,.panel select{padding-right:30px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23f4cbad' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
+.workspace{grid-template-columns:minmax(277px,1fr) minmax(0,2.8fr)}
+.workspace aside{min-width:0;grid-template-columns:minmax(0,1fr)}
+.workspace-list{display:grid;gap:7px}
+.workspace-list button{height:auto;justify-content:flex-start;align-items:flex-start}
+.workspace-list small{margin:3px 0 0}
+.workspace-list button>svg{margin-top:3px}
+.private .panel,.panel label,.panel .chips>*,.panel .actions>*,.panel .downloads,.downloads a,.file-actions>*,.panel video,.stack,.panel .records,.panel .task>*{min-width:0;max-width:100%}
+.private .panel.narrow{max-width:660px}
+.panel label{grid-template-columns:minmax(0,1fr)}
+.panel .check{display:flex}
+.panel input,.panel textarea,.panel select,.login input{font-size:16px}
+.panel input[type=file]{overflow:hidden;text-overflow:ellipsis;padding:9px;max-width:100%;font-size:15px}
+.panel input[type=file]::file-selector-button{font:inherit;padding:6px 10px;background:#352b23;color:#ffbe92;border-radius:8px;border:1px solid #ffc38a42;margin-right:10px}
+.panel input[hidden]{display:none!important}
+.source-field p,.provider-file p{font-size:14px;margin-top:10px}
+.file-actions{flex-wrap:wrap;margin:12px 0}
+.file-actions button{flex:1 0 auto;font-size:14px}
+.panel .downloads a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;min-height:46px;overflow-wrap:anywhere}
+.panel .task,.panel .event,.panel .chips>*,.panel small,.records summary div{overflow-wrap:anywhere}
+.panel .chips{min-width:0}
+.top .menu{width:44px;height:44px}
+.records .task button{flex-shrink:0}
+.records .tools .find{max-width:600px}
+.node,.flowdetail>*,.video>*,.directory>*,.login>*,.floor-heading,.floor-picker>label{min-width:0}
+.node,.flowdetail,.video,.directory{overflow-wrap:anywhere}
+h1 b{-webkit-background-clip:text}
+@container (max-width:548px) {
+  .records .tools .find{flex-basis:100%}
+  .tools select{flex:1 1 0%;min-width:0}
+  .records .tools{gap:8px}
+  .records input,.records select{font-size:16px}
+  .records .csv{padding:8px 12px}
+}
+@container (max-width:291px){
+  .pager{gap:7px}
+  .pager>div{gap:2px}
+  .pager label{font-size:0;gap:0}
+  .pager select{min-width:61px;padding-left:9px}
+  .pager button{width:40px}
+  .records .csv{padding-inline:10px;gap:5px}
+}
+@media(max-width:990px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .workspace aside{max-height:none;overflow:visible}
+ .workspace-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar{gap:10px}
+ .bar nav{gap:16px}
+}
+@media(max-width:850px){
+ .bar-tools{margin-left:auto;gap:7px}
+ .top .bar nav.open{max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);overflow:auto;gap:2px;padding-block:12px}
+ .bar nav a{min-height:44px}
+ .bar .small{min-height:42px;white-space:nowrap}
+ .workspace-aside{min-width:0}
+ .floor-picker select{font-size:16px!important}
+ .workspace .stack{grid-row:1}
+ .workspace:has(>form) form.panel{grid-row:1}
+}
+@media(max-width:540px){
+ .bar-tools{gap:6px}
+ .bar .brand{gap:8px;font-size:17px}
+ .bar .brand img{width:42px}
+ .bar .brand i{height:18px}
+ .bar .menu,.bar button[data-motion-control]{width:40px;height:42px}
+ .workspace-list{grid-template-columns:1fr}
+ .private .between h1{font-size:33px}
+ .panel .task small{font-size:10px}
+ .records .directory{grid-template-columns:minmax(0,1fr)}
+ .workspace>aside{padding:14px}
+ .private .panel.narrow{max-width:100%}
+ .file-actions button{padding:10px}
+ .file-actions{gap:7px}
+ .floor-heading .headcount{white-space:normal}
+}
+@media(max-width:360px){
+ .bar{gap:5px}
+ .bar-tools{gap:5px}
+ .bar .small{font-size:13px;padding-inline:9px}
+ .bar .brand{font-size:16px;gap:6px}
+ .bar .brand img{width:39px}
+ .floor-picker .new-project{padding-inline:7px}
+}
+@supports(padding:env(safe-area-inset-left)){
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+ .team-floor.floor-focus{padding-inline:max(2.5%,env(safe-area-inset-left)) max(2.5%,env(safe-area-inset-right));padding-bottom:max(32px,env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse){select,input,textarea,.floor-picker select{font-size:16px!important}}
+@media(forced-colors:active){select{appearance:auto!important}}

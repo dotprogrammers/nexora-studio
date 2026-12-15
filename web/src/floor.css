@@ -228,3 +228,14 @@ body:has(.private-floor) .private {padding-top:0;width:min(95%,1680px);max-width
 @container (max-width:400px) {
  .floor-heading .headcount {flex-basis:100%}
 }
+
+/* WebKit can include invisible option text in the document's scroll width. */
+.floor-picker .active-picker {min-width:0;max-width:24vw;overflow:hidden;border-radius:11px}
+.floor-picker .active-picker:focus-within {outline:2px solid #ff9058;outline-offset:3px}
+.floor-picker .active-picker select[aria-label] {max-width:100%;width:100%;outline:none}
+.floor-picker select {text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23f4cbad' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.floor-picker select {padding-right:34px}
+.floor-log ol:focus-visible {outline:2px solid var(--orange);outline-offset:3px}
+@container (max-width:900px){.floor-picker .active-picker{max-width:45cqw}}
+@container (max-width:560px){.floor-picker .active-picker{flex:1;max-width:none}}
+.agent-tag .seat-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

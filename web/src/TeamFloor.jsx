@@ -6,6 +6,7 @@ import './floor.css'
 const Office=lazy(()=>import('./Office.jsx'))
 const glyphs={Active:Zap,Inactive:Power,Idle:Coffee,Paused:CirclePause,Stopped:CircleStop,Completed:Check,Pending:Clock3}
 const colors=['#ff9960','#eaabfc','#81baff','#a694ff','#5be4bf','#fe91a7']
+const initials=name=>name.split(/[ /&]+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()
 const stepMs=10500
 
 function Status({value}) {
@@ -130,7 +131,7 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
         <span className="headcount" role="status"><UsersRound/>{stale?'Status unavailable':working+' '+(working===1?'agent':'agents')+' working'}</span>
       </div>
       <div className="floor-picker">
-        {demo?<label><span>Sample project</span><select aria-label="Sample project" value={sample} onChange={e=>{setSample(Number(e.target.value));chooseStep(0,reduce?'paused':'running')}}>{samples.map(([name],i)=><option key={name} value={i}>{name}</option>)}</select></label>:<><select aria-label="Active project" value={project.id} onChange={e=>onSwitch(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select>
+        {demo?<label><span>Sample project</span><select aria-label="Sample project" value={sample} onChange={e=>{setSample(Number(e.target.value));chooseStep(0,reduce?'paused':'running')}}>{samples.map(([name],i)=><option key={name} value={i}>{name}</option>)}</select></label>:<><div className="active-picker"><select aria-label="Active project" title={project.name} value={project.id} onChange={e=>onSwitch(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
           <button className="new-project" onClick={onNew}>New project</button></>}
         <button title={focus?'Exit full view':'Expand office'} aria-label={focus?'Exit full view':'Expand office'} onClick={()=>setFocus(!focus)}>{focus?<Minimize2/>:<Maximize2/>}</button>
       </div>
@@ -145,9 +146,9 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
           {!staticView&&points&&<>
             {arrow&&!zoomed&&<Transfer points={points} source={current} target={next} paused={paused} clock={clock}/>}
             {data.recorded&&!zoomed&&<Transfer points={points} source={5} target={0} paused clock={clock}/>}
-            <button className="look-closer" aria-pressed={zoomed} aria-label={zoomed?'Show whole floor':'Zoom to selected desk'} onClick={()=>{setCourierSelected(false);setZoomed(!zoomed)}}>{zoomed?<ZoomOut/>:<ZoomIn/>}<span>{zoomed?'Whole floor':'Desk view'}</span></button>
-            {points.map(({x,y},i)=>i<seating.length&&(!zoomed||i===selected)&&<button key={i} className="agent-tag" style={{left:x+'%',top:y+'%'}} data-status={badges[i]} aria-pressed={selected===i} data-occupied={Boolean(seating[i])} title={seating[i]?.name||labels[i]} aria-label={labels[i]+', '+badges[i]} onClick={()=>inspect(i)}>
-              <strong>{seating.length>6&&!zoomed?i+1:!demo&&seating[i]?seating[i].name:labels[i]}</strong><Status value={badges[i]}/>
+            <button className="look-closer" aria-pressed={zoomed} aria-label={zoomed?'Whole floor · Show whole floor':'Desk view · Zoom to selected desk'} onClick={()=>{setCourierSelected(false);setZoomed(!zoomed)}}>{zoomed?<ZoomOut/>:<ZoomIn/>}<span>{zoomed?'Whole floor':'Desk view'}</span></button>
+            {points.map(({x,y},i)=>i<seating.length&&(!zoomed||i===selected)&&<button key={i} className="agent-tag" style={{left:x+'%',top:y+'%'}} data-status={badges[i]} aria-pressed={selected===i} data-occupied={Boolean(seating[i])} title={seating[i]?.name||labels[i]} data-station={labels[i]} onClick={()=>inspect(i)}>
+              <strong>{seating.length>6&&!zoomed?i+1:!demo&&seating[i]?seating[i].name:labels[i]}</strong>{seating.length>6&&!zoomed&&<span className="seat-name">{seating[i]?.name||labels[i]}</span>} <Status value={badges[i]}/>
             </button>)}
             <div className="runner-tag" ref={courier} hidden={!walking||zoomed}><ArrowRightLeft/><b>Connector</b><Status value={mode==='paused'?'Paused':'Active'}/></div>
           </>}
@@ -162,10 +163,10 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
         </div>
         <div className="floor-detail">
           {working>0&&<div className="crew" aria-label="Working agents">{roster.map((member,i)=>
-            <button key={member.id} title={member.name+' · '+member.detail} aria-label={'Inspect '+member.name}
+            <button key={member.id} title={member.name+' · '+member.detail} aria-label={initials(member.name)+' · Inspect '+member.name}
               style={{'--accent':colors[(member.desk??0)%6]}} aria-pressed={showCourier?member.desk===null:member.desk===selected}
               onClick={()=>{if(member.desk===null){setZoomed(false);setCourierSelected(true);setFollow(true);select(current)}else inspect(member.desk)}}>
-              {member.name.split(/[ /&]+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+              {initials(member.name)}
             </button>)}</div>}
           <div className="rail-title"><small>{worker?'Working agent':'Selected desk'}</small><Status value={showCourier?'Active':badges[selected]}/></div>
           <div aria-live="polite" className="agent-card"><span style={{'--accent':colors[selected%6]}}>{showCourier?<ArrowRightLeft/>:String(selected+1).padStart(2,'0')}</span>
@@ -175,7 +176,7 @@ export default function TeamFloor({samples,project,stale,selected:choice,select,
         </div>
         <div className="floor-log"><div className="rail-title"><small>{demo?'Handoff log':'Recent activity'}</small><History/></div>
           {!log.length&&<p>No activity recorded yet.</p>}
-          <ol>{log.slice(0,3).map((item,i)=><li key={log.length-i}><div><b>{item.actor}</b><p>{item.message}</p></div>{item.created_at&&<time>{new Date(item.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time>}</li>)}</ol>
+          <ol tabIndex={0} aria-label="Recent activity">{log.slice(0,3).map((item,i)=><li key={log.length-i}><div><b>{item.actor}</b><p>{item.message}</p></div>{item.created_at&&<time>{new Date(item.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time>}</li>)}</ol>
         </div>
         <div className="floor-track">
           <div className="transfer-caption">
