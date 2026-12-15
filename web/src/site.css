@@ -21,3 +21,5 @@ html[data-site-motion=off] .ambient{animation:none!important}
 .tour-index{justify-content:space-between;gap:5px;font-variant-numeric:tabular-nums;color:#c4bab5}
 .tour-index button{padding:7px 10px}
 .tour-index button:disabled{opacity:.6}
+
+.private h3[id]{scroll-margin-top:100px}

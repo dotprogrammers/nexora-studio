@@ -278,10 +278,6 @@ def run(args):
                 def guard(route):
                     req = route.request
                     url = urlsplit(req.url)
-                    # WebKit loads its native video player icons from local object URLs.
-                    # Only this page's own read-only blob requests may bypass the network guard.
-                    if req.method == "GET" and req.url.startswith("blob:" + origin + "/"):
-                        return route.continue_()
                     if (req.method not in {"GET", "HEAD", "OPTIONS"} or not req.url.startswith(origin + "/")
                             or (url.path != "/api/site" and re.match(r"^/(api|admin|app|login|profile)(?:/|$)", url.path))):
                         errors.append("Blocked request " + req.method + " " + url.path)
@@ -294,7 +290,9 @@ def run(args):
                     else:
                         route.continue_()
 
-                context.route("**/*", guard)
+                # Local WebKit media-control blob URLs never go to the network.
+                # Intercept network traffic only, including third-party subresources.
+                context.route(re.compile(r"^https?://", re.I), guard)
                 context.route_web_socket("**/*", lambda ws: (errors.append("Blocked WebSocket"), ws.close()))
                 page.on("pageerror", lambda e: errors.append(str(e)[:400]))
                 page.on("console", lambda m: errors.append(m.text[:400]) if m.type == "error" else None)

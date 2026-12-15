@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 
 const architecture=process.argv.includes('--architecture')
+const full=process.argv.includes('--full')
 const moduleId=resolve('src/offline-entry.jsx')
 const entry=architecture?[
   "import React from 'react'",
@@ -18,7 +19,14 @@ const entry=architecture?[
   "import './studio.css'",
   "import TeamFloor from './TeamFloor.jsx'",
   readFileSync('src/main.jsx','utf8').match(/const samples=\[[\s\S]*?\]\]\nfunction Brand/)[0].split('\nfunction Brand')[0],
-  "function Local(){const [i,set]=useState(0);return <TeamFloor samples={samples} selected={i} select={set}/>}",
+  ...(full?[
+    "import FullOffice from './FullOffice.jsx'",
+    "import {departmentRoster} from './workforce.mjs'",
+    "import {roles} from './catalog.json'",
+    "import './site.css'",
+    "const employees=departmentRoster(roles)",
+    "function Local(){const [i,set]=useState(0);const [working,show]=useState(false);return working?<><div className='floor-return'><button onClick={()=>show(false)}>Full office</button><span>Sample projects</span></div><TeamFloor samples={samples} selected={i} select={set}/></>:<FullOffice employees={employees} hero='Virtual office' onWorkingView={()=>show(true)}/>}"
+  ]:["function Local(){const [i,set]=useState(0);return <TeamFloor samples={samples} selected={i} select={set}/>}"]),
   "createRoot(document.getElementById('floor')).render(<Local/>)"
 ].join('\n')
 const out=await build({
@@ -46,6 +54,7 @@ let html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
   '<div class="offline"><button type="button" data-motion-control aria-label="Background motion"></button> Offline demo &nbsp; <a href="https://studio.rultest5.com/office">Online office ↗</a></div></div></header>'+
   '<main id="floor" class="studio-home"></main><script>'+ambientJS+'</script><script>'+script+'</script><template id="library-notices">'+notices.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></body></html>'
 if(architecture) html=html.replace('Team floor •','Architecture •').replace('Offline demo','AI-DLC').replace('/office">Online office','/architecture">Live architecture')
-const destination=architecture?'dist/studio-flow.html':(process.argv[2]||'dist/office-demo.html')
+if(full)html=html.replace('Team floor •','Departments •').replace('/office">Online office','/">Online office')
+const destination=full?'dist/full-office.html':architecture?'dist/studio-flow.html':(process.argv[2]||'dist/office-demo.html')
 writeFileSync(destination,html)
 console.log(destination,Buffer.byteLength(html),'bytes')

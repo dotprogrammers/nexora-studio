@@ -271,6 +271,21 @@ export default function ControlCenter({ api, onSaved }) {
   const [draft, setDraft] = useState(null)
   const [latest, setLatest] = useState(null)
   const [section, setSection] = useState('site')
+  useEffect(() => {
+    if (!saved) return
+    const show = () => {
+      const id = window.location.hash.slice(1)
+      if (sections.some(([key]) => key === id)) {
+        setSection(id)
+        document.querySelector('.cc-nav')?.scrollIntoView({block:'center',behavior:'instant'})
+      } else if (['members','settings','reports','invite'].includes(id)) {
+        document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'})
+      }
+    }
+    show()
+    window.addEventListener('hashchange', show)
+    return () => window.removeEventListener('hashchange', show)
+  }, [Boolean(saved)])
   const [query, setQuery] = useState('')
   const [selected, select] = useState('github')
   const [busy, setBusy] = useState('loading')
@@ -425,7 +440,7 @@ export default function ControlCenter({ api, onSaved }) {
       <div><dt>Connectors allowed</dt><dd>{saved.integrations.filter(row => row.enabled).length} / {saved.integrations.length}</dd></div>
     </dl>
     <div className="cc-nav" role="group" aria-label="Control center sections">
-      {sections.map(([key, label, Icon]) => <button key={key} type="button" onClick={() => setSection(key)}
+      {sections.map(([key, label, Icon]) => <button key={key} type="button" onClick={() => { setSection(key); window.history.replaceState(null, '', '#' + key) }}
         aria-label={label} aria-pressed={section === key}><Icon aria-hidden="true" />{label}
         {((key === 'site' && siteEdited) || (key === 'cindy' && cindyEdited) || (key === 'integrations' && edits.length > 0)) &&
           <i aria-label="Unsaved changes" role="img" />}</button>)}
