@@ -6,13 +6,13 @@ test ! -e "$base"
 ! ss -ltnH | grep -q ':8456 '
 test ! -e /etc/nginx/conf.d/$domain.conf
 useradd --system --home-dir "$base" --shell /sbin/nologin nexora
-install -d -m 755 "$base" "$base/web" "$base/acme"
+install -d -m 755 "$base" "$base/web" "$base/webroot" "$base/acme"
 install -d -m 750 -o root -g nexora "$base/api" /etc/nexora
 install -d -m 700 -o nexora -g nexora "$base/state"
-sudo -u postgres createuser --no-createdb --no-createrole --no-superuser nexora
-sudo -u postgres createdb -O nexora nexora
+PGHOST=127.0.0.1 PGUSER=postgres psql -v ON_ERROR_STOP=1 -q -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname='nexora') THEN CREATE USER nexora NOCREATEDB NOCREATEROLE NOSUPERUSER; END IF; END \$\$;"
+PGHOST=127.0.0.1 PGUSER=postgres psql -v ON_ERROR_STOP=1 -q -tc "SELECT 1 FROM pg_database WHERE datname='nexora'" | grep -q 1 || PGHOST=127.0.0.1 PGUSER=postgres createdb -O nexora nexora
 pass=$(openssl rand -hex 32)
-sudo -u postgres psql -v ON_ERROR_STOP=1 -q <<SQL
+PGHOST=127.0.0.1 PGUSER=postgres psql -v ON_ERROR_STOP=1 -q <<SQL
 ALTER ROLE nexora PASSWORD '$pass';
 REVOKE ALL ON DATABASE nexora FROM PUBLIC;
 SQL
@@ -49,6 +49,6 @@ server {
  location / { return 302 https://\$host\$request_uri; }
 }
 NGINX
-restorecon -RF "$base" /etc/nginx/conf.d/$domain.conf
+command -v restorecon >/dev/null && restorecon -RF "$base" /etc/nginx/conf.d/$domain.conf || true
 nginx -t 2>&1|tail -2 && systemctl reload nginx
 certbot certonly --non-interactive --agree-tos --webroot -w "$base/acme" -d "$domain" --keep-until-expiring

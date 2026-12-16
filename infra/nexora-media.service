@@ -6,7 +6,7 @@ User=nexora
 Group=nexora
 WorkingDirectory=/var/www/studio.cuteadmoa.site/api
 Environment=DB_QUEUE_RETRY_AFTER=300
-ExecStart=/usr/local/bin/php artisan queue:work --queue=media --sleep=3 --tries=1 --timeout=235 --max-time=3600
+ExecStart=/usr/bin/php artisan queue:work --queue=media --sleep=3 --tries=1 --timeout=235 --max-time=3600
 Restart=always
 RestartSec=5
 PrivateTmp=true
