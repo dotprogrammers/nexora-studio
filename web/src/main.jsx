@@ -73,7 +73,6 @@ function Top({user}) {
    </div>
    <nav id="site-nav" aria-label="Main" className={menu?'open':''} onClick={()=>setMenu(false)}>
      {user?<><WorkspaceLink to="/app">Projects</WorkspaceLink><WorkspaceLink to="/profile">Profile</WorkspaceLink><a href="/architecture">Architecture</a>{user.admin&&<WorkspaceLink to="/admin">Admin</WorkspaceLink>}</>:<><a href="/#office">Office</a>{site.showArchitecture&&<a href="/#architecture">Architecture</a>}{site.showAgents&&<a href="/#team">Agents</a>}{site.showTour&&<a href="/#tour">Video tour</a>}</>}
-     <a href="/progress">Progress</a>
    </nav></div></header>
 }
 function Team(){return <section className="section" id="team"><div className="eyebrow"><Workflow/>02 / Agent directory</div><h2>{roles.length} roles, {Object.keys(skills).length} selected skills</h2><p className="intro">Open a role for responsibilities, handoffs and skill references and source documentation. These are the roles configured for Studio. AI review requires a verified model. Automated engineering and release tasks are planned.</p><Directory label="Agents" rows={roles} group={r=>r.group} filterName="group" text={r=>[r.name,r.group,r.description,r.handoff,...r.skills].join(' ')} placeholder="Search agents or skills" searchLabel="Filter agents and skills" className="directory"
@@ -90,7 +89,7 @@ function Home(){
  <div className="wrap">
  {site.showArchitecture&&<><Architecture/><a className="case-launch" href="/engineering"><Workflow/><span><strong>Try the service architecture lab</strong><small>Change six connected services, compare build waves and export a design.</small></span><ArrowUpRight/></a></>}{site.showAgents&&<Team/>}
  {site.showTour&&<GuidedTour/>}
- <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/progress">Delivery report</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
+ <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
 let token=''
 async function api(path,method='GET',body){
  if(demoRoute())throw Error('Private operations are unavailable in the demo.')
@@ -292,7 +291,7 @@ function Private({pathname,demo}){
 }
 function ArchitecturePage(){
  useEffect(()=>{document.title='Software delivery architecture · Riseup Labs Studio'},[])
- return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a><a href="/progress">Delivery report ↗</a></footer></main></>
+ return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a></footer></main></>
 }
 function Root(){
  const [revision,refresh]=useState(0)

@@ -113,6 +113,6 @@ function Replay({run}){
         <track kind="captions" label="English" srcLang="en" src={'/runs/'+run.key+'.vtt'} default/>
       </video>
     </section>
-    <footer><a href="/">Virtual office</a><a href="/progress">Delivery report</a><a href="/login">Open private workspace ↗</a></footer>
+    <footer><a href="/">Virtual office</a><a href="/login">Open private workspace ↗</a></footer>
   </>
 }

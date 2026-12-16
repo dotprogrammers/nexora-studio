@@ -157,6 +157,6 @@ export default function Architecture({standalone=false,offline=false}){
   <button className="arch-roster" aria-expanded={open} onClick={()=>{setPlay(false);setOpen(!open)}}><UsersRound/>G{index} · {gate.team.length} roles and their skills <ChevronDown/></button>
   {open&&<RoleList key={index} gate={gate}/>}
   <div className="arch-references" onToggleCapture={e=>{if(e.target.open)setPlay(false)}}><Coverage/><Plugins/></div>
-  <div className="arch-bottom"><span>Architecture walkthrough · Project activity is shown in the office.</span><div className="arch-links"><a href={url('/engineering')}>Service architecture lab <ArrowRight/></a><a href={url('/progress')}>Requirements checklist <ArrowRight/></a><a href={url('/project-runs')}>Recorded projects <ArrowUpRight/></a><a href={url('/swagger.html')}>Swagger API <ArrowUpRight/></a></div></div>
+  <div className="arch-bottom"><span>Architecture walkthrough · Project activity is shown in the office.</span><div className="arch-links"><a href={url('/engineering')}>Service architecture lab <ArrowRight/></a><a href={url('/project-runs')}>Recorded projects <ArrowUpRight/></a><a href={url('/swagger.html')}>Swagger API <ArrowUpRight/></a></div></div>
  </section>
 }
