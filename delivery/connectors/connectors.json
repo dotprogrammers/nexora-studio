@@ -1,5 +1,5 @@
 {
-  "schema": "riseuplabs-studio/connectors@1",
+  "schema": "nexora-studio/connectors@1",
   "source_of_truth": "api/app/AdminControl.php CONNECTORS (mirrored in web/src/demo-data/studio.mjs)",
   "connectors": {
     "github": {

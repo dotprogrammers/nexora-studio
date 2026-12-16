@@ -2,9 +2,9 @@
 # Start only in the dedicated systemd service's private D-Bus session.
 set -euo pipefail
 umask 077
-cd /opt/rulstudio-cindy
-[[ "$(id -un)" = rulcindy && "$HOME" = /opt/rulstudio-cindy ]]
-export XDG_RUNTIME_DIR=/run/rulstudio-cindy
+cd /opt/nexora-cindy
+[[ "$(id -un)" = rulcindy && "$HOME" = /opt/nexora-cindy ]]
+export XDG_RUNTIME_DIR=/run/nexora-cindy
 export XDG_DATA_DIRS="$HOME/lib/usr/share:/usr/share"
 gnome-keyring-daemon --unlock --components=secrets < "$CREDENTIALS_DIRECTORY/unlock" >/dev/null
 gnome-keyring-daemon --start --components=secrets >/dev/null

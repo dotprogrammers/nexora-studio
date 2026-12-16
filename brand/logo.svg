@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 512" role="img" aria-label="Nexora Studio — studio.cuteadmoa.site">
+  <title>Nexora Studio</title>
+  <defs>
+    <linearGradient id="diag" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <ellipse cx="256" cy="256" rx="208" ry="84" fill="none" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="6" transform="rotate(-24 256 256)"/>
+    <polygon points="128,128 192,128 384,384 320,384" fill="url(#diag)"/>
+    <rect x="128" y="128" width="64" height="256" fill="#7C3AED"/>
+    <rect x="320" y="128" width="64" height="256" fill="#06B6D4"/>
+    <circle cx="384" cy="128" r="28" fill="#EC4899" stroke="#050816" stroke-width="8"/>
+  </g>
+  <text x="464" y="262" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#FFFFFF">Nexora <tspan fill="#7C3AED">Studio</tspan></text>
+  <text x="468" y="322" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#06B6D4">studio.cuteadmoa.site</text>
+</svg>

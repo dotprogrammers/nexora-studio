@@ -2,7 +2,7 @@
 
 ## Additional package verification
 
-The [first Android CI build](https://github.com/Riseuplabs-Mission-Control/riseuplabs-studio/actions/runs/49475063804) and the [rebuild with updated tooling](https://github.com/Riseuplabs-Mission-Control/riseuplabs-studio/actions/runs/49477259479) passed on Linux with Java 21. The updated artifact matched GitHub’s SHA-256 digest. Its APK passed ZIP integrity checks and contains the manifest, application bytecode, and Capacitor configuration for the exact Studio HTTPS origin. Android installation and runtime behavior remain unverified.
+The [first Android CI build](https://github.com/dotprogrammers/nexora-studio/actions/runs/49475063804) and the [rebuild with updated tooling](https://github.com/dotprogrammers/nexora-studio/actions/runs/49477259479) passed on Linux with Java 21. The updated artifact matched GitHub’s SHA-256 digest. Its APK passed ZIP integrity checks and contains the manifest, application bytecode, and Capacitor configuration for the exact Studio HTTPS origin. Android installation and runtime behavior remain unverified.
 
 - Latest debug build — `dist/Studio-Android-debug-68049f3.apk`
 - Archive SHA-256 — `306736807e067704836ed9ed855f4e6e4cf28f60796d6467ad4b5cef1804cae3`
@@ -28,7 +28,7 @@ Toolchain: Node 26.10.0, npm 11.19.1, Capacitor 9.2.0, Electron 45.7.0, Electron
 
 Paths are relative to `clients/` and ignored by Git:
 
-- `dist/mac-arm64/Riseup Labs Studio.app` — unsigned desktop app, approximately 265 MB.
+- `dist/mac-arm64/Nexora Studio.app` — unsigned desktop app, approximately 265 MB.
 - `build/ios/Build/Products/Debug-iphoneos/App.app` — unsigned iOS device app, approximately 2.5 MB; compilation artifact, not an installable IPA.
 - `build/desktop-smoke.png` — rendered desktop connection view.
 - `build/desktop-smoke.log`, `build/ios-build.log`, `build/mac-package.log` — test/build receipts.

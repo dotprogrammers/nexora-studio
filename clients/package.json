@@ -1,11 +1,11 @@
 {
-  "name": "riseuplabs-studio-clients",
+  "name": "nexora-studio-clients",
   "version": "0.1.0",
   "private": true,
-  "description": "Native mobile and desktop shells for Riseup Labs Studio",
-  "author": "Riseup Labs",
+  "description": "Native mobile and desktop shells for Nexora Studio",
+  "author": "Nexora Studio",
   "license": "UNLICENSED",
-  "homepage": "https://studio.rultest5.com",
+  "homepage": "https://studio.cuteadmoa.site",
   "main": "desktop/main.cjs",
   "scripts": {
     "start": "electron .",

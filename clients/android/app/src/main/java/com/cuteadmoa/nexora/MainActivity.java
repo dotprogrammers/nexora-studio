@@ -1,4 +1,4 @@
-package com.riseuplabs.studio;
+package com.cuteadmoa.nexora;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

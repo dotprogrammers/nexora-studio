@@ -9,7 +9,7 @@
 .access-page .panel input {font-size:16px}
 .access-page form.panel {display:grid;gap:18px;margin:0;padding:clamp(18px,2.2vw,32px)}
 .access-page form.panel label,.access-page .actions {margin:0}
-.top .bar .try-demo {background:#ff792f;color:#18110d;border:1px solid #ff9f61;font-weight:650}
+.top .bar .try-demo {background:#7C3AED;color:#18110d;border:1px solid #ff9f61;font-weight:650}
 .top .bar .try-demo:hover {background:#ffac72}
 .top .bar .small {min-height:44px;white-space:nowrap}
 @media(max-width:1050px) {

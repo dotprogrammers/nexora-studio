@@ -9,7 +9,7 @@ import './control-center.css'
 
 const defaults = {
   brand: 'Studio', hero: 'Virtual office', intro: 'Follow projects and the people working on them.',
-  accent: '#ff792f', backgroundMotion: true, showArchitecture: true, showAgents: true,
+  accent: '#7C3AED', backgroundMotion: true, showArchitecture: true, showAgents: true,
   showTour: true, showRuns: true, defaultOffice: 'full'
 }
 const sections = [
@@ -224,7 +224,7 @@ function Frontend({ site, copy, updateCopy, update, demo }) {
       <Field label="Footer note" value={copy.footer_note} onChange={setCopy('footer_note')} limit={260} />
       <div className="cc-colors">
         <Field label="Accent color" value={site.accent} onChange={set('accent')} limit={7}
-          placeholder="#ff792f" spellCheck={false} aria-invalid={!accentPattern.test(site.accent)} />
+          placeholder="#7C3AED" spellCheck={false} aria-invalid={!accentPattern.test(site.accent)} />
         <input type="color" aria-label="Choose accent color" value={accent} onChange={e => set('accent')(e.target.value)} />
       </div>
       {!accentPattern.test(site.accent) && <p className="cc-warning" role="alert">Enter # followed by six hexadecimal digits.</p>}

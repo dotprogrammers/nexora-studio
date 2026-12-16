@@ -186,8 +186,8 @@ export function seedDemo(accounts) {
     control: {
       revision: audit.length, integrations, audit, grants, limits, deployment, copy,
       site: {
-        brand: 'Studio', hero: 'Virtual office', intro: 'Follow projects and the people working on them.',
-        accent: '#ff792f', backgroundMotion: true, showArchitecture: true, showAgents: true,
+        brand: 'Nexora Studio', hero: 'Virtual office', intro: 'Follow projects and the people working on them.',
+        accent: '#7C3AED', backgroundMotion: true, showArchitecture: true, showAgents: true,
         showTour: true, showRuns: true, defaultOffice: 'full'
       },
       cindy: {enabled: false, verifiedModel: null, available: false, reviewReady: false}

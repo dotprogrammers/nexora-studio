@@ -1,4 +1,4 @@
-# Riseup Labs Studio — office art direction
+# Nexora Studio — office art direction
 
 Design review based on the supplied office reference and source inspection of `web/src/Office.jsx` and `web/src/main.jsx`. These are proposed acceptance criteria, not results of a rendered UI review.
 

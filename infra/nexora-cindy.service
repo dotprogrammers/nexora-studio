@@ -1,0 +1,30 @@
+[Unit]
+Description=Nexora Studio private Cindy Host
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+[Service]
+Type=simple
+User=rulcindy
+Group=rulcindy
+WorkingDirectory=/opt/nexora-cindy
+Environment=HOME=/opt/nexora-cindy
+Environment=PATH=/opt/nexora-cindy/lib/usr/bin:/usr/local/bin:/usr/bin:/bin
+Environment=LD_LIBRARY_PATH=/opt/nexora-cindy/lib/usr/lib64
+RuntimeDirectory=nexora-cindy
+RuntimeDirectoryMode=0700
+LoadCredentialEncrypted=unlock:/etc/nexora/cindy-keyring.cred
+ExecStart=/opt/nexora-cindy/lib/usr/bin/dbus-run-session --dbus-daemon=/opt/nexora-cindy/lib/usr/bin/dbus-daemon -- /bin/bash /opt/nexora-cindy/infra/cindy-session.sh
+UMask=0077
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nexora-cindy/harness/runtime/.state /opt/nexora-cindy/.local /opt/nexora-cindy/.config /opt/nexora-cindy/.cache
+MemoryMax=1500M
+TasksMax=160
+Restart=on-failure
+RestartSec=12
+[Install]
+WantedBy=multi-user.target

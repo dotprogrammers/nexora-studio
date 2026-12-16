@@ -1,10 +1,10 @@
 [Unit]
 Description=One Cindy acceptance review
-After=rulstudio-cindy.service
+After=nexora-cindy.service
 [Service]
 User=rulcindy
 Group=rulcindy
-WorkingDirectory=/opt/rulstudio-cindy
+WorkingDirectory=/opt/nexora-cindy
 StandardInput=socket
 StandardOutput=socket
 StandardError=journal

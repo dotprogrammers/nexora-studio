@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
-cd /opt/rulstudio-cindy
-original=/opt/rulstudio-deploy/download/host.zip
+cd /opt/nexora-cindy
+original=/opt/nexora-deploy/download/host.zip
 [[ -s "$original" ]]
 if [[ ! -f harness/runtime/.state/installation.json ]]; then
  install -o root -g rulcindy -m 0640 "$original" ./host.zip
@@ -9,6 +9,6 @@ if [[ ! -f harness/runtime/.state/installation.json ]]; then
  rm ./host.zip
 fi
 runuser -u rulcindy -- python3 harness/runtime/runtime.py configure
-install -m 0644 infra/rulstudio-cindy.service /etc/systemd/system/rulstudio-cindy.service
+install -m 0644 infra/nexora-cindy.service /etc/systemd/system/nexora-cindy.service
 systemctl daemon-reload
-systemctl enable --now rulstudio-cindy
+systemctl enable --now nexora-cindy

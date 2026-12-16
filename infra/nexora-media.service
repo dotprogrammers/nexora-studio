@@ -2,9 +2,9 @@
 Description=Studio private presentation and voice worker
 After=network.target postgresql.service
 [Service]
-User=rulstudio
-Group=rulstudio
-WorkingDirectory=/var/www/studio.rultest5.com/api
+User=nexora
+Group=nexora
+WorkingDirectory=/var/www/studio.cuteadmoa.site/api
 Environment=DB_QUEUE_RETRY_AFTER=300
 ExecStart=/usr/local/bin/php artisan queue:work --queue=media --sleep=3 --tries=1 --timeout=235 --max-time=3600
 Restart=always

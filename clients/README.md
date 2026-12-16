@@ -1,6 +1,6 @@
-# Riseup Labs Studio native clients
+# Nexora Studio native clients
 
-Five native shells for **https://studio.rultest5.com**, bundle ID `com.riseuplabs.studio`, version `0.1.0`.
+Five native shells for **https://studio.cuteadmoa.site**, bundle ID `com.cuteadmoa.nexora`, version `0.1.0`.
 
 Flutter was unavailable on the build computer. Android and iOS use Capacitor 9.2.0 with checked-in native projects. macOS, Windows and Linux share Electron 45.7.0. The server supplies the application UI and updates; these clients require connectivity and do not bundle an offline copy of the workspace.
 
@@ -23,7 +23,7 @@ npm run sync
 | --- | --- | --- | --- |
 | Android | `npm run build:android` | `android/app/build/outputs/apk/debug/app-debug.apk` | JDK 21, Android SDK 37; set `JAVA_HOME` and `ANDROID_HOME` |
 | iOS | `npm run build:ios` | `build/ios/Build/Products/Debug-iphoneos/App.app` | macOS, Xcode 27.2 verified, Swift 6; unsigned device compile |
-| macOS | `npm run pack:mac` | `dist/mac-arm64/Riseup Labs Studio.app` on Apple Silicon | macOS; defaults to host architecture |
+| macOS | `npm run pack:mac` | `dist/mac-arm64/Nexora Studio.app` on Apple Silicon | macOS; defaults to host architecture |
 | macOS distribution | `npm run package:mac` | DMG and ZIP under `dist/` | macOS; Apple credentials needed for trusted distribution |
 | Windows | `npm run package:windows` | x64 NSIS installer under `dist/` | Prefer Windows for packaging and runtime QA |
 | Linux | `npm run package:linux` | x64 AppImage and tar.gz under `dist/` | Prefer Linux for packaging and runtime QA |
@@ -34,7 +34,7 @@ For Android distribution, configure a private release keystore in Android Studio
 
 ## Navigation and security
 
-Only the exact HTTPS origin `https://studio.rultest5.com` (implicit or explicit port 443, without credentials) can appear as a remote document. Android and iOS implement this in `StudioNavigationPlugin`; Electron enforces it for document requests, frames, navigation, redirects and popups. There are no wildcard host entries. The bundled connection screen is the sole permitted local fallback document. `blob:`, `data:`, `file:`, HTTP, custom-scheme and foreign-origin navigations are denied. Same-origin popups use the existing desktop window; foreign popups are denied. No untrusted URL is passed to the operating system. The desktop menu can open the fixed Studio URL in the default browser.
+Only the exact HTTPS origin `https://studio.cuteadmoa.site` (implicit or explicit port 443, without credentials) can appear as a remote document. Android and iOS implement this in `StudioNavigationPlugin`; Electron enforces it for document requests, frames, navigation, redirects and popups. There are no wildcard host entries. The bundled connection screen is the sole permitted local fallback document. `blob:`, `data:`, `file:`, HTTP, custom-scheme and foreign-origin navigations are denied. Same-origin popups use the existing desktop window; foreign popups are denied. No untrusted URL is passed to the operating system. The desktop menu can open the fixed Studio URL in the default browser.
 
 This policy deliberately blocks external OAuth login pages, external embeds, arbitrary downloads and deep links. If Studio needs them, design and test the specific authentication/callback or download flow first; do not add a wildcard to `allowNavigation`. WebView sign-in cookies and the system browser are separate, so signing into the browser does not authenticate the shell.
 
@@ -44,7 +44,7 @@ Electron runs sandboxed, with context isolation, no Node integration, no preload
 
 ## Branding and verification
 
-Charcoal `#171717`, ember `#ff792f`, gold `#cfb97f`, mint `#9ae5c4`. `scripts/generate-assets.py` generates the R/ monogram, mobile launch images, app icons and desktop icon with Python's standard library. The offline screen supports narrow screens, safe areas and keyboard focus, and contains no scripts or native bridge calls.
+Charcoal `#050816`, ember `#7C3AED`, gold `#cfb97f`, mint `#9ae5c4`. `scripts/generate-assets.py` generates the R/ monogram, mobile launch images, app icons and desktop icon with Python's standard library. The offline screen supports narrow screens, safe areas and keyboard focus, and contains no scripts or native bridge calls.
 
 ```sh
 npm test                 # origin spoofing, blob URL, local-file and frame/resource policies

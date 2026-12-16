@@ -1,5 +1,5 @@
 import json
-api={'openapi':'3.0.3','info':{'title':'Riseup Labs Studio','version':'0.1.0','description':'Invite-only. Start with GET /session. Send the returned csrf value as X-CSRF-TOKEN on writes. Keep the returned cookie and refresh the token after login and logout. Interactive requests are disabled in the public viewer.'},'servers':[{'url':'/api'}],'paths':{},'components':{'securitySchemes':{'session':{'type':'apiKey','in':'cookie','name':'rulstudio_session'}}}}
+api={'openapi':'3.0.3','info':{'title':'Nexora Studio','version':'0.1.0','description':'Invite-only. Start with GET /session. Send the returned csrf value as X-CSRF-TOKEN on writes. Keep the returned cookie and refresh the token after login and logout. Interactive requests are disabled in the public viewer.'},'servers':[{'url':'/api'}],'paths':{},'components':{'securitySchemes':{'session':{'type':'apiKey','in':'cookie','name':'nexora_session'}}}}
 for entry in '''GET health|Check database health
 GET site|Read public branding, motion, office and section visibility
 GET admin/control|Read current revision, site, Cindy readiness, integration policy and recent audit events

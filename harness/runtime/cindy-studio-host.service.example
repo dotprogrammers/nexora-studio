@@ -2,7 +2,7 @@
 # Install as a user service only after keyring, login and foreground task acceptance.
 # See README.md; this file is never installed/enabled by runtime.py.
 [Unit]
-Description=Riseup Labs Studio — isolated official Cindy Host
+Description=Nexora Studio — isolated official Cindy Host
 After=network-online.target
 Wants=network-online.target
 

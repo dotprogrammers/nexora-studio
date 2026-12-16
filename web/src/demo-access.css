@@ -22,7 +22,7 @@
   padding: clamp(14px, 2vw, 22px);
   border: 1px solid #ff9c593f;
   border-radius: 20px;
-  background: radial-gradient(ellipse at 0 0, #ff792f10, transparent 64%), #1d1c20;
+  background: radial-gradient(ellipse at 0 0, #7C3AED10, transparent 64%), #1d1c20;
 }
 
 .demo-access .demo-access__head,

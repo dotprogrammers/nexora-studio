@@ -93,7 +93,7 @@ export default function Architecture({standalone=false,offline=false}){
  const ref=useRef(null)
  const gate=gates[index]
  const running=play&&visible
- const url=path=>offline?'https://studio.rultest5.com'+path:path
+ const url=path=>offline?'https://studio.cuteadmoa.site'+path:path
  const jump=n=>{select((n+gates.length)%gates.length);setOpen(false);setPlay(false)}
  useEffect(()=>{
   const media=matchMedia('(prefers-reduced-motion: reduce)')
@@ -114,7 +114,7 @@ export default function Architecture({standalone=false,offline=false}){
  const Heading=standalone?'h1':'h2'
  return <section className={'architecture-map'+(standalone?' arch-only':'')} id="architecture" style={{'--accent':gate.color}} data-step={index} data-tracing={running}
   onFocusCapture={e=>{if(!e.target.closest('.arch-play'))setPlay(false)}}>
-  <div className="arch-kicker"><Network/>{standalone?'Riseup Labs Studio':'01 / System map'} <i/> AI-DLC</div>
+  <div className="arch-kicker"><Network/>{standalone?'Nexora Studio':'01 / System map'} <i/> AI-DLC</div>
   <Heading>Software delivery architecture</Heading>
   <p className="arch-intro">Follow one change through five review gates. Each gate connects the people responsible, the engineering systems and the tools they need.</p>
   <p className="arch-intro"><strong>Two different tracks.</strong> Studio platform (this system): Laravel + React + PostgreSQL, fixed internally. Every client project: stack, database and targets come from its PRD/SRS blueprint or an approved model suggestion — never assumed.</p>

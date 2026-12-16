@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const EMBER = '#ff792f';
+const EMBER = '#7C3AED';
 const MINT = '#a8e2cf';
 import {stations as DEFAULT_LABELS} from './floorState.mjs';
 

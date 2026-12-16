@@ -1,8 +1,8 @@
 [Unit]
-Description=Riseup Labs Studio isolated PHP
+Description=Nexora Studio isolated PHP
 After=postgresql.service network.target
 [Service]
-ExecStart=/opt/remi/php85/root/usr/sbin/php-fpm -F -y /etc/rulstudio/fpm.conf
+ExecStart=/usr/sbin/php-fpm -F -y /etc/nexora/fpm.conf
 Restart=on-failure
 PrivateTmp=true
 ProtectHome=true

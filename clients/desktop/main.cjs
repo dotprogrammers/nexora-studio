@@ -11,7 +11,7 @@ const smokeTest = process.argv.includes('--studio-smoke-test');
 let mainWindow;
 let offlineLoad;
 
-app.setName('Riseup Labs Studio');
+app.setName('Nexora Studio');
 app.enableSandbox();
 
 function configureSession(studioSession) {
@@ -40,14 +40,14 @@ function showOffline() {
 }
 
 function createWindow() {
-  const studioSession = session.fromPartition('persist:riseuplabs-studio');
+  const studioSession = session.fromPartition('persist:nexora-studio');
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 960,
     minWidth: 360,
     minHeight: 600,
-    title: 'Riseup Labs Studio',
-    backgroundColor: '#171717',
+    title: 'Nexora Studio',
+    backgroundColor: '#050816',
     icon: path.join(__dirname, '..', 'assets', 'icon.png'),
     show: !smokeTest,
     webPreferences: {
@@ -117,7 +117,7 @@ if (!app.requestSingleInstanceLock()) {
     }
   });
   app.whenReady().then(async () => {
-    configureSession(session.fromPartition('persist:riseuplabs-studio'));
+    configureSession(session.fromPartition('persist:nexora-studio'));
     installMenu();
     await createWindow();
     if (smokeTest) {
@@ -130,13 +130,13 @@ if (!app.requestSingleInstanceLock()) {
       assert.equal(mainWindow.webContents.getURL(), offlineURL);
       const renderer = await mainWindow.webContents.executeJavaScript('({ node: typeof process, title: document.title, retry: document.querySelector("a").href })');
       assert.equal(renderer.node, 'undefined');
-      assert.equal(renderer.title, 'Riseup Labs Studio — Connection');
+      assert.equal(renderer.title, 'Nexora Studio — Connection');
       assert.equal(renderer.retry, STUDIO_URL + '/');
       const fs = require('node:fs');
       const evidenceDir = path.join(process.cwd(), 'build');
       fs.mkdirSync(evidenceDir, { recursive: true });
       fs.writeFileSync(path.join(evidenceDir, 'desktop-smoke.png'), (await mainWindow.webContents.capturePage()).toPNG());
-      await assert.rejects(mainWindow.webContents.loadURL('https://studio.rultest5.com.evil.invalid'));
+      await assert.rejects(mainWindow.webContents.loadURL('https://studio.cuteadmoa.site.evil.invalid'));
       await showOffline();
       console.log('STUDIO_SMOKE_PASS: sandbox, isolated renderer, offline view, retry and blocked foreign origin');
       app.exit(0);

@@ -1,4 +1,4 @@
-:root{--studio-accent:#ff792f}
+:root{--studio-accent:#7C3AED}
 .bar .brand{min-width:0;flex-shrink:1}
 .brand .brand-name{max-width:clamp(92px,13.4vw,210px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .studio-home .fo-eyeline>span,.studio-home .fo-counts b,.studio-home .eyebrow,.studio-home .arch-kicker,.studio-home .arch-links a,.studio-home .case-launch>svg,.brand .brand-name{color:color-mix(in srgb,var(--studio-accent),#fff 48%)}

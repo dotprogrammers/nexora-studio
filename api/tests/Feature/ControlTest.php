@@ -100,7 +100,7 @@ final class ControlTest extends TestCase
     {
         $this->getJson('/api/site')->assertOk()->assertExactJson([
             'brand' => 'Studio', 'hero' => 'Virtual office',
-            'intro' => 'Follow projects and the people working on them.', 'accent' => '#ff792f',
+            'intro' => 'Follow projects and the people working on them.', 'accent' => '#7C3AED',
             'backgroundMotion' => true, 'showArchitecture' => true, 'showAgents' => true,
             'showTour' => true, 'showRuns' => true, 'defaultOffice' => 'full',
             'copy' => self::COPY,
@@ -196,7 +196,7 @@ final class ControlTest extends TestCase
         $this->administrator();
         $bad = [
             [], ['unlisted' => true], ['site' => []], ['site' => ['accent' => '#abc']],
-            ['site' => ['accent' => '#ff792f;']], ['site' => ['showRuns' => 1]],
+            ['site' => ['accent' => '#7C3AED;']], ['site' => ['showRuns' => 1]],
             ['site' => ['hero' => '<b>Unsafe</b>']], ['site' => ['intro' => 'https://example.invalid']],
             ['site' => ['brand' => 'password=synthetic-value']], ['site' => ['defaultOffice' => 'outside']], ['site' => ['defaultOffice' => 'working']],
             ['site' => ['script' => 'anything']], ['cindy' => ['enabled' => 'false']],

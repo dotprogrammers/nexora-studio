@@ -200,7 +200,7 @@ def validate(descriptor):
         visit(root, 1, None)
 
     summary = {
-        "schema": "riseuplabs-studio/figma-summary@1",
+        "schema": "nexora-studio/figma-summary@1",
         "file": {"name": file_name, "key": file_key},
         "pages": stats["pages"],
         "frames": stats["frames"],

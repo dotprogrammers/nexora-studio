@@ -589,7 +589,7 @@ export default function FullOffice({ employees = [], hero, intro }) {
     data-walkthrough={camera.walkthrough} data-zoom={camera.zoom} data-rotation={camera.rotation}>
     <header className="fo-head">
       <div>
-        <div className="fo-eyeline"><span>Simulation</span>Riseup Labs Studio</div>
+        <div className="fo-eyeline"><span>Simulation</span>Nexora Studio</div>
         <h1 id={headingId}>{hero || 'The whole studio, in motion'}</h1>
         <p>{intro || 'Follow a sample booking project across departments. Select a numbered seat to explore a role.'}</p>
       </div>

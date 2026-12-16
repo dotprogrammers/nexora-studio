@@ -1,8 +1,8 @@
 [Unit]
 Description=Private, role-only Studio review requests
 [Socket]
-ListenStream=/run/rulstudio-review.sock
-SocketUser=rulstudio
+ListenStream=/run/nexora-review.sock
+SocketUser=nexora
 SocketMode=0600
 Accept=yes
 MaxConnections=1

@@ -31,7 +31,7 @@ def make(data,dest):
           ('04 / Activity','Latest recorded event',last,last),
           ('05 / Review','Before release','Check the test results, security findings and deployment approval for the selected build.','Verify the test results, security findings and deployment approval. This briefing alone does not certify the release.')]
     dest.mkdir(parents=True,exist_ok=True)
-    voice=PiperVoice.load('/opt/rulstudio-deploy/voice/en_US-ljspeech-medium.onnx')
+    voice=PiperVoice.load('/opt/nexora-deploy/voice/en_US-ljspeech-medium.onnx')
     elapsed=0;vtt='WEBVTT\n\n';parts=[]
     with tempfile.TemporaryDirectory(dir=dest) as td:
         work=Path(td)
@@ -49,7 +49,7 @@ def make(data,dest):
                 ratio=(x/1280)**3
                 draw.line((x,0,x,720),fill=(int(21+46*ratio),int(21+14*ratio),int(25+4*ratio)))
             draw.rounded_rectangle((70,65,1210,655),radius=30,outline='#5d4a41',width=2)
-            draw.text((116,106),'RISEUP LABS   /   STUDIO',fill='#ff9c65',font=font(23,True))
+            draw.text((116,106),'NEXORA   /   STUDIO',fill='#ff9c65',font=font(23,True))
             draw.text((1148,106),tag.upper(),anchor='ra',fill='#9de2c0',font=font(20,True))
             for n,line in enumerate(textwrap.wrap(title,27)[:3]):
                 draw.text((112,195+61*n),line,fill='#fff6ef',font=font(51,True))

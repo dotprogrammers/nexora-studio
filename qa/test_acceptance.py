@@ -38,7 +38,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
             body = json.dumps(payload).encode()
             content_type = "application/json"
         else:
-            heading = {"/": "Riseup Labs Studio", "/login": "Sign in", "/admin": "Admin · Sign in",
+            heading = {"/": "Nexora Studio", "/login": "Sign in", "/admin": "Admin · Sign in",
                        "/progress": "Delivery report"}.get(self.path, "Not found")
             broken = """<div style="width:2000px">Overflow fixture</div><script>
                 console.error('Fixture console error');
@@ -46,9 +46,9 @@ class FixtureHandler(BaseHTTPRequestHandler):
                 setTimeout(() => { throw new Error('Fixture runtime error'); }, 20);
                 </script>""" if bad else ""
             body = ("<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
-                    "<title>Studio fixture</title><style>body{margin:0;background:#17191b;color:#ff792f;font:20px system-ui}"
+                    "<title>Studio fixture</title><style>body{margin:0;background:#17191b;color:#7C3AED;font:20px system-ui}"
                     "canvas{max-width:100%}</style></head><body><main><h1>" + heading + "</h1>"
-                    "<p>Read-only acceptance fixture for Riseup Labs Studio.</p>"
+                    "<p>Read-only acceptance fixture for Nexora Studio.</p>"
                     "<canvas width='280' height='160' aria-label='Studio artwork'></canvas>"
                     + broken + "</main></body></html>").encode()
             content_type = "text/html; charset=utf-8"
@@ -61,9 +61,9 @@ class FixtureHandler(BaseHTTPRequestHandler):
 
 class AcceptanceTests(unittest.TestCase):
     def test_origin_safety(self):
-        self.assertEqual(validate_origin("https://studio.rultest5.com/"), "https://studio.rultest5.com")
+        self.assertEqual(validate_origin("https://studio.cuteadmoa.site/"), "https://studio.cuteadmoa.site")
         self.assertEqual(validate_origin("http://127.0.0.1:1234", True), "http://127.0.0.1:1234")
-        for origin, allow in (("http://studio.rultest5.com", False), ("http://studio.rultest5.com", True),
+        for origin, allow in (("http://studio.cuteadmoa.site", False), ("http://studio.cuteadmoa.site", True),
                               ("https://name:secret@example.com", False), ("https://example.com/path", False),
                               ("https://example.com?x=1", False), ("file:///etc/passwd", False)):
             with self.subTest(origin=origin):

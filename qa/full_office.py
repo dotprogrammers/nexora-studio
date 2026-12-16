@@ -35,7 +35,7 @@ def fixture(mode, count):
         person["id"] = specialist_id
     return """<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
     <style>body{margin:0;background:#191919;color:white}canvas{width:100%;display:block}
-    button{padding:6px}button[aria-pressed=true]{background:#ff792f}</style>
+    button{padding:6px}button[aria-pressed=true]{background:#7C3AED}</style>
     <section class="full-office"><canvas width="800" height="470"></canvas>
     <div class="fo-counts"><b></b><b></b><b></b></div>
     <svg class="fo-leaders" width="0" height="0"></svg>

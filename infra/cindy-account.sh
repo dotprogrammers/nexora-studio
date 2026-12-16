@@ -2,8 +2,8 @@
 # Invoke on the server as the dedicated Host user, in its existing keyring session.
 set -euo pipefail
 [[ "$(id -un)" = rulcindy ]]
-cd /opt/rulstudio-cindy
-export HOME=$PWD XDG_RUNTIME_DIR=/run/rulstudio-cindy
+cd /opt/nexora-cindy
+export HOME=$PWD XDG_RUNTIME_DIR=/run/nexora-cindy
 export PATH="$HOME/lib/usr/bin:/usr/local/bin:/usr/bin:/bin"
 export LD_LIBRARY_PATH="$HOME/lib/usr/lib64"
 export DBUS_SESSION_BUS_ADDRESS="$(cat "$XDG_RUNTIME_DIR/session-bus")"

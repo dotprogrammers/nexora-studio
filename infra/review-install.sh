@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run from the extracted, reviewed repository root. No model test or approval is automatic.
 set -euo pipefail
-root=/opt/rulstudio-cindy/harness
+root=/opt/nexora-cindy/harness
 install -d -m 0755 "$root/extensions"
 for name in engineering-index.json extensions/registry.json runtime/review.py; do
   install -m 0644 "harness/$name" "$root/$name.next"
@@ -24,7 +24,7 @@ _, text=review['chat_payload']({'model':review['MODELS'][0], 'roles':owners, 'en
 assert len(guides)==8 and all(name in text for name in guides)
 print('Installed specialist roles and engineering guides verified offline:',len(ids),len(guides))
 PYTHON
-install -m 0644 infra/rulstudio-review.socket infra/rulstudio-review@.service /etc/systemd/system/
+install -m 0644 infra/nexora-review.socket infra/nexora-review@.service /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now rulstudio-review.socket
-systemctl is-active rulstudio-review.socket
+systemctl enable --now nexora-review.socket
+systemctl is-active nexora-review.socket

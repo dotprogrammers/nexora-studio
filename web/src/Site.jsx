@@ -1,7 +1,7 @@
 import React,{createContext,useContext,useEffect,useState,useCallback} from 'react'
 import './site.css'
 import {demoApi} from './demoApi.mjs'
-const defaults={brand:'Studio',hero:'Virtual office',intro:'Follow projects and the people working on them.',accent:'#ff792f',backgroundMotion:true,showArchitecture:true,showAgents:true,showTour:true,showRuns:true,defaultOffice:'full'}
+const defaults={brand:'Nexora Studio',hero:'Virtual office',intro:'Follow projects and the people working on them.',accent:'#7C3AED',backgroundMotion:true,showArchitecture:true,showAgents:true,showTour:true,showRuns:true,defaultOffice:'full'}
 const context=createContext({site:defaults,reload:()=>{}})
 export const useSite=()=>useContext(context)
 export function Site({children,demo=false}){

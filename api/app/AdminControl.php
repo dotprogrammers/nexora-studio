@@ -21,7 +21,7 @@ final class AdminControl
         'brand' => 'Studio',
         'hero' => 'Virtual office',
         'intro' => 'Follow projects and the people working on them.',
-        'accent' => '#ff792f',
+        'accent' => '#7C3AED',
         'backgroundMotion' => true,
         'showArchitecture' => true,
         'showAgents' => true,

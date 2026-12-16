@@ -1,4 +1,4 @@
-# Riseup Labs Studio production acceptance
+# Nexora Studio production acceptance
 
 Read-only Python/Playwright smoke checks in **installed Google Chrome**, without signing in, submitting forms, clicking action buttons, or changing project data. The browser blocks requests other than GET/HEAD/OPTIONS and treats any attempted mutation as a failure. Fresh anonymous contexts prevent reused login state; service workers are blocked. No browser or global tool is installed by this suite.
 
@@ -8,10 +8,10 @@ From the repository root, using the Python environment that already has Playwrig
 python3 qa/acceptance.py
 ```
 
-The default target is `https://studio.rultest5.com`. Options:
+The default target is `https://studio.cuteadmoa.site`. Options:
 
 ```sh
-python3 qa/acceptance.py --origin https://studio.rultest5.com --output qa/artifacts/production
+python3 qa/acceptance.py --origin https://studio.cuteadmoa.site --output qa/artifacts/production
 python3 qa/acceptance.py --origin https://staging.example.com --headed --timeout-ms 30000 --settle-ms 1500
 python3 qa/acceptance.py --chrome-path '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 ```
@@ -57,11 +57,11 @@ After building the web app, run `python3 qa/office_offline.py` to check the stan
 
 Build the production files from the web directory with `npm run build`. Run `python3 qa/responsive.py --browser chrome` from the repository root and repeat with `webkit` and `firefox`. Use the Chrome channel and matching Playwright browser binaries. The runner starts a loopback preview and uses synthetic private records. File bodies are checked at the receiving server. Screenshots and JSON go to `qa/artifacts/responsive`. An optional `--axe /path/to/axe.min.js` records automated accessibility findings alongside functional checks.
 
-To check public routes only, add `--origin https://studio.rultest5.com`. That mode uses a fresh browser context and does not submit any forms. WebKit engine testing and native Safari interaction are separate checks.
+To check public routes only, add `--origin https://studio.cuteadmoa.site`. That mode uses a fresh browser context and does not submit any forms. WebKit engine testing and native Safari interaction are separate checks.
 
 ### Three project replays
 
-Run `python3 qa/project_runs.py --browser chrome --origin https://studio.rultest5.com` and repeat with `--browser webkit`. For local work, run Vite on port 5217 and omit the origin. These read-only checks follow all three projects, pause and restart playback, seek to the beginning and end with the keyboard, toggle the desk camera when WebGL is available, and verify the assignments, video playback, English cues and asset hashes. They check document overflow at widths of 320, 390, 768, 1024 and 1440 pixels. Screenshots are written to `qa/artifacts/replays`.
+Run `python3 qa/project_runs.py --browser chrome --origin https://studio.cuteadmoa.site` and repeat with `--browser webkit`. For local work, run Vite on port 5217 and omit the origin. These read-only checks follow all three projects, pause and restart playback, seek to the beginning and end with the keyboard, toggle the desk camera when WebGL is available, and verify the assignments, video playback, English cues and asset hashes. They check document overflow at widths of 320, 390, 768, 1024 and 1440 pixels. Screenshots are written to `qa/artifacts/replays`.
 
 The fixture data in `web/src/projectRuns.json` contains sampled times when the presentation worker appeared and left the office, plus the final role plan and a small event history. No private workspace ID or account is needed. The video excerpts condense the captured frames. The animation uses the headcount changes at three times recorded speed, with two seconds of final state for review. Role assignments must never become active characters just because they are present in a plan.
 
@@ -69,4 +69,4 @@ For refresh tests, wait for a workstation tag or the fallback before reloading a
 
 ### Architecture and requirements
 
-Run `python3 qa/architecture.py --browser chrome --origin https://studio.rultest5.com` and repeat with `--browser webkit`. Build the web app first so the offline files are available for byte comparison. For a local build, point the origin at a static server with SPA fallback and a /progress rewrite to progress.html. Add `--axe PATH/TO/axe.min.js` for a local WCAG rules check. The test checks all five gates, 23 members of the role pack, six examples, scope filters, the original atlas, reduced motion, the status checklist and both offline downloads. WebKit blocks file navigation when offline emulation is enabled. The test therefore denies HTTP and HTTPS requests separately for local file tests.
+Run `python3 qa/architecture.py --browser chrome --origin https://studio.cuteadmoa.site` and repeat with `--browser webkit`. Build the web app first so the offline files are available for byte comparison. For a local build, point the origin at a static server with SPA fallback and a /progress rewrite to progress.html. Add `--axe PATH/TO/axe.min.js` for a local WCAG rules check. The test checks all five gates, 23 members of the role pack, six examples, scope filters, the original atlas, reduced motion, the status checklist and both offline downloads. WebKit blocks file navigation when offline emulation is enabled. The test therefore denies HTTP and HTTPS requests separately for local file tests.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline approval gate for Riseup Labs Studio connectors.
+"""Offline approval gate for Nexora Studio connectors.
 
 This tool never calls a connector, never reads a real credential and never
 touches the network. It validates, for one intended action, that:
@@ -34,7 +34,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REGISTRY_PATH = HERE / "connectors.json"
-SCHEMA = "riseuplabs-studio/connector-receipt@1"
+SCHEMA = "nexora-studio/connector-receipt@1"
 MAX_APPROVAL_WINDOW = timedelta(hours=24)
 MAX_FILE_BYTES = 256 * 1024
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")

@@ -30,7 +30,7 @@ final class StudioNavigationPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let url = navigationAction.request.url,
               url.user == nil, url.password == nil else { return true }
         let studio = url.scheme?.lowercased() == "https"
-            && url.host?.lowercased() == "studio.rultest5.com"
+            && url.host?.lowercased() == "studio.cuteadmoa.site"
             && (url.port == nil || url.port == 443)
         let offline = url == bridge?.config.errorPathURL
         return NSNumber(value: !(studio || offline))

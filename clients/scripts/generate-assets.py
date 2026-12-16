@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Generate the shell's simple R/ monogram with Python's standard library."""
+"""Generate the shell's simple N/ monogram with Python's standard library."""
 from pathlib import Path
 import struct
 import zlib
 
 ROOT = Path(__file__).resolve().parent.parent
-CHARCOAL = (23, 23, 23)
-EMBER = (255, 121, 47)
-GOLD = (207, 185, 127)
-MINT = (154, 229, 196)
+BG = (5, 8, 22)  # #050816
+PRIMARY = (124, 58, 237)  # #7C3AED
+ACCENT_CYAN = (6, 182, 212)  # #06B6D4
+ACCENT_PINK = (236, 72, 153)  # #EC4899
 
 
 def png(path, size, mark_scale=1):
-    pixels = bytearray(bytes(CHARCOAL) * size * size)
+    pixels = bytearray(bytes(BG) * size * size)
 
     def polygon(points, color):
         points = [((x - 64) * mark_scale * size / 128 + size / 2,
@@ -29,10 +29,10 @@ def png(path, size, mark_scale=1):
                 offset = (y * size + left) * 3
                 pixels[offset:offset + (right - left) * 3] = bytes(color) * (right - left)
 
-    polygon([(26, 35), (54, 35), (68, 46), (68, 61), (58, 70), (73, 93), (54, 93), (41, 72), (41, 93), (26, 93)], EMBER)
-    polygon([(41, 48), (52, 48), (54, 50), (54, 57), (51, 59), (41, 59)], CHARCOAL)
-    polygon([(84, 35), (101, 35), (80, 93), (63, 93)], GOLD)
-    polygon([(94, 84), (103, 84), (103, 93), (94, 93)], MINT)
+    polygon([(26, 35), (54, 35), (68, 46), (68, 61), (58, 70), (73, 93), (54, 93), (41, 72), (41, 93), (26, 93)], PRIMARY)
+    polygon([(41, 48), (52, 48), (54, 50), (54, 57), (51, 59), (41, 59)], BG)
+    polygon([(84, 35), (101, 35), (80, 93), (63, 93)], ACCENT_CYAN)
+    polygon([(94, 84), (103, 84), (103, 93), (94, 93)], ACCENT_PINK)
 
     def chunk(kind, data):
         return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)

@@ -52,7 +52,7 @@ machine-readable `reasons`. A receipt JSON is always printed to stdout
 
 ```json
 {
-  "schema": "riseuplabs-studio/connector-receipt@1",
+  "schema": "nexora-studio/connector-receipt@1",
   "connector": "github", "action": "repo.read", "project": "demo-project-1",
   "digest": "<sha256 hex>", "decision": "allow", "reasons": [],
   "issued_at": "2026-12-16T12:00:00Z", "expires_at": "2026-12-17T12:00:00Z"

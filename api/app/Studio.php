@@ -4,7 +4,7 @@ use App\Models\Project;
 use Illuminate\Support\Facades\{Storage,DB,Crypt};
 use Illuminate\Validation\ValidationException;
 class Studio {
- private const REVIEW_SOCKET='/run/rulstudio-review.sock';
+ private const REVIEW_SOCKET='/run/nexora-review.sock';
  public static function settings():array {
   $rows=DB::table('settings')->whereIn('name',['studio','verified_model',AdminControl::CINDY])->pluck('value','name');
   $raw=$rows['studio']??null;

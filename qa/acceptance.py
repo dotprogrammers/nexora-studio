@@ -216,14 +216,14 @@ class Suite:
                            (esc(p["screenshot"]), esc(p["screenshot"]), esc(p["path"] + " " + p["viewport"]),
                             esc(p["path"] + " · " + p["viewport"])) for p in self.pages if p.get("screenshot"))
         document = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Riseup Labs Studio — acceptance report</title><style>
+<title>Nexora Studio — acceptance report</title><style>
 body{background:#17191b;color:#f4f1e9;font:15px/1.5 system-ui;margin:0;padding:24px}main{max-width:1200px;margin:auto}
-h1,a{color:#ff792f}small{color:#dec98a}.pass{color:#a5e7c6}.fail{color:#ff9b83}table{border-collapse:collapse;width:100%%}
+h1,a{color:#7C3AED}small{color:#dec98a}.pass{color:#a5e7c6}.fail{color:#ff9b83}table{border-collapse:collapse;width:100%%}
 td,th{border-bottom:1px solid #444;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}
 .table{overflow-x:auto}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 figure{margin:0}img{width:100%%;max-height:400px;object-fit:contain;object-position:top;background:#222}figcaption{padding:8px}
 @media(max-width:500px){body{padding:12px}td{padding:5px}h1{font-size:24px}}
-</style><main><h1>Riseup Labs Studio</h1><h2>Production acceptance: %s</h2><p>%s checks · %s failed</p>
+</style><main><h1>Nexora Studio</h1><h2>Production acceptance: %s</h2><p>%s checks · %s failed</p>
 <p>%s</p><small>%s</small><p>%s</p><p>%s</p><h2>Checks</h2><div class="table"><table>
 <thead><tr><th>Result</th><th>Check</th><th>Evidence</th></tr></thead><tbody>%s</tbody></table></div><h2>Screenshots</h2><section>%s</section></main></html>""" % (
             "PASS" if not failed else "FAIL", len(self.checks), failed, esc(self.origin), esc(report["generated_at"]),
@@ -234,7 +234,7 @@ figure{margin:0}img{width:100%%;max-height:400px;object-fit:contain;object-posit
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--origin", default="https://studio.rultest5.com")
+    parser.add_argument("--origin", default="https://studio.cuteadmoa.site")
     parser.add_argument("--output", type=Path, help="Artifact directory (default: qa/artifacts/<UTC timestamp>)")
     parser.add_argument("--chrome-path", help="Override installed Chrome binary; never downloads a browser")
     parser.add_argument("--headed", action="store_true")

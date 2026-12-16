@@ -1,9 +1,9 @@
 {
-  "appId": "com.riseuplabs.studio",
-  "appName": "Riseup Labs Studio",
+  "appId": "com.cuteadmoa.nexora",
+  "appName": "Nexora Studio",
   "webDir": "www",
   "server": {
-    "url": "https://studio.rultest5.com",
+    "url": "https://studio.cuteadmoa.site",
     "cleartext": false,
     "allowNavigation": [],
     "errorPath": "offline.html"
@@ -11,10 +11,10 @@
   "android": {
     "allowMixedContent": false,
     "webContentsDebuggingEnabled": false,
-    "backgroundColor": "#171717"
+    "backgroundColor": "#050816"
   },
   "ios": {
-    "backgroundColor": "#171717",
+    "backgroundColor": "#050816",
     "contentInset": "automatic"
   },
   "plugins": {

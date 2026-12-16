@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright,expect
 
 here=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument('--origin',default='https://studio.rultest5.com')
+parser.add_argument('--origin',default='https://studio.cuteadmoa.site')
 parser.add_argument('--browser',choices=('chrome','webkit'),default='chrome')
 args=parser.parse_args()
 meta=json.loads((here/'web/src/tour-chapters.json').read_text())

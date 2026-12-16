@@ -37,7 +37,7 @@
 }
 .fo-eyeline { color: #bfb8b5; gap: 12px; margin-bottom: 7px }
 .fo-eyeline > span { display: inline-flex; align-items: center; gap: 6px; color: var(--fo-ember) }
-.fo-eyeline > span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ff792f; box-shadow: 0 0 9px #ff792f70 }
+.fo-eyeline > span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #7C3AED; box-shadow: 0 0 9px #7C3AED70 }
 .fo-eyeline > span::after { content: ''; background: #ffffff36; width: 1px; height: 11px; margin-left: 6px }
 .full-office .fo-head h1 { font: 630 clamp(30px, 3cqw, 50px)/1.04 Hubot, Host, system-ui; letter-spacing: -.047em; text-wrap: balance }
 .full-office .fo-head p { color: #c8c3be; font-size: clamp(14px, 1.09cqw, 17px); line-height: 1.48; margin-top: 7px; max-width: 92ch }
@@ -104,7 +104,7 @@
 }
 .fo-annotations .fo-badge { pointer-events: auto; border-color: color-mix(in srgb, var(--fo-state) 60%, #17191c) }
 .fo-annotations .fo-badge:hover:not(:disabled), .fo-annotations .fo-badge:focus-visible { background: #282a2d; border-color: white; z-index: 3 }
-.fo-annotations .fo-badge[aria-pressed=true] { z-index: 2; outline: 2px solid #ff924a; outline-offset: 1px; box-shadow: 0 0 13px #ff792f96; background: #2e211e }
+.fo-annotations .fo-badge[aria-pressed=true] { z-index: 2; outline: 2px solid #ff924a; outline-offset: 1px; box-shadow: 0 0 13px #7C3AED96; background: #2e211e }
 .fo-annotations .fo-badge .fo-status svg { width: 12px; height: 12px; stroke-width: 2.5 }
 .fo-annotations .fo-sign {
   background: #171b1ee8; color: var(--room); border-radius: 4px; border: 1px solid #ffffff32;
@@ -132,7 +132,7 @@
 .fo-transport .fo-play:hover:not(:disabled) { filter: brightness(1.1) }
 .fo-transport .fo-play svg { fill: currentColor; width: 15px }
 .fo-progress { height: 3px; position: absolute; bottom: 0; left: 0; right: 0; background: #ffffff13 }
-.fo-progress i { display: block; height: 100%; background: linear-gradient(90deg, #ff792f, #ffd484); width: 0 }
+.fo-progress i { display: block; height: 100%; background: linear-gradient(90deg, #7C3AED, #ffd484); width: 0 }
 .fo-hover {
   position: absolute; z-index: 5; pointer-events: none; width: min(286px, calc(100% - 16px));
   background: #14171bf7; color: #fff7ef; border: 1px solid #ffcfaa48; border-radius: 13px;

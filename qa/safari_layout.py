@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = r"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Studio · Safari layout checks</title>
 <style>body{background:#19191c;color:white;font:17px system-ui}p{color:#ffc185}iframe{border:none}</style>
-<h1>Riseup Labs Studio</h1><p>Testing demo controls in this browser…</p><iframe title="Sample workspace"></iframe>
+<h1>Nexora Studio</h1><p>Testing demo controls in this browser…</p><iframe title="Sample workspace"></iframe>
 <script type="module">
 const panel=document.querySelector('p'),frame=document.querySelector('iframe'),checks={}
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 umask 022
-cd /opt/rulstudio-deploy
+cd /opt/nexora-deploy
 mkdir -p voice
 base='https://huggingface.co/rhasspy/piper-voices/resolve/58a8b9408e89ae616f72cdef2df05ebce43aa58d/en/en_US/ljspeech/medium'
 for file in MODEL_CARD en_US-ljspeech-medium.onnx.json en_US-ljspeech-medium.onnx; do

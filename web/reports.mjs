@@ -21,8 +21,8 @@ const report=fromDist('progress.html')
  .replace('</body>',()=>'<script>'+fromDist('ambient.js')+'</script></body>')
  .replace('/host-grotesk-latin.woff2',embed('host-grotesk-latin.woff2','font/woff2'))
  .replace('/logo.png',embed('logo.png','image/png'))
- .replaceAll('href="/','href="https://studio.rultest5.com/')
- .replace('Open office ↗','Live checklist ↗').replace('href="https://studio.rultest5.com/"','href="https://studio.rultest5.com/"')
+ .replaceAll('href="/','href="https://studio.cuteadmoa.site/')
+ .replace('Open office ↗','Live checklist ↗').replace('href="https://studio.cuteadmoa.site/"','href="https://studio.cuteadmoa.site/"')
 writeFileSync('dist/requirements-review.html',report)
 
 // Progress page is hidden for now: no published page, file or visible link.
@@ -34,8 +34,8 @@ const stripProgressLinks=dir=>{
   if(statSync(file).isDirectory()){stripProgressLinks(file);continue}
   if(!name.endsWith('.html'))continue
   const cleaned=readFileSync(file,'utf8')
-   .replace(/\s*·\s*<a href="(?:https:\/\/studio\.rultest5\.com)?\/progress(?:\.html)?">[^<]*<\/a>/g,'')
-   .replace(/<a href="(?:https:\/\/studio\.rultest5\.com)?\/progress(?:\.html)?">[^<]*<\/a>/g,'')
+   .replace(/\s*·\s*<a href="(?:https:\/\/studio.cuteadmoa.site)?\/progress(?:\.html)?">[^<]*<\/a>/g,'')
+   .replace(/<a href="(?:https:\/\/studio.cuteadmoa.site)?\/progress(?:\.html)?">[^<]*<\/a>/g,'')
   writeFileSync(file,cleaned)
  }
 }

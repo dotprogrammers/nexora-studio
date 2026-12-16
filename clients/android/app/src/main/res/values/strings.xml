@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Riseup Labs Studio</string>
-    <string name="title_activity_main">Riseup Labs Studio</string>
-    <string name="package_name">com.riseuplabs.studio</string>
-    <string name="custom_url_scheme">com.riseuplabs.studio</string>
+    <string name="app_name">Nexora Studio</string>
+    <string name="title_activity_main">Nexora Studio</string>
+    <string name="package_name">com.cuteadmoa.nexora</string>
+    <string name="custom_url_scheme">com.cuteadmoa.nexora</string>
 </resources>

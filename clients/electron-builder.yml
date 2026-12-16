@@ -1,6 +1,6 @@
-appId: com.riseuplabs.studio
-productName: Riseup Labs Studio
-artifactName: Riseup-Labs-Studio-${version}-${os}-${arch}.${ext}
+appId: com.cuteadmoa.nexora
+productName: Nexora Studio
+artifactName: Nexora-Studio-${version}-${os}-${arch}.${ext}
 directories:
   output: dist
   buildResources: assets
@@ -33,4 +33,4 @@ linux:
   target:
     - AppImage
     - tar.gz
-  synopsis: Riseup Labs Studio workspace
+  synopsis: Nexora Studio workspace

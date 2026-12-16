@@ -1,6 +1,6 @@
 'use strict';
 
-const STUDIO_URL = 'https://studio.rultest5.com';
+const STUDIO_URL = 'https://studio.cuteadmoa.site';
 const STUDIO_ORIGIN = new URL(STUDIO_URL).origin;
 
 function isStudioURL(value) {

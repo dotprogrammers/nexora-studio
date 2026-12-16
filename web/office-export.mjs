@@ -55,10 +55,10 @@ const notices=['three','react','react-dom','scheduler','lucide-react'].map(name=
 const ambientCSS=readFileSync('public/ambient.css','utf8')
 const ambientJS=readFileSync('public/ambient.js','utf8')
 let html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
-  '<title>Team floor • Riseup Labs Studio</title><style>'+css+ambientCSS+
+  '<title>Team floor • Nexora Studio</title><style>'+css+ambientCSS+
   '.offline button{margin-right:6px}.offline{color:#ffbe90;font-size:14px}.offline a{color:#ece9e5} @media(max-width:600px){.offline a{display:none}.offline{font-size:12px}.offline button{margin-right:2px}.bar{gap:4px}.bar .brand{font-size:15px;gap:6px}}</style>'+
-  '<body><header class="top"><div class="wrap bar"><div class="brand"><img alt="Riseup Labs" src="'+data('logo.png','image/png')+'"><i></i>Studio</div>'+
-  '<div class="offline"><button type="button" data-motion-control aria-label="Background motion"></button> Offline demo &nbsp; <a href="https://studio.rultest5.com/office">Online office ↗</a></div></div></header>'+
+  '<body><header class="top"><div class="wrap bar"><div class="brand"><img alt="Nexora" src="'+data('logo.png','image/png')+'"><i></i>Studio</div>'+
+  '<div class="offline"><button type="button" data-motion-control aria-label="Background motion"></button> Offline demo &nbsp; <a href="https://studio.cuteadmoa.site/office">Online office ↗</a></div></div></header>'+
   '<main id="floor" class="studio-home"></main><script>'+ambientJS+'</script><script>'+script+'</script><template id="library-notices">'+notices.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></body></html>'
 if(architecture) html=html.replace('Team floor •','Architecture •').replace('Offline demo','AI-DLC').replace('/office">Online office','/architecture">Live architecture')
 if(!architecture&&!engineering)html=html.replace('Team floor •','Departments •').replace('/office">Online office','/">Online office')

@@ -44,7 +44,7 @@ async function leaveDemo(){
  await demoApi('logout','POST')
  visitDemo('/demo/login',true)
 }
-function Brand(){const {site}=useSite();return <a href="/" className="brand"><img alt="Riseup Labs" src="/logo.png"/><i/><span className="brand-name" title={site.brand}>{site.brand}</span></a>}
+function Brand(){const {site}=useSite();return <a href="/" className="brand"><img alt="Nexora" src="/logo.png"/><i/><span className="brand-name" title={site.brand}>{site.brand}</span></a>}
 function Top({user}) {
  const demo=demoRoute()
  const {site}=useSite()
@@ -290,7 +290,7 @@ function Private({pathname,demo}){
  <main className="wrap private">{admin?(session.user.admin?<Admin demo={demo} api={transport}/>:<p>Administrator access required. <WorkspaceLink to="/app">Open your projects</WorkspaceLink></p>):path==='/profile'?<Profile demo={demo} api={transport} session={session} update={update}/>:<Projects demo={demo} api={transport} session={session}/>}</main></>
 }
 function ArchitecturePage(){
- useEffect(()=>{document.title='Software delivery architecture · Riseup Labs Studio'},[])
+ useEffect(()=>{document.title='Software delivery architecture · Nexora Studio'},[])
  return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a></footer></main></>
 }
 function Root(){

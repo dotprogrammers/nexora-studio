@@ -54,7 +54,7 @@ final class RenderBriefing implements ShouldQueue
         $folder = $p->path('artifacts/media-'.$this->revision);
         $fs->makeDirectory($folder);
         $start = hrtime(true);
-        $process = new Process([env('STUDIO_MEDIA_PYTHON', '/opt/rulstudio-deploy/media/bin/python'), base_path('../delivery/briefing.py'), $fs->path($folder)]);
+        $process = new Process([env('STUDIO_MEDIA_PYTHON', '/opt/nexora-deploy/media/bin/python'), base_path('../delivery/briefing.py'), $fs->path($folder)]);
         $process->setInput(json_encode(['name' => $p->name, 'brief' => $p->brief, 'stage' => $p->stage, 'tasks' => $p->meta['tasks'], 'events' => $p->meta['events']], JSON_THROW_ON_ERROR));
         $process->setTimeout(210);
         $process->disableOutput();

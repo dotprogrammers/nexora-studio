@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 src = Path(sys.argv[1])
 target = Path(sys.argv[2])
 data = json.loads((src/'result.json').read_text())
-if data['errors'] or len(data['checks']) != 24 or data['origin'] != 'https://studio.rultest5.com':
+if data['errors'] or len(data['checks']) != 24 or data['origin'] != 'https://studio.cuteadmoa.site':
     raise SystemExit('A complete, passing production run is required.')
 created = datetime.fromtimestamp((src/'result.json').stat().st_mtime, timezone.utc).strftime('%d %b %Y · %H:%M UTC')
 
@@ -21,7 +21,7 @@ def checks(start, stop):
     return ''.join('<li>'+escape(s)+'</li>' for s in data['checks'][start:stop])
 
 target.write_text("""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Team floor | Riseup Labs Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Team floor | Nexora Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1260px;background:radial-gradient(circle at 84% 0,#482a1e,transparent 34%),#111216;color:#f9f7f3;font:16px/1.5 system-ui;padding:30px 5% 60px}
 header,nav{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -40,10 +40,10 @@ li:before{content:'✓';color:#8beabb;position:absolute;left:1px;font-weight:700
 aside{border-left:4px solid #ff9d66;margin:26px 0}aside p{margin:6px 0}
 @media(max-width:660px){.grid,.figures{gap:8px}.figures{grid-template-columns:1fr}.figures>figure{width:min(100%,390px);margin:auto}.grid>div{padding:10px;font-size:12px}.grid b{font-size:24px}}
 @media print{body{background:white;color:#111}p,figcaption,li,small{color:#333}figure,details,aside{break-inside:avoid}}
-</style><header><b>RISEUP LABS / STUDIO</b><small>"""+created+"""</small></header>
+</style><header><b>NEXORA / STUDIO</b><small>"""+created+"""</small></header>
 <h1>Team floor <em>verification</em></h1>
 <p>Chrome checked the public simulation on the production site. Select a station to inspect its task, follow the arrow to the receiving team, or step through a correction one handoff at a time.</p>
-<nav><a href="https://studio.rultest5.com/office">Open the 3D team floor ↗</a><a href="https://studio.rultest5.com/progress">Live checklist ↗</a><a href="https://studio.rultest5.com/#tour">Captioned tour ↗</a></nav>
+<nav><a href="https://studio.cuteadmoa.site/office">Open the 3D team floor ↗</a><a href="https://studio.cuteadmoa.site/progress">Live checklist ↗</a><a href="https://studio.cuteadmoa.site/#tour">Captioned tour ↗</a></nav>
 <div class="grid"><div><b>24 / 24</b>Checks passed</div><div><b>6</b>Screen widths</div><div><b>7</b>Work states</div></div>
 """+evidence('desktop','Four people at desks and one walking Connector match the five active agents.')+"""
 <h2>Follow a change request</h2>

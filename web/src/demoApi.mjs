@@ -11,7 +11,7 @@ export const isDemoPath = pathname => typeof pathname === 'string' &&
 
 // No browser storage access on import. The marker belongs solely to this
 // simulation. Every new page starts with a fresh set of fictional records.
-const marker = 'riseuplabs.studio.demo.role'
+const marker = 'nexora.studio.demo.role'
 let role, state
 function initialize() {
   if (state) return

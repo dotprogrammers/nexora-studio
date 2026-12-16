@@ -47,7 +47,7 @@ export default function GuidedTour(){
     </label>
     <div className="tour-links"><button type="button" aria-label="English captions" aria-pressed={subtitles} onClick={toggleCaptions}>CC · {subtitles?'On':'Off'}</button><a href="/studio-tour.mp4" download><Download/>Video</a><a href="/studio-tour.vtt" download><Download/>Captions</a></div>
    </div>
-   <div><video ref={player} controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4" aria-label="Riseup Labs Studio walkthrough"
+   <div><video ref={player} controls preload="none" poster="/tour-cover.jpg" playsInline src="/studio-tour.mp4" aria-label="Nexora Studio walkthrough"
       onTimeUpdate={e=>{const t=e.currentTarget.currentTime;const i=chapters.findIndex(c=>t>=c.start&&t<c.end);if(i>=0)select(i)}}>
       <track ref={english} kind="captions" label="English" src="/studio-tour.vtt" srcLang="en" default/>
     </video>
