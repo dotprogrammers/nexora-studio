@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd /var/www/studio.cuteadmoa.site
-if ! grep -q STUDIO_PYTHON /etc/nexora/app.env; then echo 'STUDIO_PYTHON=/usr/bin/python3' >>/etc/nexora/app.env; fi
+if ! grep -q STUDIO_PYTHON /etc/nexora/app.env; then echo 'STUDIO_PYTHON=/opt/nexora-deploy/media/bin/python' >>/etc/nexora/app.env; fi
 ln -sfn /etc/nexora/app.env api/.env
 mkdir -p api/storage/{app/private,logs,framework/{views,cache/data,sessions}} api/bootstrap/cache
 chown -R nexora:nexora api/storage api/bootstrap/cache

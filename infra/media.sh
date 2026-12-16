@@ -10,5 +10,5 @@ for file in MODEL_CARD en_US-ljspeech-medium.onnx.json en_US-ljspeech-medium.onn
 done
 echo '6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  voice/en_US-ljspeech-medium.onnx'|sha256sum -c -
 python3 -m venv media
-media/bin/pip -q install --only-binary=:all: 'piper-tts==1.9.1' 'pillow>=11,<13' 'reportlab>=4,<5'
+media/bin/pip -q install --only-binary=:all: 'piper-tts==1.9.1' 'pillow>=11,<13' 'reportlab>=4,<5' 'pypdf>=5,<7'
 media/bin/python -c 'from piper import PiperVoice;from PIL import Image; print("Narration modules available")'
