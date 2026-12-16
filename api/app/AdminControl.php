@@ -18,7 +18,7 @@ final class AdminControl
     private const COPY = 'control.copy';
 
     public const DEFAULT_SITE = [
-        'brand' => 'Studio',
+        'brand' => 'Nexora Studio',
         'hero' => 'Virtual office',
         'intro' => 'Follow projects and the people working on them.',
         'accent' => '#7C3AED',
