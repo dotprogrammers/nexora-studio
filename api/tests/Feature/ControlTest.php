@@ -467,9 +467,12 @@ final class ControlTest extends TestCase
         DB::table('settings')->insert(['name' => 'verified_model', 'value' => json_encode(self::MODEL)]);
         $this->patchJson('/api/admin/settings', ['intake' => false, 'max_mb' => 8, 'providers' => ['Local' => ['Planner']]])
             ->assertOk();
+        // The legacy providers map no longer gates reviews; the default
+        // control.ai catalog now supplies the verified cindy route.
+        $this->assertNull($this->setting(AdminControl::AI));
         $this->getJson(self::URL)->assertJsonPath('cindy.reviewReady', false);
-        $this->assertNull(SyntheticReviewStudio::review(['model' => self::MODEL, 'roles' => []]));
-        $this->assertSame(0, SyntheticReviewStudio::$opens);
+        $this->assertSame(['ok' => true], SyntheticReviewStudio::review(['model' => self::MODEL, 'roles' => []]));
+        $this->assertSame(1, SyntheticReviewStudio::$opens);
         $this->patchJson(self::URL, ['revision' => 1, 'site' => ['brand' => 'Workspace']])->assertOk();
         $this->assertFalse(Studio::settings()['intake']);
         $this->assertSame(8, Studio::settings()['max_mb']);

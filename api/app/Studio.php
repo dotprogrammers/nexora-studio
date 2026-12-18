@@ -6,19 +6,56 @@ use Illuminate\Validation\ValidationException;
 class Studio {
  private const REVIEW_SOCKET='/run/nexora-review.sock';
  public static function settings():array {
-  $rows=DB::table('settings')->whereIn('name',['studio','verified_model',AdminControl::CINDY])->pluck('value','name');
+  $rows=DB::table('settings')->whereIn('name',['studio','verified_model',AdminControl::CINDY,AdminControl::AI])->pluck('value','name');
   $raw=$rows['studio']??null;
-  $s=$raw?json_decode($raw,true):['intake'=>true,'max_mb'=>16,'providers'=>['Cindy'=>['openai/gpt-5.6-luna','google/gemini-3.6-flash','deepseek/deepseek-v4-flash'],'Local'=>['Workflow planner']]];
-  $verified=json_decode($rows['verified_model']??'null',true);
-  $s['verified_model']=is_string($verified)&&$verified!==''?$verified:null;
+  $stored=is_string($raw)?json_decode($raw,true):null;
+  $s=is_array($stored)?$stored:['intake'=>true,'max_mb'=>16,'providers'=>[]];
+  $aiRaw=$rows[AdminControl::AI]??null;
+  $present=false;
+  $ai=AdminControl::aiCatalog($aiRaw===null?null:(string)$aiRaw,$present);
+  $providers=[];$cindyModels=[];
+  foreach($ai['providers'] as $provider){
+   if(!$provider['enabled'])continue;
+   $enabled=[];
+   foreach($provider['models'] as $model){if($model['enabled'])$enabled[]=$model['id'];}
+   $providers[$provider['id']]=$enabled;
+   if($provider['kind']==='cindy')foreach($enabled as $id)$cindyModels[$id]=true;
+  }
+  $legacy=json_decode($rows['verified_model']??'null',true);
+  $legacy=is_string($legacy)&&$legacy!==''?$legacy:null;
+  $verified=null;
+  if($present&&is_string($ai['default_model'])&&isset($cindyModels[$ai['default_model']]))$verified=$ai['default_model'];
+  elseif($legacy!==null&&isset($cindyModels[$legacy]))$verified=$legacy;
+  $s['providers']=$providers;
+  $s['ai']=$ai;
+  $s['verified_model']=$verified;
   $s['cindy_enabled']=AdminControl::enabled($rows[AdminControl::CINDY]??null);
-  $s['allow_ai']=$s['cindy_enabled']&&isset($s['verified_model'])&&in_array($s['verified_model'],$s['providers']['Cindy']??[],true);
+  $s['allow_ai']=$s['cindy_enabled']&&$verified!==null&&isset($cindyModels[$verified]);
   return $s;
+ }
+ /** Enabled provider ids whose kind is cindy; the only routes that may receive reviews. */
+ public static function cindyProviderIds(?array $settings=null):array {
+  $s=$settings??self::settings();
+  $ids=[];
+  foreach($s['ai']['providers'] as $provider){
+   if($provider['enabled']&&$provider['kind']==='cindy')$ids[]=$provider['id'];
+  }
+  return $ids;
+ }
+ /** Enabled model ids across enabled cindy-kind providers. */
+ public static function cindyModels(?array $settings=null):array {
+  $s=$settings??self::settings();
+  $models=[];
+  foreach($s['ai']['providers'] as $provider){
+   if(!$provider['enabled']||$provider['kind']!=='cindy')continue;
+   foreach($provider['models'] as $model){if($model['enabled'])$models[]=$model['id'];}
+  }
+  return array_values(array_unique($models));
  }
  private static function canSend(array $packet):bool {
   $s=self::settings();
   $model=$packet['model']??null;
-  if(!$s['cindy_enabled']||!is_string($model)||!in_array($model,$s['providers']['Cindy']??[],true))return false;
+  if(!$s['cindy_enabled']||!is_string($model)||!in_array($model,self::cindyModels($s),true))return false;
   // The operator's existing studio:route probe sends only a fixed OK challenge.
   if(($packet['check']??false)===true&&count($packet)===2&&app()->runningInConsole())return true;
   return $s['allow_ai']&&$s['verified_model']===$model&&!array_key_exists('check',$packet);

@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\DB;
 final class AdminControl
 {
     public const CINDY = 'control.cindy';
+    public const AI = 'control.ai';
+    public const AI_KEY_PREFIX = 'control.ai.key.';
+    public const AI_KINDS = ['cindy', 'openai', 'anthropic', 'google'];
+    private const AI_PROVIDER_PATTERN = '/\A[A-Za-z0-9][A-Za-z0-9._-]{0,59}\z/';
     private const SITE = 'control.site';
     private const REVISION = 'control.revision';
     private const INTEGRATIONS = 'control.integrations';
@@ -73,6 +77,24 @@ final class AdminControl
     ];
 
     private const ENVIRONMENTS = ['development', 'staging', 'production'];
+
+    // Default AI catalog served until an administrator saves control.ai. The
+    // cindy provider points at the local loopback review bridge.
+    public const DEFAULT_AI = [
+        'default_provider' => 'cindy',
+        'default_model' => 'openai/gpt-5.6-luna',
+        'providers' => [
+            [
+                'id' => 'cindy', 'label' => 'Cindy', 'kind' => 'cindy',
+                'base_url' => 'http://127.0.0.1:3456', 'enabled' => true,
+                'models' => [
+                    ['id' => 'openai/gpt-5.6-luna', 'label' => 'GPT-5.6 Luna', 'vision' => false, 'context_window' => 128000, 'max_output' => 16000, 'temperature' => null, 'enabled' => true],
+                    ['id' => 'google/gemini-3.6-flash', 'label' => 'Gemini 3.6 Flash', 'vision' => true, 'context_window' => 1000000, 'max_output' => 16000, 'temperature' => null, 'enabled' => true],
+                    ['id' => 'deepseek/deepseek-v4-flash', 'label' => 'DeepSeek V4 Flash', 'vision' => false, 'context_window' => 128000, 'max_output' => 16000, 'temperature' => null, 'enabled' => true],
+                ],
+            ],
+        ],
+    ];
 
     // Preserve the pre-existing verified route on first install. Invalid stored policy fails closed.
     public static function enabled(?string $value): bool
@@ -167,6 +189,177 @@ final class AdminControl
         return $limits;
     }
 
+    /** A provider base URL. Cindy-kind providers are restricted to loopback http. */
+    public static function validAiBaseUrl(mixed $value, mixed $kind): bool
+    {
+        if (! is_string($value) || $value === '' || mb_strlen($value) > 300
+            || preg_match('~[<>]|[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\s]~', $value)) {
+            return false;
+        }
+        try {
+            Studio::note($value);
+        } catch (\Throwable) {
+            return false;
+        }
+        $parts = parse_url($value);
+        if (! is_array($parts) || ! isset($parts['scheme'], $parts['host']) || $parts['host'] === ''
+            || isset($parts['user']) || isset($parts['pass'])) {
+            return false;
+        }
+        $scheme = strtolower($parts['scheme']);
+        if ($scheme !== 'http' && $scheme !== 'https') {
+            return false;
+        }
+        if ($kind === 'cindy') {
+            return $scheme === 'http'
+                && in_array(strtolower($parts['host']), ['127.0.0.1', 'localhost', '[::1]', '::1'], true);
+        }
+
+        return true;
+    }
+
+    private static function aiKeyIds(): array
+    {
+        $ids = [];
+        foreach (DB::table('settings')->where('name', 'like', self::AI_KEY_PREFIX.'%')->pluck('name') as $name) {
+            $ids[] = substr((string) $name, strlen(self::AI_KEY_PREFIX));
+        }
+
+        return $ids;
+    }
+
+    private static function aiShape(array $catalog, array $configured): array
+    {
+        $providers = [];
+        foreach ($catalog['providers'] as $provider) {
+            $providers[] = [
+                'id' => $provider['id'], 'label' => $provider['label'], 'kind' => $provider['kind'],
+                'base_url' => $provider['base_url'], 'enabled' => $provider['enabled'],
+                'models' => $provider['models'],
+                'configured' => in_array($provider['id'], $configured, true),
+            ];
+        }
+
+        return [
+            'default_provider' => $catalog['default_provider'],
+            'default_model' => $catalog['default_model'],
+            'providers' => $providers,
+        ];
+    }
+
+    /**
+     * Sanitize a stored control.ai row into the view-shaped catalog. Tampered
+     * rows degrade to safe defaults or drop invalid entries. `$present` is
+     * true only when a valid stored catalog was accepted (not the defaults).
+     */
+    public static function aiCatalog(?string $raw, &$present = null): array
+    {
+        $present = false;
+        $configured = self::aiKeyIds();
+        $stored = is_string($raw) ? json_decode($raw, true) : null;
+        if (! is_array($stored)) {
+            return self::aiShape(self::DEFAULT_AI, $configured);
+        }
+        $providers = [];
+        $seen = [];
+        foreach (is_array($stored['providers'] ?? null) ? $stored['providers'] : [] as $row) {
+            if (! is_array($row) || count($providers) >= 20) {
+                continue;
+            }
+            $id = $row['id'] ?? null;
+            $label = $row['label'] ?? null;
+            $kind = $row['kind'] ?? null;
+            if (! is_string($id) || ! preg_match(self::AI_PROVIDER_PATTERN, $id) || isset($seen[$id])
+                || ! self::visibleText($label, 80) || ! is_string($kind) || ! in_array($kind, self::AI_KINDS, true)
+                || ! self::validAiBaseUrl($row['base_url'] ?? null, $kind)) {
+                continue;
+            }
+            $models = [];
+            $seenModels = [];
+            foreach (is_array($row['models'] ?? null) ? $row['models'] : [] as $model) {
+                if (! is_array($model) || count($models) >= 80) {
+                    continue;
+                }
+                $mid = $model['id'] ?? null;
+                $mlabel = $model['label'] ?? null;
+                $vision = $model['vision'] ?? null;
+                $enabled = $model['enabled'] ?? null;
+                $context = $model['context_window'] ?? null;
+                $output = $model['max_output'] ?? null;
+                if (! is_string($mid) || $mid === '' || mb_strlen($mid) > 120 || ! preg_match('/\S/u', $mid)
+                    || ! self::visibleText($mid, 120) || isset($seenModels[$mid])
+                    || ! self::visibleText($mlabel, 120) || ! is_bool($vision) || ! is_bool($enabled)
+                    || ! is_int($context) || $context < 0 || $context > 2000000
+                    || ! is_int($output) || $output < 0 || $output > 500000) {
+                    continue;
+                }
+                $temperature = $model['temperature'] ?? null;
+                if ($temperature !== null) {
+                    if (! is_numeric($temperature) || ! is_finite((float) $temperature)
+                        || (float) $temperature < 0 || (float) $temperature > 2) {
+                        continue;
+                    }
+                    $temperature = (float) $temperature;
+                }
+                $seenModels[$mid] = true;
+                $models[] = [
+                    'id' => $mid, 'label' => $mlabel, 'vision' => $vision,
+                    'context_window' => $context, 'max_output' => $output,
+                    'temperature' => $temperature, 'enabled' => $enabled,
+                ];
+            }
+            $seen[$id] = true;
+            $providers[] = [
+                'id' => $id, 'label' => $label, 'kind' => $kind, 'base_url' => $row['base_url'],
+                'enabled' => ($row['enabled'] ?? false) === true, 'models' => $models,
+            ];
+        }
+        if ($providers === []) {
+            return self::aiShape(self::DEFAULT_AI, $configured);
+        }
+        $defaultProvider = $stored['default_provider'] ?? null;
+        $defaultModel = $stored['default_model'] ?? null;
+        $selected = null;
+        if (is_string($defaultProvider)) {
+            foreach ($providers as $candidate) {
+                if ($candidate['id'] === $defaultProvider) {
+                    $selected = $candidate;
+                    break;
+                }
+            }
+        }
+        if ($selected === null) {
+            $defaultProvider = null;
+            $defaultModel = null;
+        } else {
+            $defaultProvider = $selected['id'];
+            $enabled = false;
+            if (is_string($defaultModel)) {
+                foreach ($selected['models'] as $model) {
+                    if ($model['id'] === $defaultModel && $model['enabled'] === true) {
+                        $enabled = true;
+                        break;
+                    }
+                }
+            }
+            if (! $enabled) {
+                $defaultModel = null;
+            }
+        }
+        $present = true;
+
+        return self::aiShape([
+            'default_provider' => $defaultProvider, 'default_model' => $defaultModel, 'providers' => $providers,
+        ], $configured);
+    }
+
+    public function ai(): array
+    {
+        $raw = DB::table('settings')->where('name', self::AI)->value('value');
+
+        return self::aiCatalog($raw === null ? null : (string) $raw);
+    }
+
     private static function deploymentFields(array $stored): array
     {
         $targets = [];
@@ -229,6 +422,7 @@ final class AdminControl
                 'enabled' => $enabled, 'verifiedModel' => $verified,
                 'available' => $available, 'reviewReady' => $enabled && $available && $settings['allow_ai'],
             ],
+            'ai' => $settings['ai'],
             'integrations' => $integrations,
             'audit' => array_map(fn ($event) => [
                 'at' => $event['at'], 'actor' => $event['actor'], 'action' => $event['action'],
@@ -255,6 +449,61 @@ final class AdminControl
             if (isset($patch['cindy'])) {
                 self::save(self::CINDY, $patch['cindy']['enabled']);
                 $actions[] = $patch['cindy']['enabled'] ? 'Cindy reviews enabled' : 'Cindy reviews paused';
+            }
+            if (isset($patch['ai'])) {
+                $ai = $current['ai'];
+                if (array_key_exists('default_provider', $patch['ai'])) {
+                    $ai['default_provider'] = $patch['ai']['default_provider'];
+                }
+                if (array_key_exists('default_model', $patch['ai'])) {
+                    $ai['default_model'] = $patch['ai']['default_model'];
+                }
+                $providers = [];
+                foreach ($ai['providers'] as $provider) {
+                    unset($provider['configured']);
+                    $providers[$provider['id']] = $provider;
+                }
+                if (isset($patch['ai']['providers'])) {
+                    $providers = [];
+                    $kept = [];
+                    foreach ($patch['ai']['providers'] as $provider) {
+                        $id = $provider['id'];
+                        $kept[] = $id;
+                        if (($provider['clear_key'] ?? false) === true) {
+                            DB::table('settings')->where('name', self::AI_KEY_PREFIX.$id)->delete();
+                        } elseif (isset($provider['api_key'])) {
+                            self::save(self::AI_KEY_PREFIX.$id, Crypt::encryptString($provider['api_key']));
+                        }
+                        $models = [];
+                        foreach ($provider['models'] as $model) {
+                            $models[] = [
+                                'id' => $model['id'], 'label' => $model['label'], 'vision' => $model['vision'],
+                                'context_window' => $model['context_window'], 'max_output' => $model['max_output'],
+                                'temperature' => $model['temperature'] === null ? null : (float) $model['temperature'],
+                                'enabled' => $model['enabled'],
+                            ];
+                        }
+                        $providers[] = [
+                            'id' => $id, 'label' => $provider['label'], 'kind' => $provider['kind'],
+                            'base_url' => $provider['base_url'], 'enabled' => $provider['enabled'],
+                            'models' => $models,
+                        ];
+                    }
+                    // Removing a provider also removes its sealed key so a later re-add starts clean.
+                    foreach (self::aiKeyIds() as $existing) {
+                        if (! in_array($existing, $kept, true)) {
+                            DB::table('settings')->where('name', self::AI_KEY_PREFIX.$existing)->delete();
+                        }
+                    }
+                } else {
+                    $providers = array_values($providers);
+                }
+                self::save(self::AI, [
+                    'default_provider' => $ai['default_provider'],
+                    'default_model' => $ai['default_model'],
+                    'providers' => $providers,
+                ]);
+                $actions[] = 'AI providers and models updated';
             }
             if (isset($patch['integrations'])) {
                 $policies = [];

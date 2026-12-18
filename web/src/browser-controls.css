@@ -1,6 +1,6 @@
 /* Load after component styles. Keep the native picker and constrain the closed
    control, including when a model or project name has no break opportunities. */
-:is(.panel, .login, .records, .team-floor, .engineering, .guided-tour, .architecture-map, .cc, .scenehead)
+:is(.panel, .login, .records, .team-floor, .engineering, .guided-tour, .architecture-map, .cc, .scenehead, .prompt-console)
   select:not([multiple]):is(:not([size]), [size="1"]):where(:not(.directory-select-shell > select, .fo-select > select)) {
   box-sizing: border-box;
   min-inline-size: 0;
@@ -21,7 +21,7 @@
   color-scheme: dark;
 }
 
-:is(.panel, .login, .records, .team-floor, .engineering, .guided-tour, .architecture-map, .cc, .scenehead)
+:is(.panel, .login, .records, .team-floor, .engineering, .guided-tour, .architecture-map, .cc, .scenehead, .prompt-console)
   select:dir(rtl):not([multiple]):is(:not([size]), [size="1"]) {
   background-position: left 13px center;
 }
@@ -209,7 +209,7 @@
   }
 }
 @media (forced-colors: active) {
-  :is(.panel, .login, .records, .team-floor, .engineering, .guided-tour, .architecture-map, .cc, .scenehead)
+  :is(.panel, .login, .records, .team-floor, .engineering, .guided-tour, .architecture-map, .cc, .scenehead, .prompt-console)
     select:not([multiple]):is(:not([size]), [size="1"]) {
     -webkit-appearance: auto;
     appearance: auto;

@@ -32,7 +32,7 @@ final class ReviewPlan implements ShouldQueue
             return;
         }
         $s = Studio::settings();
-        if (! $s['allow_ai'] || $p->provider !== 'Cindy' || $s['verified_model'] !== $p->model || ! User::whereKey($p->user_id)->where('enabled', true)->exists()) {
+        if (! $s['allow_ai'] || ! in_array($p->provider, Studio::cindyProviderIds($s), true) || $s['verified_model'] !== $p->model || ! User::whereKey($p->user_id)->where('enabled', true)->exists()) {
             $this->complete(null);
 
             return;

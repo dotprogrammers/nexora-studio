@@ -102,6 +102,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  /* Own the closed control so Safari never falls back to its compact native popup. */
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 38px;
+  background: #121215 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1.5 1.5 5.5 5.5 5.5-5.5' fill='none' stroke='%23f4cbad' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center / 14px 9px;
+  color-scheme: dark;
 }
 
 .prompt-console textarea {

@@ -33,8 +33,20 @@ function setRole(next) {
 
 const copy = value => JSON.parse(JSON.stringify(value))
 const currentUser = () => role === 'admin' ? state.users[1] : role === 'user' ? state.users[0] : null
+// Expose only enabled providers and their enabled model ids to signed-in
+// clients. The admin view keeps the full provider detail (still no secrets).
+export function aiProvidersMap(ai) {
+  const map = {}
+  if (!ai || !Array.isArray(ai.providers)) return map
+  for (const provider of ai.providers) {
+    if (!provider || provider.enabled !== true) continue
+    map[provider.id] = (provider.models || []).filter(model => model.enabled === true).map(model => model.id)
+  }
+  return map
+}
 const settings = () => ({
-  ...state.settings, cindy_enabled: state.control.cindy.enabled, verified_model: null, allow_ai: false
+  ...state.settings, cindy_enabled: state.control.cindy.enabled, verified_model: null, allow_ai: false,
+  ai: copy(state.control.ai), providers: aiProvidersMap(state.control.ai)
 })
 const session = () => ({csrf: '', user: currentUser(), settings: role ? settings() : null})
 
@@ -125,7 +137,7 @@ function profile(user, body) {
     fail(422, 'Password changes are unavailable in the demo.')
   }
   const {provider, model} = body
-  const {providers} = state.settings
+  const providers = state.control.ai ? aiProvidersMap(state.control.ai) : state.settings.providers
   if (typeof provider !== 'string' || !Object.hasOwn(providers, provider) || !providers[provider].includes(model)) {
     fail(422, 'Choose a listed demo provider and model.')
   }
@@ -297,8 +309,137 @@ function updateCopy(next, copy, changes) {
   changes.push('Homepage copy updated')
 }
 
+// Admin-managed AI providers: mirrors the backend bounds exactly. Keys are
+// write-only in production; in the demo a typed api_key only flips the
+// synthetic `configured` flag and is never stored, echoed or audited.
+const AI_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/
+const AI_KINDS = ['cindy', 'openai', 'anthropic', 'google']
+const AI_LOOPBACK = ['127.0.0.1', 'localhost', '[::1]', '::1']
+
+// Mirrors AdminControl::validAiBaseUrl: http(s) only, no credentials, <=300
+// characters and, for the local Cindy agent, a loopback http URL.
+function aiBaseUrl(value, kind) {
+  const bad = 'Use an http or https base URL up to 300 characters without accounts or credentials.'
+  if (typeof value !== 'string' || value === '' || value.length > 300 ||
+      /[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f\s]/.test(value) || sensitive.test(value.replace(/^https?:\/\//i, ''))) {
+    fail(422, bad)
+  }
+  let url
+  try { url = new URL(value) } catch { fail(422, bad) }
+  if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password || !url.hostname) {
+    fail(422, bad)
+  }
+  if (kind === 'cindy' && (url.protocol !== 'http:' || !AI_LOOPBACK.includes(url.hostname))) {
+    fail(422, 'Use a loopback http base URL for the local Cindy agent.')
+  }
+  return value
+}
+
+function aiCount(value, min, max, message) {
+  if (!Number.isInteger(value) || value < min || value > max) fail(422, message)
+  return value
+}
+
+function aiTemperature(value) {
+  if (value === null) return null
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 2) {
+    fail(422, 'Choose a temperature from 0 to 2 or leave it empty.')
+  }
+  return value
+}
+
+function aiModel(item) {
+  fields(item, ['id', 'label', 'vision', 'context_window', 'max_output', 'temperature', 'enabled'])
+  return {
+    id: plain(item.id, 120), label: plain(item.label, 120), vision: flag(item.vision),
+    context_window: aiCount(item.context_window, 0, 2000000, 'Set the context window from 0 to 2,000,000.'),
+    max_output: aiCount(item.max_output, 0, 500000, 'Set max output from 0 to 500,000.'),
+    temperature: aiTemperature(item.temperature), enabled: flag(item.enabled)
+  }
+}
+
+function aiProvider(item, previous) {
+  fields(item, ['id', 'label', 'kind', 'base_url', 'enabled', 'models', 'api_key', 'clear_key'])
+  if (typeof item.id !== 'string' || !AI_ID.test(item.id)) {
+    fail(422, 'Use provider ids up to 60 characters: letters, digits, dots, dashes or underscores.')
+  }
+  if (!AI_KINDS.includes(item.kind)) fail(422, 'Choose a listed AI provider kind.')
+  if (!Array.isArray(item.models) || item.models.length > 80) {
+    fail(422, 'List up to 80 models per provider.')
+  }
+  const seen = new Set()
+  const models = item.models.map(model => {
+    const row = aiModel(model)
+    if (seen.has(row.id)) fail(422, 'List each model id only once per provider.')
+    seen.add(row.id)
+    return row
+  })
+  let configured = previous ? previous.configured === true : false
+  if ('api_key' in item || 'clear_key' in item) {
+    if (item.kind === 'cindy') fail(422, 'The local Cindy agent does not use an API key.')
+    if ('api_key' in item && 'clear_key' in item) {
+      fail(422, 'Choose set or clear for the API key, not both.')
+    }
+    if ('clear_key' in item) {
+      if (item.clear_key !== true) fail(422, 'Use clear_key true to remove the stored key.')
+      configured = false
+    } else {
+      if (typeof item.api_key !== 'string' || item.api_key.length > 12000 || !item.api_key.trim()) {
+        fail(422, 'Enter a new API key up to 12,000 characters or leave the field out.')
+      }
+      configured = true
+    }
+  }
+  return {
+    id: item.id, label: plain(item.label, 80), kind: item.kind, base_url: aiBaseUrl(item.base_url, item.kind),
+    enabled: flag(item.enabled), configured, models
+  }
+}
+
+function updateAi(next, ai, changes) {
+  fields(ai, ['default_provider', 'default_model', 'providers'])
+  if (!Object.keys(ai).length) fail(422, 'Choose a demo AI setting to change.')
+  const before = copy(next.ai)
+  if ('providers' in ai) {
+    if (!Array.isArray(ai.providers) || ai.providers.length < 1 || ai.providers.length > 20) {
+      fail(422, 'List between 1 and 20 demo AI providers.')
+    }
+    const seen = new Set()
+    next.ai.providers = ai.providers.map(item => {
+      const row = aiProvider(item, next.ai.providers.find(previous => previous.id === item?.id))
+      if (seen.has(row.id)) fail(422, 'List each demo AI provider only once.')
+      seen.add(row.id)
+      return row
+    })
+  }
+  if ('default_provider' in ai) {
+    if (ai.default_provider !== null && (typeof ai.default_provider !== 'string' || !AI_ID.test(ai.default_provider))) {
+      fail(422, 'Choose a listed default provider.')
+    }
+    next.ai.default_provider = ai.default_provider
+  }
+  if ('default_model' in ai) {
+    if (ai.default_model !== null) next.ai.default_model = plain(ai.default_model, 120)
+    else next.ai.default_model = null
+  }
+  const provider = next.ai.providers.find(row => row.id === next.ai.default_provider)
+  if (next.ai.default_provider !== null && !provider) {
+    fail(422, 'The default provider must be one of the listed providers.')
+  }
+  if (next.ai.default_model !== null) {
+    if (!provider) fail(422, 'Choose a default provider before choosing a default model.')
+    if (!provider.models.some(model => model.id === next.ai.default_model && model.enabled === true)) {
+      fail(422, 'The default model must be an enabled model of the default provider.')
+    }
+  }
+  if (JSON.stringify(before) === JSON.stringify(next.ai)) {
+    fail(422, 'Choose a demo AI setting to change.')
+  }
+  changes.push('AI providers and models updated')
+}
+
 function updateControl(body) {
-  fields(body, ['revision', 'site', 'cindy', 'integrations', 'grants', 'limits', 'deployment', 'copy'])
+  fields(body, ['revision', 'site', 'cindy', 'integrations', 'grants', 'limits', 'deployment', 'copy', 'ai'])
   checkRevision(body.revision, state.control.revision)
   const next = copy(state.control)
   const changes = []
@@ -340,6 +481,7 @@ function updateControl(body) {
   if ('limits' in body) updateLimits(next, body.limits, changes)
   if ('deployment' in body) updateDeployment(next, body.deployment, changes)
   if ('copy' in body) updateCopy(next, body.copy, changes)
+  if ('ai' in body) updateAi(next, body.ai, changes)
   if (!changes.length) fail(422, 'Choose a demo setting to change.')
   next.revision++
   record(next, changes.join(' · '))

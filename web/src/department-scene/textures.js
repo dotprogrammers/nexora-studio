@@ -147,3 +147,41 @@ export function planningTexture() {
     }
   });
 }
+
+// Mown lawn: two stripe bands and fine blade noise. Repeats every few meters on the ground plane.
+export function lawnTexture() {
+  const texture = canvasTexture(512, 512, (c, w, h) => {
+    c.fillStyle = '#5a7843';
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = '#62814a';
+    c.fillRect(0, 0, w / 2, h);
+    let seed = 7;
+    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const blades = ['#4b6a3a', '#6d8d52', '#557540', '#78975a', '#46633a', '#82a063'];
+    for (let i = 0; i < 26000; i++) {
+      c.fillStyle = blades[i % blades.length];
+      c.globalAlpha = .18 + random() * .32;
+      c.fillRect(random() * w, random() * h, 1 + random() * 1.4, 2 + random() * 4);
+    }
+    c.globalAlpha = 1;
+  });
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+export function signTexture() {
+  return canvasTexture(1024, 288, (c, w, h) => {
+    c.fillStyle = '#1f2b27';
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ff9058';
+    c.fillRect(56, 62, 12, 164);
+    c.fillStyle = '#f6efe2';
+    c.font = '700 112px system-ui, sans-serif';
+    c.textBaseline = 'alphabetic';
+    c.fillText('RISEUP LABS', 104, 160, 860);
+    c.fillStyle = '#e8b685';
+    c.font = '600 50px system-ui, sans-serif';
+    c.fillText('S T U D I O', 108, 226, 600);
+  });
+}

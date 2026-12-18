@@ -131,7 +131,7 @@
     },
     "/admin/control": {
       "get": {
-        "summary": "Read current revision, site, Cindy readiness, integration policy and recent audit events",
+        "summary": "Read current revision, site, Cindy readiness, AI provider catalog, integration policy and recent audit events",
         "tags": [
           "admin"
         ],
@@ -155,7 +155,7 @@
             "description": "Invalid input"
           }
         },
-        "description": "Returns revision, site, copy, grants, limits, deployment, Cindy readiness, integration policy and recent audit events. Secrets and account identifiers are never returned."
+        "description": "Returns revision, site, copy, grants, limits, deployment, Cindy readiness, the AI provider catalog (ai: default_provider, default_model, providers with models and a configured flag, never secrets), integration policy and recent audit events. Secrets and account identifiers are never returned."
       },
       "patch": {
         "summary": "Apply a revision-checked control change as administrator",
@@ -194,7 +194,7 @@
             "description": "Revision has changed. Reload controls before saving."
           }
         },
-        "description": "Send the revision from GET and at least one change. Supply a new secret or clearSecret, never both. Account identifiers and secrets are encrypted and never returned. An enabled policy does not execute a third-party request. Optional sections copy, grants, limits and deployment follow the same revision-checked, audited rules; caps accept null (uncapped) or finite amounts of 0 or more.",
+        "description": "Send the revision from GET and at least one change. Supply a new secret or clearSecret, never both. Account identifiers and secrets are encrypted and never returned. An enabled policy does not execute a third-party request. Optional sections copy, grants, limits, deployment and ai follow the same revision-checked, audited rules; caps accept null (uncapped) or finite amounts of 0 or more. The ai section is partial; ai.providers replaces the full provider list and each provider may carry a write-only api_key or clear_key (never both). default_provider must name a provider in the resulting catalog or be null; default_model must be an enabled model of default_provider or null. Cindy-kind providers require a loopback http base_url.",
         "requestBody": {
           "required": true,
           "content": {
@@ -261,6 +261,135 @@
                     "required": [
                       "enabled"
                     ]
+                  },
+                  "ai": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "description": "Partial AI catalog edit. providers replaces the full list; default_provider and default_model merge into the stored catalog.",
+                    "properties": {
+                      "default_provider": {
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 60,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$"
+                      },
+                      "default_model": {
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 120
+                      },
+                      "providers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "label",
+                            "kind",
+                            "base_url",
+                            "enabled",
+                            "models"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 60,
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$"
+                            },
+                            "label": {
+                              "type": "string",
+                              "maxLength": 80
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "cindy",
+                                "openai",
+                                "anthropic",
+                                "google"
+                              ]
+                            },
+                            "base_url": {
+                              "type": "string",
+                              "maxLength": 300,
+                              "format": "uri",
+                              "description": "http or https URL without credentials; cindy-kind providers accept only loopback http."
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "models": {
+                              "type": "array",
+                              "maxItems": 80,
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "id",
+                                  "label",
+                                  "vision",
+                                  "context_window",
+                                  "max_output",
+                                  "temperature",
+                                  "enabled"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "maxLength": 120
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "maxLength": 120
+                                  },
+                                  "vision": {
+                                    "type": "boolean"
+                                  },
+                                  "context_window": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 2000000
+                                  },
+                                  "max_output": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 500000
+                                  },
+                                  "temperature": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "minimum": 0,
+                                    "maximum": 2
+                                  },
+                                  "enabled": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            },
+                            "api_key": {
+                              "type": "string",
+                              "maxLength": 12000,
+                              "writeOnly": true,
+                              "format": "password",
+                              "description": "Set or rotate the sealed provider key. Never returned."
+                            },
+                            "clear_key": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ],
+                              "writeOnly": true,
+                              "description": "Delete the sealed provider key."
+                            }
+                          }
+                        }
+                      }
+                    }
                   },
                   "integrations": {
                     "type": "array",
@@ -523,7 +652,8 @@
           "422": {
             "description": "Invalid input"
           }
-        }
+        },
+        "description": "Returns csrf, the signed-in user (or null) and settings. Signed-in settings include intake, max_mb, providers (enabled provider id -> enabled model ids), ai (the view-shaped provider catalog without secrets, with configured flags), verified_model, cindy_enabled and allow_ai. Anonymous callers receive settings null."
       }
     },
     "/openapi.json": {
@@ -1590,7 +1720,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Update project intake, upload limit and the legacy provider map. The legacy providers field is still accepted and stored for backward compatibility but no longer changes control.ai or the selectable AI models."
       }
     },
     "/admin/control/audit": {

@@ -86,6 +86,38 @@
 .cc .cc-colors input[type=color]::-webkit-color-swatch-wrapper { padding: 1px }
 .cc .cc-colors input[type=color]::-webkit-color-swatch { border: none; border-radius: 6px }
 .cc .cc-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; font-size: 14px; color: #e6e2df }
+.cc .cc-field select {
+  width: 100%; max-width: 100%; height: 46px; margin: 0; padding: 0 12px;
+  color-scheme: dark; background: #141316; color: #f7f4ef; font-size: 16px;
+}
+.cc .cc-ai { gap: 20px }
+.cc .cc-ai-defaults {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: end;
+}
+.cc .cc-ai-provider {
+  display: grid; gap: 16px; padding: clamp(14px, 1.8vw, 22px);
+  border: 1px solid var(--cc-edge); border-radius: 16px; background: #151417;
+}
+.cc .cc-ai-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px }
+.cc .cc-ai-state { font-size: 12px; color: var(--cc-soft); font-variant-numeric: tabular-nums }
+.cc .cc-ai-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: start }
+.cc .cc-ai-models { display: grid; gap: 12px; border-top: 1px solid var(--cc-edge); padding-top: 16px }
+.cc .cc-ai-models h4 { display: flex; align-items: baseline; gap: 10px }
+.cc .cc-ai-model {
+  display: grid; gap: 10px; padding: 12px; border: 1px solid var(--cc-edge);
+  border-radius: 12px; background: #ffffff03;
+}
+.cc .cc-ai-model-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; align-items: start }
+.cc .cc-ai-model-toggles { display: flex; flex-wrap: wrap; gap: 6px 20px }
+.cc .cc-check {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  cursor: pointer; color: #eae8e6; font-size: 14px;
+}
+.cc .cc-check input {
+  flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0;
+  accent-color: #ff9754; cursor: pointer;
+}
+.cc .cc-ai-model > button, .cc .cc-ai-provider-tools button, .cc .cc-ai > button { justify-self: start }
 .cc .cc-field > span { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
 .cc .cc-field > span > span { font-size: 12px; color: var(--cc-soft); font-variant-numeric: tabular-nums; white-space: nowrap }
 .cc .cc-switch {
@@ -201,6 +233,7 @@
 }
 @container controls (max-width: 670px) {
   .cc .cc-connectors { grid-template-columns: minmax(0, 1fr) }
+  .cc .cc-ai-defaults, .cc .cc-ai-fields, .cc .cc-ai-model-fields { grid-template-columns: minmax(0, 1fr) }
   .cc .cc-list { max-height: 205px; overflow: auto; padding: 5px; margin: -5px; overscroll-behavior: contain }
   .cc .cc-list button { min-height: 60px }
   .cc .cc-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 12px }
@@ -229,6 +262,9 @@
   .cc .cc-audit-filters .cc-filter:last-child select { width: 90px }
   .cc .cc-demo { margin-inline: 14px; padding: 12px }
   .cc .cc-list button { padding: 9px 8px }
+  .cc .cc-ai-provider { padding: 13px }
+  .cc .cc-ai-model { padding: 10px }
+  .cc .cc-ai-model-toggles { gap: 2px 16px }
 }
 @supports not (container-type: inline-size) {
   @media (max-width: 900px) {
