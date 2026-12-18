@@ -167,7 +167,7 @@ function modelCatalog(settings){
 // a simulation.
 function PromptWorkspace({demo,api,project,settings}){
  const [boot,setBoot]=useState(null)
- const models=useMemo(()=>modelCatalog(settings).flatMap(p=>p.models.map(m=>({id:m.id,label:m.label+' · '+p.label,vision:!!m.vision,tier:p.label,contextWindow:m.contextWindow||128000,maxOutput:m.maxOutput,temperature:m.temperature??null}))),[settings])
+ const models=useMemo(()=>modelCatalog(settings).flatMap(p=>p.models.map(m=>({id:m.id,label:m.label||m.id,vision:!!m.vision,tier:p.label,contextWindow:m.contextWindow||128000,maxOutput:m.maxOutput,temperature:m.temperature??null}))),[settings])
  // PromptConsole picks its initial model from the first entry; put the session's saved model first.
  const modelChoices=useMemo(()=>{
   const preferred=boot?.model
