@@ -840,7 +840,7 @@ function Audit({ records, view, setView, demo, api }) {
         link.href = url; link.download = 'studio-audit.csv'; link.click()
         setTimeout(() => URL.revokeObjectURL(url), 1000)
       } else {
-        const response = await fetch('/api/admin/control/audit?format=' + format, { headers: { Accept: format === 'csv' ? 'text/csv' : 'application/json' } })
+        const response = await fetch('/api/admin/control/audit?format=' + format, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: format === 'csv' ? 'text/csv' : 'application/json' } })
         if (!response.ok) throw Error('Export failed')
         const blob = await response.blob()
         const url = URL.createObjectURL(blob)

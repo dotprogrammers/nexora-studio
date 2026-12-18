@@ -2,7 +2,7 @@ import {BlueprintEditor,BlueprintPanel} from './Engineering.jsx'
 import {FIELDWORK_SAMPLE as fieldwork,emptyBlueprint} from './engineering/blueprint.mjs'
 import React,{useState,useEffect,useRef,useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowUpRight,ArrowRight,Play,Pause,ChevronRight,ChevronDown,ShieldCheck,Network,LockKeyhole,FileText,Plus,LogOut,Settings2,Box,Clock3,Check,Workflow,MonitorPlay,FolderKanban,Download,Menu,X} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,Play,Pause,ChevronRight,ChevronDown,ShieldCheck,Network,LockKeyhole,FileText,Plus,LogOut,Settings2,Box,Clock3,Check,Workflow,MonitorPlay,FolderKanban,Download,Menu,X,UserRound,Building2} from 'lucide-react'
 import {roles,skills} from './catalog.json'
 import './studio.css'
 import './responsive.css'
@@ -24,6 +24,7 @@ import {demoAccounts,demoApi,isDemoPath,resetDemo} from './demoApi.mjs'
 import './homepage.css'
 import './browser-controls.css'
 import './prompt-workspace.css'
+import './dashboard-shell.css'
 
 const demoRoute=()=>isDemoPath(location.pathname)||/^\/demo(?:\/|$)/.test(location.pathname)
 function visitDemo(path, replace=false) {
@@ -90,15 +91,23 @@ function Home(){
  {site.showArchitecture&&<><Architecture/><a className="case-launch" href="/engineering"><Workflow/><span><strong>Try the service architecture lab</strong><small>Change six connected services, compare build waves and export a design.</small></span><ArrowUpRight/></a></>}{site.showAgents&&<Team/>}
  {site.showTour&&<GuidedTour/>}
  <footer><Brand/><a href="/swagger.html">Swagger API</a><a href="/login">Private workspace ↗</a></footer></div></main></>}
-let token=''
+let token='',refreshing=null
+function csrfCookie(){try{return decodeURIComponent((document.cookie.split('; ').find(row=>row.startsWith('XSRF-TOKEN='))||'').slice(11))}catch{return ''}}
+function refreshToken(){
+ if(!refreshing)refreshing=fetch('/api/session',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}}).then(r=>r.json().catch(()=>({}))).then(data=>{if(data&&data.csrf)token=data.csrf;return data}).catch(()=>({})).finally(()=>{refreshing=null})
+ return refreshing
+}
 async function api(path,method='GET',body){
  if(demoRoute())throw Error('Private operations are unavailable in the demo.')
  const multipart=body instanceof FormData
- const response=await fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json','X-CSRF-TOKEN':token,...(multipart?{}:{'Content-Type':'application/json'})},body:multipart?body:JSON.stringify(body)})
+ const send=()=>fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json','X-CSRF-TOKEN':token||csrfCookie(),...(multipart?{}:{'Content-Type':'application/json'})},body:multipart?body:body===undefined||body===null?undefined:JSON.stringify(body)})
+ let response=await send()
+ // A rotated or stale CSRF token heals itself once before the user sees an error.
+ if(response.status===419&&path!=='login'&&path!=='session'){await refreshToken();response=await send()}
  const data=await response.json().catch(()=>({}))
- if(response.status===401&&!demoRoute()&&path!=='login')location.assign('/login')
- if(!response.ok)throw Error(response.status===413?'This upload is too large for the server.':response.status===419?'Your session expired. Refresh and try again.':Object.values(data.errors||{}).flat()[0]||data.message||'Could not save this change.')
  if(data.csrf)token=data.csrf
+ if(response.status===401&&path!=='login'&&path!=='session'&&!location.pathname.endsWith('/login'))location.assign('/login')
+ if(!response.ok)throw Error(response.status===413?'This upload is too large for the server.':response.status===419?'Your session expired. Refresh and try again.':Object.values(data.errors||{}).flat()[0]||data.message||'Could not save this change.')
  return data
 }
 const fields=f=>Object.fromEntries(new FormData(f))
@@ -152,15 +161,14 @@ function modelCatalog(settings){
  return Object.entries(settings?.providers||{}).map(([provider,list])=>({id:provider,label:provider,
   models:(Array.isArray(list)?list:[]).map(model=>({id:model,label:model,vision:/vision|vl|gemini|gpt-4o|claude|qwen.*v/i.test(model),contextWindow:128000}))})).filter(p=>p.models.length)
 }
-// Prompt workspace beside the office simulation. In the demo it speaks to the
-// synthetic project-scoped session endpoints; for real accounts there is no
-// prompt route on the server yet, so sends stop with a clear notice instead
-// of pretending to reach a model. The office above is always a simulation.
+// Prompt workspace beside the office simulation. Both the demo and real accounts
+// use the same project-scoped session endpoints; real accounts go through the
+// authenticated Studio API to the Cindy agent layer. The office above is always
+// a simulation.
 function PromptWorkspace({demo,api,project,settings}){
  const [boot,setBoot]=useState(null)
  const models=useMemo(()=>modelCatalog(settings).flatMap(p=>p.models.map(m=>({id:m.id,label:m.label+' · '+p.label,vision:!!m.vision,tier:p.label,contextWindow:m.contextWindow||128000,maxOutput:m.maxOutput,temperature:m.temperature??null}))),[settings])
  const client=useMemo(()=>{
-  if(!demo)return null
   const root='projects/'+project.id+'/sessions'
   const toMessage=m=>({role:m.role,text:m.text,attachments:(m.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.kind==='image'?'image/png':a.kind==='document'?'application/pdf':'text/plain'})),timestamp:m.ts,model:m.model,usage:m.usage})
   return {
@@ -174,7 +182,6 @@ function PromptWorkspace({demo,api,project,settings}){
   }
  },[demo,api,project.id])
  useEffect(()=>{
-  if(!demo)return
   let alive=true
   ;(async()=>{
    const root='projects/'+project.id+'/sessions'
@@ -190,10 +197,10 @@ function PromptWorkspace({demo,api,project,settings}){
   })()
   return ()=>{alive=false}
  },[demo,api,project.id])
- if(demo&&!boot)return <section className="panel prompt-workspace" aria-label="Prompt workspace"><p role="status">Opening prompt sessions…</p></section>
+ if(!boot)return <section className="panel prompt-workspace" aria-label="Prompt workspace"><p role="status">Opening prompt sessions…</p></section>
  return <section className="prompt-workspace" aria-label="Prompt workspace">
   <div className="eyebrow"><FileText/>Prompt workspace · beside the simulation</div>
-  <PromptConsole key={project.id} api={client||{sendPrompt:async()=>{throw Error('Prompt sending is not connected for real accounts yet. The office simulation above is illustrative only.')}}} projectId={project.id} models={models} historyBySession={boot?.historyBySession} sessionId={boot?.sessionId||undefined}/>
+  <PromptConsole key={project.id} api={client} projectId={project.id} models={models} historyBySession={boot?.historyBySession} sessionId={boot?.sessionId||undefined}/>
  </section>
 }
 function Profile({session,update,api,demo}){
@@ -295,6 +302,59 @@ function Admin({demo,api}){
  <div className="panel"><h3 id="reports">Project activity · {d.projects.length}</h3><Directory label="Project activity" facets={[{label:'Owner',value:p=>owners.get(p.user_id)},...providerFilters]} rows={d.projects} text={p=>[projectText(p),owners.get(p.user_id)].join(' ')} group={p=>p.stage} filterName="stage" columns={['Owner',...reportColumns]} values={p=>[owners.get(p.user_id),...reportValues(p)]}>
  {p=><div className="event" key={p.id}><strong>{p.name}</strong><p>{owners.get(p.user_id)} · {nice(p.stage)}</p><Usage p={p}/></div>}</Directory></div></>
 }
+function DashboardShell({user,demo,path,pathname,children}){
+ const [open,setOpen]=useState(false)
+ const toggle=useRef(null)
+ useEffect(()=>{setOpen(false)},[path])
+ useEffect(()=>{
+  if(!open)return
+  const prior=document.body.style.overflow
+  document.body.style.overflow='hidden'
+  const key=e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}}
+  const down=e=>{if(!e.target.closest?.('#dash-nav')&&!e.target.closest?.('.dash-toggle'))setOpen(false)}
+  document.addEventListener('keydown',key);document.addEventListener('pointerdown',down)
+  return ()=>{document.body.style.overflow=prior;document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',down)}
+ },[open])
+ useEffect(()=>{document.dispatchEvent(new Event('studio:motion'))},[])
+ const name=String(user.name||'').trim()||String(user.email||'member').split('@')[0]
+ const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase().slice(0,2)||'U'
+ const href=to=>demo?'/demo'+to:to
+ const go=(e,to)=>{if(!demo||e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;e.preventDefault();visitDemo('/demo'+to)}
+ const link=(to,label,Icon)=><a key={to} href={href(to)} aria-current={path===to?'page':undefined} onClick={e=>go(e,to)}><Icon aria-hidden="true"/><span>{label}</span></a>
+ const title=path==='/admin'?'Admin':path==='/profile'?'Profile':'Projects'
+ return <div className="dash">
+  <aside id="dash-nav" className={'dash-side'+(open?' open':'')} aria-label="Workspace navigation">
+   <div className="dash-brand"><Brand/></div>
+   <div className="dash-user">
+    <span className="dash-avatar" aria-hidden="true">{initials}</span>
+    <div><strong title={name}>{name}</strong><small title={user.email}>{user.email}</small><span className="dash-role">{user.admin?'Administrator':'Member'}</span></div>
+   </div>
+   <nav className="dash-links" aria-label="Dashboard">
+    {link('/app','Projects',FolderKanban)}
+    {link('/profile','Profile',UserRound)}
+    {user.admin&&link('/admin','Admin',ShieldCheck)}
+    <div className="dash-sep" role="presentation"/>
+    <a href="/architecture"><Network aria-hidden="true"/><span>Architecture</span></a>
+    <a href="/"><Building2 aria-hidden="true"/><span>Office</span></a>
+   </nav>
+   <div className="dash-foot">
+    <div className="dash-motion"><span>Background motion</span><button data-motion-control="" type="button" aria-label="Background motion"/></div>
+    {demo?<a className="dash-signout" href="/" onClick={async e=>{e.preventDefault();await leaveDemo()}}><LogOut aria-hidden="true"/>Exit demo</a>:
+     <button type="button" className="dash-signout" onClick={async()=>{try{await api('logout','POST')}finally{location.assign('/')}}}><LogOut aria-hidden="true"/>Sign out</button>}
+   </div>
+  </aside>
+  {open&&<div className="dash-scrim" aria-hidden="true" onClick={()=>setOpen(false)}/>}
+  <div className="dash-main">
+   <header className="dash-top"><div className="dash-top-in">
+    <button ref={toggle} type="button" className="dash-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="dash-nav" onClick={()=>setOpen(v=>!v)}>{open?<X aria-hidden="true"/>:<Menu aria-hidden="true"/>}</button>
+    <span className="dash-crumb">{demo?'Demo · ':''}{title}</span>
+    <a className="dash-office" href="/">Office <ArrowUpRight size={15} aria-hidden="true"/></a>
+   </div></header>
+   {demo&&<DemoBanner role={user.admin?'admin':'user'} onReset={()=>{resetDemo();visitDemo(pathname,true)}} onExit={leaveDemo}/>}
+   <main className="wrap private">{children}</main>
+  </div>
+ </div>
+}
 function Private({pathname,demo}){
  const [session,update]=useState(),[error,err]=useState('')
  const transport=demo?demoApi:api
@@ -302,13 +362,18 @@ function Private({pathname,demo}){
  useEffect(()=>{
   let current=true
   transport('session').then(value=>{if(current)update(value)}).catch(e=>{if(current)err(e.message)})
-  return ()=>{current=false}
+  if(demo)return ()=>{current=false}
+  // Keep the CSRF token and settings fresh while a tab stays open; recover from a rotated token.
+  const wake=()=>{if(document.hidden)return;api('session').then(value=>{if(current&&value)update(value)}).catch(()=>{})}
+  const timer=setInterval(wake,10*60*1000)
+  document.addEventListener('visibilitychange',wake)
+  return ()=>{current=false;document.removeEventListener('visibilitychange',wake);clearInterval(timer)}
  },[transport])
  if(!session)return <main className="wrap private">{error||'Opening Studio…'}</main>
  if(!session.user)return <Login admin={admin} demo={demo}/>
- return <><Top user={session.user}/>
- {demo&&<DemoBanner role={session.user.admin?'admin':'user'} onReset={()=>{resetDemo();visitDemo(pathname,true)}} onExit={leaveDemo}/>}
- <main className="wrap private">{admin?(session.user.admin?<Admin demo={demo} api={transport}/>:<p>Administrator access required. <WorkspaceLink to="/app">Open your projects</WorkspaceLink></p>):path==='/profile'?<Profile demo={demo} api={transport} session={session} update={update}/>:<Projects demo={demo} api={transport} session={session}/>}</main></>
+ return <DashboardShell user={session.user} demo={demo} path={path} pathname={pathname}>
+  {admin?(session.user.admin?<Admin demo={demo} api={transport}/>:<p>Administrator access required. <WorkspaceLink to="/app">Open your projects</WorkspaceLink></p>):path==='/profile'?<Profile demo={demo} api={transport} session={session} update={update}/>:<Projects demo={demo} api={transport} session={session}/>}
+ </DashboardShell>
 }
 function ArchitecturePage(){
  useEffect(()=>{document.title='Software delivery architecture · Riseup Labs Studio'},[])
