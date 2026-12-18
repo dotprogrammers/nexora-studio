@@ -99,7 +99,7 @@ final class ControlTest extends TestCase
     public function test_public_site_is_minimal_and_only_enabled_admins_can_read_or_patch_controls(): void
     {
         $this->getJson('/api/site')->assertOk()->assertExactJson([
-            'brand' => 'Studio', 'hero' => 'Virtual office',
+            'brand' => 'Nexora Studio', 'hero' => 'Virtual office',
             'intro' => 'Follow projects and the people working on them.', 'accent' => '#7C3AED',
             'backgroundMotion' => true, 'showArchitecture' => true, 'showAgents' => true,
             'showTour' => true, 'showRuns' => true, 'defaultOffice' => 'full',

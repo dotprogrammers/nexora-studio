@@ -10,9 +10,9 @@
   align-items: center;
   gap: 10px;
   padding: 8px 8px 8px 16px;
-  border: 1px solid #ff905866;
+  border: 1px solid #7C3AED66;
   border-radius: 12px;
-  background: #1d1c20f2;
+  background: #0b1023f2;
   box-shadow: 0 12px 32px #0009;
   color: #f7f4ef;
   font-size: 14px;
@@ -33,8 +33,8 @@
 .release-notice .release-reload {
   padding: 0 14px;
   border: 0;
-  background: #ff9058;
-  color: #1b1210;
+  background: linear-gradient(105deg, #7C3AED, #0891b2);
+  color: #fff;
   font-weight: 600;
 }
 .release-notice .release-dismiss {
@@ -43,4 +43,4 @@
   color: #d8d2cc;
 }
 .release-notice svg { width: 16px; height: 16px }
-.release-notice button:focus-visible { outline: 2px solid #ffad76; outline-offset: 2px }
+.release-notice button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px }

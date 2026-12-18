@@ -157,7 +157,7 @@ class HealthAndRoutingTest(AgentTestCase):
     def test_health_is_public_and_minimal(self):
         status, headers, body = self.call("GET", "/health")
         self.assertEqual(status, 200)
-        self.assertEqual(body, {"status": "ok", "service": "rulstudio-agent"})
+        self.assertEqual(body, {"status": "ok", "service": "nexora-agent"})
         self.assertEqual(set(body), {"status", "service"})
         self.assertIn("application/json", headers.get("Content-Type", ""))
         self.assertNotIn("Python", headers.get("Server", ""))
@@ -401,7 +401,7 @@ class FakeCindy(AgentTestCase):
         prompt = sent["prompt"]
         self.assertLessEqual(len(prompt), 20000)
         for needle in [
-            "You are the project workspace agent for Riseup Labs Studio.",
+            "You are the project workspace agent for Nexora Studio.",
             "Project: Fieldwork (fieldwork)",
             "- Name: Fieldwork delivery",
             "- Stage: G2 build",
@@ -534,7 +534,7 @@ class OtherProvidersTest(AgentTestCase):
         self.assertIs(received["body"]["stream"], False)
         roles = [m["role"] for m in received["body"]["messages"]]
         self.assertEqual(roles, ["system", "user", "assistant", "user"])
-        self.assertIn("Riseup Labs Studio", received["body"]["messages"][0]["content"])
+        self.assertIn("Nexora Studio", received["body"]["messages"][0]["content"])
         self.assertEqual(received["body"]["messages"][1]["content"], "First [image: a.png]")
         self.assertEqual(received["body"]["messages"][3]["content"], "Second")
         record = fake.records[-1]
@@ -583,7 +583,7 @@ class OtherProvidersTest(AgentTestCase):
         self.assertEqual(record["headers"]["content-type"], "application/json")
         self.assertEqual(received["body"]["model"], "claude-test")
         self.assertEqual(received["body"]["max_tokens"], 4096)
-        self.assertIn("Riseup Labs Studio", received["body"]["system"])
+        self.assertIn("Nexora Studio", received["body"]["system"])
         self.assertEqual([m["role"] for m in received["body"]["messages"]], ["user", "assistant", "user"])
         self.assertEqual(received["body"]["messages"][0]["content"], "one [document: doc.pdf]")
 
@@ -616,7 +616,7 @@ class OtherProvidersTest(AgentTestCase):
         self.assertEqual(record["path"],
                          "/v1beta/models/gemini%20test%2Fmodel:generateContent?key=" + KEY)
         self.assertTrue(received["body"]["system_instruction"]["parts"][0]["text"]
-                        .startswith("You are the project workspace agent for Riseup Labs Studio."))
+                        .startswith("You are the project workspace agent for Nexora Studio."))
         self.assertEqual([c["role"] for c in received["body"]["contents"]], ["user", "model", "user"])
         self.assertEqual(received["body"]["contents"][2]["parts"][0]["text"], "three [image: pic.png]")
 

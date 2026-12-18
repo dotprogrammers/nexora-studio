@@ -170,18 +170,72 @@ export function lawnTexture() {
   return texture;
 }
 
+// Nexora sign for the front-wall plaque and the path monument: the N mark (violet and
+// cyan pillars, violet-to-pink diagonal, cyan orbit, pink node) beside the wordmark.
+function drawNexoraMark(c, x, y, size) {
+  const s = size / 512;
+  c.save();
+  c.translate(x, y);
+  c.scale(s, s);
+  c.save();
+  c.translate(256, 256);
+  c.rotate(-24 * Math.PI / 180);
+  c.beginPath();
+  c.ellipse(0, 0, 208, 84, 0, 0, Math.PI * 2);
+  c.strokeStyle = 'rgba(6, 182, 212, .45)';
+  c.lineWidth = 6;
+  c.stroke();
+  c.restore();
+  const diagonal = c.createLinearGradient(128, 128, 384, 384);
+  diagonal.addColorStop(0, '#7C3AED');
+  diagonal.addColorStop(1, '#EC4899');
+  c.fillStyle = diagonal;
+  c.beginPath();
+  c.moveTo(128, 128);
+  c.lineTo(192, 128);
+  c.lineTo(384, 384);
+  c.lineTo(320, 384);
+  c.closePath();
+  c.fill();
+  c.fillStyle = '#7C3AED';
+  c.fillRect(128, 128, 64, 256);
+  c.fillStyle = '#06B6D4';
+  c.fillRect(320, 128, 64, 256);
+  c.beginPath();
+  c.arc(384, 128, 28, 0, Math.PI * 2);
+  c.fillStyle = '#EC4899';
+  c.fill();
+  c.lineWidth = 8;
+  c.strokeStyle = '#050816';
+  c.stroke();
+  c.restore();
+}
+
 export function signTexture() {
   return canvasTexture(1024, 288, (c, w, h) => {
-    c.fillStyle = '#1f2b27';
+    const panel = c.createLinearGradient(0, 0, 0, h);
+    panel.addColorStop(0, '#0f1533');
+    panel.addColorStop(1, '#080b1d');
+    c.fillStyle = panel;
     c.fillRect(0, 0, w, h);
-    c.fillStyle = '#ff9058';
-    c.fillRect(56, 62, 12, 164);
-    c.fillStyle = '#f6efe2';
-    c.font = '700 112px system-ui, sans-serif';
+    const strip = c.createLinearGradient(0, 0, w, 0);
+    strip.addColorStop(0, '#7C3AED');
+    strip.addColorStop(.55, '#06B6D4');
+    strip.addColorStop(1, '#EC4899');
+    c.fillStyle = strip;
+    c.fillRect(0, h - 12, w, 12);
+    // Centre mark + wordmark; the mark's visible extent is x 48..464 of its 512 box.
+    const markSize = 214, scale = markSize / 512, markWidth = 416 * scale, gap = 40;
+    c.font = '700 120px system-ui, sans-serif';
+    const word = Math.min(c.measureText('NEXORA').width, 620);
+    const left = Math.max(24, (w - markWidth - gap - word) / 2);
+    drawNexoraMark(c, left - 48 * scale, 150 - 240 * scale, markSize);
+    const textX = left + markWidth + gap;
     c.textBaseline = 'alphabetic';
-    c.fillText('RISEUP LABS', 104, 160, 860);
-    c.fillStyle = '#e8b685';
-    c.font = '600 50px system-ui, sans-serif';
-    c.fillText('S T U D I O', 108, 226, 600);
+    c.fillStyle = '#f5f3ff';
+    c.fillText('NEXORA', textX, 160, w - textX - 28);
+    c.fillStyle = '#67e8f9';
+    c.font = '600 48px system-ui, sans-serif';
+    c.fillText('S T U D I O', textX + 4, 224, w - textX - 32);
   });
 }

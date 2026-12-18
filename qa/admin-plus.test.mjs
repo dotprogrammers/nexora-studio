@@ -79,7 +79,7 @@ test('admin control view carries grants, limits, deployment and copy with produc
     ['accent', 'backgroundMotion', 'brand', 'copy', 'defaultOffice', 'hero', 'intro',
      'showAgents', 'showArchitecture', 'showRuns', 'showTour'])
   assert.deepEqual(site.copy, COPY)
-  assert.equal(site.brand, 'Studio')
+  assert.equal(site.brand, 'Nexora Studio')
   assert.ok(!('grants' in site) && !('limits' in site) && !('deployment' in site))
 })
 

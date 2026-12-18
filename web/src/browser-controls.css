@@ -83,7 +83,7 @@
   padding-block: 7px;
 }
 .team-floor .floor-picker .active-picker:focus-within {
-  outline: 2px solid #ffb47c;
+  outline: 2px solid #a78bfa;
   outline-offset: 3px;
 }
 .team-floor .floor-picker .active-picker select:focus {
@@ -143,7 +143,7 @@
   overflow-wrap: anywhere;
 }
 .records:focus-visible {
-  outline: 2px solid #ffb47c;
+  outline: 2px solid #a78bfa;
   outline-offset: 3px;
 }
 :is(.private, .login, .records, .engineering, .guided-tour, .team-floor, .architecture-map, .cc)

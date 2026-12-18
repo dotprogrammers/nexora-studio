@@ -1,0 +1,27 @@
+[Unit]
+Description=Nexora Studio workspace agent (loopback 127.0.0.1:8461)
+Documentation=file:///opt/nexora-agent/server.py
+After=network-online.target nexora-cindy.service
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=nexoragent
+Group=nexoragent
+WorkingDirectory=/opt/nexora-agent
+EnvironmentFile=/etc/nexora-agent/agent.env
+ExecStart=/usr/bin/python3 -B /opt/nexora-agent/server.py
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

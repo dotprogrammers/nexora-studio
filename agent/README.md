@@ -1,4 +1,4 @@
-# Riseup Labs Studio workspace agent (`agent.rultest5.com`)
+# Nexora Studio workspace agent (loopback `127.0.0.1:8461`)
 
 A stateless Python 3.9+ standard-library service that turns Studio prompt requests into model
 calls and returns plain text plus token usage. It binds `127.0.0.1:8461` (`PORT` env), writes no
@@ -6,9 +6,9 @@ files, keeps no cross-project state, and never logs prompt text, `api_key` or `A
 
 ## Contract
 
-- `GET /health` — public. `200 {"status":"ok","service":"rulstudio-agent"}` (no versions/secrets).
+- `GET /health` — public. `200 {"status":"ok","service":"nexora-agent"}` (no versions/secrets).
 - `POST /v1/prompt` — requires `Authorization: Bearer <AGENT_TOKEN>` (constant-time compare;
-  token from env or `/etc/rulstudio-agent/agent.env`). `401` otherwise; `503` if unauthenticated
+  token from env or `/etc/nexora-agent/agent.env`). `401` otherwise; `503` if unauthenticated
   policy is unconfigured. Other paths `404`; other methods `405` (with `Allow`).
 - Body limit 1 MiB (`413`); invalid JSON `400`; non-object or schema violations `422`.
 - Upstream failures are bounded: `502` for bad/refused upstreams, `504` for timeouts, `503` for
@@ -33,7 +33,7 @@ Response `200`: `{"text": str, "usage": {"tokens_in": int, "tokens_out": int, "i
 
 ## Prompt building
 
-System lines: `You are the project workspace agent for Riseup Labs Studio.` · project name/id ·
+System lines: `You are the project workspace agent for Nexora Studio.` · project name/id ·
 workspace context digest (name, stage, brief excerpt ≤1200 chars, blueprint services list,
 revision) · `Stay within this project and workspace; never invent completed work; keep replies
 concise and practical.` Prior turns render as `User:` / `Assistant:` lines with attachment notes
@@ -73,8 +73,11 @@ context/trimming, SSE parsing and usage, provider routing headers/URLs/bodies, e
 
 ## Deployment assets
 
-- `infra/rulstudio-agent.service` — dedicated `rulagent`, `MemoryMax=512M`, hardened filesystem.
-- `infra/agent.rultest5.com.conf` — nginx for `agent.rultest5.com` → `127.0.0.1:8461`.
-- `infra/omnigent.rultest5.com.conf` — existing Omnigent UI vhost moved to `omnigent.rultest5.com`
-  (upstreams `127.0.0.1:6767` app, `127.0.0.1:6790` auth gate unchanged).
-- `infra/agent-install.sh` — installs the service + env file; cutover steps are commented only.
+- `infra/nexora-agent.service` — dedicated `nexoragent` user, `MemoryMax=512M`, hardened filesystem.
+- `infra/agent-install.sh` — installs the service and `/etc/nexora-agent/agent.env`, then sets
+  `AGENT_URL=http://127.0.0.1:8461` and the matching `AGENT_TOKEN` in the Studio env
+  (`/etc/nexora/app.env`). The private Cindy host is optional: without it the `cindy` provider
+  answers `503` and the direct providers keep working.
+
+The Studio API runs on the same host and calls the agent over loopback, so no public agent
+hostname, nginx vhost or certificate is needed.

@@ -5,7 +5,8 @@ namespace App;
 use Illuminate\Support\Facades\Http;
 
 /**
- * Outbound client for the agent layer at AGENT_URL (default https://agent.rultest5.com).
+ * Outbound client for the agent layer at AGENT_URL (default http://127.0.0.1:8461, the
+ * Nexora agent service on the same host; see infra/nexora-agent.service).
  *
  * The payload may carry a decrypted provider api_key. It is sent only in the
  * request body to the agent endpoint and is never returned, logged or echoed.
@@ -20,7 +21,7 @@ class AgentClient
      */
     public function prompt(array $payload): ?array
     {
-        $base = rtrim((string) env('AGENT_URL', 'https://agent.rultest5.com'), '/');
+        $base = rtrim((string) env('AGENT_URL', 'http://127.0.0.1:8461'), '/');
         $token = (string) env('AGENT_TOKEN', '');
 
         try {

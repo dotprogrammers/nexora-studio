@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Delivery report · Riseup Labs Studio</title>
+<title>Delivery report · Nexora Studio</title>
 <link rel="stylesheet" href="/ambient.css"><script defer src="/ambient.js"></script>
 <style>
 @font-face{font-family:host;src:url(/host-grotesk-latin.woff2);font-display:swap}
 *{box-sizing:border-box}
-body{background:radial-gradient(ellipse at 83% 0,#452418,transparent 34%),#131215;color:#fff8f2;max-width:1280px;margin:auto;padding:20px 5% 34px;font:16px/1.5 host,system-ui;min-height:100vh}
+body{background:radial-gradient(ellipse at 83% 0,#2b1754,transparent 34%),#131215;color:#fff8f2;max-width:1280px;margin:auto;padding:20px 5% 34px;font:16px/1.5 host,system-ui;min-height:100vh}
 header,.between,.filters,nav,footer,.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header,.between{justify-content:space-between}
 header{border-bottom:1px solid #ffffff20;padding-bottom:18px}
 img{width:65px;height:auto}
 h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.055em;line-height:1.05;margin:18px 0 12px}
-h1 b, a{color:#ffb47d}a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+h1 b, a{color:#c4b5fd}a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 p,small{color:#cbc4c7}p{max-width:80ch;margin:0 0 15px}
 main,.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -28,24 +28,24 @@ strong{font-size:18px;line-height:1.28;letter-spacing:-.015em}
 i{font-size:13px;font-style:normal;white-space:nowrap;color:var(--c);border-radius:20px;padding:4px 10px;background:color-mix(in srgb,var(--c) 10%,transparent)}
 .verified{--c:#81eac4}.building{--c:#89cbff}.pending{--c:#cbb0fc}.blocked{--c:#ffac7f}
 #track{background:#39343a;height:8px;border-radius:8px;overflow:hidden;margin:14px 0 20px}
-#bar{background:linear-gradient(90deg,#ff762c,#ffc355,#63ddc2);height:100%;transition:width .5s}
+#bar{background:linear-gradient(90deg,#7C3AED,#06B6D4,#63ddc2);height:100%;transition:width .5s}
 footer{border-top:1px solid #ffffff24;padding:24px 0;margin-top:28px;gap:6px 19px}footer small{flex-basis:100%}
 .filters{margin:18px 0;gap:10px}
 input,select,.clear{background:#211e23;color:#fff9f3;border:1px solid #ffffff38;font:inherit;padding:10px 14px;border-radius:12px;min-height:46px;min-width:0;max-width:100%}
 .clear,select,.status button{cursor:pointer}
-input{flex:1 1 245px}.clear{color:#ffbd8a}
+input{flex:1 1 245px}.clear{color:#c4b5fd}
 .status{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 18px}
 .status button{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 18px;color:#f2efea;font:inherit;text-align:left;background:linear-gradient(125deg,color-mix(in srgb,var(--c) 8%,#19191c),#1c1c1f)}
 .status button:hover,.status button[aria-pressed=true]{border-color:var(--c)}
 .status strong{font-size:clamp(28px,3.4vw,43px);font-weight:620;letter-spacing:-.045em}
-:focus-visible{outline:3px solid #ffe2be;outline-offset:3px}
+:focus-visible{outline:3px solid #ddd6fe;outline-offset:3px}
 #note{display:block}
 @media(max-width:750px){main{grid-template-columns:1fr}.status{grid-template-columns:1fr 1fr}.status button,article{padding:14px}.status button{gap:4px}.filters input{flex-basis:100%}header{gap:6px}header .between{gap:9px}header img{width:48px}.between{gap:8px}nav{font-size:14px;gap:12px}}
 @media(max-width:390px){.status button{padding:10px 12px;font-size:14px}.status strong{font-size:25px}header strong{display:none}header{font-size:14px}.filters{gap:7px}.filters select{flex:1}}
 @media(prefers-reduced-motion:reduce){#bar{transition:none}}
 @media print{body{padding:0;background:white;color:black}.filters,header button,nav,footer{display:none}article,.status button{break-inside:avoid;background:white;color:#222;border:1px solid #bbb}article p,article b,small,i,.status strong{color:#222}}
 </style></head><body>
-<header><div class="between"><img src="/logo.png" alt="Riseup Labs"><strong>Studio</strong></div><div class="between"><a href="/">Open office ↗</a><button type="button" data-motion-control aria-label="Background motion"></button></div></header>
+<header><div class="between"><img src="/logo.png" alt="Nexora"><strong>Studio</strong></div><div class="between"><a href="/">Open office ↗</a><button type="button" data-motion-control aria-label="Background motion"></button></div></header>
 <nav aria-label="Related views"><a href="/office-checks.html">Office and demo checks ↗</a><a href="/architecture">Animated architecture ↗</a><a href="/project-runs">Test projects ↗</a><a href="/requirements-review.html" download id="download">Save offline report ↓</a></nav>
 <h1>Delivery <b>report</b></h1>
 <p>The pilot handles intake, planning, decisions and briefing exports. A verified model, automated builds and project deployments are still outstanding.</p>

@@ -1,6 +1,6 @@
 # Canopy Log
 
-**Product requirements document · Pilot 1.0 · Riseup Labs Studio**
+**Product requirements document · Pilot 1.0 · Nexora Studio**
 
 ## The problem
 

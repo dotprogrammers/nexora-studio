@@ -1,7 +1,7 @@
 /* Keep all controls scoped to the admin panel, including draft theme colors. */
 .cc {
   --cc-edge: #ffffff20;
-  --cc-warm: #ffb27c;
+  --cc-warm: #c4b5fd;
   --cc-soft: #bcb9bf;
   --cc-gap: clamp(18px, 2.6vw, 34px);
   color: #f7f4ef;
@@ -24,7 +24,7 @@
 .cc button:disabled { cursor: default; opacity: .6 }
 .cc button:not(:disabled):hover { border-color: #ffffff55; background-color: #ffffff0d }
 .cc :is(input,button,textarea,select):focus-visible, .cc .cc-alert:focus {
-  outline: 2px solid #ffb279; outline-offset: 3px;
+  outline: 2px solid #a78bfa; outline-offset: 3px;
 }
 .cc :is(input,textarea,select) { margin: 0; font-size: 16px; padding: 11px 13px; min-height: 46px }
 .cc textarea { min-height: 86px; line-height: 1.45 }
@@ -71,10 +71,10 @@
 }
 .cc .cc-nav button[aria-pressed=true] {
   background: linear-gradient(transparent, #7C3AED17);
-  box-shadow: inset 0 -2px #ff914f;
+  box-shadow: inset 0 -2px #8b5cf6;
   color: var(--cc-warm);
 }
-.cc .cc-nav i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #ffb279 }
+.cc .cc-nav i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #22d3ee }
 .cc .cc-body { display: block; margin: 0; width: 100%; min-inline-size: 0; border: 0; padding: var(--cc-gap) }
 .cc .cc-site, .cc .cc-grid, .cc .cc-connectors, .cc .cc-colors {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--cc-gap);
@@ -115,7 +115,7 @@
 }
 .cc .cc-check input {
   flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0;
-  accent-color: #ff9754; cursor: pointer;
+  accent-color: #7C3AED; cursor: pointer;
 }
 .cc .cc-ai-model > button, .cc .cc-ai-provider-tools button, .cc .cc-ai > button { justify-self: start }
 .cc .cc-field > span { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
@@ -135,8 +135,8 @@
   content: ''; display: block; width: 16px; height: 16px; border-radius: 50%;
   background: #f4f0ed; transition: transform .16s ease;
 }
-.cc .cc-switch input:checked { background: #ff9754; border-color: #ffb583 }
-.cc .cc-switch input:checked::before { transform: translateX(16px); background: #28180f }
+.cc .cc-switch input:checked { background: #7C3AED; border-color: #a78bfa }
+.cc .cc-switch input:checked::before { transform: translateX(16px); background: #f5f3ff }
 .cc .cc-preview, .cc .cc-health, .cc .cc-editor {
   padding: clamp(16px, 2vw, 26px); border-radius: 16px;
   border: 1px solid var(--cc-edge); background: #151417;
@@ -199,8 +199,8 @@
 .cc .cc-list { display: grid; gap: 4px }
 .cc .cc-list button { justify-content: flex-start; text-align: left; border-color: transparent; background: transparent; padding: 10px; gap: 12px }
 .cc .cc-list button > svg:last-child { margin-left: auto; width: 15px; color: var(--cc-soft) }
-.cc .cc-list button[aria-pressed=true] { background: #7C3AED13; border-color: #ff9e5c60; color: var(--cc-warm) }
-.cc .cc-list em { font-style: normal; color: #ffb67b }
+.cc .cc-list button[aria-pressed=true] { background: #7C3AED13; border-color: #a78bfa60; color: var(--cc-warm) }
+.cc .cc-list em { font-style: normal; color: #c4b5fd }
 .cc .cc-editor { gap: 15px }
 .cc .cc-editor > button { margin-top: 12px }
 .cc .cc-editor p { font-size: 13px }
@@ -221,7 +221,7 @@
 .cc .cc-save { border-top: 1px solid var(--cc-edge); padding-block: 18px }
 .cc .cc-save > div:first-child { flex: 1 1 215px }
 .cc .cc-save strong { font-size: 14px; font-weight: 550; color: #9fe6c4 }
-.cc .cc-primary { background: linear-gradient(105deg, #7C3AED, #ffb65b); border-color: transparent; color: #25150d }
+.cc .cc-primary { background: linear-gradient(105deg, #7C3AED, #0891b2); border-color: transparent; color: #fff }
 .cc .cc-primary:not(:disabled):hover { filter: brightness(1.12) }
 @container controls (max-width: 875px) {
   .cc .cc-site { grid-template-columns: 1fr }
@@ -238,7 +238,7 @@
   .cc .cc-list button { min-height: 60px }
   .cc .cc-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 12px }
   .cc .cc-nav button { padding: 10px 8px; font-size: 13px; gap: 6px; border-radius: 10px }
-  .cc .cc-nav button[aria-pressed=true] { box-shadow: inset 0 0 0 1px #ff995f60; background: #7C3AED15 }
+  .cc .cc-nav button[aria-pressed=true] { box-shadow: inset 0 0 0 1px #a78bfa60; background: #7C3AED15 }
   .cc .cc-status > div { padding-inline: 13px }
   .cc .cc-status dd { font-size: 16px }
   .cc .cc-audit li { grid-template-columns: auto 1fr; gap: 4px 12px }

@@ -91,7 +91,7 @@
       "Provide isolated runners per environment and environment credentials managed in Admin (never in specs). Only runner-produced evidence attached to the plan digest can move a receipt beyond pending."
     ],
     [
-      "Riseup Labs frontend & public demo",
+      "Nexora Studio frontend & public demo",
       "verified",
       "The branded React site has interactive backgrounds, an animated 3D office, sample projects, an architecture view, downloadable examples and a captioned tour.",
       ""

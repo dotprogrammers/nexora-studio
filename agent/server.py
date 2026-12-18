@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Riseup Labs Studio workspace agent.
+"""Nexora Studio workspace agent.
 
 Stateless HTTP service that turns Studio prompt requests into model calls:
 a default bridge to the local Studio private Cindy Host, or direct
@@ -33,12 +33,12 @@ MAX_UPSTREAM_BYTES = 4 * 1024 * 1024
 MAX_SSE_LINE = 1024 * 1024
 MAX_ANSWER = 100000
 MAX_ATTACHMENTS = 10
-DEFAULT_ENV_FILE = "/etc/rulstudio-agent/agent.env"
-DEFAULT_PROFILE_DIR = "/opt/rulstudio-cindy/harness/runtime/.state/profile"
+DEFAULT_ENV_FILE = "/etc/nexora-agent/agent.env"
+DEFAULT_PROFILE_DIR = "/opt/nexora-cindy/harness/runtime/.state/profile"
 AGENT_KINDS = ("codex", "claude-code", "pi")
 PROVIDERS = ("cindy", "openai", "anthropic", "google")
 
-LOG = logging.getLogger("rulstudio-agent")
+LOG = logging.getLogger("nexora-agent")
 
 
 class ApiError(Exception):
@@ -316,7 +316,7 @@ def message_text(message, inline_notes=False):
 
 
 def build_system_text(req):
-    lines = ["You are the project workspace agent for Riseup Labs Studio."]
+    lines = ["You are the project workspace agent for Nexora Studio."]
     name = req.get("project_name") or req["project_id"]
     lines.append(f"Project: {name} ({req['project_id']})")
     context = req.get("workspace_context")
@@ -774,7 +774,7 @@ def run_upstream(req, prepared):
 
 class AgentHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "rulstudio-agent"
+    server_version = "nexora-agent"
     sys_version = ""
     timeout = 30
 
@@ -782,7 +782,7 @@ class AgentHandler(BaseHTTPRequestHandler):
         return
 
     def version_string(self):
-        return "rulstudio-agent"
+        return "nexora-agent"
 
     def do_GET(self):
         self._route("GET")
@@ -844,7 +844,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                     self._error(405, "Method not allowed.", {"Allow": "GET"})
                     return
                 status = 200
-                self._send_json(200, {"status": "ok", "service": "rulstudio-agent"})
+                self._send_json(200, {"status": "ok", "service": "nexora-agent"})
                 return
             if path != "/v1/prompt":
                 status = 404
