@@ -16,7 +16,7 @@ Artisan::command('studio:route {model?} {--pause}',function(){
   return 0;
  }
  $model=$this->argument('model');
- if(!in_array($model,\App\Studio::settings()['providers']['Cindy']??[],true)){$this->error('Choose a listed Cindy route.');return 1;}
+ if(!in_array($model,\App\Studio::cindyModels(),true)){$this->error('Choose a listed Cindy route.');return 1;}
  $result=\App\Studio::review(['model'=>$model,'check'=>true]);
  if(($result['ok']??false)!==true||($result['answer']??null)!=='OK'||($result['model']??null)!==$model){
   $this->error('No verified provider response. No route was enabled.');return 1;

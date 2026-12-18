@@ -181,6 +181,25 @@ export function seedDemo(accounts) {
     'Updated section visibility', 'Resumed the demo review policy', 'Updated the demo provider list']
   const audit = [...integrations.map(row => row.label + ' policy ' + (row.enabled ? 'enabled' : 'disabled')), ...actions]
     .map((action, i) => ({action, actor: i % 2 ? 'Demo administrator' : 'Studio setup', at: iso(now - (i + 1) * 3600000)}))
+  // Admin-managed AI providers. Same defaults as the Laravel AdminControl
+  // constants; `configured` reports whether a key is stored, never the key.
+  // The local Cindy agent needs no key, so it starts configured.
+  const ai = {
+    default_provider: 'cindy',
+    default_model: 'openai/gpt-5.6-luna',
+    providers: [{
+      id: 'cindy', label: 'Cindy', kind: 'cindy', base_url: 'http://127.0.0.1:3456',
+      enabled: true, configured: true,
+      models: [
+        {id: 'openai/gpt-5.6-luna', label: 'GPT-5.6 Luna', vision: false,
+          context_window: 128000, max_output: 16000, temperature: null, enabled: true},
+        {id: 'google/gemini-3.6-flash', label: 'Gemini 3.6 Flash', vision: true,
+          context_window: 1000000, max_output: 16000, temperature: null, enabled: true},
+        {id: 'deepseek/deepseek-v4-flash', label: 'DeepSeek V4 Flash', vision: false,
+          context_window: 128000, max_output: 16000, temperature: null, enabled: true}
+      ]
+    }]
+  }
   return {
     users, projects, sessions, session_counter: sessionNumber, settings: {intake: true, max_mb: 16, providers},
     control: {
@@ -190,7 +209,8 @@ export function seedDemo(accounts) {
         accent: '#ff792f', backgroundMotion: true, showArchitecture: true, showAgents: true,
         showTour: true, showRuns: true, defaultOffice: 'full'
       },
-      cindy: {enabled: false, verifiedModel: null, available: false, reviewReady: false}
+      cindy: {enabled: false, verifiedModel: null, available: false, reviewReady: false},
+      ai
     }
   }
 }

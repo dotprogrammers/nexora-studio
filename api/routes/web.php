@@ -22,6 +22,13 @@ Route::prefix('api')->group(function(){
   Route::post('projects/{project}/review',[S::class,'review'])->middleware('throttle:3,1,review-');
   Route::post('projects/{project}/video',[S::class,'video'])->middleware('throttle:4,1,video-');
   Route::get('projects/{project}/exports/{file}',[S::class,'download'])->where('file','[a-z0-9.-]+');
+  Route::get('projects/{project}/sessions',[\App\Http\Controllers\PromptController::class,'index']);
+  Route::post('projects/{project}/sessions',[\App\Http\Controllers\PromptController::class,'store']);
+  Route::get('projects/{project}/sessions/{session}',[\App\Http\Controllers\PromptController::class,'show']);
+  Route::patch('projects/{project}/sessions/{session}',[\App\Http\Controllers\PromptController::class,'update']);
+  Route::delete('projects/{project}/sessions/{session}',[\App\Http\Controllers\PromptController::class,'destroy']);
+  Route::post('projects/{project}/sessions/{session}/messages',[\App\Http\Controllers\PromptController::class,'message'])->middleware('throttle:30,1,send-');
+  Route::post('projects/{project}/sessions/{session}/regenerate',[\App\Http\Controllers\PromptController::class,'regenerate'])->middleware('throttle:30,1,send-');
   Route::get('admin',[S::class,'admin']);
   Route::post('admin/users',[S::class,'invite']);
   Route::patch('admin/users/{user}',[S::class,'access']);

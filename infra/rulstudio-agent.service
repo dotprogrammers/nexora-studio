@@ -1,0 +1,27 @@
+[Unit]
+Description=Riseup Labs Studio workspace agent (agent.rultest5.com)
+Documentation=file:///opt/rulstudio-agent/server.py
+After=network-online.target rulstudio-cindy.service
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=rulagent
+Group=rulagent
+WorkingDirectory=/opt/rulstudio-agent
+EnvironmentFile=/etc/rulstudio-agent/agent.env
+ExecStart=/usr/bin/python3 -B /opt/rulstudio-agent/server.py
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

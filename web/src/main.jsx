@@ -139,13 +139,26 @@ function Login({admin,demo=false}){
 const nice=s=>s.replaceAll('_',' ')
 const duration=ms=>ms<1000?ms+' ms':ms<60000?(ms/1000).toFixed(1)+' s':(ms/3600000).toFixed(2)+' h'
 function Usage({p}){return <div className="chips"><span>{p.provider} · {p.model}</span><span><Clock3/>{duration(p.duration_ms)} work</span><span>{p.tokens===null?'No AI usage recorded':p.tokens+' tokens'}</span></div>}
+// Admin-managed AI providers feed both pickers. Only enabled providers and
+// enabled models are offered; when settings.ai is absent or empty the legacy
+// settings.providers map is used unchanged.
+function modelCatalog(settings){
+ const ai=settings?.ai
+ if(ai&&Array.isArray(ai.providers)){
+  const rows=ai.providers.filter(p=>p&&p.enabled===true).map(p=>({id:p.id,label:p.label||p.id,
+   models:(Array.isArray(p.models)?p.models:[]).filter(m=>m&&m.enabled===true).map(m=>({id:m.id,label:m.label||m.id,vision:m.vision===true,contextWindow:Number.isSafeInteger(m.context_window)?m.context_window:128000,maxOutput:Number.isSafeInteger(m.max_output)?m.max_output:undefined,temperature:typeof m.temperature==='number'&&Number.isFinite(m.temperature)?m.temperature:null}))})).filter(p=>p.id&&p.models.length)
+  if(rows.length)return rows
+ }
+ return Object.entries(settings?.providers||{}).map(([provider,list])=>({id:provider,label:provider,
+  models:(Array.isArray(list)?list:[]).map(model=>({id:model,label:model,vision:/vision|vl|gemini|gpt-4o|claude|qwen.*v/i.test(model),contextWindow:128000}))})).filter(p=>p.models.length)
+}
 // Prompt workspace beside the office simulation. In the demo it speaks to the
 // synthetic project-scoped session endpoints; for real accounts there is no
 // prompt route on the server yet, so sends stop with a clear notice instead
 // of pretending to reach a model. The office above is always a simulation.
 function PromptWorkspace({demo,api,project,settings}){
  const [boot,setBoot]=useState(null)
- const models=Object.entries(settings.providers||{}).flatMap(([provider,list])=>list.map(model=>({id:model,label:model+' · '+provider,vision:/vision|vl|gemini|gpt-4o|claude|qwen.*v/i.test(model),tier:provider,contextWindow:128000})))
+ const models=useMemo(()=>modelCatalog(settings).flatMap(p=>p.models.map(m=>({id:m.id,label:m.label+' · '+p.label,vision:!!m.vision,tier:p.label,contextWindow:m.contextWindow||128000,maxOutput:m.maxOutput,temperature:m.temperature??null}))),[settings])
  const client=useMemo(()=>{
   if(!demo)return null
   const root='projects/'+project.id+'/sessions'
@@ -183,7 +196,15 @@ function PromptWorkspace({demo,api,project,settings}){
   <PromptConsole key={project.id} api={client||{sendPrompt:async()=>{throw Error('Prompt sending is not connected for real accounts yet. The office simulation above is illustrative only.')}}} projectId={project.id} models={models} historyBySession={boot?.historyBySession} sessionId={boot?.sessionId||undefined}/>
  </section>
 }
-function Profile({session,update,api,demo}){const {user:u,settings:{providers}}=session;const [prov,set]=useState(providers[u.provider]?u.provider:Object.keys(providers)[0]);return <Form cls="panel narrow" label="Save profile" done="Profile saved" action={async f=>{update(await api('profile','PATCH',fields(f)));for(const el of f.querySelectorAll('input[type=password]'))el.value=''}}><h2>Profile</h2><p>{u.email}</p><Field label="Display name" name="name" defaultValue={u.name}/><Field label="Job title" name="title" defaultValue={u.title} required={false}/><label>Provider<select name="provider" value={prov} onChange={e=>set(e.target.value)}>{Object.keys(providers).map(x=><option key={x}>{x}</option>)}</select></label><label>Model<select name="model" key={prov} defaultValue={providers[prov].includes(u.model)?u.model:providers[prov][0]}>{providers[prov].map(x=><option key={x}>{x}</option>)}</select></label>{demo?<p>Preferences apply to new sample projects in this tab.</p>:<><p>Preferences apply to new projects. Planning runs locally. Only administrator-verified Cindy routes can receive assignment reviews.</p><details><summary>Change password<ChevronDown/></summary><Field label="Current password" type="password" name="current_password" autoComplete="current-password" required={false}/><Field label="New password · at least 14 characters" type="password" minLength={14} maxLength={72} autoComplete="new-password" name="password" required={false}/><Field label="Repeat new password" type="password" name="password_confirmation" autoComplete="new-password" required={false}/></details></>}</Form>}
+function Profile({session,update,api,demo}){
+ const {user:u,settings}=session
+ const catalog=useMemo(()=>modelCatalog(settings),[settings])
+ const fallback=catalog[0]||{id:'',label:'',models:[]}
+ const [prov,set]=useState(catalog.some(p=>p.id===u.provider)?u.provider:fallback.id)
+ const active=catalog.find(p=>p.id===prov)||fallback
+ const chosen=active.models.some(m=>m.id===u.model)?u.model:(active.models[0]?.id||'')
+ return <Form cls="panel narrow" label="Save profile" done="Profile saved" action={async f=>{update(await api('profile','PATCH',fields(f)));for(const el of f.querySelectorAll('input[type=password]'))el.value=''}}><h2>Profile</h2><p>{u.email}</p><Field label="Display name" name="name" defaultValue={u.name}/><Field label="Job title" name="title" defaultValue={u.title} required={false}/><label>Provider<select name="provider" value={prov} onChange={e=>set(e.target.value)}>{catalog.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select></label><label>Model<select name="model" key={prov} defaultValue={chosen}>{active.models.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select></label>{demo?<p>Preferences apply to new sample projects in this tab.</p>:<><p>Preferences apply to new projects. Planning runs locally. Only administrator-verified Cindy routes can receive assignment reviews.</p><details><summary>Change password<ChevronDown/></summary><Field label="Current password" type="password" name="current_password" autoComplete="current-password" required={false}/><Field label="New password · at least 14 characters" type="password" minLength={14} maxLength={72} autoComplete="new-password" name="password" required={false}/><Field label="Repeat new password" type="password" name="password_confirmation" autoComplete="new-password" required={false}/></details></>}</Form>
+}
 const reportColumns=['Project','Stage','Provider','Model','Tokens','Work time (ms)','Updated']
 const reportValues=p=>[p.name,p.stage,p.provider,p.model,p.tokens,p.duration_ms,p.updated_at]
 const providerFilters=[{label:'Provider',value:p=>p.provider},{label:'Model',value:p=>p.model}]
@@ -204,7 +225,7 @@ function Detail({p,refresh,settings,demo,api}){
  {p.stage==='planning'&&<p role="status">Preparing assignments. This page updates automatically.</p>}
  {p.stage==='scope_review'&&<div className="notice"><strong>Review the proposed scope</strong><p>{demo?'Approval updates this sample only. No model or server is contacted.':m.requires_review?'The file is stored. Add a description in feedback before approving.':'If the route is verified, approval sends role and skill names to Cindy for a handoff review. Briefs, uploads and secrets stay private. It also creates a narrated summary here.'}</p><div className="actions"><button disabled={m.requires_review} className="primary" onClick={()=>decide('approve')}><Check/>Approve scope</button><button onClick={()=>decide('hold')}>Hold</button></div></div>}
  {p.stage==='held'&&<button onClick={()=>decide('resume')}>Resume review</button>}
- {p.stage==='awaiting_harness'&&<div className="notice">{demo?<p>Scope approved in this tab. The demo stops before external review.</p>:m.review_status==='queued'?<p>Assignment review queued. Waiting for a completed Cindy response.</p>:settings.allow_ai&&settings.verified_model===p.model&&p.provider==='Cindy'?<Form label="Request Cindy review" action={async()=>{await api(root+'review','POST',{revision:m.revision});await refresh()}}><p>Send only the selected role and skill names for a review.</p></Form>:<p>Approved and held locally. This route needs a successful model and budget check before a review can run.</p>}</div>}{m.review&&<div className="notice"><strong>Cindy · Handoff review</strong><p className="pre">{m.review}</p></div>}
+ {p.stage==='awaiting_harness'&&<div className="notice">{demo?<p>Scope approved in this tab. The demo stops before external review.</p>:m.review_status==='queued'?<p>Assignment review queued. Waiting for a completed Cindy response.</p>:settings.allow_ai&&settings.verified_model===p.model&&(settings.ai?.providers?settings.ai.providers.some(x=>x.kind==='cindy'&&x.enabled&&x.id===p.provider):p.provider==='Cindy')?<Form label="Request Cindy review" action={async()=>{await api(root+'review','POST',{revision:m.revision});await refresh()}}><p>Send only the selected role and skill names for a review.</p></Form>:<p>Approved and held locally. This route needs a successful model and budget check before a review can run.</p>}</div>}{m.review&&<div className="notice"><strong>Cindy · Handoff review</strong><p className="pre">{m.review}</p></div>}
  {p.stage==='sensitive_hold'&&<p className="error">Possible credentials detected. Submit a redacted source in a new workspace.</p>}
  {msg&&<p className="error" role="alert">{msg}</p>}</div>
  {!demo&&m.blueprint&&p.stage!=='sensitive_hold'&&<BlueprintPanel project={p} api={api} refresh={refresh}/>}

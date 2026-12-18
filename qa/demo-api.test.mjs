@@ -71,8 +71,8 @@ test('exact public sign-in, detached snapshots, role-only reload and logout', as
   assert.deepEqual([...values.values()], ['user'])
   const original = user.name
   user.admin = true
-  settings.providers.Local.push('Unlisted')
-  const profile = {name: 'Sample Operator', title: 'Planner', provider: 'Local', model: 'Workflow planner'}
+  settings.providers.cindy.push('Unlisted')
+  const profile = {name: 'Sample Operator', title: 'Planner', provider: 'cindy', model: 'openai/gpt-5.6-luna'}
   const saved = await api('profile', 'PATCH', {...profile, password: '', password_confirmation: '', current_password: ''})
   assert.equal(saved.user.name, profile.name)
   assert.equal(saved.user.admin, false)

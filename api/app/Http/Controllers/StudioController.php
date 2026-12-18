@@ -129,7 +129,23 @@ class StudioController extends Controller
         if ($file && in_array($ext, ['txt', 'md', 'csv', 'json'])) {
             Studio::note($file->get());
         }
-        $p = new Project(['user_id' => $u->id, 'name' => Studio::note($d['name']), 'brief' => $brief, 'stage' => 'planning', 'provider' => $u->provider, 'model' => $u->model, 'meta' => ['source' => $ext, 'tasks' => [], 'events' => [], 'feedback' => [], 'revision' => 1]]);
+        // Legacy account rows may still carry a provider/model from the old fixed list.
+        $provider = $u->provider;
+        $model = $u->model;
+        $catalog = $config['providers'];
+        if (! isset($catalog[$provider]) || ! in_array($model, $catalog[$provider], true)) {
+            $preferred = $config['ai']['default_provider'] ?? null;
+            $preferredModel = $config['ai']['default_model'] ?? null;
+            if ($preferred && in_array($preferredModel, $catalog[$preferred] ?? [], true)) {
+                $provider = $preferred;
+                $model = $preferredModel;
+            } else {
+                foreach ($catalog as $id => $models) {
+                    if (! empty($models)) { $provider = $id; $model = $models[0]; break; }
+                }
+            }
+        }
+        $p = new Project(['user_id' => $u->id, 'name' => Studio::note($d['name']), 'brief' => $brief, 'stage' => 'planning', 'provider' => $provider, 'model' => $model, 'meta' => ['source' => $ext, 'tasks' => [], 'events' => [], 'feedback' => [], 'revision' => 1]]);
         if ($design !== null) {
             $p->meta = $p->meta + ['blueprint' => $design];
         }
@@ -192,7 +208,7 @@ class StudioController extends Controller
             }
             if ($p->stage === 'awaiting_harness') {
                 $settings = Studio::settings();
-                if ($p->provider === 'Cindy' && $settings['allow_ai'] && $settings['verified_model'] === $p->model) {
+                if (in_array($p->provider, Studio::cindyProviderIds($settings), true) && $settings['allow_ai'] && $settings['verified_model'] === $p->model) {
                     $m['review_status'] = 'queued';
                     ReviewPlan::dispatch($p->id, $m['revision'])->afterCommit();
                 }
@@ -263,7 +279,7 @@ class StudioController extends Controller
             $p = Project::lockForUpdate()->findOrFail($project->id);
             $m = $p->meta;
             $s = Studio::settings();
-            abort_unless($s['allow_ai'] && $p->provider === 'Cindy' && $s['verified_model'] === $p->model, 409, 'This route has not passed a provider check.');
+            abort_unless($s['allow_ai'] && in_array($p->provider, Studio::cindyProviderIds($s), true) && $s['verified_model'] === $p->model, 409, 'This route has not passed a provider check.');
             abort_unless($p->stage === 'awaiting_harness' && $rev === $m['revision'] && ($m['review_status'] ?? null) !== 'queued', 409);
             $m['review_status'] = 'queued';
             $p->meta = $m;
@@ -343,9 +359,13 @@ class StudioController extends Controller
         $r->merge(['email' => strtolower((string) $r->input('email'))]);
         $d = $r->validate(['name' => 'required|string|max:90', 'email' => 'required|email|max:190|unique:users', 'password' => 'required|string|min:14|max:72']);
         $u = User::create($d);
-        $providers = Studio::settings()['providers'];
-        $u->provider = isset($providers['Cindy']) ? 'Cindy' : array_key_first($providers);
-        $u->model = $providers[$u->provider][0];
+        $settings = Studio::settings();
+        $providers = array_filter($settings['providers'], fn ($models) => $models !== []);
+        if ($providers) {
+            $preferred = $settings['ai']['default_provider'];
+            $u->provider = $preferred !== null && isset($providers[$preferred]) ? $preferred : array_key_first($providers);
+            $u->model = $providers[$u->provider][0];
+        }
         $u->save();
         $u->refresh();
 

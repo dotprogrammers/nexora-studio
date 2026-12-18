@@ -65,7 +65,7 @@ test('admin control view carries grants, limits, deployment and copy with produc
 
   const view = await api('admin/control')
   assert.deepEqual(Object.keys(view).sort(),
-    ['audit', 'cindy', 'copy', 'deployment', 'grants', 'integrations', 'limits', 'revision', 'site'])
+    ['ai', 'audit', 'cindy', 'copy', 'deployment', 'grants', 'integrations', 'limits', 'revision', 'site'])
   assert.deepEqual(view.grants.roles, ROLES)
   assert.deepEqual(view.grants.connectors.map(c => c.id), CONNECTOR_IDS)
   assert.ok(view.grants.connectors.every(c => c.enabled === false && c.scope === ''))

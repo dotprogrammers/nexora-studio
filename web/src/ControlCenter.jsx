@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import {
-  Activity, AppWindow, Bot, Braces, Check, ChevronLeft, ChevronRight, CircleAlert, Download, FileClock,
-  Folder, GitBranch, KeyRound, LayoutDashboard, Mail, Mic, Palette, Plug, Rocket,
+  Activity, AppWindow, Bot, BrainCircuit, Braces, Check, ChevronLeft, ChevronRight, CircleAlert, Download, FileClock,
+  Folder, GitBranch, KeyRound, LayoutDashboard, Mail, Mic, Palette, Plug, Plus, Rocket,
   RefreshCw, Save, Search, Settings2, Sheet, Smartphone, Store, Trash2
 } from 'lucide-react'
 import { matching, paginate } from './directory.mjs'
@@ -14,6 +14,7 @@ const defaults = {
 }
 const sections = [
   ['site', 'Frontend', LayoutDashboard], ['cindy', 'Cindy review', Bot],
+  ['ai', 'AI providers', BrainCircuit],
   ['integrations', 'Connectors', Plug], ['access', 'Access & limits', Rocket],
   ['audit', 'Audit log', FileClock]
 ]
@@ -47,6 +48,67 @@ const roleDefaults = [
   { id: 'viewer', label: 'Viewer', enabled: true }
 ]
 const environments = ['development', 'staging', 'production']
+const aiKinds = [['cindy', 'Cindy agent'], ['openai', 'OpenAI-compatible'], ['anthropic', 'Anthropic'], ['google', 'Google']]
+const aiIdPattern = /^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/
+const aiLoopback = ['127.0.0.1', 'localhost', '[::1]', '::1']
+// Mirrors AdminControl::validAiBaseUrl: http(s) only, no credentials, up to
+// 300 characters, and a loopback http URL for the local Cindy agent.
+function aiUrlProblem(value, kind) {
+  if (typeof value !== 'string' || value === '' || value.length > 300 ||
+      /[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f\s]/.test(value) || invalidText(value.replace(/^https?:\/\//i, ''))) {
+    return 'Use an http or https base URL up to 300 characters without accounts or credentials'
+  }
+  let url
+  try { url = new URL(value) } catch { return 'Use an http or https base URL up to 300 characters without accounts or credentials' }
+  if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password || !url.hostname) {
+    return 'Use an http or https base URL up to 300 characters without accounts or credentials'
+  }
+  if (kind === 'cindy' && (url.protocol !== 'http:' || !aiLoopback.includes(url.hostname))) {
+    return 'Use a loopback http base URL for the local Cindy agent'
+  }
+  return ''
+}
+const aiDefaults = {
+  default_provider: 'cindy', default_model: 'openai/gpt-5.6-luna',
+  providers: [{
+    id: 'cindy', label: 'Cindy', kind: 'cindy', base_url: 'http://127.0.0.1:3456', enabled: true, configured: true,
+    models: [
+      { id: 'openai/gpt-5.6-luna', label: 'GPT-5.6 Luna', vision: false, context_window: 128000, max_output: 16000, temperature: null, enabled: true },
+      { id: 'google/gemini-3.6-flash', label: 'Gemini 3.6 Flash', vision: true, context_window: 1000000, max_output: 16000, temperature: null, enabled: true },
+      { id: 'deepseek/deepseek-v4-flash', label: 'DeepSeek V4 Flash', vision: false, context_window: 128000, max_output: 16000, temperature: null, enabled: true }
+    ]
+  }]
+}
+const aiModelFields = ['id', 'label', 'vision', 'context_window', 'max_output', 'temperature', 'enabled']
+const aiProviderFields = ['id', 'label', 'kind', 'base_url', 'enabled']
+const count = value => Number.isSafeInteger(value) ? value : 0
+const temperature = value => typeof value === 'number' && Number.isFinite(value) ? value : null
+
+// Copy only documented provider/model fields out of a server response. Any
+// credential material (which the API never returns) is deliberately dropped.
+function readAi(raw) {
+  const source = raw && Array.isArray(raw.providers) ? raw : aiDefaults
+  const providers = source.providers.slice(0, 20).map(row => {
+    if (!row || typeof row.id !== 'string' || !aiIdPattern.test(row.id)) return null
+    const models = (Array.isArray(row.models) ? row.models : []).slice(0, 80).map(model => ({
+      id: text(model?.id), label: text(model?.label) || text(model?.id),
+      vision: model?.vision === true,
+      context_window: count(model?.context_window), max_output: count(model?.max_output),
+      temperature: temperature(model?.temperature), enabled: model?.enabled === true
+    })).filter(model => model.id)
+    return {
+      id: row.id, label: text(row.label) || row.id,
+      kind: aiKinds.some(([value]) => value === row.kind) ? row.kind : 'openai',
+      base_url: text(row.base_url), enabled: row.enabled === true, configured: row.configured === true,
+      api_key: '', clear_key: false, models
+    }
+  }).filter(Boolean)
+  return {
+    default_provider: typeof source.default_provider === 'string' ? source.default_provider : null,
+    default_model: typeof source.default_model === 'string' ? source.default_model : null,
+    providers
+  }
+}
 const text = value => typeof value === 'string' ? value : ''
 const timestamp = value => {
   const time = Date.parse(value)
@@ -97,7 +159,7 @@ function readView(data, demo) {
     return { id, enabled: row?.enabled === true, scope: text(row?.scope) }
   })
   return {
-    revision: data.revision, site, integrations, copy, limits, deployment,
+    revision: data.revision, site, integrations, copy, limits, deployment, ai: readAi(data.ai),
     grants: { roles: roles.length ? roles : roleDefaults, connectors: grantsConnectors },
     cindy: { enabled: enabled === true, ...(!demo && { available: available === true,
       verifiedModel: text(verifiedModel), reviewReady: reviewReady === true }) },
@@ -115,6 +177,77 @@ function changedConnectors(base, draft) {
 }
 
 const changedCopy = (a, b) => changed(a.copy, b.copy, copyKeys)
+
+// AI providers are compared without the write-only key fields. A typed key
+// or a pending clear is tracked separately and keeps the draft dirty.
+const comparableModel = model => aiModelFields.map(key => model[key])
+const comparableProvider = row => [...aiProviderFields.map(key => row[key]), row.models.map(comparableModel)]
+const comparableProviders = ai => ai.providers.map(comparableProvider)
+const comparableAi = ai => JSON.stringify([ai.default_provider, ai.default_model, comparableProviders(ai)])
+function changedAi(base, draft) {
+  return comparableAi(base.ai) !== comparableAi(draft.ai) ||
+    draft.ai.providers.some(row => row.clear_key || (typeof row.api_key === 'string' && row.api_key !== ''))
+}
+const providerRowsEdited = (base, draft) =>
+  JSON.stringify(comparableProviders(base.ai)) !== JSON.stringify(comparableProviders(draft.ai))
+function aiPatch(base, draft, demo) {
+  const ai = {}
+  if (base.ai.default_provider !== draft.ai.default_provider) ai.default_provider = draft.ai.default_provider
+  if (base.ai.default_model !== draft.ai.default_model) ai.default_model = draft.ai.default_model
+  const keyed = draft.ai.providers.some(row => row.clear_key || (typeof row.api_key === 'string' && row.api_key !== ''))
+  if (providerRowsEdited(base, draft) || (!demo && keyed)) {
+    ai.providers = draft.ai.providers.map(row => ({
+      id: row.id, label: row.label, kind: row.kind, base_url: row.base_url, enabled: row.enabled,
+      models: row.models.map(model => ({
+        id: model.id, label: model.label, vision: model.vision,
+        context_window: Number(model.context_window), max_output: Number(model.max_output),
+        temperature: model.temperature === null || model.temperature === '' ? null : Number(model.temperature),
+        enabled: model.enabled
+      })),
+      ...(!demo && (row.clear_key ? { clear_key: true }
+        : typeof row.api_key === 'string' && row.api_key !== '' ? { api_key: row.api_key } : {}))
+    }))
+  }
+  return ai
+}
+function rebaseAi(base, draft, latest) {
+  const copyRow = row => JSON.parse(JSON.stringify(row))
+  const baseById = new Map(base.ai.providers.map(row => [row.id, row]))
+  const draftById = new Map(draft.ai.providers.map(row => [row.id, row]))
+  const used = new Set()
+  const providers = []
+  for (const current of latest.ai.providers) {
+    const old = baseById.get(current.id)
+    const edited = draftById.get(current.id)
+    if (old && !edited) continue
+    if (old && edited) {
+      const untouched = JSON.stringify(comparableProvider(old)) === JSON.stringify(comparableProvider(edited))
+      const row = untouched ? copyRow(current) : { ...copyRow(edited), configured: current.configured }
+      if (untouched) {
+        // Keep any pending write-only key action; refresh must never drop it.
+        row.api_key = edited.api_key || ''
+        row.clear_key = edited.clear_key === true
+      }
+      providers.push(row)
+      used.add(current.id)
+    } else if (edited) {
+      providers.push(copyRow(edited))
+      used.add(current.id)
+    } else {
+      providers.push({ ...copyRow(current), api_key: '', clear_key: false })
+    }
+  }
+  for (const edited of draft.ai.providers) {
+    if (!used.has(edited.id) && !latest.ai.providers.some(row => row.id === edited.id)) providers.push(copyRow(edited))
+  }
+  return {
+    default_provider: base.ai.default_provider !== draft.ai.default_provider
+      ? draft.ai.default_provider : latest.ai.default_provider,
+    default_model: base.ai.default_model !== draft.ai.default_model
+      ? draft.ai.default_model : latest.ai.default_model,
+    providers
+  }
+}
 const changedLimits = (a, b) => changed(a.limits, b.limits, Object.keys(limitsDefaults))
 const changedDeployment = (a, b) => JSON.stringify(a.deployment) !== JSON.stringify(b.deployment)
 const changedGrants = (a, b) => JSON.stringify(a.grants) !== JSON.stringify(b.grants)
@@ -144,6 +277,10 @@ function makePatch(base, draft, demo) {
     payload.integrations = rows.map(({ id, enabled, account, scope, secret, clearSecret }) => demo ? { id, enabled } : ({
       id, enabled, account, scope, ...(clearSecret ? { clearSecret: true } : secret ? { secret } : {})
     }))
+  }
+  if (changedAi(base, draft)) {
+    const ai = aiPatch(base, draft, demo)
+    if (Object.keys(ai).length) payload.ai = ai
   }
   return payload
 }
@@ -185,7 +322,207 @@ function rebase(base, draft, latest) {
     if (edited.clearSecret && current.configured) next.clearSecret = true
     return next
   })
-  return { ...latest, site, copy, limits, deployment, grants, cindy, integrations }
+  const ai = changedAi(base, draft) ? rebaseAi(base, draft, latest) : latest.ai
+  return { ...latest, site, copy, limits, deployment, grants, cindy, integrations, ai }
+}
+
+// Validate the AI provider draft before any PATCH. Messages refer to rows by
+// position only, so rejected text is never echoed back into the alert.
+function aiProblem(ai) {
+  const list = ai.providers
+  if (!Array.isArray(list) || list.length < 1 || list.length > 20) return 'Keep between 1 and 20 AI providers. Add a provider before saving.'
+  const providerIds = new Set()
+  for (let index = 0; index < list.length; index++) {
+    const row = list[index]
+    const where = 'provider ' + (index + 1)
+    if (!aiIdPattern.test(row.id || '')) return 'Use a provider id up to 60 characters: letters, digits, dots, dashes or underscores (' + where + ').'
+    if (providerIds.has(row.id)) return 'Use each provider id only once (' + where + ').'
+    providerIds.add(row.id)
+    if (!row.label?.trim() || row.label.length > 80 || invalidText(row.label)) return 'Use a provider label up to 80 characters without links or credentials (' + where + ').'
+    if (!aiKinds.some(([value]) => value === row.kind)) return 'Choose a listed provider kind (' + where + ').'
+    const urlProblem = aiUrlProblem(row.base_url, row.kind)
+    if (urlProblem) return urlProblem + ' (' + where + ').'
+    if (row.clear_key && (row.api_key || '').trim()) return 'Choose a new API key or clear the stored one, not both (' + where + ').'
+    if (typeof row.api_key === 'string' && row.api_key !== '' && (!row.api_key.trim() || row.api_key.length > 12000)) {
+      return 'A new API key must contain non-space characters and fit within 12,000 characters (' + where + ').'
+    }
+    if (!Array.isArray(row.models) || row.models.length > 80) return 'List up to 80 models per provider (' + where + ').'
+    const modelIds = new Set()
+    for (let m = 0; m < row.models.length; m++) {
+      const model = row.models[m]
+      const at = where + ', model ' + (m + 1)
+      if (typeof model.id !== 'string' || !model.id.trim() || model.id.length > 120 || invalidText(model.id)) return 'Use a nonempty model id up to 120 characters without links or credentials (' + at + ').'
+      if (modelIds.has(model.id)) return 'Use each model id only once per provider (' + at + ').'
+      modelIds.add(model.id)
+      if (!model.label?.trim() || model.label.length > 120 || invalidText(model.label)) return 'Use a model label up to 120 characters without links or credentials (' + at + ').'
+      if (!Number.isInteger(model.context_window) || model.context_window < 0 || model.context_window > 2000000) return 'Set the context window from 0 to 2,000,000 (' + at + ').'
+      if (!Number.isInteger(model.max_output) || model.max_output < 0 || model.max_output > 500000) return 'Set max output from 0 to 500,000 (' + at + ').'
+      if (model.temperature !== null && (typeof model.temperature !== 'number' || !Number.isFinite(model.temperature) || model.temperature < 0 || model.temperature > 2)) return 'Set temperature from 0 to 2 or leave it empty (' + at + ').'
+    }
+  }
+  const provider = list.find(row => row.id === ai.default_provider)
+  if (ai.default_provider !== null && !provider) return 'Choose a default provider from the listed providers.'
+  if (ai.default_model !== null) {
+    if (!provider) return 'Choose a default provider before choosing a default model.'
+    if (!provider.models.some(model => model.id === ai.default_model && model.enabled)) return 'Choose an enabled default model that belongs to the default provider.'
+  }
+  return ''
+}
+
+function Ai({ ai, update, demo }) {
+  const providers = ai.providers
+  const patchProvider = (index, patch) => update({ ...ai, providers: providers.map((row, i) => i === index ? { ...row, ...patch } : row) })
+  const patchModel = (providerIndex, modelIndex, patch) => patchProvider(providerIndex, {
+    models: providers[providerIndex].models.map((row, i) => i === modelIndex ? { ...row, ...patch } : row)
+  })
+  function addProvider() {
+    let n = providers.length + 1
+    let id = 'provider-' + n
+    while (providers.some(row => row.id === id)) { n += 1; id = 'provider-' + n }
+    update({ ...ai, providers: [...providers, { id, label: 'New provider', kind: 'openai', base_url: '', enabled: true,
+      configured: false, api_key: '', clear_key: false, models: [] }] })
+  }
+  function removeProvider(index) {
+    const removed = providers[index]
+    const next = providers.filter((_, i) => i !== index)
+    let { default_provider, default_model } = ai
+    if (default_provider === removed.id) {
+      const fallback = next.find(row => row.enabled) || next[0]
+      default_provider = fallback ? fallback.id : null
+      default_model = fallback ? ((fallback.models.find(model => model.enabled))?.id ?? null) : null
+    }
+    update({ ...ai, providers: next, default_provider, default_model })
+  }
+  function addModel(providerIndex) {
+    const row = providers[providerIndex]
+    let n = row.models.length + 1
+    let id = 'model-' + n
+    while (row.models.some(model => model.id === id)) { n += 1; id = 'model-' + n }
+    const models = [...row.models, { id, label: 'New model', vision: false, context_window: 128000, max_output: 16000, temperature: null, enabled: true }]
+    update({ ...ai, providers: providers.map((item, i) => i === providerIndex ? { ...item, models } : item),
+      ...(ai.default_provider === row.id && ai.default_model === null ? { default_model: id } : {}) })
+  }
+  function removeModel(providerIndex, modelIndex) {
+    const row = providers[providerIndex]
+    const removed = row.models[modelIndex]
+    const models = row.models.filter((_, i) => i !== modelIndex)
+    const nextDefault = ai.default_provider === row.id && ai.default_model === removed.id
+      ? ((models.find(model => model.enabled))?.id ?? null) : ai.default_model
+    update({ ...ai, providers: providers.map((item, i) => i === providerIndex ? { ...item, models } : item), default_model: nextDefault })
+  }
+  function setModelEnabled(providerIndex, modelIndex, enabled) {
+    const row = providers[providerIndex]
+    const model = row.models[modelIndex]
+    const models = row.models.map((item, i) => i === modelIndex ? { ...item, enabled } : item)
+    let nextDefault = ai.default_model
+    if (!enabled && ai.default_provider === row.id && ai.default_model === model.id) {
+      nextDefault = (models.find(item => item.enabled))?.id ?? null
+    }
+    update({ ...ai, providers: providers.map((item, i) => i === providerIndex ? { ...item, models } : item), default_model: nextDefault })
+  }
+  function setDefaultProvider(id) {
+    const row = providers.find(item => item.id === id)
+    const models = row ? row.models : []
+    const model = row && models.some(item => item.id === ai.default_model && item.enabled) ? ai.default_model
+      : ((models.find(item => item.enabled))?.id ?? null)
+    update({ ...ai, default_provider: id, default_model: model })
+  }
+  function clearKey(index) {
+    const row = providers[index]
+    if (row.clear_key) return patchProvider(index, { clear_key: false })
+    if (window.confirm('Remove the stored API key for ' + (row.label || row.id) + ' when you save changes? Any replacement you typed will be discarded.')) {
+      patchProvider(index, { api_key: '', clear_key: true })
+    }
+  }
+  const currentProvider = providers.find(row => row.id === ai.default_provider)
+  const providerChoices = providers.filter(row => row.enabled)
+  if (currentProvider && !providerChoices.includes(currentProvider)) providerChoices.push(currentProvider)
+  const modelChoices = currentProvider ? currentProvider.models.filter(model => model.enabled) : []
+  const currentModel = currentProvider?.models.find(model => model.id === ai.default_model)
+  if (currentModel && !modelChoices.includes(currentModel)) modelChoices.push(currentModel)
+  return <div className="cc-stack cc-ai">
+    <div><h3>AI providers &amp; models</h3>
+      <p>{demo ? 'Try a change with synthetic providers. No model, key or external service is contacted; the demo shows the configured indicator only.' :
+        'Save the provider catalogue that Profile and the prompt workspace offer. API keys are encrypted in Admin and never shown again; saving never contacts a provider.'}</p></div>
+    <div className="cc-ai-defaults">
+      <label className="cc-field"><span>Default provider</span>
+        <select aria-label="Default provider" value={ai.default_provider ?? ''} onChange={e => setDefaultProvider(e.target.value)}>
+          {!currentProvider && <option value="">Choose a provider</option>}
+          {providerChoices.map(row => <option key={row.id} value={row.id}>{row.label || row.id}{row.enabled ? '' : ' (currently off)'}</option>)}
+        </select></label>
+      <label className="cc-field"><span>Default model</span>
+        <select aria-label="Default model" value={ai.default_model ?? ''} onChange={e => update({ ...ai, default_model: e.target.value })} disabled={!currentProvider}>
+          {!currentModel && <option value="">Choose a model</option>}
+          {modelChoices.map(model => <option key={model.id} value={model.id}>{model.label || model.id}{model.enabled ? '' : ' (currently off)'}</option>)}
+        </select></label>
+    </div>
+    <p className="cc-help">Only enabled providers and enabled models are offered in Profile and the prompt workspace. The defaults must belong together.</p>
+    {providers.map((row, index) => <div className="cc-ai-provider" role="group" aria-label={'Provider ' + (row.label || row.id)} key={index}>
+      <div className="cc-ai-head">
+        <h4>{row.label || row.id}</h4>
+        <span className="cc-ai-state">{row.enabled ? 'Enabled' : 'Off'} · {row.kind === 'cindy' ? 'Local agent' : row.configured ? 'Key on file' : 'No key stored'}</span>
+      </div>
+      <div className="cc-ai-fields">
+        <Field label="Provider id" value={row.id} limit={60} spellCheck={false} autoCapitalize="none"
+          onChange={id => patchProvider(index, { id })} aria-invalid={!aiIdPattern.test(row.id)} />
+        <Field label="Provider label" value={row.label} limit={80} onChange={label => patchProvider(index, { label })} />
+        <label className="cc-field"><span>Provider kind</span>
+          <select aria-label="Provider kind" value={row.kind} onChange={e => patchProvider(index, { kind: e.target.value, api_key: '', clear_key: false })}>
+            {aiKinds.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select></label>
+        <Field label="Base URL" value={row.base_url} limit={300} spellCheck={false} autoCapitalize="none"
+          placeholder="https://api.example/v1" onChange={base_url => patchProvider(index, { base_url })} aria-invalid={aiUrlProblem(row.base_url, row.kind) !== ''} />
+      </div>
+      <Switch label={'Enable ' + (row.label || row.id || 'provider')} hint={row.enabled ? 'Offered to members' : 'Hidden from pickers'}
+        value={row.enabled} onChange={enabled => patchProvider(index, { enabled })} />
+      {row.kind !== 'cindy' && (demo ? <p className="cc-help">{row.configured ? 'Synthetic key marked as configured.' : 'No synthetic key stored.'} Real key actions are hidden in the demo.</p> :
+        <div className="cc-secret">
+          <h4><KeyRound aria-hidden="true" /> {row.configured ? 'API key on file' : 'No stored API key'}</h4>
+          {row.clear_key ? <p className="cc-warning" role="status">The stored API key will be removed when you save.</p> : <>
+            <Field label={row.configured ? 'Rotate API key' : 'Set API key'} type="password" value={row.api_key || ''}
+              onChange={api_key => patchProvider(index, { api_key, clear_key: false })} autoComplete="new-password" autoCapitalize="none"
+              spellCheck={false} placeholder={row.configured ? 'Leave blank to keep the current key' : 'Enter a new API key'} />
+            <p>Stored keys are never shown. A new value stays in this tab until you save or discard it.</p>
+          </>}
+          {row.configured && <button type="button" className={row.clear_key ? '' : 'cc-danger'} onClick={() => clearKey(index)}>
+            {!row.clear_key && <Trash2 aria-hidden="true" />}{row.clear_key ? 'Undo clear' : 'Clear stored API key'}</button>}
+        </div>)}
+      <div className="cc-ai-models">
+        <h4>Models <span className="cc-help">{row.models.length} / 80</span></h4>
+        {row.models.length === 0 && <p>No models yet. Add a model so this provider can be chosen.</p>}
+        {row.models.map((model, modelIndex) => <div className="cc-ai-model" role="group" aria-label={'Model ' + (model.label || model.id || (modelIndex + 1))} key={modelIndex}>
+          <div className="cc-ai-model-fields">
+            <Field label="Model id" value={model.id} limit={120} spellCheck={false} autoCapitalize="none"
+              onChange={id => patchModel(index, modelIndex, { id })} aria-invalid={!model.id?.trim() || model.id.length > 120 || invalidText(model.id)} />
+            <Field label="Model label" value={model.label} limit={120} onChange={label => patchModel(index, modelIndex, { label })} />
+            <Field label="Context window" type="number" min="0" max="2000000" step="1" inputMode="numeric"
+              value={String(model.context_window)} placeholder="128000"
+              onChange={value => patchModel(index, modelIndex, { context_window: value === '' ? '' : Number(value) })} />
+            <Field label="Max output" type="number" min="0" max="500000" step="1" inputMode="numeric"
+              value={String(model.max_output)} placeholder="16000"
+              onChange={value => patchModel(index, modelIndex, { max_output: value === '' ? '' : Number(value) })} />
+            <Field label="Temperature" type="number" min="0" max="2" step="0.1" inputMode="decimal"
+              value={model.temperature === null || model.temperature === '' ? '' : String(model.temperature)} placeholder="Default"
+              onChange={value => patchModel(index, modelIndex, { temperature: value === '' ? null : Number(value) })} />
+          </div>
+          <div className="cc-ai-model-toggles">
+            <label className="cc-check"><input type="checkbox" aria-label={'Vision for ' + (model.label || model.id || 'model ' + (modelIndex + 1))}
+              checked={model.vision} onChange={e => patchModel(index, modelIndex, { vision: e.target.checked })} /> Vision</label>
+            <label className="cc-check"><input type="checkbox" aria-label={'Enable ' + (model.label || model.id || 'model ' + (modelIndex + 1))}
+              checked={model.enabled} onChange={e => setModelEnabled(index, modelIndex, e.target.checked)} /> Enabled</label>
+          </div>
+          <button type="button" aria-label={'Remove model ' + (model.label || model.id || (modelIndex + 1))}
+            onClick={() => removeModel(index, modelIndex)}><Trash2 aria-hidden="true" /> Remove model</button>
+        </div>)}
+        <button type="button" disabled={row.models.length >= 80} onClick={() => addModel(index)}><Plus aria-hidden="true" /> Add model</button>
+      </div>
+      <div className="cc-ai-provider-tools">
+        <button type="button" className="cc-danger" disabled={providers.length <= 1}
+          aria-label={'Remove provider ' + (row.label || row.id)} onClick={() => removeProvider(index)}><Trash2 aria-hidden="true" /> Remove provider</button>
+      </div>
+    </div>)}
+    <button type="button" disabled={providers.length >= 20} onClick={addProvider}><Plus aria-hidden="true" /> Add provider</button>
+  </div>
 }
 
 function Switch({ label, hint, value, onChange }) {
@@ -564,6 +901,7 @@ function conflictSummary(previous, latest) {
   if (changedGrants(previous, latest)) items.push('Access grants')
   if (changedLimits(previous, latest).length) items.push('Limits')
   if (changedDeployment(previous, latest)) items.push('Deployment policy')
+  if (changedAi(previous, latest)) items.push('AI providers')
   if (previous.cindy.enabled !== latest.cindy.enabled) items.push('Cindy permission')
   for (const row of previous.integrations) {
     const current = latest.integrations.find(item => item.id === row.id)
@@ -610,8 +948,9 @@ function ControlPanel({ api, onSaved, demo }) {
   const copyEdited = saved && changedCopy(saved, draft).length > 0
   const accessEdited = saved && (changedGrants(saved, draft) || changedLimits(saved, draft).length > 0 || changedDeployment(saved, draft))
   const cindyEdited = saved && saved.cindy.enabled !== draft.cindy.enabled
-  const dirty = !!(siteEdited || copyEdited || accessEdited || cindyEdited || edits.length)
-  const names = [siteEdited && 'Frontend', copyEdited && 'Interface copy', accessEdited && 'Access & limits', cindyEdited && 'Cindy', ...edits.map(row =>
+  const aiEdited = saved && changedAi(saved, draft)
+  const dirty = !!(siteEdited || copyEdited || accessEdited || cindyEdited || aiEdited || edits.length)
+  const names = [siteEdited && 'Frontend', copyEdited && 'Interface copy', accessEdited && 'Access & limits', cindyEdited && 'Cindy', aiEdited && 'AI providers', ...edits.map(row =>
     row.label + (row.clearSecret ? ' (clear secret)' : row.secret ? ' (new secret)' : ''))].filter(Boolean)
   const missing = latest && edits.some(edit => !latest.integrations.some(row => row.id === edit.id))
 
@@ -681,6 +1020,8 @@ function ControlPanel({ api, onSaved, demo }) {
     if (missing) return
     if (edits.some(row => row.clearSecret || row.secret) &&
         !window.confirm('Keep your pending secret changes on the latest revision? Saving may replace or clear a secret updated by someone else.')) return
+    if (aiEdited && draft.ai.providers.some(row => row.clear_key || (row.api_key || '').trim()) &&
+        !window.confirm('Keep your pending AI API key changes on the latest revision? Saving may replace or clear a key updated by someone else.')) return
     const merged = rebase(saved, draft, latest)
     setSaved(latest)
     setLatest(null)
@@ -717,6 +1058,13 @@ function ControlPanel({ api, onSaved, demo }) {
       if (capBad || jobsBad || rolesBad || targetsBad || scopesBad) {
         setSection('access')
         return warn('Check the access settings: caps must be empty or amounts of 0 or more, jobs 1–100, role and target ids unique identifiers, labels and scopes plain text within their limits.')
+      }
+    }
+    if (aiEdited) {
+      const problem = aiProblem(draft.ai)
+      if (problem) {
+        setSection('ai')
+        return warn(problem)
       }
     }
     const invalid = !demo && edits.find(row => invalidText(row.account) || invalidText(row.scope, true) ||
@@ -782,7 +1130,7 @@ function ControlPanel({ api, onSaved, demo }) {
     <div className="cc-nav" role="group" aria-label="Control center sections">
       {sections.map(([key, label, Icon]) => <button key={key} type="button" onClick={() => { setSection(key); window.history.replaceState(null, '', '#' + key) }}
         aria-label={label} aria-pressed={section === key}><Icon aria-hidden="true" />{label}
-        {((key === 'site' && (siteEdited || copyEdited)) || (key === 'cindy' && cindyEdited) || (key === 'access' && accessEdited) || (key === 'integrations' && edits.length > 0)) &&
+        {((key === 'site' && (siteEdited || copyEdited)) || (key === 'cindy' && cindyEdited) || (key === 'ai' && aiEdited) || (key === 'access' && accessEdited) || (key === 'integrations' && edits.length > 0)) &&
           <i aria-label="Unsaved changes" role="img" />}</button>)}
     </div>
     {(error || latest) && <div className="cc-alert" tabIndex={-1} ref={message} role="alert">
@@ -800,6 +1148,7 @@ function ControlPanel({ api, onSaved, demo }) {
         update={patch => edit(patch)} />}
       {section === 'cindy' && <Cindy demo={demo} saved={saved.cindy} enabled={draft.cindy.enabled}
         update={enabled => edit({ cindy: { ...draft.cindy, enabled } })} />}
+      {section === 'ai' && <Ai demo={demo} ai={draft.ai} update={ai => edit({ ai })} />}
       {section === 'integrations' && <Connectors demo={demo} rows={draft.integrations} saved={saved.integrations} edits={edits} selected={selected}
         select={select} view={connectorView} setView={setConnectorView} update={next => edit({
           integrations: draft.integrations.map(row => row.id === next.id ? next : row)
