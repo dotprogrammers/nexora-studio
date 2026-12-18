@@ -10,6 +10,7 @@ import {Directory,ProviderImport,SourceFile} from './Directory.jsx'
 import {providerOptions,validateSource} from './directory.mjs'
 import TeamFloor from './TeamFloor.jsx'
 import PromptConsole from './PromptConsole.jsx'
+import ReleaseNotice from './ReleaseNotice.jsx'
 import ProjectRuns from './ProjectRuns.jsx'
 import GuidedTour from './GuidedTour.jsx'
 
@@ -402,6 +403,6 @@ function Root(){
  else if(path==='/project-runs')page=<><Top/><ProjectRuns/></>
  else if(demo&&(path==='/demo/login'||!isDemoPath(path)))page=<Login demo/>
  else page=<Private pathname={path} demo={demo}/>
- return <Site key={path+(demo?revision:'')} demo={demo}>{page}</Site>
+ return <><Site key={path+(demo?revision:'')} demo={demo}>{page}</Site><ReleaseNotice/></>
 }
 createRoot(document.getElementById('root')).render(<Root/>)
