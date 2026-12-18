@@ -168,6 +168,12 @@ function modelCatalog(settings){
 function PromptWorkspace({demo,api,project,settings}){
  const [boot,setBoot]=useState(null)
  const models=useMemo(()=>modelCatalog(settings).flatMap(p=>p.models.map(m=>({id:m.id,label:m.label+' · '+p.label,vision:!!m.vision,tier:p.label,contextWindow:m.contextWindow||128000,maxOutput:m.maxOutput,temperature:m.temperature??null}))),[settings])
+ // PromptConsole picks its initial model from the first entry; put the session's saved model first.
+ const modelChoices=useMemo(()=>{
+  const preferred=boot?.model
+  const i=preferred?models.findIndex(m=>m.id===preferred):-1
+  return i>0?[models[i],...models.slice(0,i),...models.slice(i+1)]:models
+ },[models,boot?.model])
  const client=useMemo(()=>{
   const root='projects/'+project.id+'/sessions'
   const toMessage=m=>({role:m.role,text:m.text,attachments:(m.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.kind==='image'?'image/png':a.kind==='document'?'application/pdf':'text/plain'})),timestamp:m.ts,model:m.model,usage:m.usage})
@@ -192,15 +198,15 @@ function PromptWorkspace({demo,api,project,settings}){
     if(!alive)return
     const historyBySession={}
     details.forEach((d,i)=>{historyBySession[list[i].id]=(d.messages||[]).map(m=>({role:m.role,text:m.text,attachments:(m.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.kind==='image'?'image/png':'application/pdf'})),timestamp:m.ts,model:m.model,usage:m.usage}))})
-    setBoot({historyBySession,sessionId:details[0]?.id})
-   }catch{try{const created=await api(root,'POST',{});if(alive)setBoot({historyBySession:{[created.id]:[]},sessionId:created.id})}catch{if(alive)setBoot({historyBySession:{},sessionId:null})}}
+    setBoot({historyBySession,sessionId:details[0]?.id,model:details[0]?.model||list[0]?.model||null})
+   }catch{try{const created=await api(root,'POST',{});if(alive)setBoot({historyBySession:{[created.id]:[]},sessionId:created.id,model:created.model||null})}catch{if(alive)setBoot({historyBySession:{},sessionId:null,model:null})}}
   })()
   return ()=>{alive=false}
  },[demo,api,project.id])
  if(!boot)return <section className="panel prompt-workspace" aria-label="Prompt workspace"><p role="status">Opening prompt sessions…</p></section>
  return <section className="prompt-workspace" aria-label="Prompt workspace">
   <div className="eyebrow"><FileText/>Prompt workspace · beside the simulation</div>
-  <PromptConsole key={project.id} api={client} projectId={project.id} models={models} historyBySession={boot?.historyBySession} sessionId={boot?.sessionId||undefined}/>
+  <PromptConsole key={project.id} api={client} projectId={project.id} models={modelChoices} historyBySession={boot?.historyBySession} sessionId={boot?.sessionId||undefined}/>
  </section>
 }
 function Profile({session,update,api,demo}){
