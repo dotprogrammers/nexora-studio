@@ -114,8 +114,11 @@ function startOffice(host, current, ids, departments, consumed) {
   let landscape = landscapeFloor(host.clientWidth, host.clientHeight);
   let plan = officePlan(departments, landscape);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#263330');
-  const camera = new THREE.PerspectiveCamera(38, 1, .10, Math.max(150, Math.hypot(plan.width, plan.depth) * 5));
+  // Daylight haze: the lawn and tree line fade into it at the far edge of the grounds.
+  const haze = '#b4c2b8';
+  scene.background = new THREE.Color(haze);
+  scene.fog = new THREE.Fog(haze, 60, 160);
+  const camera = new THREE.PerspectiveCamera(38, 1, .10, Math.max(320, Math.hypot(plan.width, plan.depth) * 8));
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .99;
@@ -161,7 +164,7 @@ function startOffice(host, current, ids, departments, consumed) {
 
   const floor = new THREE.Group();
   scene.add(floor);
-  let { people, pose, rearWall } = furnish(floor, plan, ids);
+  let { people, pose, rearWall, surroundings } = furnish(floor, plan, ids);
   const view = officeCamera(camera, plan, people);
   const employeeIndex = new Map(ids.map((id, i) => [id, i]));
   const selectedMark = outline(scene, selectionColor, .032);
@@ -222,6 +225,12 @@ function startOffice(host, current, ids, departments, consumed) {
 
   function cameraChanged(now, settled = false) {
     rearWall(clamp((view.direction.z + .08) / .40, 0, 1));
+    surroundings(view.direction);
+    // Keep the whole office clear of fog; only the outer grounds recede.
+    const reach = Math.hypot(plan.width, plan.depth) / 2;
+    const distance = camera.position.length();
+    scene.fog.near = distance + reach * 1.2;
+    scene.fog.far = distance + reach * 4.2 + 24;
     orientRim();
     route?.faceCamera();
     publishLayout();
@@ -256,7 +265,7 @@ function startOffice(host, current, ids, departments, consumed) {
       releaseScene(floor);
       floor.clear();
       plan = officePlan(departments, landscape);
-      ({ people, pose, rearWall } = furnish(floor, plan, ids));
+      ({ people, pose, rearWall, surroundings } = furnish(floor, plan, ids));
       deskBounds = makeDeskBounds();
       view.recompose(plan, people);
       lightFloor();
@@ -265,7 +274,7 @@ function startOffice(host, current, ids, departments, consumed) {
       pose(clock, current.current.employees);
       drawTransfer();
     }
-    camera.far = Math.max(150, Math.hypot(plan.width, plan.depth) * 5);
+    camera.far = Math.max(320, Math.hypot(plan.width, plan.depth) * 8);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width <= 560 ? 1.35 : 1.65));
     renderer.setSize(Math.round(width), Math.round(height), false);
     view.resize(width, height);

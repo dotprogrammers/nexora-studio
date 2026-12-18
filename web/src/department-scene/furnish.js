@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { variation } from './plan.js';
+import { grounds } from './grounds.js';
 import { planningTexture, screenTexture, shadowTexture, skylineTexture, timberTexture, weaveTexture } from './textures.js';
 
 const warmWhite = '#efe6d1';
@@ -23,6 +24,7 @@ const geometry = {
   tube: () => new THREE.CylinderGeometry(.5, .5, 1, 10),
   taper: () => new THREE.CylinderGeometry(.49, .35, 1, 12),
   loop: () => new THREE.TorusGeometry(1, .11, 4, 16),
+  cone: () => new THREE.ConeGeometry(.5, 1, 14),
 };
 
 function batches(scene) {
@@ -30,6 +32,7 @@ function batches(scene) {
   const materials = new Map();
   const textures = new Map();
   const perimeter = [];
+  const fades = [];
   const transform = new THREE.Object3D();
   const world = new THREE.Matrix4();
   const color = new THREE.Color();
@@ -54,6 +57,7 @@ function batches(scene) {
       map: texture(mode, () => screenTexture(Number(mode.at(-1)))), toneMapped: false,
     });
     else if (mode === 'light') result = new THREE.MeshBasicMaterial({ toneMapped: false });
+    else if (mode.startsWith('fade-')) result = new THREE.MeshStandardMaterial({ roughness: .86, metalness: 0, transparent: true });
     else result = new THREE.MeshStandardMaterial({
       map: timber ? texture('timber', timberTexture) :
         mode === 'carpet' ? texture('cloth', weaveTexture) :
@@ -96,7 +100,7 @@ function batches(scene) {
     scene.updateMatrixWorld(true);
     for (const { shape, mode, dynamic, parts } of entries.values()) {
       const mesh = new THREE.InstancedMesh(geometry[shape](), material(mode), parts.length);
-      mesh.castShadow = mode === 'solid' || mode === 'wood' || mode === 'hardware';
+      mesh.castShadow = mode === 'solid' || mode === 'wood' || mode === 'hardware' || mode.startsWith('fade-');
       mesh.receiveShadow = !['light', 'window', 'contact'].includes(mode) && !mode.startsWith('screen');
       if (mode === 'window') mesh.renderOrder = 1;
       if (mode.startsWith('perimeter')) mesh.renderOrder = 2;
@@ -110,12 +114,26 @@ function batches(scene) {
       mesh.boundingSphere.radius += dynamic ? .5 : 0;
       scene.add(mesh);
       if (mode.startsWith('perimeter') || mode === 'window') perimeter.push(mesh);
+      if (mode.startsWith('fade-')) fades.push({ side: mode.slice(5), mesh });
       if (dynamic) animatedBatches.push({ mesh, parts });
     }
   }
 
   return { root: scene, part, rod, mount, rearWall(opacity) {
     for (const mesh of perimeter) {
+      mesh.material.opacity = opacity;
+      mesh.material.depthWrite = opacity >= .98;
+      mesh.visible = opacity > .01;
+    }
+  }, surroundings(direction) {
+    // Grounds pieces on the camera's side of the building fade out of the way.
+    for (const { side, mesh } of fades) {
+      // rear: the roof and back wall follow the glazing; back: the tree line stays
+      // until the camera is actually behind the building.
+      const facing = side === 'rear' ? (direction.z + .08) / .40 :
+        side === 'back' ? (direction.z + .22) / .25 :
+        ((side === 'left' ? direction.x : -direction.x) + .42) / .30;
+      const opacity = THREE.MathUtils.clamp(facing, 0, 1);
       mesh.material.opacity = opacity;
       mesh.material.depthWrite = opacity >= .98;
       mesh.visible = opacity > .01;
@@ -535,10 +553,11 @@ function colleague(scene, batch, { x, z, accent }, id, index) {
 export function furnish(scene, plan, ids) {
   const batch = batches(scene);
   furnishings(scene, batch, plan);
+  grounds(scene, batch, plan);
   const people = plan.seats.map((seat, i) => colleague(scene, batch, seat, ids[i], i));
   batch.mount();
 
-  return { people, rearWall: batch.rearWall, pose(elapsed, employees) {
+  return { people, rearWall: batch.rearWall, surroundings: batch.surroundings, pose(elapsed, employees) {
     people.forEach(({ head, yaw, forearms, phase }, index) => {
       const working = employees[index]?.status === 'Active';
       const glance = Math.sin(elapsed * (working ? 1.17 : .65) + phase);
