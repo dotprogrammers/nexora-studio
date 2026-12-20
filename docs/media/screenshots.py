@@ -35,7 +35,7 @@ def pictures(browser):
         result[key] = page.screenshot(type='jpeg',quality=92)
 
     try:
-        studio.goto('/','.fo-badge')
+        studio.goto('/office','.fo-badge')
         page.wait_for_function("document.querySelectorAll('.fo-badge').length===29 && !!document.querySelector('.fo-stage canvas')")
         shot('office')
         page.locator('.fo-badge[data-employee="software-architect-agent"]').click()
@@ -53,7 +53,7 @@ def pictures(browser):
             path=PUBLIC/'office.jpg', quality=92,
             style='body *{visibility:hidden!important}.office-stage canvas{visibility:visible!important}')
         page.set_viewport_size({'width':390, 'height':844})
-        studio.goto('/','.fo-badge')
+        studio.goto('/office','.fo-badge')
         page.wait_for_function("!!document.querySelector('.fo-stage canvas')")
         shot('phone')
         studio.goto('/architecture','.arch-board')

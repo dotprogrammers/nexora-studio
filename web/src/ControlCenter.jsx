@@ -549,9 +549,9 @@ function Frontend({ site, copy, updateCopy, update, demo }) {
   const setCopy = key => value => updateCopy({ ...copy, [key]: value })
   return <div className="cc-site">
     <div className="cc-stack">
-      <div><h3>Site identity</h3><p>{demo ? 'Use fictional copy to preview the demo homepage.' : 'Use plain text for the public homepage. Omit links and credentials.'}</p></div>
+      <div><h3>Site identity</h3><p>{demo ? 'Use fictional copy to preview the demo office.' : 'The brand appears across the site. The heading and introduction apply to the virtual office.'}</p></div>
       <Field label="Brand name" value={site.brand} onChange={set('brand')} limit={32} required />
-      <Field label="Homepage heading" value={site.hero} onChange={set('hero')} limit={80} required />
+      <Field label="Office heading" value={site.hero} onChange={set('hero')} limit={80} required />
       <Field label="Introduction" value={site.intro} onChange={set('intro')} limit={260} multiline rows={3} required />
       <h4>Interface copy</h4>
       <p>These strings are served with the public site settings. Plain text only.</p>
@@ -576,7 +576,7 @@ function Frontend({ site, copy, updateCopy, update, demo }) {
         </div>
         <div className="cc-preview-note">Background motion {site.backgroundMotion ? 'on' : 'off'}</div>
       </div>
-      <div><h3>Homepage sections</h3><p>Visibility controls do not restrict access to pages.</p></div>
+      <div><h3>Public sections</h3><p>Architecture and agents appear only on the separate office page. Project replays also control downloadable examples on the homepage. These settings do not restrict access to direct links.</p></div>
       <div className="cc-grid">{visibility.map(([key, label]) =>
         <Switch key={key} label={label} value={site[key]} onChange={set(key)} />)}</div>
       <Switch label="Background motion" value={site.backgroundMotion} onChange={set('backgroundMotion')} />

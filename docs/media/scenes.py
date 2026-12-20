@@ -64,7 +64,7 @@ def prepare(studio, key):
         events.append((at,apply))
 
     if key in ('office','focus','walk','working'):
-        studio.goto('/','.fo-badge')
+        studio.goto('/office','.fo-badge')
         p.wait_for_function("document.querySelectorAll('.fo-badge').length===29 && !!document.querySelector('.fo-stage canvas')")
         p.wait_for_timeout(850)
         if key=='office':
@@ -220,9 +220,9 @@ def prepare(studio, key):
             move(.846,button('Connectors'),'hover')
         elif key=='frontend':
             frame(button('Frontend'),103)
-            move(.185,locator('[aria-label="Homepage heading"]'),'type','The project office')
+            move(.185,locator('[aria-label="Office heading"]'),'type','The project office')
             move(.415,locator('[aria-label="Brand name"]'),'hover')
-            move(.65,heading('Homepage sections'),'hover')
+            move(.65,heading('Public sections'),'hover')
             move(.822,locator('.cc-preview'),'hover')
         elif key=='cindy':
             frame(button('Frontend'),140)

@@ -1,14 +1,16 @@
 # Nexora Studio
 
-[Public office](https://studio.cuteadmoa.site/) · [Private sign-in](https://studio.cuteadmoa.site/login) · [Administrator](https://studio.cuteadmoa.site/admin) · [Delivery checklist](https://studio.cuteadmoa.site/progress) · [Verification](https://studio.cuteadmoa.site/verification/) · [Architecture](https://studio.cuteadmoa.site/architecture.html) · [Swagger](https://studio.cuteadmoa.site/swagger.html)
+[Homepage](https://studio.cuteadmoa.site/) · [Virtual office](https://studio.cuteadmoa.site/office) · [Private sign-in](https://studio.cuteadmoa.site/login) · [Administrator](https://studio.cuteadmoa.site/admin) · [Delivery checklist](https://studio.cuteadmoa.site/progress) · [Verification](https://studio.cuteadmoa.site/verification/) · [Architecture](https://studio.cuteadmoa.site/architecture.html) · [Swagger](https://studio.cuteadmoa.site/swagger.html)
 
 Studio is an invite-only software delivery pilot. The public department view shows 29 specialists in seven departments. Three separate public examples run on six workstations. Private projects run on Laravel, PostgreSQL and dedicated workers. The public site reads a limited site configuration, static examples and the published delivery checklist. The React project console polls the authenticated API for changes while visible.
 
 ## 3D team floor
 
-The [interactive architecture](https://studio.cuteadmoa.site/architecture) is also embedded on the homepage. It aligns five review gates with the selected agent pack, current Laravel services and intended Cindy integrations. The [original planning atlas](https://studio.cuteadmoa.site/planning-atlas.html) retains the earlier Python design and larger reference library. Only the curated pack is provisioned in Studio. The [requirements review](https://studio.cuteadmoa.site/progress) lists verified, partial, blocked and planned work. Build-time exports at /studio-flow.html and /requirements-review.html run offline.
+The [interactive architecture](https://studio.cuteadmoa.site/architecture) is also available on the separate office page. It aligns five review gates with the selected agent pack, current Laravel services and intended Cindy integrations. The [original planning atlas](https://studio.cuteadmoa.site/planning-atlas.html) retains the earlier Python design and larger reference library. Only the curated pack is provisioned in Studio. The [requirements review](https://studio.cuteadmoa.site/progress) lists verified, partial, blocked and planned work. Build-time exports at /studio-flow.html and /requirements-review.html run offline.
 
-The [homepage](https://studio.cuteadmoa.site/) and [/office](https://studio.cuteadmoa.site/office) open the same detailed 29-person simulation. Select a desk or open **Roster** to search, filter and page through the seven departments. Use **Walkthrough** to visit each room, or rotate, zoom and reset the camera. The legacy office selector is retired. Stored layouts retain their branding.
+The [homepage](https://studio.cuteadmoa.site/) introduces customer outcomes, three sample projects with downloadable source files and results, and the original video tour. Its navigation leads to examples, the tour, the demo and sign-in. The technical pages remain accessible by direct URL. This separation concerns presentation and does not change permissions.
+
+The [virtual office](https://studio.cuteadmoa.site/office) opens the detailed 29-person simulation. Select a desk or open **Roster** to search, filter and page through the seven departments. Use **Walkthrough** to visit each room, or rotate, zoom and reset the camera. The legacy office selector is retired. Stored layouts retain their branding.
 
 ### Test a role
 

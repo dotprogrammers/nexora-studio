@@ -24,7 +24,7 @@ If Python Playwright is missing, install `qa/requirements.txt` into a project vi
 - Anonymous GET `/api/projects`: HTTP **401**, JSON object. Requests explicitly accept JSON, so an HTML login redirect is not accepted.
 - GET `/api/openapi.json`: HTTP 200, JSON OpenAPI 3.x version, `info` object, nonempty `paths`. This catches accidental SPA fallback HTML; it is not complete schema validation.
 - `/`, `/login`, `/admin`, `/project-runs`: HTTP 200 after any redirects, meaningful visible text, and route-related text. Admin can render a login prompt or redirect to login; protected workflow correctness is outside this anonymous suite.
-- Landing: a visible canvas with nonzero CSS and backing dimensions at each viewport.
+- Landing page checks cover the customer benefits, demo and sign-in links, three sample projects, the 28-chapter video and captions, and the absence of the office, system diagrams and technical links.
 - Desktop **1440×900**, mobile **390×844**, narrow mobile **320×740**: horizontal document/body overflow sampled at the top, middle, and bottom; full-page screenshot of every route (12 total).
 - Page exceptions, console errors, failed network requests, HTTP errors, attempted mutations, and insecure resource URLs. Anonymous API **401** responses and their automatic browser console messages are expected; other errors fail.
 - HTTPS required for production, certificate verification enabled, same-origin final responses required. No HTTPS certificate bypass. `--allow-http` is restricted to localhost/loopback fixtures.
@@ -41,7 +41,7 @@ The tests run the actual installed Chrome against a local HTTP fixture. A valid 
 
 ## Review gaps
 
-This suite does not authenticate, perform CRUD, exercise AI tools, mutate billing/credits, test background jobs, or run a penetration test. Canvas assertions prove presence and size, not WebGL frame quality; inspect screenshots for the Nexora Studio identity and artwork. Only Chrome is covered, without physical-device testing. Async work beyond the configured settle time may need a longer `--settle-ms`. A production pass is only established by running the suite against the deployed URL; passing the local fixture validates the harness, not the deployment.
+This suite does not authenticate, perform CRUD, exercise AI tools, mutate billing/credits, test background jobs, or run a penetration test. Review the screenshots for the Nexora Studio identity and artwork. Run the separate office tests for WebGL coverage. Only Chrome is covered, without physical-device testing. Async work beyond the configured settle time may need a longer `--settle-ms`. A production pass is only established by running the suite against the deployed URL; passing the local fixture validates the harness, not the deployment.
 
 ## Narrated media
 
@@ -73,4 +73,4 @@ For refresh tests, wait for a workstation tag or the fallback before reloading a
 
 ### Architecture and requirements
 
-Run `python3 qa/architecture.py --browser chrome --origin https://studio.cuteadmoa.site` and repeat with `--browser webkit`. Build the web app first so the offline files are available for byte comparison. For a local build, point the origin at a static server with SPA fallback and a /progress rewrite to progress.html. Add `--axe PATH/TO/axe.min.js` for a local WCAG rules check. The test checks all five gates, 23 members of the role pack, six examples, scope filters, the original atlas, reduced motion, the status checklist and both offline downloads. WebKit blocks file navigation when offline emulation is enabled. The test therefore denies HTTP and HTTPS requests separately for local file tests.
+Run `python3 qa/architecture.py --browser chrome --origin https://studio.cuteadmoa.site` and repeat with `--browser webkit`. Build the web app first so the offline files are available for byte comparison. For a local build, use a static server with SPA fallback. The checklist is available in the self-contained requirements review. Add `--axe PATH/TO/axe.min.js` for a local WCAG rules check. The test checks all five gates, 23 members of the role pack, six examples, scope filters, the original atlas, reduced motion, the status checklist and both offline downloads. WebKit blocks file navigation when offline emulation is enabled. The test therefore denies HTTP and HTTPS requests separately for local file tests.

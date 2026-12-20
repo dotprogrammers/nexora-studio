@@ -126,7 +126,7 @@ class Suite:
             # A cold anonymous session can outlast the initial HTML response.
             # Wait for the route itself before checking content or taking evidence.
             if page.locator("#root").count():
-                target = {"/login": "h1", "/admin": "h1", "/": ".fo-badge,.fo-plan",
+                target = {"/login": "h1", "/admin": "h1", "/": "#landing-title",
                           "/project-runs": ".agent-tag,.floor-poster"}[path]
                 page.locator(target).first.wait_for(state="visible")
             page.evaluate("document.fonts.ready")
@@ -146,12 +146,25 @@ class Suite:
                 self.check(prefix + " route content", bool(re.search(expected[path], body, re.I)),
                            "Expected route-specific text or an authentication prompt.")
             if path == "/":
-                canvases = page.locator("canvas")
-                visible = canvases.evaluate_all("els => els.some(e => { const r=e.getBoundingClientRect(); "
-                    "const s=getComputedStyle(e); return r.width>0 && r.height>0 && e.width>0 && e.height>0 "
-                    "&& s.display!=='none' && s.visibility!=='hidden' && Number(s.opacity)!==0; })")
-                self.check(prefix + " landing canvas", visible,
-                           "Require at least one visible, nonzero-size canvas.")
+                self.check(prefix + " project brief", page.locator("#landing-title").is_visible()
+                           and "brief" in body.lower() and page.locator("#benefits").is_visible(),
+                           "Show a clear customer benefit and a sample brief.")
+                self.check(prefix + " public actions", page.locator('main a[href="/demo/login"]').first.is_visible()
+                           and page.locator('a[href="/login"]').first.is_visible(),
+                           "Offer the sample demo and sign-in.")
+                self.check(prefix + " project examples", page.locator("#examples button").count() == 3
+                           and page.locator('#examples a[download]').count() == 2,
+                           "Offer the three project examples and paired source and output downloads.")
+                self.check(prefix + " guided tour", page.locator('#tour video[src="/studio-tour.mp4"]').is_visible()
+                           and page.locator('#tour track[src="/studio-tour.vtt"]').count() == 1
+                           and page.locator('#tour option').count() == 28,
+                           "Keep the approved video, captions and chapter navigation.")
+                hidden = page.locator('#architecture,#team,.full-office,.architecture-map,.team-floor,'
+                                      'a[href*="architecture"],a[href*="engineering"],a[href*="swagger"],'
+                                      'a[href*="planning-atlas"],a[href*="#team"],a[href="/office"]').count()
+                self.check(prefix + " customer focus", not hidden and not re.search(
+                           r"architecture|agent directory|workflow|service lab|swagger|review gates", body, re.I),
+                           "Exclude internal diagrams, directories, simulations and technical links.")
             # Sample top, middle, and bottom: sticky sections and lazy content can overflow after scrolling.
             overflow = []
             for fraction in (0, 0.5, 1):
@@ -214,7 +227,7 @@ class Suite:
                   "passed": failed == 0, "total": len(self.checks), "failed": failed,
                   "checks": self.checks, "pages": self.pages,
                   "scope": "Anonymous visitors only. The browser uses read-only requests and never submits a form.",
-                  "limitations": "The suite checks canvas presence and size. Screenshots need human review. "
+                  "limitations": "The suite checks landing content and links. Screenshots need human review. "
                                  "Anonymous requests can return 401. Scope excludes penetration testing and complete OpenAPI validation."}
         (self.output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         esc = lambda value: html.escape(str(value), quote=True)

@@ -14,7 +14,7 @@ dist=root/"web/dist"
 out=root/"qa/artifacts/architecture"/opt.browser
 out.mkdir(parents=True,exist_ok=True)
 errors=[]
-report=json.loads((dist/"progress.json").read_text())
+report=json.loads((root/"web/public/progress.json").read_text())
 roles=json.loads((root/"web/src/catalog.json").read_text())["roles"]
 assert all((s=="verified") == (not gap) for name,s,note,gap in report["items"])
 with sync_playwright() as w:
@@ -75,7 +75,7 @@ with sync_playwright() as w:
     audit()
     print("PASS map, autoplay and keyboard, all catalog roles, AI-DLC and plugin examples",flush=True)
     page.emulate_media(reduced_motion="reduce")
-    load('/progress','#rows article')
+    load('/requirements-review.html','#rows article')
     sizes("report")
     assert page.locator('#rows article').count()==len(report['items'])
     page.locator('[data-filter="blocked"]').click()
@@ -95,7 +95,9 @@ with sync_playwright() as w:
     for asset in ['studio-flow.html','requirements-review.html']:
         response=page.request.get(base+'/'+asset)
         assert response.ok and hashlib.sha256(response.body()).digest()==hashlib.sha256((dist/asset).read_bytes()).digest()
-    load('/#architecture','.arch-gate')
+    load('/#architecture','#landing-title')
+    assert not page.locator('#architecture,#team,.full-office,.arch-gate').count()
+    load('/office#architecture','.arch-gate')
     expect(board).to_have_attribute('data-tracing','false')
     assert page.locator('.arch-gate').count()==5
     page.locator('.fo-badge,.fo-plan [data-employee]').first.wait_for()

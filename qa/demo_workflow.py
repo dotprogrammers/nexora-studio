@@ -17,6 +17,9 @@ def verify(browser, origin):
     def guard(route):
         req = route.request
         url = urlsplit(req.url)
+        # WebKit exposes local artwork as blob image requests. These never leave this origin.
+        if req.method == 'GET' and req.resource_type == 'image' and req.url.startswith('blob:' + origin + '/'):
+            return route.continue_()
         if req.method != 'GET' or url.netloc != host.netloc:
             failures.append('unexpected remote or write operation')
             return route.abort()
@@ -35,6 +38,10 @@ def verify(browser, origin):
     def visit(path):
         page.goto(origin + path, wait_until='domcontentloaded')
     try:
+        visit('/')
+        page.get_by_role('link',name='Try the demo',exact=True).first.click()
+        page.wait_for_url('**/demo/login')
+        button('Demo user').wait_for()
         visit('/login')
         button('Demo user').click()
         page.wait_for_url('**/demo/app')
@@ -42,7 +49,7 @@ def verify(browser, origin):
         page.locator('input[name="name"]').fill('Glacier field journal')
         page.locator('textarea[name="brief"]').fill('Plan a shared offline journal for field crews with an exportable activity log.')
         button('Create workspace').click()
-        expect(page.locator('#project-details h2').first).to_have_text('Glacier field journal', timeout=30000)
+        expect(page.locator('#project-details > .panel > h2').filter(has_text='Glacier field journal')).to_have_text('Glacier field journal', timeout=30000)
         for label in ('Hold', 'Resume review', 'Approve scope'):
             button(label).click()
         page.get_by_text('Scope approved in this tab.',exact=False).wait_for()
@@ -50,7 +57,13 @@ def verify(browser, origin):
         button('Send feedback').click()
         button('Approve scope').wait_for()
         expect(page.locator('#project-details .pre').first).to_contain_text('French-language')
-        assert not page.locator('input[type=file],input[type=password],a[href^="/api/"]').count()
+        # The prompt can preview a file locally. Deny all network writes and demo API traffic.
+        expect(page.locator('input[type=file]')).to_have_count(1)
+        picker = page.locator('#project-details .pc-attach input[type=file]')
+        picker.set_input_files({'name':'sample.txt','mimeType':'text/plain','buffer':b'Fictional notes'})
+        button('Remove sample.txt').click()
+        expect(button('Remove sample.txt')).to_have_count(0)
+        assert not page.locator('input[type=password],a[href^="/api/"],input[name="source"]').count()
         button('Exit demo').click()
         page.wait_for_url('**/demo/login')
         for route, role, password in [('/admin','user','StudioUserDemo!'), ('/demo/login','admin','StudioAdminDemo!')]:

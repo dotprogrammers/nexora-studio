@@ -45,11 +45,22 @@ class FixtureHandler(BaseHTTPRequestHandler):
                 fetch('/api/mutation', {method:'POST'}).catch(() => {});
                 setTimeout(() => { throw new Error('Fixture runtime error'); }, 20);
                 </script>""" if bad else ""
+            landing = ""
+            if self.path == "/":
+                landing = ('<section id="benefits">Project brief</section>'
+                           '<a href="/demo/login">Try demo</a> <a href="/login">Sign in</a>'
+                           '<section id="examples"><button>Word</button><button>PDF</button><button>Text</button>'
+                           '<a download href="/source">Source</a><a download href="/output">Results</a></section>'
+                           '<section id="tour"><video style="width:240px" src="/studio-tour.mp4" preload="none">'
+                           '<track kind="captions" src="/studio-tour.vtt"></video><select>'
+                           + '<option>Chapter</option>' * 28 + '</select></section>')
+                if bad:
+                    landing += '<a href="/architecture">Architecture</a>'
             body = ("<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
                     "<title>Studio fixture</title><style>body{margin:0;background:#17191b;color:#7C3AED;font:20px system-ui}"
-                    "canvas{max-width:100%}</style></head><body><main><h1>" + heading + "</h1>"
+                    "canvas{max-width:100%}</style></head><body><main><h1 id='landing-title'>" + heading + "</h1>"
                     "<p>Read-only acceptance fixture for Nexora Studio.</p>"
-                    "<canvas width='280' height='160' aria-label='Studio artwork'></canvas>"
+                    + landing
                     + broken + "</main></body></html>").encode()
             content_type = "text/html; charset=utf-8"
         self.send_response(status)
@@ -99,7 +110,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         failed_names = {c["name"] for c in result["checks"] if not c["passed"]}
         for name in ("/api/projects status", "OpenAPI document", "desktop / horizontal overflow",
-                     "desktop / page errors", "desktop / console errors", "desktop / blocked mutations"):
+                     "desktop / customer focus", "desktop / page errors", "desktop / console errors", "desktop / blocked mutations"):
             self.assertIn(name, failed_names)
         self.assertEqual(posts, 0, "Mutation guard must stop the request before it reaches the server")
 

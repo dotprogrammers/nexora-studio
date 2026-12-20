@@ -16,6 +16,7 @@ import GuidedTour from './GuidedTour.jsx'
 
 import Architecture from './Architecture.jsx'
 import {Site,useSite} from './Site.jsx'
+import {Brand,Top} from './PublicHeader.jsx'
 import {departmentRoster} from './workforce.mjs'
 import FullOffice from './FullOffice.jsx'
 import ControlCenter from './ControlCenter.jsx'
@@ -46,42 +47,12 @@ async function leaveDemo(){
  await demoApi('logout','POST')
  visitDemo('/demo/login',true)
 }
-function Brand(){const {site}=useSite();return <a href="/" className="brand" aria-label={site.brand}><img alt="" src="/logo.png"/><i/><span className="brand-name" title={site.brand}>{site.brand}</span></a>}
-function Top({user}) {
- const demo=demoRoute()
- const {site}=useSite()
- const [menu,setMenu]=useState(false)
- const toggle=useRef(null), bar=useRef(null)
- useEffect(()=>{document.dispatchEvent(new Event('studio:motion'))},[])
- useEffect(()=>{
-   if(!menu)return
-   const close=e=>{
-     if(e.key==='Escape'){setMenu(false);toggle.current?.focus()}
-     else if(e.type!=='keydown'&&!bar.current.contains(e.target))setMenu(false)
-   }
-   const query=matchMedia('(max-width:850px)')
-   const resize=()=>setMenu(false)
-   document.addEventListener('keydown',close)
-   document.addEventListener('pointerdown',close)
-   document.addEventListener('focusin',close)
-   query.addEventListener('change',resize)
-   return ()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close);query.removeEventListener('change',resize)}
- },[menu])
- return <header className="top" ref={bar}><div className="wrap bar"><Brand/>
-   <div className="bar-tools">
-     <button data-motion-control="" type="button" aria-label="Background motion"/>
-     {demo?<a className="small" href="/">Office <ArrowUpRight size={16}/></a>:user?<button className="small" onClick={async()=>{await api('logout','POST');location.assign('/')}}><LogOut size={16}/>Sign out</button>:<>{!demo&&<a href="/demo/login" className="small try-demo">Try demo</a>}<a href="/login" className="small">Sign in <ArrowUpRight size={16}/></a></>}
-     <button ref={toggle} aria-label="Toggle menu" aria-expanded={menu} aria-controls="site-nav" className="menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
-   </div>
-   <nav id="site-nav" aria-label="Main" className={menu?'open':''} onClick={()=>setMenu(false)}>
-     {user?<><WorkspaceLink to="/app">Projects</WorkspaceLink><WorkspaceLink to="/profile">Profile</WorkspaceLink><a href="/architecture">Architecture</a>{user.admin&&<WorkspaceLink to="/admin">Admin</WorkspaceLink>}</>:<><a href="/#office">Office</a>{site.showArchitecture&&<a href="/#architecture">Architecture</a>}{site.showAgents&&<a href="/#team">Agents</a>}{site.showTour&&<a href="/#tour">Video tour</a>}</>}
-   </nav></div></header>
-}
 function Team(){return <section className="section" id="team"><div className="eyebrow"><Workflow/>02 / Agent directory</div><h2>{roles.length} roles, {Object.keys(skills).length} selected skills</h2><p className="intro">Open a role for responsibilities, handoffs and skill references and source documentation. These are the roles configured for Studio. AI review requires a verified model. Automated engineering and release tasks are planned.</p><Directory label="Agents" rows={roles} group={r=>r.group} filterName="group" text={r=>[r.name,r.group,r.description,r.handoff,...r.skills].join(' ')} placeholder="Search agents or skills" searchLabel="Filter agents and skills" className="directory"
  columns={['Role','Group','Description','Skills','Handoff','Sources']} values={r=>[r.name,r.group,r.description,r.skills.join(', '),r.handoff,r.skills.map(key=>skills[key]).join(' ')]}>
  {r=><details key={r.id}><summary><div><small>{r.group}</small><strong>{r.name}</strong></div><ChevronDown/></summary><p>{r.description}</p><ol>{r.steps.map(t=><li key={t}>{t}</li>)}</ol><small>Handoff</small><p>{r.handoff}</p><div className="chips">{r.skills.map(k=><a key={k} href={skills[k]} rel="noopener noreferrer" target="_blank">{k.replaceAll('-',' ')} ↗</a>)}</div></details>}</Directory></section>}
-function Home(){
+function OfficePage(){
  const {site}=useSite()
+ useEffect(()=>{document.title='Virtual office · Nexora Studio'},[])
  useEffect(()=>{
   if(location.hash==='#architecture')document.getElementById('architecture')?.scrollIntoView({behavior:'instant'})
  },[])
@@ -138,12 +109,12 @@ function Login({admin,demo=false}){
   <Field label="Email" type="email" name="email" autoComplete={demo?'off':'username'}/>
   <Field label="Password" type="password" name="password" autoComplete={demo?'off':'current-password'}/>
  </Form>
- return <><Top/><main className="wrap access-page">
+ return <><Top demo={demo}/><main className="wrap access-page">
   <div className="eyebrow"><LockKeyhole/>{demo?'Browser simulation':'Invite-only workspace'}</div>
   <h1>{demo?'Explore Nexora Studio':admin?'Nexora Studio admin':'Welcome back'}</h1>
   <p>{demo?'Choose a role to try sample projects. Reloading restores the examples.':'Use your invitation for private work, or try Nexora Studio with fictional projects.'}</p>
   <div className="access-grid">{demo?<>{access}{form}</>:<>{form}{access}</>}</div>
-  <a className="textbutton" href="/">Back to the office <ArrowRight/></a>
+  <a className="textbutton" href="/">Back to home <ArrowRight/></a>
  </main></>
 }
 const nice=s=>s.replaceAll('_',' ')
@@ -342,7 +313,7 @@ function DashboardShell({user,demo,path,pathname,children}){
     {user.admin&&link('/admin','Admin',ShieldCheck)}
     <div className="dash-sep" role="presentation"/>
     <a href="/architecture"><Network aria-hidden="true"/><span>Architecture</span></a>
-    <a href="/"><Building2 aria-hidden="true"/><span>Office</span></a>
+    <a href="/office"><Building2 aria-hidden="true"/><span>Office</span></a>
    </nav>
    <div className="dash-foot">
     <div className="dash-motion"><span>Background motion</span><button data-motion-control="" type="button" aria-label="Background motion"/></div>
@@ -355,7 +326,7 @@ function DashboardShell({user,demo,path,pathname,children}){
    <header className="dash-top"><div className="dash-top-in">
     <button ref={toggle} type="button" className="dash-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="dash-nav" onClick={()=>setOpen(v=>!v)}>{open?<X aria-hidden="true"/>:<Menu aria-hidden="true"/>}</button>
     <span className="dash-crumb">{demo?'Demo · ':''}{title}</span>
-    <a className="dash-office" href="/">Office <ArrowUpRight size={15} aria-hidden="true"/></a>
+    <a className="dash-office" href="/office">Office <ArrowUpRight size={15} aria-hidden="true"/></a>
    </div></header>
    {demo&&<DemoBanner role={user.admin?'admin':'user'} onReset={()=>{resetDemo();visitDemo(pathname,true)}} onExit={leaveDemo}/>}
    <main className="wrap private">{children}</main>
@@ -384,7 +355,7 @@ function Private({pathname,demo}){
 }
 function ArchitecturePage(){
  useEffect(()=>{document.title='Software delivery architecture · Nexora Studio'},[])
- return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/">Virtual office ↗</a></footer></main></>
+ return <><Top/><main className="wrap"><Architecture standalone/><Team/><footer><Brand/><a href="/office">Virtual office ↗</a></footer></main></>
 }
 function Root(){
  const [revision,refresh]=useState(0)
@@ -397,12 +368,12 @@ function Root(){
  const path=location.pathname.replace(/\/+$/,'')||'/'
  const demo=demoRoute()
  let page
- if(path==='/'||path==='/office')page=<Home/>
+ if(path==='/office')page=<OfficePage/>
  else if(path==='/engineering')page=<ArchitectureLab/>
  else if(path==='/architecture')page=<ArchitecturePage/>
  else if(path==='/project-runs')page=<><Top/><ProjectRuns/></>
  else if(demo&&(path==='/demo/login'||!isDemoPath(path)))page=<Login demo/>
  else page=<Private pathname={path} demo={demo}/>
- return <><Site key={path+(demo?revision:'')} demo={demo}>{page}</Site><ReleaseNotice/></>
+ return <><Site key={path+(demo?revision:'')} demo={demo} demoApi={demoApi}>{page}</Site><ReleaseNotice/></>
 }
 createRoot(document.getElementById('root')).render(<Root/>)

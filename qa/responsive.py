@@ -162,7 +162,7 @@ with sync_playwright() as w:
             page.route(pattern,route_api)
     else:page.route('**/api/**',route_api)
     try:
-        open_route('/','.fo-badge')
+        open_route('/office','.fo-badge')
         check(page.locator('canvas').count()==1 and page.locator('.fo-badge').count()==29,'3D office and all 29 employee labels')
         page.mouse.move(94,220)
         page.wait_for_function("parseFloat(document.querySelector('#studio-ambient').style.getPropertyValue('--beam-x')) < 10")

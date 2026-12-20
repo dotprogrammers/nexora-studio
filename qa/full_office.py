@@ -314,7 +314,7 @@ def run(args):
                         errors.append("Blocked request " + req.method + " " + url.path)
                         route.abort()
                     elif args.fixture:
-                        if url.path == "/":
+                        if url.path == "/office":
                             route.fulfill(content_type="text/html", body=fixture(args.fixture, expected))
                         else:
                             route.fulfill(status=204)
@@ -330,9 +330,9 @@ def run(args):
                 page.on("requestfailed", lambda r: errors.append(f"{r.failure} {urlsplit(r.url).path}"))
                 page.on("response", lambda r: errors.append(f"HTTP {r.status} {urlsplit(r.url).path}") if r.status >= 400 else None)
                 try:
-                    response = page.goto(origin + "/", wait_until="domcontentloaded", timeout=30000)
-                    if not response or response.status != 200 or page.url != origin + "/":
-                        raise RuntimeError("Expected public root HTTP 200 without redirect")
+                    response = page.goto(origin + "/office", wait_until="domcontentloaded", timeout=30000)
+                    if not response or response.status != 200 or page.url != origin + "/office":
+                        raise RuntimeError("Expected public office HTTP 200 without redirect")
                     check_scene(page, out, label, expected, departments, motion == "reduce", case)
                 except Exception as error:
                     errors.append(str(error)[:700])

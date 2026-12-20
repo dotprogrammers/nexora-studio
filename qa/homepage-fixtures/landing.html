@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample landing page</title>
+<main><h1 id="landing-title">Project briefs</h1>
+<section id="benefits">A clear scope</section><a href="/demo/login">Try the demo</a>
+<section id="examples"><button>sow</button><button>prd</button><button>sop</button>
+<a download href="/runs/sow.zip">Download</a></section>
+<section id="tour"><video width="230" src="/studio-tour.mp4" preload="none"></video></section>
+</main><script>
+const choices = document.querySelectorAll('button')
+for (const b of choices) b.onclick = () => {
+  for (const option of choices) option.setAttribute('aria-pressed', String(b === option))
+  document.querySelector('a[download]').href = '/runs/' + b.textContent + '.zip'
+}
+</script></html>

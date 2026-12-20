@@ -1,12 +1,22 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {MonitorPlay,Download,ArrowUpRight} from 'lucide-react'
+import {MonitorPlay,Download} from 'lucide-react'
 import chapters from './tour-chapters.json'
 
 function clock(t){
   return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 }
 
-export default function GuidedTour(){
+// Visitor-facing labels keep every chapter and its original seek time.
+const visitorChapters = {
+ architecture: 'What each review covers', lab: 'Compare design choices',
+ plugins: 'Connect your tools', directory: 'Find a specialist',
+ plan: 'Review responsibilities', blueprint: 'Review the proposed design',
+ starter: 'Prepare a starting point', admin: 'Manage your workspace',
+ cindy: 'Review preferences', swagger: 'Explore integration options',
+ progress: 'Check project readiness'
+}
+
+export default function GuidedTour({landing=false}){
  const player=useRef(null)
  const [current,select]=useState(0)
  const [subtitles,setSubtitles]=useState(true)
@@ -37,12 +47,12 @@ export default function GuidedTour(){
  }
  return <section className="section video guided-tour" id="tour" aria-labelledby="tour-title">
    <div>
-    <div className="eyebrow"><MonitorPlay/>03 / Guided tour</div>
-    <h2 id="tour-title">Explore Nexora Studio</h2>
-    <p>Tour the virtual office, follow a sample project from intake to review, and explore the administrator controls. All project and account details are fictional.</p>
+    <div className="eyebrow"><MonitorPlay aria-hidden="true"/>{landing ? 'Video tour · 5 min 51 sec' : '03 / Guided tour'}</div>
+    <h2 id="tour-title">{landing ? 'See a project take shape.' : 'Explore Nexora Studio'}</h2>
+    <p>{landing ? 'Follow a sample project in Nexora Studio. Jump to creating a brief, requesting a change or sharing a report.' : 'Tour the virtual office, follow a sample project from intake to review, and explore the administrator controls. All project and account details are fictional.'}</p>
     <label>Jump to a chapter
      <select aria-label="Walkthrough chapter" value={current} onChange={e=>jump(Number(e.target.value))}>
-      {chapters.map(({id,start,title},i)=><option key={id} value={i}>{clock(start)} · {title}</option>)}
+      {chapters.map(({id,start,title},i)=><option key={id} value={i}>{clock(start)} · {landing ? visitorChapters[id] || title : title}</option>)}
      </select>
     </label>
     <div className="tour-links"><button type="button" aria-label="English captions" aria-pressed={subtitles} onClick={toggleCaptions}>CC · {subtitles?'On':'Off'}</button><a href="/studio-tour.mp4" download><Download/>Video</a><a href="/studio-tour.vtt" download><Download/>Captions</a></div>

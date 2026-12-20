@@ -1,10 +1,9 @@
 import React,{createContext,useContext,useEffect,useState,useCallback} from 'react'
 import './site.css'
-import {demoApi} from './demoApi.mjs'
 const defaults={brand:'Nexora Studio',hero:'Virtual office',intro:'Follow projects and the people working on them.',accent:'#7C3AED',backgroundMotion:true,showArchitecture:true,showAgents:true,showTour:true,showRuns:true,defaultOffice:'full'}
 const context=createContext({site:defaults,reload:()=>{}})
 export const useSite=()=>useContext(context)
-export function Site({children,demo=false}){
+export function Site({children,demo=false,demoApi}){
  const [site,update]=useState(defaults)
  const reload=useCallback(async()=>{
   try{
@@ -17,7 +16,7 @@ export function Site({children,demo=false}){
     update(prev=>JSON.stringify(prev)===JSON.stringify(data)?prev:data)
    }
   }catch{/* Retain the last loaded public layout if the connection drops. */}
- },[demo])
+ },[demo,demoApi])
  useEffect(()=>{
   if(location.protocol==='file:')return
   reload()

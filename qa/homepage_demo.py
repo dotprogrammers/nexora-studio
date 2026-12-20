@@ -46,7 +46,9 @@ def local_origin(value):
 
 
 def mock(path, fault):
-    if path in PUBLIC:
+    if path == "/":
+        return (ASSETS / "landing.html").read_text()
+    if path == "/office":
         return office_fixture("partial" if fault == "partial" else "good", 29) + (ASSETS / "office.html").read_text()
     return (ASSETS / "demo.html").read_text().replace("<script>", "<script>window.fixtureFault=" + json.dumps(fault) + ";")
 
@@ -74,6 +76,9 @@ def protect(context, args, demo, case):
         elif req.is_navigation_request():
             if path not in (DEMO if demo else PUBLIC):
                 return blocked("blocked private or unrelated navigation", route)
+        elif req.resource_type == "fetch" and req.url == args.origin + "/":
+            # ReleaseNotice compares the public entry filename when a browser picker returns focus.
+            pass
         elif not RESOURCE.search(path) or re.match(r"^/(?:admin|app|login|profile|storage)(/|$)", path):
             return blocked("blocked non-public resource", route)
         if args.fixture:
@@ -214,6 +219,24 @@ class Probe:
         self.goto(path)
         self.at(path)
         p = self.p
+        if path == "/":
+            self.step = "customer homepage"
+            p.locator("#landing-title").wait_for()
+            self.check(p.locator('#benefits').is_visible() and p.locator('main a[href="/demo/login"]').first.is_visible(),
+                       "clear benefits and demo action")
+            self.check(not p.locator('.full-office,#team,#architecture,.arch-gate,a[href*="swagger"],'
+                                     'a[href*="architecture"],a[href*="engineering"]').count(), "no technical sections")
+            self.check(p.locator('#tour video[src="/studio-tour.mp4"]').count() == 1, "tour retained")
+            self.screen("overview")
+            choices = p.locator('#examples button')
+            self.check(choices.count() == 3, "three sample projects")
+            for i, key in enumerate(("sow", "prd", "sop")):
+                choices.nth(i).click()
+                self.check(choices.nth(i).get_attribute("aria-pressed") == "true" and
+                           p.locator('#examples a[download][href="/runs/' + key + '.zip"]').count() == 1,
+                           "matching sample " + key)
+            self.screen("examples")
+            return
         hero = p.locator(".full-office")
         canvas = hero.locator("canvas[data-people][data-working]")
         self.step = "WebGL office ready"
