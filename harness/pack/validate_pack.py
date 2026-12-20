@@ -66,11 +66,11 @@ def validate(files):
                              "defaultAgentId", "workflow", "theme", "permissions",
                              "learningTemplate", "agents", "skills"}, "unexpected registry fields")
     require(registry["schemaVersion"] == 1, "unsupported registry schema")
-    require(registry["id"] == "riseuplabs-studio-pipeline", "wrong pack identity")
+    require(registry["id"] == "nexora-studio-pipeline", "wrong pack identity")
     require(registry["defaultAgentId"] == "connector-agent", "Connector must own intake")
     require(registry["permissions"] == PERMISSIONS, "unsafe permission drift")
-    require(registry["theme"] == {"charcoal": "#171717", "ember": "#ff792f",
-                                  "gold": "#e8c66a", "mint": "#9de2c0"}, "theme drift")
+    require(registry["theme"] == {"navy": "#050816", "violet": "#7C3AED",
+                                  "cyan": "#06B6D4", "pink": "#EC4899"}, "theme drift")
     require(registry["workflow"] == "WORKFLOW.md", "workflow missing")
     require(registry["learningTemplate"] == "templates/learning-review.json", "learning template missing")
     for name in (registry["workflow"], registry["learningTemplate"]):

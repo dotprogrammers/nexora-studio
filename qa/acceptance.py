@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 
-PAGES = ("/", "/login", "/admin", "/progress")
+PAGES = ("/", "/login", "/admin", "/project-runs")
 VIEWPORTS = (("desktop", 1440, 900), ("mobile", 390, 844), ("narrow", 320, 740))
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
@@ -123,16 +123,25 @@ class Suite:
                        "Final status: %s" % (response.status if response else "no response"))
             self.check(prefix + " transport", self.transport_ok(page.url), page.url)
             page.locator("body").wait_for(state="visible")
+            # A cold anonymous session can outlast the initial HTML response.
+            # Wait for the route itself before checking content or taking evidence.
+            if page.locator("#root").count():
+                target = {"/login": "h1", "/admin": "h1", "/": ".fo-badge,.fo-plan",
+                          "/project-runs": ".agent-tag,.floor-poster"}[path]
+                page.locator(target).first.wait_for(state="visible")
+            page.evaluate("document.fonts.ready")
             page.wait_for_timeout(self.settle)
             record["final_url"] = page.url
             body = page.locator("body").inner_text().strip()
             self.check(prefix + " content", len(body) >= 30 and not re.search(
                 r"^\s*(404|not found|internal server error|application error)\b", body, re.I),
                 "Visible text characters: %d" % len(body))
+            self.check(prefix + " site identity", "Nexora Studio" in (page.title() + " " + body),
+                       "Expected the Nexora Studio name in the title or on the page.")
             # Guarded pages can redirect to login or render a login prompt in place.
             expected = {"/login": r"sign\s*in|log\s*in|login",
                         "/admin": r"admin|sign\s*in|log\s*in|login",
-                        "/progress": r"progress|delivery|milestone|sign\s*in|log\s*in|login"}
+                        "/project-runs": r"replay|recorded projects|shelfrelay"}
             if path in expected:
                 self.check(prefix + " route content", bool(re.search(expected[path], body, re.I)),
                            "Expected route-specific text or an authentication prompt.")
@@ -155,7 +164,7 @@ class Suite:
                     overflow.append(metrics)
             record["overflow"] = overflow
             self.check(prefix + " horizontal overflow", not overflow, json.dumps(overflow))
-            page.evaluate("window.scrollTo(0, 0)")
+            page.evaluate("window.scrollTo({top:0,behavior:\"instant\"})")
             page.wait_for_timeout(min(self.settle, 250))
             screenshot = "%s-%s.png" % (label, path.strip("/").replace("/", "-") or "landing")
             page.screenshot(path=str(self.output / screenshot), full_page=True, timeout=self.timeout)
@@ -204,9 +213,9 @@ class Suite:
         report = {"origin": self.origin, "generated_at": datetime.now(timezone.utc).isoformat(),
                   "passed": failed == 0, "total": len(self.checks), "failed": failed,
                   "checks": self.checks, "pages": self.pages,
-                  "scope": "Anonymous GET-only smoke checks; no credentials, form submissions, CRUD, or authenticated workflows.",
-                  "limitations": "Canvas presence/size is checked, not artistic quality or WebGL rendering. Screenshots need human review. "
-                                 "API 401 responses from anonymous pages are expected. Not a penetration test or full OpenAPI schema validation."}
+                  "scope": "Anonymous visitors only. The browser uses read-only requests and never submits a form.",
+                  "limitations": "The suite checks canvas presence and size. Screenshots need human review. "
+                                 "Anonymous requests can return 401. Scope excludes penetration testing and complete OpenAPI validation."}
         (self.output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         esc = lambda value: html.escape(str(value), quote=True)
         rows = "".join("<tr><td class='%s'>%s</td><td>%s</td><td><pre>%s</pre></td></tr>" %
@@ -217,13 +226,13 @@ class Suite:
                             esc(p["path"] + " · " + p["viewport"])) for p in self.pages if p.get("screenshot"))
         document = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nexora Studio — acceptance report</title><style>
-body{background:#17191b;color:#f4f1e9;font:15px/1.5 system-ui;margin:0;padding:24px}main{max-width:1200px;margin:auto}
-h1,a{color:#7C3AED}small{color:#dec98a}.pass{color:#a5e7c6}.fail{color:#ff9b83}table{border-collapse:collapse;width:100%%}
+body{background:#050816;color:#f4f6ff;font:15px/1.5 system-ui;margin:0;padding:24px}main{max-width:1200px;margin:auto}
+h1,a{color:#c4b5fd}small{color:#67e8f9}.pass{color:#a5e7c6}.fail{color:#ff9b83}table{border-collapse:collapse;width:100%%}
 td,th{border-bottom:1px solid #444;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}
 .table{overflow-x:auto}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-figure{margin:0}img{width:100%%;max-height:400px;object-fit:contain;object-position:top;background:#222}figcaption{padding:8px}
+figure{margin:0}img{width:100%%;max-height:400px;object-fit:contain;object-position:top;background:#101528}figcaption{padding:8px}
 @media(max-width:500px){body{padding:12px}td{padding:5px}h1{font-size:24px}}
-</style><main><h1>Nexora Studio</h1><h2>Production acceptance: %s</h2><p>%s checks · %s failed</p>
+</style><main><h1>Nexora Studio</h1><h2>Production acceptance · %s</h2><p>%s checks · %s failed</p>
 <p>%s</p><small>%s</small><p>%s</p><p>%s</p><h2>Checks</h2><div class="table"><table>
 <thead><tr><th>Result</th><th>Check</th><th>Evidence</th></tr></thead><tbody>%s</tbody></table></div><h2>Screenshots</h2><section>%s</section></main></html>""" % (
             "PASS" if not failed else "FAIL", len(self.checks), failed, esc(self.origin), esc(report["generated_at"]),

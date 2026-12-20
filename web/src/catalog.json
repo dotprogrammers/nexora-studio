@@ -71,7 +71,7 @@
       ],
       "steps": [
         "Map the primary user journey and the empty, loading, blocked, error, draft, held, accepted and completed states.",
-        "Use dark charcoal, ember orange #ff792f, gold and mint consistently. Check text contrast, keyboard navigation, labels, focus and reduced-motion behavior.",
+        "Use dark navy #050816, violet #7C3AED, cyan #06B6D4 and pink #EC4899 consistently. Check text contrast, keyboard navigation, labels, focus and reduced-motion behavior.",
         "Specify what a permission request explains: action, target, impact and the exact decision. Reuse valid prior authorization.",
         "Deliver responsive interaction specifications and review actual screenshots or a running prototype when available; label untested design assumptions."
       ],
@@ -300,7 +300,7 @@
       "steps": [
         "Define the audience, decision or learning goal before selecting slides and visuals.",
         "Use one main claim per view and cite the underlying project evidence. Mark mockups and illustrative examples clearly.",
-        "Apply charcoal, ember orange #ff792f, gold and mint with readable contrast. Use accessible labels and avoid relying on color alone.",
+        "Apply navy #050816, violet #7C3AED, cyan #06B6D4 and pink #EC4899 with readable contrast. Use accessible labels and avoid relying on color alone.",
         "Deliver a slide specification or supported artifact; do not imply a PowerPoint renderer, media tool or external image source exists unless it is available and authorized."
       ],
       "handoff": "Deck/storyboard, source/evidence list and presentation review notes."

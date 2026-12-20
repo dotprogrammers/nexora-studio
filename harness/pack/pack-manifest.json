@@ -4,20 +4,20 @@
   "purpose": "Integrity inventory, not a signature or runtime permission grant. Excludes this manifest itself.",
   "files": {
     "README.md": {
-      "sha256": "fe9d317e6baacb5d17335706c3cc961ffa2b20d5e5815c388252809e5a6dbfe0",
-      "bytes": 4004
+      "sha256": "bb7c38eb36341ff9621d4cf9d1b825463a3e8745589c97653f2533568a52d852",
+      "bytes": 3986
     },
     "SOURCE.json": {
       "sha256": "46ef45d102f8875791e60498660d6b837972217a2a57a8e3bb1d250fff65faca",
       "bytes": 1836
     },
     "WORKFLOW.md": {
-      "sha256": "53c3c41cbb12ec750a87f64018cf78b1cf962114db660ab6886bd6a394461e06",
-      "bytes": 9271
+      "sha256": "f24778b1e513b596bc6c382ecb6f8342f791228cc03915beefb6847e7dec21a7",
+      "bytes": 9283
     },
     "registry.json": {
-      "sha256": "f0eeb02fc6b949e84d65e17e81969d7f770ed10f3d63e8c21c323dad816eb61f",
-      "bytes": 17164
+      "sha256": "135d509b799302eb875493e759202ca6b97f6b2c6e620703acef654a805ee865",
+      "bytes": 17152
     },
     "roles/backend-agent.md": {
       "sha256": "782b07061ddc6c197b379b10e147d609c5232a5f295cd14f9fd2ad15df682f03",
@@ -64,8 +64,8 @@
       "bytes": 1359
     },
     "roles/presentation-creative-agent.md": {
-      "sha256": "3653bb2124245592e1fd8a43f3523ee66abcac8924cfe39471222f1f79fa90f9",
-      "bytes": 1316
+      "sha256": "c5ab6b2a52c06315bc0a1e542d384e5e148a6c3d769f6c117f0233df65a33aa6",
+      "bytes": 1330
     },
     "roles/project-management-agent.md": {
       "sha256": "190ae938344aec16f25500291702b3b570df9b729c236c4e2a492f97686267a4",
@@ -108,8 +108,8 @@
       "bytes": 1332
     },
     "roles/uiux-agent.md": {
-      "sha256": "d61f1ef3a91f94c31b6adfd45b15ab4327373b4698b3f13a19a95d7e3dff335f",
-      "bytes": 1363
+      "sha256": "36d4ffe3cbd78d30aaa56e7650ea767d71b7dda8a6eba8bbd8909371ce2e4da3",
+      "bytes": 1377
     },
     "skills/ai-prompt-engineering-safety-review/PROVENANCE.json": {
       "sha256": "e7ee4eeeb7feae0fcaadd07963e97bdd53159eadfa4cf3f9921798319dddff48",
@@ -692,8 +692,8 @@
       "bytes": 1092
     },
     "validate_pack.py": {
-      "sha256": "fa4cbde18501376a907db3801c125cd76ba268901973555ef0b7f02ad2f7398b",
-      "bytes": 12703
+      "sha256": "09f82a48b31059591a80d8c517846e230f6b3d80ec4e221cf1c59b3a17d0d59b",
+      "bytes": 12696
     }
   }
 }

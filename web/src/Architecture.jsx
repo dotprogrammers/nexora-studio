@@ -6,14 +6,14 @@ import './architecture.css'
 
 // Gate order follows the approved role pack. These are design steps, never job receipts.
 const gates=[
- {title:'Prepare & approve',stage:'Initialization · Ideation',icon:FileInput,color:'#ffac72',status:'Available',
+ {title:'Prepare & approve',stage:'Initialization · Ideation',icon:FileInput,color:'#c4b5fd',status:'Available',
   lanes:['Intake & Connector','Project blueprint (PRD/SRS spec)','Selected stack builder'],
   team:['sop-project-analyzer','connector','guardian','project-management','security-compliance'],
   action:'The owner submits a brief, procedure, statement of work or design file. The Connector prepares a role plan in a new private workspace.',
   system:'In the Studio platform itself, Laravel encrypts the source and saves project memory, tasks and selected skill files, and PostgreSQL tracks the owner and revision. Unparsed attachments, including Figma and images, need written feedback. Suspected credentials stop intake.',
   permission:'The owner can hold, revise or approve scope. Approval permits a narrated brief and an eligible role review. Starter source requires separate confirmation.',
   output:'Private workspace and proposed assignments'},
- {title:'Define requirements',stage:'Inception',icon:GitBranch,color:'#ffda80',status:'AI review blocked',
+ {title:'Define requirements',stage:'Inception',icon:GitBranch,color:'#67e8f9',status:'AI review blocked',
   lanes:['Architect & design','Queue → review service','Cindy model route'],
   team:['software-architect','uiux','project-management','database-management','sqa'],
   action:'The intended baseline includes numbered requirements, interfaces, design and linked tests. A service blueprint adds dependency waves, event contracts and proposed checks to the assignments.',

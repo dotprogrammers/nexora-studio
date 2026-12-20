@@ -1,10 +1,10 @@
 :root{--studio-accent:#7C3AED}
 .bar .brand{min-width:0;flex-shrink:1}
-.brand .brand-name{max-width:clamp(92px,13.4vw,210px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.studio-home .fo-eyeline>span,.studio-home .fo-counts b,.studio-home .eyebrow,.studio-home .arch-kicker,.studio-home .arch-links a,.studio-home .case-launch>svg,.brand .brand-name{color:color-mix(in srgb,var(--studio-accent),#fff 48%)}
+.brand .brand-name{max-width:clamp(145px,15vw,225px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.studio-home .fo-eyeline>span,.studio-home .eyebrow,.studio-home .arch-kicker,.studio-home .arch-links a,.studio-home .case-launch>svg,.brand .brand-name{color:color-mix(in srgb,var(--studio-accent),#fff 48%)}
 .studio-home .fo-working,.studio-home .case-launch{border-color:color-mix(in srgb,var(--studio-accent),#ffffff15 55%)}
 .studio-home .case-launch{background:linear-gradient(118deg,color-mix(in srgb,var(--studio-accent) 13%,transparent),transparent)}
-.studio-home .arch-play,.private .primary,.login .primary{background:linear-gradient(110deg,color-mix(in srgb,var(--studio-accent),white 36%),#ffce88);color:#21160e}
+.studio-home .arch-play,.private .primary,.login .primary{background:linear-gradient(110deg,color-mix(in srgb,var(--studio-accent),white 36%),#67e8f9);color:#050816}
 .floor-return{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px auto 0;width:min(95%,1680px)}
 .floor-return button{padding:11px 16px}
 .floor-return span{font-size:14px;color:#d4cdcc}
@@ -16,9 +16,9 @@ html[data-site-motion=off] .ambient{animation:none!important}
 .guided-tour select{max-width:100%;width:100%;text-overflow:ellipsis;margin-top:.45rem}
 .tour-links,.tour-index{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
 .tour-links a,.tour-index button{display:inline-flex;align-items:center;gap:5px;font-size:14px;min-height:42px}
-.tour-links a{color:#ffd8b7}
+.tour-links a{color:#ddd6fe}
 .tour-links svg{width:15px}
-.tour-index{justify-content:space-between;gap:5px;font-variant-numeric:tabular-nums;color:#c4bab5}
+.tour-index{justify-content:space-between;gap:5px;font-variant-numeric:tabular-nums;color:#b8c0d6}
 .tour-index button{padding:7px 10px}
 .tour-index button:disabled{opacity:.6}
 

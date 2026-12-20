@@ -53,7 +53,7 @@ OpenAPI support targets the **3.x** `paths` structure: HTTP operations, shared a
 | `api-reference.pdf` | Actual supplied operations, parameters, compact schemas, response declarations and unverified auth declarations |
 | `user-guide.pdf` | Project context, supplied tasks and **suggested** evidence-review steps; never invented application UI instructions |
 | `qa-security-compliance.pdf` | Source-located claims, assessment boundaries, missing QA/security/privacy/compliance evidence and suggested evidence to collect |
-| `presentation.html` | Ten responsive, printable slides; charcoal, ember `#7C3AED`, gold and mint; local fragment navigation, keyboard-accessible links, no JavaScript |
+| `presentation.html` | Ten responsive, printable Nexora Studio slides in navy, violet, cyan and pink with local navigation, keyboard-accessible links and no JavaScript |
 | `narration.vtt` | One cue per slide, suggested timing at 140 words/minute; transcript only, no synthesized audio |
 | `manifest.json` | File sizes/SHA-256 hashes, source hash, source counts, redaction/truncation counts, evidence gaps, cue timing and limitations |
 

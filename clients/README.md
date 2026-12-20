@@ -44,7 +44,7 @@ Electron runs sandboxed, with context isolation, no Node integration, no preload
 
 ## Branding and verification
 
-Charcoal `#050816`, ember `#7C3AED`, gold `#cfb97f`, mint `#9ae5c4`. `scripts/generate-assets.py` generates the R/ monogram, mobile launch images, app icons and desktop icon with Python's standard library. The offline screen supports narrow screens, safe areas and keyboard focus, and contains no scripts or native bridge calls.
+Nexora Studio uses navy `#050816`, violet `#7C3AED`, cyan `#06B6D4` and pink `#EC4899`. Run `python3 scripts/generate-assets.py` with Pillow installed to generate the N mark, launch screens and app icons from the [shared brand renderer](../brand/generate-icons.py). The offline screen supports narrow screens, safe areas and keyboard focus, and contains no scripts or native bridge calls.
 
 ```sh
 npm test                 # origin spoofing, blob URL, local-file and frame/resource policies

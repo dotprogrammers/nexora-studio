@@ -140,6 +140,6 @@ passed, failed, blocked and not-run checks. Production, legal, security and devi
 claims need evidence appropriate to those targets; local pack checks prove only
 the integrity and structure of this pack.
 
-Use dark charcoal, ember orange `#ff792f`, gold and mint in Studio visual output.
+Use dark navy #050816, violet #7C3AED, cyan #06B6D4 and pink #EC4899 in Studio visual output.
 Verify contrast and provide text/icons alongside color. Third-party templates and
 sample metrics remain examples, not verified Studio facts or brand requirements.

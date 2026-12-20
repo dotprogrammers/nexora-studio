@@ -46,7 +46,7 @@ async function leaveDemo(){
  await demoApi('logout','POST')
  visitDemo('/demo/login',true)
 }
-function Brand(){const {site}=useSite();return <a href="/" className="brand"><img alt="Nexora" src="/logo.png"/><i/><span className="brand-name" title={site.brand}>{site.brand}</span></a>}
+function Brand(){const {site}=useSite();return <a href="/" className="brand" aria-label={site.brand}><img alt="" src="/logo.png"/><i/><span className="brand-name" title={site.brand}>{site.brand}</span></a>}
 function Top({user}) {
  const demo=demoRoute()
  const {site}=useSite()
@@ -140,8 +140,8 @@ function Login({admin,demo=false}){
  </Form>
  return <><Top/><main className="wrap access-page">
   <div className="eyebrow"><LockKeyhole/>{demo?'Browser simulation':'Invite-only workspace'}</div>
-  <h1>{demo?'Explore Studio':admin?'Studio admin':'Welcome back'}</h1>
-  <p>{demo?'Choose a role to try sample projects. Reloading restores the examples.':'Use your invitation for private work, or try Studio with fictional projects.'}</p>
+  <h1>{demo?'Explore Nexora Studio':admin?'Nexora Studio admin':'Welcome back'}</h1>
+  <p>{demo?'Choose a role to try sample projects. Reloading restores the examples.':'Use your invitation for private work, or try Nexora Studio with fictional projects.'}</p>
   <div className="access-grid">{demo?<>{access}{form}</>:<>{form}{access}</>}</div>
   <a className="textbutton" href="/">Back to the office <ArrowRight/></a>
  </main></>
@@ -376,7 +376,7 @@ function Private({pathname,demo}){
   document.addEventListener('visibilitychange',wake)
   return ()=>{current=false;document.removeEventListener('visibilitychange',wake);clearInterval(timer)}
  },[transport])
- if(!session)return <main className="wrap private">{error||'Opening Studio…'}</main>
+ if(!session)return <main className="wrap private">{error||'Opening Nexora Studio…'}</main>
  if(!session.user)return <Login admin={admin} demo={demo}/>
  return <DashboardShell user={session.user} demo={demo} path={path} pathname={pathname}>
   {admin?(session.user.admin?<Admin demo={demo} api={transport}/>:<p>Administrator access required. <WorkspaceLink to="/app">Open your projects</WorkspaceLink></p>):path==='/profile'?<Profile demo={demo} api={transport} session={session} update={update}/>:<Projects demo={demo} api={transport} session={session}/>}

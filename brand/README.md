@@ -44,9 +44,9 @@ Gradient: `#7C3AED` → `#EC4899` along the N diagonal (top-left → bottom-righ
 python3 brand/generate-icons.py   # from repo root, requires Pillow
 ```
 
-Exports: `web/public/favicon.ico`, `favicon-{16,32,48}.png`, `favicon.svg`,
+Exports `web/public/logo.png` (transparent, 512), `web/public/favicon.ico`, `favicon-{16,32,48}.png`, `favicon.svg`,
 `apple-touch-icon.png` (180), `android-chrome-{192,512}.png`, `og-image.png`
 (1200×630), `clients/assets/icon.png` (1024); overwrites every existing
 `ic_launcher*.png` in `clients/android/.../mipmap-*` and every `splash.png`
-at its current dimensions; iOS `AppIcon-512@2x.png` and Splash imageset PNGs
+at its current dimensions with the mark centered. It also exports the iOS `AppIcon-512@2x.png` and Splash imageset PNGs
 (preserved sizes). No other files are touched.

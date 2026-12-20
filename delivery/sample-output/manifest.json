@@ -1,39 +1,39 @@
 {
   "export_version": 1,
-  "generated_at": "2026-12-15 05:44 UTC",
+  "generated_at": "2026-12-20 01:26 UTC",
   "source_sha256": "82c7eba2d435b1e30e0e027bd98eed3763fded5b1b15021c4d3ec7e0aaecdf5f",
   "project_name": "Studio evidence export demo",
   "evidence_status": "supplied claims; not independently verified",
   "artifacts": [
     {
       "file": "project-brief.pdf",
-      "bytes": 44916,
-      "sha256": "3e7813ec08becd781ab3bc0326c40320a3baaa08950f1f232a14a72b871f6eeb"
+      "bytes": 44896,
+      "sha256": "f597f6d61cc6504b73440ce08e48d52911b029915d472408833cc59e71a420ba"
     },
     {
       "file": "api-reference.pdf",
-      "bytes": 44494,
-      "sha256": "a605e61a6698bce5edf62d043bfbd724dba3a67bd450e66ac2a57cf9c1ac9504"
+      "bytes": 44479,
+      "sha256": "c72bd517140912df357dcbaf144facfdce02c49e0d27ff8e5414cb4fa74d6371"
     },
     {
       "file": "user-guide.pdf",
-      "bytes": 45078,
-      "sha256": "d210840b8c3f376bb5976014e802cbab99f64f9da3b347dc9d6c0e9acb5a8902"
+      "bytes": 45054,
+      "sha256": "6515c86f920076e690b8c9cfb900effad4eae85785ec31fcc515925c9da8b895"
     },
     {
       "file": "qa-security-compliance.pdf",
-      "bytes": 45671,
-      "sha256": "1e6d73db1f9ccb4f9178135c848b71a23516e70386280f95eaacc3d90c647d03"
+      "bytes": 45658,
+      "sha256": "b86779ac753cc2f8ef96c7bd900973f32ec4c7722707ffe9040636b9042163c0"
     },
     {
       "file": "presentation.html",
-      "bytes": 9015,
-      "sha256": "771b5b5c6b0780a5413034c8f41352928e676824194b9c9202b6a97805a58262"
+      "bytes": 8940,
+      "sha256": "34166daf2e496a695b335401135e5ce70f19eb9a806d278e343e4ff86618c93c"
     },
     {
       "file": "narration.vtt",
-      "bytes": 2510,
-      "sha256": "12ee02bb91389f36a00e8ef0c696abefee14a7d3b782e88932ac008180024338"
+      "bytes": 2525,
+      "sha256": "95be745abb10a44d3fd2c6998e4aeaa99a74925e9baf0a27773049e8aabda7f8"
     }
   ],
   "source_counts": {

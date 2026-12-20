@@ -3,168 +3,168 @@
     "id": "office",
     "title": "The full office",
     "start": 0.0,
-    "end": 12.151
+    "end": 11.48
   },
   {
     "id": "focus",
     "title": "People and departments",
-    "start": 12.151,
-    "end": 22.7
+    "start": 11.48,
+    "end": 23.68
   },
   {
     "id": "walk",
     "title": "Walk through the departments",
-    "start": 22.7,
-    "end": 34.921
+    "start": 23.68,
+    "end": 33.52
   },
   {
     "id": "working",
     "title": "Filter the team",
-    "start": 34.921,
-    "end": 46.783
+    "start": 33.52,
+    "end": 45.76
   },
   {
     "id": "architecture",
     "title": "Delivery architecture",
-    "start": 46.783,
-    "end": 58.887
+    "start": 45.76,
+    "end": 59.08
   },
   {
     "id": "lab",
     "title": "Service architecture lab",
-    "start": 58.887,
-    "end": 70.551
+    "start": 59.08,
+    "end": 70.2
   },
   {
     "id": "plugins",
     "title": "Lifecycle and connectors",
-    "start": 70.551,
-    "end": 82.888
+    "start": 70.2,
+    "end": 81.28
   },
   {
     "id": "directory",
     "title": "Agent directory",
-    "start": 82.888,
-    "end": 96.526
+    "start": 81.28,
+    "end": 93.8
   },
   {
     "id": "replays",
     "title": "Recorded projects",
-    "start": 96.526,
-    "end": 110.488
+    "start": 93.8,
+    "end": 107.08
   },
   {
     "id": "login",
     "title": "Demo and private sign-in",
-    "start": 110.488,
-    "end": 125.681
+    "start": 107.08,
+    "end": 121.4
   },
   {
     "id": "profile",
     "title": "Profile and models",
-    "start": 125.681,
-    "end": 136.381
+    "start": 121.4,
+    "end": 132.96
   },
   {
     "id": "intake",
     "title": "Create a project",
-    "start": 136.381,
-    "end": 149.752
+    "start": 132.96,
+    "end": 146.68
   },
   {
     "id": "private",
     "title": "Project office",
-    "start": 149.752,
-    "end": 160.464
+    "start": 146.68,
+    "end": 157.08
   },
   {
     "id": "plan",
     "title": "Assignments and decisions",
-    "start": 160.464,
-    "end": 174.263
+    "start": 157.08,
+    "end": 170.48
   },
   {
     "id": "blueprint",
     "title": "Review a project blueprint",
-    "start": 174.263,
-    "end": 188.145
+    "start": 170.48,
+    "end": 183.44
   },
   {
     "id": "starter",
     "title": "Prepare starter source",
-    "start": 188.145,
-    "end": 201.852
+    "start": 183.44,
+    "end": 198.88
   },
   {
     "id": "feedback",
     "title": "Feedback and revision",
-    "start": 201.852,
-    "end": 212.529
+    "start": 198.88,
+    "end": 208.04
   },
   {
     "id": "documents",
     "title": "Documents and reports",
-    "start": 212.529,
-    "end": 228.035
+    "start": 208.04,
+    "end": 224.2
   },
   {
     "id": "admin",
     "title": "Administrator access",
-    "start": 228.035,
-    "end": 242.636
+    "start": 224.2,
+    "end": 239.08
   },
   {
     "id": "frontend",
     "title": "Frontend settings",
-    "start": 242.636,
-    "end": 254.567
+    "start": 239.08,
+    "end": 251.72
   },
   {
     "id": "cindy",
     "title": "Cindy management",
-    "start": 254.567,
-    "end": 268.088
+    "start": 251.72,
+    "end": 265.96
   },
   {
     "id": "connectors",
     "title": "Third-party services",
-    "start": 268.088,
-    "end": 280.623
+    "start": 265.96,
+    "end": 275.72
   },
   {
     "id": "stores",
     "title": "Store publishing",
-    "start": 280.623,
-    "end": 294.016
+    "start": 275.72,
+    "end": 287.84
   },
   {
     "id": "audit",
     "title": "Change history",
-    "start": 294.016,
-    "end": 306.458
+    "start": 287.84,
+    "end": 299.6
   },
   {
     "id": "members",
     "title": "Members and project settings",
-    "start": 306.458,
-    "end": 317.797
+    "start": 299.6,
+    "end": 310.2
   },
   {
     "id": "activity",
     "title": "Project reports",
-    "start": 317.797,
-    "end": 330.691
+    "start": 310.2,
+    "end": 323.12
   },
   {
     "id": "swagger",
     "title": "API documentation",
-    "start": 330.691,
-    "end": 343.156
+    "start": 323.12,
+    "end": 339.36
   },
   {
     "id": "progress",
     "title": "Requirements and next steps",
-    "start": 343.156,
-    "end": 355.888
+    "start": 339.36,
+    "end": 350.88
   }
 ]

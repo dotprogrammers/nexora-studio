@@ -42,7 +42,7 @@ export default function ReleaseNotice() {
   if (!ready || dismissed) return null
   return (
     <div className="release-notice" role="status">
-      <span>Studio has been updated.</span>
+      <span>Nexora Studio has been updated.</span>
       <button type="button" className="release-reload" onClick={() => location.reload()}>
         <RefreshCw aria-hidden="true" /> Reload
       </button>

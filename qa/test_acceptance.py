@@ -39,7 +39,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
             content_type = "application/json"
         else:
             heading = {"/": "Nexora Studio", "/login": "Sign in", "/admin": "Admin · Sign in",
-                       "/progress": "Delivery report"}.get(self.path, "Not found")
+                       "/project-runs": "Recorded projects and replays"}.get(self.path, "Not found")
             broken = """<div style="width:2000px">Overflow fixture</div><script>
                 console.error('Fixture console error');
                 fetch('/api/mutation', {method:'POST'}).catch(() => {});

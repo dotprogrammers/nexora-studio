@@ -4,18 +4,18 @@
 .architecture-map h3{font-size:clamp(23px,2.22vw,34px);letter-spacing:-.04em;margin:9px 0}
 .architecture-map .arch-intro{font-size:clamp(16px,1.38vw,20px);color:var(--muted);max-width:79ch;line-height:1.5}
 .architecture-map svg{width:18px;height:18px;flex:none}
-.architecture-map :is(button,a,select,summary):focus-visible{outline:3px solid #ffe1bd;outline-offset:3px}
+.architecture-map :is(button,a,select,summary):focus-visible{outline:3px solid #ddd6fe;outline-offset:3px}
 .arch-kicker,.arch-links,.arch-links a,.arch-player,.arch-tools,.arch-cap,.arch-row,.arch-bottom,.arch-loop,.arch-choices,.arch-roster,.arch-expand label{display:flex;align-items:center;gap:10px}
-.arch-kicker,.arch-detail small,.arch-row small,.arch-expand small,.arch-player span{font:550 11px/1.4 Martian,monospace;letter-spacing:.035em;text-transform:uppercase;color:#ffb47c}
-.arch-kicker i{height:1px;background:#eea26a6e;width:38px}
+.arch-kicker,.arch-detail small,.arch-row small,.arch-expand small,.arch-player span{font:550 11px/1.4 Martian,monospace;letter-spacing:.035em;text-transform:uppercase;color:#c4b5fd}
+.arch-kicker i{height:1px;background:#c4b5fd6e;width:38px}
 .arch-tools,.arch-bottom{justify-content:space-between;flex-wrap:wrap;gap:10px 18px}
 .arch-tools{margin-block:20px 16px}
 .arch-player{gap:7px}
 .arch-player button{padding:10px;height:44px;min-width:44px;display:inline-flex;align-items:center}
-.arch-player button.arch-play{padding:10px 16px;color:#24170e;background:linear-gradient(115deg,#ff914f,#ffcf86);gap:7px;min-width:105px}
+.arch-player button.arch-play{padding:10px 16px;color:#24170e;background:linear-gradient(115deg,#c4b5fd,#67e8f9);gap:7px;min-width:105px}
 .arch-player span{margin-left:5px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .arch-links{flex-wrap:wrap;gap:4px 20px;font-weight:550;font-size:14px}
-.arch-links a{gap:6px;min-height:36px;color:#ffbc8f}
+.arch-links a{gap:6px;min-height:36px;color:#c4b5fd}
 .arch-links a:hover{text-decoration:underline;text-underline-offset:5px}
 .arch-links a svg{width:16px}
 .arch-board{padding:clamp(12px,1.5vw,22px);border-radius:22px;background:radial-gradient(#e4bdb016 .95px,transparent 1px) 0 0/17px 17px,#17171b;border:1px solid var(--line)}
@@ -49,7 +49,7 @@
 @keyframes arch-transfer{0%,100%{translate:-2px 0;opacity:.6}55%{translate:2px 0;opacity:1}}
 @keyframes arch-return{from{transform:translateX(70%)}to{transform:translateX(-70%)}}
 .architecture-map[data-tracing=false] .arch-grid *,.architecture-map[data-tracing=false] .arch-board *:after{animation-play-state:paused!important}
-.arch-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:clamp(16px,3vw,50px);align-items:start;padding:26px;margin-top:15px;border:1px solid var(--line);border-left:3px solid var(--accent);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 7%,#19191c),#18191d);border-radius:15px}
+.arch-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:clamp(16px,3vw,50px);align-items:start;padding:26px;margin-top:15px;border:1px solid var(--line);border-left:3px solid var(--accent);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 7%,#19191c),#11172b);border-radius:15px}
 .arch-detail small,.arch-detail-title p{color:var(--accent)}
 .architecture-map .arch-detail p,.arch-expand p,.arch-roles p,.arch-roles li{font-size:16px;line-height:1.48;margin:0}
 .arch-detail p+p{margin-top:9px!important}
@@ -62,7 +62,7 @@
 .arch-references:has(>.arch-fold[open]){display:flex;flex-direction:column;align-items:stretch}
 .arch-fold summary{display:flex;align-items:center;justify-content:flex-start;gap:13px;font-size:18px;letter-spacing:-.025em;font-weight:600;cursor:pointer}
 .arch-fold summary small{display:block;font-weight:400;font-size:14px;color:#c3bdc3;letter-spacing:0;margin-top:4px}
-.arch-fold summary svg:first-child{color:#ffb681;width:23px;height:23px}
+.arch-fold summary svg:first-child{color:#c4b5fd;width:23px;height:23px}
 .arch-fold summary svg:last-child{margin-left:auto}
 .arch-expand{margin-top:19px}
 .arch-expand label{flex-wrap:wrap;color:#f2e9e6}
@@ -76,7 +76,7 @@
 .arch-trio>div{padding:14px;border:1px solid var(--line);border-radius:12px}
 .arch-choices{margin-top:15px;flex-wrap:wrap;gap:7px}
 .arch-choices button{padding:10px 13px;min-height:42px}
-.arch-choices button[aria-pressed=true]{border-color:#ffb27c;color:#ffb27c}
+.arch-choices button[aria-pressed=true]{border-color:#c4b5fd;color:#c4b5fd}
 .arch-bottom{margin-top:20px;color:#bdb9be;font-size:14px}
 @container (max-width:965px){
  .arch-grid{display:flex;flex-direction:column;gap:21px}
@@ -114,7 +114,7 @@
 @media print{.arch-tools,.arch-links,.arch-roster{display:none}.arch-gate,.arch-detail{break-inside:avoid}}
 
 .arch-detail{scroll-margin-top:22px}
-.arch-phases em{display:block;margin-top:2px;font-size:12px;color:#ffcb94;font-style:normal}
+.arch-phases em{display:block;margin-top:2px;font-size:12px;color:#67e8f9;font-style:normal}
 .arch-jump{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--accent);font-weight:550;font-size:15px;margin:-3px 0 14px}
 .arch-jump a{font-size:14px;display:flex;align-items:center;min-height:32px}
 @container(min-width:966px){.arch-jump{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}.arch-jump:focus-within{position:static;clip-path:none;width:auto;height:auto;margin-bottom:10px}}

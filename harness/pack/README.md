@@ -1,4 +1,4 @@
-# Riseup Labs Studio · Pipeline pack
+# Nexora Studio · Pipeline pack
 
 23 project roles, 37 curated MIT skill folders and 47 role-to-skill assignments.
 The 22 Pipeline roles keep their source IDs; Feedback Agent is the new role.
@@ -20,8 +20,8 @@ sandbox. The application must enforce the declared project and action boundaries
 - Load workflow first, then the selected role, then only relevant assigned skills.
   Do not eagerly load the entire library or treat skill cross-references as imports.
 - The `permissions` section describes the host contract; it cannot grant tools or
-  override active authorization. Theme values are charcoal, ember `#ff792f`, gold
-  and mint. Use accessible contrast and labels in rendered views.
+  override active authorization. Theme values are navy, violet, cyan
+  and pink. Use accessible contrast and labels in rendered views.
 
 For example, `feedback-agent` resolves to `roles/feedback-agent.md` and the local
 `incident-postmortem-writer`, `bug-reproduction-brief` and

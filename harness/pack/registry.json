@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "riseuplabs-studio-pipeline",
-  "name": "Riseup Labs Studio Pipeline",
+  "id": "nexora-studio-pipeline",
+  "name": "Nexora Studio Pipeline",
   "version": "1.0.0",
   "description": "Curated, project-scoped role and MIT skill reference pack. Does not grant runtime capabilities.",
   "defaultAgentId": "connector-agent",
   "workflow": "WORKFLOW.md",
   "theme": {
-    "charcoal": "#171717",
-    "ember": "#ff792f",
-    "gold": "#e8c66a",
-    "mint": "#9de2c0"
+    "navy": "#050816",
+    "violet": "#7C3AED",
+    "cyan": "#06B6D4",
+    "pink": "#EC4899"
   },
   "permissions": {
     "enforcement": "host-required",

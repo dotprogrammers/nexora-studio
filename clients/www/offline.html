@@ -25,11 +25,7 @@
       background-color: var(--bg);
     }
     main { width: 100%; max-width: 520px; animation: rise .7s ease-out both; }
-    .mark {
-      font-size: 32px; font-weight: 800; letter-spacing: -.08em;
-      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--pink));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
+    .mark { display:block; width:94px; height:94px; margin:-16px 0 -6px -14px; }
     .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 700; margin: 36px 0 18px; }
     h1 { font-size: clamp(30px, 6vw, 48px); letter-spacing: -.045em; line-height: 1.1; margin: 0 0 20px; }
     p { color: #a5b4d4; font-size: 16px; line-height: 1.65; }
@@ -49,12 +45,12 @@
   </style>
 </head>
 <body><main>
-  <div class="mark" aria-label="Nexora">N/</div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="mark" aria-hidden="true"> <defs> <linearGradient id="diag" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#7C3AED"/> <stop offset="1" stop-color="#EC4899"/> </linearGradient> </defs> <ellipse cx="256" cy="256" rx="208" ry="84" fill="none" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="6" transform="rotate(-24 256 256)"/> <polygon points="128,128 192,128 384,384 320,384" fill="url(#diag)"/> <rect x="128" y="128" width="64" height="256" fill="#7C3AED"/> <rect x="320" y="128" width="64" height="256" fill="#06B6D4"/> <circle cx="384" cy="128" r="28" fill="#EC4899" stroke="#050816" stroke-width="8"/> </svg>
   <p class="eyebrow">Nexora Studio</p>
   <h1>Let’s get you<br>connected.</h1>
-  <p>Nexora needs a secure internet connection. Check your network, then reconnect to your workspace.</p>
+  <p>Nexora Studio needs a secure internet connection. Check your network, then reconnect to your workspace.</p>
   <p class="tagline">Software delivery, mission control.</p>
-  <a href="https://studio.cuteadmoa.site">Reconnect to Nexora</a>
+  <a href="https://studio.cuteadmoa.site">Reconnect to Nexora Studio</a>
   <footer>NEXORA · SOFTWARE DELIVERY, MISSION CONTROL</footer>
 </main></body>
 </html>

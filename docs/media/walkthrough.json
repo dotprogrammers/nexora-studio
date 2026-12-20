@@ -3,168 +3,168 @@
     "office",
     "01",
     "The full office",
-    "Welcome to Nexora Studio. This is the full office simulation. Twenty-nine specialists sit together across seven departments. The green counter shows how many are working right now."
+    "Welcome to Nexora Studio. This is your virtual office. Twenty-nine specialists work across seven departments. The green counter shows how many are active right now."
   ],
   [
     "focus",
     "02",
     "People and departments",
-    "Choose a numbered desk to see that person's department, reporting line, current task and skills. Zoom in for a closer look, or return to the full floor."
+    "Choose a numbered desk to see the specialist’s responsibilities, current task and skills. Select View desk to find that person on the floor. Zoom in, then reset the camera."
   ],
   [
     "walk",
     "03",
     "Walk through the departments",
-    "Use the camera controls to turn the floor, zoom in, or reset your view. Start the walkthrough to visit each department. Move between stops to see the people at their desks."
+    "Use the camera controls to turn the floor or zoom in. Start the walkthrough to visit each department. The arrows take you from one stop to the next."
   ],
   [
     "working",
     "04",
     "Filter the team",
-    "Open the roster to find a specialist by name, department, or status. Change the page size to browse the team in small groups. Reset the filters to see everyone again."
+    "Open the roster and search by name or skill. Filter the list by department or status. Choose a smaller page size to browse the results, or reset the filters to see everyone."
   ],
   [
     "architecture",
     "05",
     "Delivery architecture",
-    "Architecture connects each review gate to the people, systems and permissions involved. Use the arrows to step through the map. The labels distinguish available features from planned automation."
+    "The architecture map connects each review to the people, systems and permissions involved. Use the arrows to follow a project through the gates. Each label shows what is available today."
   ],
   [
     "lab",
     "06",
     "Service architecture lab",
-    "In the public lab, choose a stack for each service. Switch to the map to see which services can start together. The moving arrows distinguish build dependencies from events."
+    "In the architecture lab, choose a stack for each service. Switch to Map preview to see which services can start together. Follow the arrows to trace their dependencies."
   ],
   [
     "plugins",
     "07",
     "Lifecycle and connectors",
-    "Open the lifecycle list to filter the steps for a particular type of work. The connector examples show what an agent requests, which permission it needs, and what evidence should come back."
+    "Open the lifecycle list and choose a type of work. The connector examples show what an agent requests, which permission it needs, and what evidence should come back."
   ],
   [
     "directory",
     "08",
     "Agent directory",
-    "Search the agent directory by name or skill. Open a role to read its responsibilities and handoff instructions. Use the department filter and page controls to narrow the list, or export matching rows."
+    "Search the agent directory by name or skill. Open a role to see its responsibilities and handoff instructions. You can also filter by department and export the matching rows."
   ],
   [
     "replays",
     "09",
     "Recorded projects",
-    "Project replays show three real tests with fictional briefs. Choose the procedure, statement of work, or product requirements. Download the original document, its outputs, or the narrated recording."
+    "You can replay three project tests with fictional data. Each starts with a different kind of brief. Pick a project to explore the replay, watch its video, or download the source and results."
   ],
   [
     "login",
     "10",
     "Demo and private sign-in",
-    "Choose Demo user for sample projects, or Demo admin for simulated controls. Changes stay in this tab. Reset restores the examples. Exit clears the demo. Sign in separately with an invitation for private work."
+    "Choose Demo user for sample projects, or Demo admin for the controls. Changes stay in this tab. Reset restores the examples. Exit clears the demo. Private work requires an invitation."
   ],
   [
     "profile",
     "11",
     "Profile and models",
-    "In Profile, update your display name and choose an available provider and model. Saving a preference does not activate a paid route. Change your password separately."
+    "In Profile, update your display name, then select a provider and model. Saving a preference does not activate a paid service. You can change your password separately."
   ],
   [
     "intake",
     "12",
     "Create a project",
-    "Choose New project. Enter a name and describe the outcome. Attach a procedure, a statement of work, a product brief, or a design file. A design that cannot be read needs written feedback."
+    "Choose New project. Give it a name and describe what you want to build. Attach a procedure, a statement of work, a product brief or a design file. Add written details for anything the system cannot read."
   ],
   [
     "private",
     "13",
     "Project office",
-    "The private office follows the current project. An empty desk means there is no active worker at that station. A proposed assignment alone never puts someone in a seat."
+    "The project office follows one workspace at a time. An empty desk means no one is working at that station. A proposed assignment only appears on the plan."
   ],
   [
     "plan",
     "14",
     "Assignments and decisions",
-    "Review the proposed assignments and skills. Check the provider, model, recorded work time and token usage. Hold a project if its scope needs more work. Approval currently permits only a role review."
+    "Review the proposed assignments and skills. Check the provider, model, work time and token usage. Put the project on hold if the scope needs work. Approving the scope allows a role review."
   ],
   [
     "blueprint",
     "15",
     "Review a project blueprint",
-    "This private fieldwork project has six services in four build waves. Select a service to examine its dependencies, then open the proposed checks. Each one needs evidence before it can pass."
+    "This fieldwork project has six services in four build waves. Select a service to examine its dependencies. Open the evidence checklist to see what each proposed check requires."
   ],
   [
     "starter",
     "16",
     "Prepare starter source",
-    "After scope approval, confirm the exact revision to prepare starter files. The private archive includes a manifest and checksums. Review which services contain source and which still need implementation."
+    "After scope approval, review the starter request. Confirm the exact revision and design before preparing the archive. Its manifest and checksums help you verify the files. Review which services still need implementation."
   ],
   [
     "feedback",
     "17",
     "Feedback and revision",
-    "Request a change to revise the plan. The Connector routes the updated brief and retires the earlier approval. Review the resulting assignments before making a new decision."
+    "Request a change to revise the plan. The Connector uses your feedback to update the brief. The new revision needs a fresh decision from the owner."
   ],
   [
     "documents",
     "18",
     "Documents and reports",
-    "Project documents include a brief, API reference, user guide, quality and security report, slides and captions. A narrated briefing explains the plan. Evidence is still needed to verify completed software."
+    "Project documents include a brief, an API reference, a user guide, a quality and security report, slides and captions. Watch the narrated briefing for a summary. The team still needs evidence to verify the software."
   ],
   [
     "admin",
     "19",
     "Administrator access",
-    "The administration area is restricted to authorized staff. This recording uses a demonstration account and hides private account details. The controls separate presentation, model policy and third-party connections."
+    "Only authorized administrators can open these controls. Here we’re using fictional accounts in the demo. You can explore the site identity, model policies and third-party connections without changing a live project."
   ],
   [
     "frontend",
     "20",
     "Frontend settings",
-    "Edit the brand, office heading, introduction and accent. Choose which sections visitors can see. Preview your changes before saving. In demo mode these edits stay in this browser."
+    "Here you can edit the Nexora Studio heading, introduction and accent color. Choose which sections visitors see. Check the preview before saving. Demo changes stay in your browser."
   ],
   [
     "cindy",
     "21",
     "Cindy management",
-    "Cindy review settings show whether the local service is available and whether a model is verified. The administrator can pause reviews. Enabling the policy cannot override provider access or budget limits."
+    "Cindy review settings let the administrator pause reviews. The demo switch changes a sample policy. Live reviews also require a verified model, provider access and an available budget."
   ],
   [
     "connectors",
     "22",
     "Third-party services",
-    "Search for an integration and check the approved account and scope. A saved secret is write-only. Setting an integration policy does not by itself authorize an external operation."
+    "Search for a connector and check its account and scope. Saved secrets are write-only. Configuring an integration does not authorize an external action."
   ],
   [
     "stores",
     "23",
     "Store publishing",
-    "Google Play and App Store specialists prepare build checks, test distribution, metadata and release evidence. A real upload requires the correct store account, signed build and a separate approval."
+    "Google Play and App Store specialists prepare build checks, test distribution and release evidence. An upload requires the correct store account, a signed build and separate approval."
   ],
   [
     "audit",
     "24",
     "Change history",
-    "Use the audit log to see which settings changed and when. Filter by action or administrator, then choose how many changes to show on each page. Secret values stay hidden."
+    "The audit log shows which settings changed and when. Filter by action or administrator. Choose how many changes to show on each page. Secret values stay hidden."
   ],
   [
     "members",
     "25",
     "Members and project settings",
-    "Invite a member and share the initial sign-in details privately. Set the upload limit and provider list, or pause new intake. Use the member directory to manage access."
+    "Use project settings to manage intake and upload limits. The member directory lets you check who has access. In the demo, every member is fictional."
   ],
   [
     "activity",
     "26",
     "Project reports",
-    "Filter project activity by owner, stage, provider or model. Page through the matching projects and export the filtered results. Missing token usage means no usage was recorded."
+    "Filter project activity by owner, stage, provider or model. Browse the matching projects or export the filtered results. A missing token count means usage was not recorded."
   ],
   [
     "swagger",
     "27",
     "API documentation",
-    "The Swagger explorer lists the Studio platform's own Laravel API operations and their request formats — that contract covers this system only. Protected operations require an authenticated session. Client projects expose their own APIs, defined by each project's PRD/SRS blueprint spec, not by this explorer. Read the applicable contract before connecting a client."
+    "The Swagger explorer describes the Nexora Studio API. Open an operation to see its request and response formats. Protected operations require a session. Each client project has its own API contract."
   ],
   [
     "progress",
     "28",
     "Requirements and next steps",
-    "Finally, open Progress. Select any status to see the evidence and remaining work. Automated builds and production releases are still planned. Download the checklist to share an offline copy."
+    "Open the downloadable checklist to review what’s ready and what still needs evidence. Filter by status to plan your next step. That completes your tour of Nexora Studio."
   ]
 ]

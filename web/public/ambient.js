@@ -10,9 +10,9 @@
     return i%4 !== 1 ? strand : strand+'<path d="'+d+'" class="trace" pathLength="1000" stroke="'+color+'" style="animation-delay:-'+i*1.7+'s;animation-duration:'+(21+i)+'s"/>'
   }).join('')
   layer.innerHTML = '<div class="aura"></div><div class="beacon"></div><div class="drift"><svg viewBox="0 0 1440 950" preserveAspectRatio="none" fill="none">'+
-    threads(18, '#ff964d', i => 'M -90 '+(68+i*12)+' C 350 '+(340+i*14)+' 920 '+(-260+i*21)+' 1530 '+(115+i*19))+
-    threads(13, '#e59a58', i => 'M 1560 '+(473+i*13)+' C 1100 '+(280+i*32)+' 855 '+(990+i*6)+' 415 '+(1100+i*6))+
-    threads(14, '#72debf', i => 'M -70 '+(415+i*17)+' C 310 '+(950+i*6)+' 500 '+(480+i*18)+' 1210 '+(1090+i*4))+
+    threads(18, '#a78bfa', i => 'M -90 '+(68+i*12)+' C 350 '+(340+i*14)+' 920 '+(-260+i*21)+' 1530 '+(115+i*19))+
+    threads(13, '#ec4899', i => 'M 1560 '+(473+i*13)+' C 1100 '+(280+i*32)+' 855 '+(990+i*6)+' 415 '+(1100+i*6))+
+    threads(14, '#67e8f9', i => 'M -70 '+(415+i*17)+' C 310 '+(950+i*6)+' 500 '+(480+i*18)+' 1210 '+(1090+i*4))+
     '</svg></div>'
   document.body.prepend(layer)
   const query = matchMedia('(prefers-reduced-motion: reduce)')

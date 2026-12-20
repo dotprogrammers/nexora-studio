@@ -13,10 +13,10 @@ input::placeholder,textarea::placeholder{color:#aaa7ab;opacity:1}
 .records input{appearance:none;-webkit-appearance:none}
 .records select{width:auto;max-width:100%;text-overflow:ellipsis}
 .tools select{flex:0 1 210px}
-.records .csv{background:#fab57410;border-color:#ffb47c44;color:#ffbf89}
+.records .csv{background:#c4b5fd10;border-color:#c4b5fd44;color:#67e8f9}
 .records .results{justify-content:space-between;min-height:40px;color:#c8c5c4;font-size:13px;font-variant-numeric:tabular-nums}
 .records button{align-items:center;justify-content:center}
-.records .reset-list{border:0;background:none;color:#ffb777;font-size:14px;height:38px;padding:0 4px}
+.records .reset-list{border:0;background:none;color:#c4b5fd;font-size:14px;height:38px;padding:0 4px}
 .reset-list svg{width:14px}
 .records .directory{margin-top:0}
 .records summary{min-height:42px}
@@ -41,7 +41,7 @@ input::placeholder,textarea::placeholder{color:#aaa7ab;opacity:1}
 .panel .check{display:flex}
 .panel input,.panel textarea,.panel select,.login input{font-size:16px}
 .panel input[type=file]{overflow:hidden;text-overflow:ellipsis;padding:9px;max-width:100%;font-size:15px}
-.panel input[type=file]::file-selector-button{font:inherit;padding:6px 10px;background:#352b23;color:#ffbe92;border-radius:8px;border:1px solid #ffc38a42;margin-right:10px}
+.panel input[type=file]::file-selector-button{font:inherit;padding:6px 10px;background:#312753;color:#c4b5fd;border-radius:8px;border:1px solid #67e8f942;margin-right:10px}
 .panel input[hidden]{display:none!important}
 .source-field p,.provider-file p{font-size:14px;margin-top:10px}
 .file-actions{flex-wrap:wrap;margin:12px 0}

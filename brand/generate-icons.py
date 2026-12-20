@@ -7,7 +7,7 @@ Mark (512-space, mirrors brand/*.svg):
   Background deep #050816.
 Run: python3 brand/generate-icons.py   (from repo root)
 """
-import glob, os, shutil, sys
+import glob, os, shutil
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,10 +34,11 @@ GRAD512 = gradient_512()
 
 def xform(pt, scale, size, ss):
     # base 512-coords -> canvas coords (canvas = size*ss, mark centered)
-    return (size * ss / 2 + (pt[0] - 256) * scale * ss,
-            size * ss / 2 + (pt[1] - 256) * scale * ss)
+    factor = size * ss * scale / 512
+    return (size * ss / 2 + (pt[0] - 256) * factor,
+            size * ss / 2 + (pt[1] - 256) * factor)
 
-def render(size, bg="dark", mark_scale=1.35):
+def render(size, bg="dark", mark_scale=1.0):
     """Render an icon of `size`px. bg: dark|rounded|transparent."""
     ss = max(4, min(16, 1024 // max(1, size) + 4))
     W = size * ss
@@ -51,7 +52,6 @@ def render(size, bg="dark", mark_scale=1.35):
             base = Image.new("RGBA", (W, W), (0, 0, 0, 0))
             base.paste(im, (0, 0), mask)
             im = base
-    d = ImageDraw.Draw(im)
     k = ss * mark_scale  # base-unit -> px factor (at size==512)
     # orbit ellipse on overlay, rotated -24deg (SVG) == Pillow rotate(+24)
     ov = Image.new("RGBA", (W, W), (0, 0, 0, 0))
@@ -61,7 +61,6 @@ def render(size, bg="dark", mark_scale=1.35):
     od.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=CYAN + (115,), width=max(2, int(6 * k * size / 512)))
     ov = ov.rotate(24, resample=Image.BICUBIC, center=(cx, cy))
     im.alpha_composite(ov)
-    d = ImageDraw.Draw(im)
     # diagonal gradient polygon
     poly512 = [(128, 128), (192, 128), (384, 384), (320, 384)]
     poly = [xform(p, mark_scale, size, ss) for p in poly512]
@@ -76,7 +75,7 @@ def render(size, bg="dark", mark_scale=1.35):
         d.rectangle([a[0], a[1], b[0], b[1]], fill=col + (255,))
     # orbit node
     c = xform((384, 128), mark_scale, size, ss)
-    r = 28 * k * size / 512
+    r = 32 * k * size / 512
     d.ellipse([c[0]-r, c[1]-r, c[0]+r, c[1]+r], fill=PINK + (255,), outline=BG + (255,), width=max(1, int(8 * k * size / 512)))
     return im.resize((size, size), Image.LANCZOS)
 
@@ -110,29 +109,47 @@ def og_image(path):
         t = x / W
         col = lerp(VIOLET, PINK, t * 2) if t < 0.5 else lerp(PINK, CYAN, (t - 0.5) * 2)
         d.line([(x, H - 10), (x, H)], fill=col)
-    mark = render(1024, bg="dark", mark_scale=1.35).resize((360, 360), Image.LANCZOS)
+    mark = render(1024, bg="dark", mark_scale=1.0).resize((360, 360), Image.LANCZOS)
     # paste mark cropped to its dark square (same bg color, seamless)
     im.paste(mark, (90, (H - 360) // 2 - 10))
-    f1 = load_font(92); f2 = load_font(40)
+    f1 = load_font(92)
+    while d.textlength("Nexora Studio", font=f1) > 625:
+        f1 = load_font(f1.size - 2)
+    f2 = load_font(40)
     d.text((510, 235), "Nexora Studio", font=f1, fill=WHITE)
     d.text((514, 345), "studio.cuteadmoa.site", font=f2, fill=CYAN)
     im.save(path)
     print(f"  {os.path.relpath(path, ROOT)}  {im.size}")
 
+def splash(width, height, mark):
+    # Some Android screens are wider than they are tall. Never stretch the mark.
+    size = min(width, height)
+    page = Image.new("RGB", (width, height), BG)
+    page.paste(mark.resize((size, size), Image.LANCZOS), ((width-size)//2, (height-size)//2))
+    return page
+
+
 def main():
     web = os.path.join(ROOT, "web/public")
     print("== web ==")
-    master = render(1024, bg="dark", mark_scale=1.35)
+    master = render(1024).convert("RGB")
+    save(render(512, bg="transparent"), os.path.join(web, "logo.png"))
     save(master, os.path.join(web, "favicon.ico"), sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])
     for s in (16, 32, 48):
         save(render(s, bg="rounded", mark_scale=1.15), os.path.join(web, f"favicon-{s}.png"))
-    save(render(180, bg="dark", mark_scale=1.35), os.path.join(web, "apple-touch-icon.png"))
+    save(render(180, bg="dark", mark_scale=1.0), os.path.join(web, "apple-touch-icon.png"))
     save(master.resize((192,192), Image.LANCZOS), os.path.join(web, "android-chrome-192x192.png"))
-    save(master, os.path.join(web, "android-chrome-512x512.png"))
+    save(master.resize((512,512), Image.LANCZOS), os.path.join(web, "android-chrome-512x512.png"))
     og_image(os.path.join(web, "og-image.png"))
     shutil.copyfile(os.path.join(ROOT, "brand/favicon.svg"), os.path.join(web, "favicon.svg"))
     print("  web/public/favicon.svg (copied)")
 
+    generate_clients(master)
+
+
+def generate_clients(master=None):
+    if master is None:
+        master = render(1024).convert("RGB")
     print("== clients/assets ==")
     save(master, os.path.join(ROOT, "clients/assets/icon.png"))
 
@@ -140,14 +157,15 @@ def main():
     for p in sorted(glob.glob(os.path.join(ROOT, "clients/android/app/src/main/res/mipmap-*/ic_launcher*.png"))):
         w, h = Image.open(p).size
         fg = "foreground" in os.path.basename(p)
-        im = render(w, bg="transparent", mark_scale=1.05) if fg else render(w, bg="dark", mark_scale=1.35)
+        im = render(w, bg="transparent", mark_scale=.76) if fg else render(w, bg="dark", mark_scale=1.0)
         if im.size != (w, h): im = im.resize((w, h), Image.LANCZOS)
         im.save(p); print(f"  {os.path.relpath(p, ROOT)}  {im.size} {'(foreground/transparent)' if fg else ''}")
 
     print("== android splash (preserve existing sizes) ==")
+    splash_mark = render(1024, mark_scale=.78).convert("RGB")
     for p in sorted(glob.glob(os.path.join(ROOT, "clients/android/app/src/main/res/drawable*/splash*.png"))):
         w, h = Image.open(p).size
-        im = render(min(w, h), bg="dark", mark_scale=0.95).resize((w, h), Image.LANCZOS)
+        im = splash(w, h, splash_mark)
         im.save(p); print(f"  {os.path.relpath(p, ROOT)}  {im.size}")
 
     print("== ios ==")
@@ -157,7 +175,7 @@ def main():
         master.resize((w, h), Image.LANCZOS).save(icon); print(f"  {os.path.relpath(icon, ROOT)}  {(w,h)}")
     for p in sorted(glob.glob(os.path.join(ROOT, "clients/ios/App/App/Assets.xcassets/Splash.imageset/*.png"))):
         w, h = Image.open(p).size
-        render(min(w, h), bg="dark", mark_scale=0.95).resize((w, h), Image.LANCZOS).save(p)
+        splash(w, h, splash_mark).save(p)
         print(f"  {os.path.relpath(p, ROOT)}  {(w,h)}")
     print("DONE")
 

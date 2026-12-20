@@ -23,13 +23,13 @@ If Python Playwright is missing, install `qa/requirements.txt` into a project vi
 - Anonymous GET `/api/health`: HTTP 200, JSON object, healthy status (`ok`, `healthy`, `up`, `ready`, `operational`, or `ok: true`).
 - Anonymous GET `/api/projects`: HTTP **401**, JSON object. Requests explicitly accept JSON, so an HTML login redirect is not accepted.
 - GET `/api/openapi.json`: HTTP 200, JSON OpenAPI 3.x version, `info` object, nonempty `paths`. This catches accidental SPA fallback HTML; it is not complete schema validation.
-- `/`, `/login`, `/admin`, `/progress`: HTTP 200 after any redirects, meaningful visible text, and route-related text. Admin/progress can render a login prompt or redirect to login; protected workflow correctness is outside this anonymous suite.
+- `/`, `/login`, `/admin`, `/project-runs`: HTTP 200 after any redirects, meaningful visible text, and route-related text. Admin can render a login prompt or redirect to login; protected workflow correctness is outside this anonymous suite.
 - Landing: a visible canvas with nonzero CSS and backing dimensions at each viewport.
 - Desktop **1440×900**, mobile **390×844**, narrow mobile **320×740**: horizontal document/body overflow sampled at the top, middle, and bottom; full-page screenshot of every route (12 total).
 - Page exceptions, console errors, failed network requests, HTTP errors, attempted mutations, and insecure resource URLs. Anonymous API **401** responses and their automatic browser console messages are expected; other errors fail.
 - HTTPS required for production, certificate verification enabled, same-origin final responses required. No HTTPS certificate bypass. `--allow-http` is restricted to localhost/loopback fixtures.
 
-Exit status is **0 for pass**, **1 for failed checks or execution errors**, **2 for invalid arguments**. A timestamped folder under `qa/artifacts/` contains `report.json`, a self-contained `report.html` with linked screenshots, and PNGs. The HTML uses the charcoal/ember orange/gold/mint brand palette. Artifacts are git-ignored. Each page's diagnostics are included in JSON; failures are also printed to the terminal. Reports contain public page content and URLs, so review them before sharing.
+Exit status is **0 for pass**, **1 for failed checks or execution errors**, **2 for invalid arguments**. A timestamped folder under `qa/artifacts/` contains `report.json`, a self-contained `report.html` with linked screenshots, and PNGs. The HTML uses the Nexora Studio palette. Artifacts are git-ignored. Each page's diagnostics are included in JSON; failures are also printed to the terminal. Reports contain public page content and URLs, so review them before sharing.
 
 ## Local self-test (no production traffic)
 
@@ -41,7 +41,11 @@ The tests run the actual installed Chrome against a local HTTP fixture. A valid 
 
 ## Review gaps
 
-This suite does not authenticate, perform CRUD, exercise AI tools, mutate billing/credits, test background jobs, or run a penetration test. Canvas assertions prove presence and size, not WebGL frame quality; inspect screenshots for the charcoal/orange/gold/mint appearance and artwork. Only Chrome is covered, without physical-device testing. Async work beyond the configured settle time may need a longer `--settle-ms`. A production pass is only established by running the suite against the deployed URL; passing the local fixture validates the harness, not the deployment.
+This suite does not authenticate, perform CRUD, exercise AI tools, mutate billing/credits, test background jobs, or run a penetration test. Canvas assertions prove presence and size, not WebGL frame quality; inspect screenshots for the Nexora Studio identity and artwork. Only Chrome is covered, without physical-device testing. Async work beyond the configured settle time may need a longer `--settle-ms`. A production pass is only established by running the suite against the deployed URL; passing the local fixture validates the harness, not the deployment.
+
+## Narrated media
+
+Run `python3 qa/brand_media.py --dist --decode` after building the web app. The [media guide](../docs/media/README.md) covers the screen recordings, voice, downloadable samples and manual review of changed media.
 
 ## Team floor
 

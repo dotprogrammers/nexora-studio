@@ -38,8 +38,8 @@ export default function GuidedTour(){
  return <section className="section video guided-tour" id="tour" aria-labelledby="tour-title">
    <div>
     <div className="eyebrow"><MonitorPlay/>03 / Guided tour</div>
-    <h2 id="tour-title">Explore Studio</h2>
-    <p>Follow a project from intake to review, then explore the administrator controls. Recorded with a demonstration account and fictional project data.</p>
+    <h2 id="tour-title">Explore Nexora Studio</h2>
+    <p>Tour the virtual office, follow a sample project from intake to review, and explore the administrator controls. All project and account details are fictional.</p>
     <label>Jump to a chapter
      <select aria-label="Walkthrough chapter" value={current} onChange={e=>jump(Number(e.target.value))}>
       {chapters.map(({id,start,title},i)=><option key={id} value={i}>{clock(start)} · {title}</option>)}

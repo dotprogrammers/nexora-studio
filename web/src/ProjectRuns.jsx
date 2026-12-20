@@ -101,15 +101,15 @@ function Replay({run}){
       </div>
     </div>
     <section id="run-film" className="run-recording">
-      <div><div className="eyebrow">Recorded on the live site · 15 Dec 2026</div>
-        <h2>Watch the test</h2>
-        <p>See the original screen capture for {run.name}. The recording condenses waiting time and includes narration and English captions.</p>
+      <div><div className="eyebrow">Nexora Studio · Replay of the 15 Dec 2026 test</div>
+        <h2>Watch the project replay</h2>
+        <p>Follow {run.name} in a narrated replay of the recorded test. Waiting time is shortened. English captions are included.</p>
         <div className="actions">
           <a download href={'/runs/'+run.key+'.mp4'}><Download/>Video</a>
           <a download href={'/runs/'+run.key+'.vtt'}><Download/>Captions</a>
         </div>
       </div>
-      <video controls playsInline preload="none" onPlay={()=>play(false)} poster={'/runs/'+run.key+'.jpg'} src={'/runs/'+run.key+'.mp4'}>
+      <video aria-label={run.name+' · Nexora Studio replay'} controls playsInline preload="none" onPlay={()=>play(false)} poster={'/runs/'+run.key+'.jpg'} src={'/runs/'+run.key+'.mp4'}>
         <track kind="captions" label="English" srcLang="en" src={'/runs/'+run.key+'.vtt'} default/>
       </video>
     </section>

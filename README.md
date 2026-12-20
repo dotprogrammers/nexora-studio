@@ -82,7 +82,7 @@ Serve web/dist and pass only /api/ requests to Laravel on the same origin. Run t
 ## Artifacts
 
 - web/public/architecture.html is the self-contained animated map. Regenerate it with the web build.
-- docs/media/record.py records the public walkthrough using a clean browser context, macOS narration and FFmpeg.
+- [The media workflow](docs/media/README.md) records all 28 tour chapters and three replays in isolated browser sessions. Piper and FFmpeg generate the narration, chapter markers and captions. The same local voice reads the three downloadable briefings.
 - clients contains Capacitor and Electron projects. See clients/VERIFICATION.md for target-specific checks, signing gaps and the Android CI run. Local packages are under clients/dist and intentionally excluded from Git.
 - harness/pack includes the curated licenses and upstream file digests. The review adapter accepts only known role IDs.
 - Update a public milestone using infra/progress.py, commit progress.json, and deploy it. The report refreshes every 30 seconds. It never reads customer workspace data.

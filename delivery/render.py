@@ -365,20 +365,20 @@ def render_pdf(path, title, elements, m):
         value = "".join(c if ord(c) in chars or c in "\n\t" else "?" for c in value)
         # Every value is plain text, never ReportLab markup from input.
         return html.escape(value, quote=True).replace("\n", "<br/>")
-    charcoal, orange = colors.HexColor("#181b20"), colors.HexColor("#7C3AED")
-    gold, mint = colors.HexColor("#e6bd66"), colors.HexColor("#8bdbbc")
+    navy, violet = colors.HexColor("#050816"), colors.HexColor("#7C3AED")
+    cyan, pink = colors.HexColor("#06B6D4"), colors.HexColor("#EC4899")
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="StudioBody", fontName="Studio", fontSize=9, leading=14, textColor=charcoal, spaceAfter=9, splitLongWords=True))
-    styles.add(ParagraphStyle(name="StudioH", fontName="StudioBold", fontSize=13, leading=18, textColor=charcoal, spaceBefore=16, spaceAfter=9, keepWithNext=True))
-    styles.add(ParagraphStyle(name="StudioCell", fontName="Studio", fontSize=7.4, leading=11, textColor=charcoal, splitLongWords=True))
+    styles.add(ParagraphStyle(name="StudioBody", fontName="Studio", fontSize=9, leading=14, textColor=navy, spaceAfter=9, splitLongWords=True))
+    styles.add(ParagraphStyle(name="StudioH", fontName="StudioBold", fontSize=13, leading=18, textColor=navy, spaceBefore=16, spaceAfter=9, keepWithNext=True))
+    styles.add(ParagraphStyle(name="StudioCell", fontName="Studio", fontSize=7.4, leading=11, textColor=navy, splitLongWords=True))
     styles.add(ParagraphStyle(name="StudioHeadCell", fontName="StudioBold", fontSize=7.4, leading=11, textColor=colors.white, splitLongWords=True))
-    styles.add(ParagraphStyle(name="StudioTitle", fontName="StudioBold", fontSize=28, leading=34, textColor=charcoal, spaceAfter=12))
-    styles.add(ParagraphStyle(name="StudioProject", fontName="StudioBold", fontSize=15, leading=21, textColor=colors.HexColor("#a33b00"), spaceAfter=14))
+    styles.add(ParagraphStyle(name="StudioTitle", fontName="StudioBold", fontSize=28, leading=34, textColor=navy, spaceAfter=12))
+    styles.add(ParagraphStyle(name="StudioProject", fontName="StudioBold", fontSize=15, leading=21, textColor=colors.HexColor("#6d28d9"), spaceAfter=14))
     def p(text, style="StudioBody"):
         return Paragraph(safe(text), styles[style])
     width, height = A4
     usable = width - 88
-    story = [p("NEXORA / STUDIO", "StudioH"), p(title, "StudioTitle"), p(m["name"], "StudioProject"), p("EVIDENCE FIRST  /  OFFLINE PROJECT EXPORT"), Spacer(1, 8)]
+    story = [p("NEXORA STUDIO", "StudioH"), p(title, "StudioTitle"), p(m["name"], "StudioProject"), p("EVIDENCE FIRST  /  OFFLINE PROJECT EXPORT"), Spacer(1, 8)]
     for element in elements:
         if element[0] == "p":
             story.append(p(element[1]))
@@ -391,25 +391,25 @@ def render_pdf(path, title, elements, m):
             cells.extend([[p(x, "StudioCell") for x in row] for row in rows])
             table = Table(cells, colWidths=col_widths, repeatRows=1, hAlign="LEFT", splitByRow=1, splitInRow=1)
             table.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), charcoal), ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#f3f5f3"), colors.white]),
-                ("LINEBELOW", (0, 0), (-1, 0), 2, orange), ("LINEBELOW", (0, 1), (-1, -1), 0.35, colors.HexColor("#d9dfdd")),
+                ("BACKGROUND", (0, 0), (-1, 0), navy), ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#f5f7ff"), colors.white]),
+                ("LINEBELOW", (0, 0), (-1, 0), 2, violet), ("LINEBELOW", (0, 1), (-1, -1), 0.35, colors.HexColor("#dce2f2")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8), ("RIGHTPADDING", (0, 0), (-1, -1), 8),
             ]))
             story.extend([table, Spacer(1, 10)])
     def page(canvas, doc):
         canvas.saveState()
-        canvas.setFillColor(charcoal)
+        canvas.setFillColor(navy)
         canvas.rect(0, height - 14, width, 14, fill=1, stroke=0)
-        canvas.setFillColor(orange)
+        canvas.setFillColor(violet)
         canvas.rect(44, height - 19, 100, 5, fill=1, stroke=0)
-        canvas.setStrokeColor(gold)
+        canvas.setStrokeColor(cyan)
         canvas.line(44, 40, width - 44, 40)
-        canvas.setFillColor(charcoal)
+        canvas.setFillColor(navy)
         canvas.setFont("Studio", 7)
         canvas.drawString(44, 28, "NEXORA STUDIO  |  Supplied evidence; independently unverified")
         canvas.drawRightString(width - 44, 28, str(doc.page))
-        canvas.setFillColor(mint)
+        canvas.setFillColor(pink)
         canvas.rect(width - 56, height - 30, 12, 4, fill=1, stroke=0)
         canvas.restoreState()
     doc = SimpleDocTemplate(str(path), pagesize=A4, rightMargin=44, leftMargin=44, topMargin=42, bottomMargin=54,
@@ -422,7 +422,7 @@ def slides(m):
     task_lines = [row[1] + " — " + row[2] for row in m["tasks"][:6]] or ["No task records supplied."]
     api_lines = [o["method"] + " " + o["path"] + " — " + o["summary"][:180] for o in m["operations"][:5]] or ["No API operations supplied."]
     return [
-        ("Project / evidence briefing", m["name"], [m["brief"][:1400], "Declared stage: " + m["stage"]], "This is the project evidence briefing for " + m["name"] + ". The declared stage is " + m["stage"] + ". All claims come from supplied project data and have not been independently verified."),
+        ("Project / evidence briefing", m["name"], [m["brief"][:1400], "Declared stage: " + m["stage"]], "Nexora Studio presents the project evidence briefing for " + m["name"] + ". The declared stage is " + m["stage"] + ". All claims come from supplied project data and have not been independently verified."),
         ("Intent", "What the supplied brief says", [m["brief"][:2200]], "The supplied project brief says: " + m["brief"][:2200]),
         ("Scope", "Tasks and declared status", task_lines, "The input contains " + str(m["counts"]["tasks"]) + " task records. Here are the first reported items. " + ". ".join(task_lines) + ". These statuses do not prove test completion."),
         ("Activity", "Reported project evidence", [r[1] + " — " + r[2][:260] for r in m["events"][:5]] or ["No event evidence supplied."], "The input contains " + str(m["counts"]["events"]) + " event records. Event messages are source claims. The full exported registers identify each supplied record by its input location."),
@@ -441,12 +441,12 @@ def render_html(path, m, deck):
     for i, (label, title, bullets, narration) in enumerate(deck, 1):
         prev = max(1, i - 1)
         nxt = min(len(deck), i + 1)
-        sections.append('<section class="slide" id="slide-' + str(i) + '" aria-labelledby="title-' + str(i) + '"><header><span>NEXORA / STUDIO</span><span>' + str(i).zfill(2) + ' / ' + str(len(deck)) + '</span></header><div class="eyebrow">' + esc(label) + '</div><h1 id="title-' + str(i) + '">' + esc(title) + '</h1><ul>' + ''.join('<li>' + esc(str(b)) + '</li>' for b in bullets) + '</ul><footer><span>Supplied evidence · independently unverified</span><nav aria-label="Slide navigation"><a href="#slide-' + str(prev) + '">Previous</a><a href="#slide-' + str(nxt) + '">Next</a></nav></footer></section>')
+        sections.append('<section class="slide" id="slide-' + str(i) + '" aria-labelledby="title-' + str(i) + '"><header><span>NEXORA STUDIO</span><span>' + str(i).zfill(2) + ' / ' + str(len(deck)) + '</span></header><div class="eyebrow">' + esc(label) + '</div><h1 id="title-' + str(i) + '">' + esc(title) + '</h1><ul>' + ''.join('<li>' + esc(str(b)) + '</li>' for b in bullets) + '</ul><footer><span>Supplied evidence · independently unverified</span><nav aria-label="Slide navigation"><a href="#slide-' + str(prev) + '">Previous</a><a href="#slide-' + str(nxt) + '">Next</a></nav></footer></section>')
     output = '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; script-src 'none'; base-uri 'none'; form-action 'none'">
 <title>''' + esc(m["name"]) + ''' — project evidence briefing</title><style>
-:root{color-scheme:dark;--charcoal:#181b20;--ember:#7C3AED;--gold:#e6bd66;--mint:#8bdbbc;--ink:#f4f1e9}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--charcoal);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}.skip{position:absolute;left:12px;top:-100px}.skip:focus{top:10px}a{color:var(--mint);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}.slide{max-width:1440px;min-height:100vh;margin:auto;padding:clamp(24px,5vw,80px);border-top:8px solid var(--ember);scroll-snap-align:start;display:flex;flex-direction:column;overflow-wrap:anywhere}header,footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.06em}header{color:var(--mint);margin-bottom:clamp(32px,7vh,80px)}.eyebrow{color:var(--gold);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em}h1{font-size:clamp(2rem,4.3vw,4.8rem);line-height:1.07;max-width:24ch;margin:.4em 0 .6em;font-weight:750}ul{padding-left:1.2em;max-width:100%;font-size:clamp(1rem,1.5vw,1.5rem);margin:0 0 30px}li{padding-left:.3em;margin:0 0 .65em;white-space:pre-wrap}li::marker{color:var(--ember)}footer{margin-top:auto;padding-top:25px;border-top:1px solid #555b61;color:#c6cbc8}nav{display:flex;gap:24px}.meta{padding:20px clamp(24px,5vw,80px);font-size:.85rem;color:#c6cbc8}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(max-width:600px){.slide{min-height:100svh}header{font-size:.65rem;margin-bottom:36px}h1{font-size:2.2rem}footer{font-size:.7rem}}@media print{:root{color-scheme:light}body{background:white;color:#181b20}.slide{min-height:0;height:auto;break-after:page;border-top:5px solid #7C3AED;padding:1cm;max-width:none}header{margin-bottom:1cm}h1{font-size:30pt}ul{font-size:13pt}.eyebrow,header,footer{color:#41454a}footer{margin-top:1cm}nav,.skip,.meta{display:none}a{color:#181b20}@page{size:A4 landscape;margin:1cm}}
+:root{color-scheme:dark;--navy:#050816;--violet:#7C3AED;--cyan:#06B6D4;--pink:#EC4899;--ink:#f7f9ff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--navy);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}.skip{position:absolute;left:12px;top:-100px}.skip:focus{top:10px}a{color:var(--pink);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}.slide{max-width:1440px;min-height:100vh;margin:auto;padding:clamp(24px,5vw,80px);border-top:8px solid var(--violet);scroll-snap-align:start;display:flex;flex-direction:column;overflow-wrap:anywhere}header,footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.06em}header{color:var(--pink);margin-bottom:clamp(32px,7vh,80px)}.eyebrow{color:var(--cyan);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em}h1{font-size:clamp(2rem,4.3vw,4.8rem);line-height:1.07;max-width:24ch;margin:.4em 0 .6em;font-weight:750}ul{padding-left:1.2em;max-width:100%;font-size:clamp(1rem,1.5vw,1.5rem);margin:0 0 30px}li{padding-left:.3em;margin:0 0 .65em;white-space:pre-wrap}li::marker{color:var(--violet)}footer{margin-top:auto;padding-top:25px;border-top:1px solid #555b61;color:#c6cbc8}nav{display:flex;gap:24px}.meta{padding:20px clamp(24px,5vw,80px);font-size:.85rem;color:#c6cbc8}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(max-width:600px){.slide{min-height:100svh}header{font-size:.65rem;margin-bottom:36px}h1{font-size:2.2rem}footer{font-size:.7rem}}@media print{:root{color-scheme:light}body{background:white;color:#050816}.slide{min-height:0;height:auto;break-after:page;border-top:5px solid #7C3AED;padding:1cm;max-width:none}header{margin-bottom:1cm}h1{font-size:30pt}ul{font-size:13pt}.eyebrow,header,footer{color:#41454a}footer{margin-top:1cm}nav,.skip,.meta{display:none}a{color:#050816}@page{size:A4 landscape;margin:1cm}}
 </style></head><body><a class="skip" href="#slide-1">Skip to slides</a><div class="meta">Offline slide deck · ''' + esc(m["generated"]) + ''' · Narration transcript: narration.vtt (separate file; no audio). Scroll or use slide links.</div><main>''' + "\n".join(sections) + "</main></body></html>\n"
     path.write_text(output, encoding="utf-8")
 

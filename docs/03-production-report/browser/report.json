@@ -1,8 +1,8 @@
 {
-  "origin": "https://studio.rultest5.com",
-  "generated_at": "2026-12-15T06:41:18.866703+00:00",
+  "origin": "https://studio.cuteadmoa.site",
+  "generated_at": "2026-12-20T01:56:00.433609+00:00",
   "passed": true,
-  "total": 143,
+  "total": 155,
   "failed": 0,
   "checks": [
     {
@@ -13,7 +13,7 @@
     {
       "name": "/api/health transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/api/health"
+      "detail": "https://studio.cuteadmoa.site/api/health"
     },
     {
       "name": "/api/health JSON",
@@ -33,7 +33,7 @@
     {
       "name": "/api/projects transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/api/projects"
+      "detail": "https://studio.cuteadmoa.site/api/projects"
     },
     {
       "name": "/api/projects JSON",
@@ -48,7 +48,7 @@
     {
       "name": "/api/openapi.json transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/api/openapi.json"
+      "detail": "https://studio.cuteadmoa.site/api/openapi.json"
     },
     {
       "name": "/api/openapi.json JSON",
@@ -68,12 +68,17 @@
     {
       "name": "desktop / transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/"
+      "detail": "https://studio.cuteadmoa.site/"
     },
     {
       "name": "desktop / content",
       "passed": true,
-      "detail": "Visible text characters: 2980"
+      "detail": "Visible text characters: 4635"
+    },
+    {
+      "name": "desktop / site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "desktop / landing canvas",
@@ -123,12 +128,17 @@
     {
       "name": "desktop /login transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/login"
+      "detail": "https://studio.cuteadmoa.site/login"
     },
     {
       "name": "desktop /login content",
       "passed": true,
-      "detail": "Visible text characters: 221"
+      "detail": "Visible text characters: 472"
+    },
+    {
+      "name": "desktop /login site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "desktop /login route content",
@@ -178,12 +188,17 @@
     {
       "name": "desktop /admin transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/admin"
+      "detail": "https://studio.cuteadmoa.site/admin"
     },
     {
       "name": "desktop /admin content",
       "passed": true,
-      "detail": "Visible text characters: 221"
+      "detail": "Visible text characters: 479"
+    },
+    {
+      "name": "desktop /admin site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "desktop /admin route content",
@@ -226,57 +241,62 @@
       "detail": "[]"
     },
     {
-      "name": "desktop /progress status",
+      "name": "desktop /project-runs status",
       "passed": true,
       "detail": "Final status: 200"
     },
     {
-      "name": "desktop /progress transport",
+      "name": "desktop /project-runs transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/progress"
+      "detail": "https://studio.cuteadmoa.site/project-runs"
     },
     {
-      "name": "desktop /progress content",
+      "name": "desktop /project-runs content",
       "passed": true,
-      "detail": "Visible text characters: 2247"
+      "detail": "Visible text characters: 1685"
     },
     {
-      "name": "desktop /progress route content",
+      "name": "desktop /project-runs site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
+    },
+    {
+      "name": "desktop /project-runs route content",
       "passed": true,
       "detail": "Expected route-specific text or an authentication prompt."
     },
     {
-      "name": "desktop /progress horizontal overflow",
+      "name": "desktop /project-runs horizontal overflow",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "desktop /progress page errors",
+      "name": "desktop /project-runs page errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "desktop /progress console errors",
+      "name": "desktop /project-runs console errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "desktop /progress failed requests",
+      "name": "desktop /project-runs failed requests",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "desktop /progress http errors",
+      "name": "desktop /project-runs http errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "desktop /progress blocked mutations",
+      "name": "desktop /project-runs blocked mutations",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "desktop /progress insecure requests",
+      "name": "desktop /project-runs insecure requests",
       "passed": true,
       "detail": "[]"
     },
@@ -288,12 +308,17 @@
     {
       "name": "mobile / transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/"
+      "detail": "https://studio.cuteadmoa.site/"
     },
     {
       "name": "mobile / content",
       "passed": true,
-      "detail": "Visible text characters: 2908"
+      "detail": "Visible text characters: 4583"
+    },
+    {
+      "name": "mobile / site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "mobile / landing canvas",
@@ -343,12 +368,17 @@
     {
       "name": "mobile /login transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/login"
+      "detail": "https://studio.cuteadmoa.site/login"
     },
     {
       "name": "mobile /login content",
       "passed": true,
-      "detail": "Visible text characters: 174"
+      "detail": "Visible text characters: 420"
+    },
+    {
+      "name": "mobile /login site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "mobile /login route content",
@@ -398,12 +428,17 @@
     {
       "name": "mobile /admin transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/admin"
+      "detail": "https://studio.cuteadmoa.site/admin"
     },
     {
       "name": "mobile /admin content",
       "passed": true,
-      "detail": "Visible text characters: 174"
+      "detail": "Visible text characters: 427"
+    },
+    {
+      "name": "mobile /admin site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "mobile /admin route content",
@@ -446,57 +481,62 @@
       "detail": "[]"
     },
     {
-      "name": "mobile /progress status",
+      "name": "mobile /project-runs status",
       "passed": true,
       "detail": "Final status: 200"
     },
     {
-      "name": "mobile /progress transport",
+      "name": "mobile /project-runs transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/progress"
+      "detail": "https://studio.cuteadmoa.site/project-runs"
     },
     {
-      "name": "mobile /progress content",
+      "name": "mobile /project-runs content",
       "passed": true,
-      "detail": "Visible text characters: 2247"
+      "detail": "Visible text characters: 1623"
     },
     {
-      "name": "mobile /progress route content",
+      "name": "mobile /project-runs site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
+    },
+    {
+      "name": "mobile /project-runs route content",
       "passed": true,
       "detail": "Expected route-specific text or an authentication prompt."
     },
     {
-      "name": "mobile /progress horizontal overflow",
+      "name": "mobile /project-runs horizontal overflow",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "mobile /progress page errors",
+      "name": "mobile /project-runs page errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "mobile /progress console errors",
+      "name": "mobile /project-runs console errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "mobile /progress failed requests",
+      "name": "mobile /project-runs failed requests",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "mobile /progress http errors",
+      "name": "mobile /project-runs http errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "mobile /progress blocked mutations",
+      "name": "mobile /project-runs blocked mutations",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "mobile /progress insecure requests",
+      "name": "mobile /project-runs insecure requests",
       "passed": true,
       "detail": "[]"
     },
@@ -508,12 +548,17 @@
     {
       "name": "narrow / transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/"
+      "detail": "https://studio.cuteadmoa.site/"
     },
     {
       "name": "narrow / content",
       "passed": true,
-      "detail": "Visible text characters: 2908"
+      "detail": "Visible text characters: 4583"
+    },
+    {
+      "name": "narrow / site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "narrow / landing canvas",
@@ -563,12 +608,17 @@
     {
       "name": "narrow /login transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/login"
+      "detail": "https://studio.cuteadmoa.site/login"
     },
     {
       "name": "narrow /login content",
       "passed": true,
-      "detail": "Visible text characters: 174"
+      "detail": "Visible text characters: 420"
+    },
+    {
+      "name": "narrow /login site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "narrow /login route content",
@@ -618,12 +668,17 @@
     {
       "name": "narrow /admin transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/admin"
+      "detail": "https://studio.cuteadmoa.site/admin"
     },
     {
       "name": "narrow /admin content",
       "passed": true,
-      "detail": "Visible text characters: 174"
+      "detail": "Visible text characters: 427"
+    },
+    {
+      "name": "narrow /admin site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
       "name": "narrow /admin route content",
@@ -666,57 +721,62 @@
       "detail": "[]"
     },
     {
-      "name": "narrow /progress status",
+      "name": "narrow /project-runs status",
       "passed": true,
       "detail": "Final status: 200"
     },
     {
-      "name": "narrow /progress transport",
+      "name": "narrow /project-runs transport",
       "passed": true,
-      "detail": "https://studio.rultest5.com/progress"
+      "detail": "https://studio.cuteadmoa.site/project-runs"
     },
     {
-      "name": "narrow /progress content",
+      "name": "narrow /project-runs content",
       "passed": true,
-      "detail": "Visible text characters: 2247"
+      "detail": "Visible text characters: 1623"
     },
     {
-      "name": "narrow /progress route content",
+      "name": "narrow /project-runs site identity",
+      "passed": true,
+      "detail": "Expected the Nexora Studio name in the title or on the page."
+    },
+    {
+      "name": "narrow /project-runs route content",
       "passed": true,
       "detail": "Expected route-specific text or an authentication prompt."
     },
     {
-      "name": "narrow /progress horizontal overflow",
+      "name": "narrow /project-runs horizontal overflow",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "narrow /progress page errors",
+      "name": "narrow /project-runs page errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "narrow /progress console errors",
+      "name": "narrow /project-runs console errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "narrow /progress failed requests",
+      "name": "narrow /project-runs failed requests",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "narrow /progress http errors",
+      "name": "narrow /project-runs http errors",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "narrow /progress blocked mutations",
+      "name": "narrow /project-runs blocked mutations",
       "passed": true,
       "detail": "[]"
     },
     {
-      "name": "narrow /progress insecure requests",
+      "name": "narrow /project-runs insecure requests",
       "passed": true,
       "detail": "[]"
     }
@@ -735,7 +795,7 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/",
+      "final_url": "https://studio.cuteadmoa.site/",
       "overflow": [],
       "screenshot": "desktop-landing.png"
     },
@@ -752,7 +812,7 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/login",
+      "final_url": "https://studio.cuteadmoa.site/login",
       "overflow": [],
       "screenshot": "desktop-login.png"
     },
@@ -769,12 +829,12 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/admin",
+      "final_url": "https://studio.cuteadmoa.site/admin",
       "overflow": [],
       "screenshot": "desktop-admin.png"
     },
     {
-      "path": "/progress",
+      "path": "/project-runs",
       "viewport": "desktop",
       "size": [
         1440,
@@ -786,9 +846,9 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/progress",
+      "final_url": "https://studio.cuteadmoa.site/project-runs",
       "overflow": [],
-      "screenshot": "desktop-progress.png"
+      "screenshot": "desktop-project-runs.png"
     },
     {
       "path": "/",
@@ -803,7 +863,7 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/",
+      "final_url": "https://studio.cuteadmoa.site/",
       "overflow": [],
       "screenshot": "mobile-landing.png"
     },
@@ -820,7 +880,7 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/login",
+      "final_url": "https://studio.cuteadmoa.site/login",
       "overflow": [],
       "screenshot": "mobile-login.png"
     },
@@ -837,12 +897,12 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/admin",
+      "final_url": "https://studio.cuteadmoa.site/admin",
       "overflow": [],
       "screenshot": "mobile-admin.png"
     },
     {
-      "path": "/progress",
+      "path": "/project-runs",
       "viewport": "mobile",
       "size": [
         390,
@@ -854,9 +914,9 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/progress",
+      "final_url": "https://studio.cuteadmoa.site/project-runs",
       "overflow": [],
-      "screenshot": "mobile-progress.png"
+      "screenshot": "mobile-project-runs.png"
     },
     {
       "path": "/",
@@ -871,7 +931,7 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/",
+      "final_url": "https://studio.cuteadmoa.site/",
       "overflow": [],
       "screenshot": "narrow-landing.png"
     },
@@ -888,7 +948,7 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/login",
+      "final_url": "https://studio.cuteadmoa.site/login",
       "overflow": [],
       "screenshot": "narrow-login.png"
     },
@@ -905,12 +965,12 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/admin",
+      "final_url": "https://studio.cuteadmoa.site/admin",
       "overflow": [],
       "screenshot": "narrow-admin.png"
     },
     {
-      "path": "/progress",
+      "path": "/project-runs",
       "viewport": "narrow",
       "size": [
         320,
@@ -922,11 +982,11 @@
       "http_errors": [],
       "blocked_mutations": [],
       "insecure_requests": [],
-      "final_url": "https://studio.rultest5.com/progress",
+      "final_url": "https://studio.cuteadmoa.site/project-runs",
       "overflow": [],
-      "screenshot": "narrow-progress.png"
+      "screenshot": "narrow-project-runs.png"
     }
   ],
-  "scope": "Anonymous GET-only smoke checks; no credentials, form submissions, CRUD, or authenticated workflows.",
-  "limitations": "Canvas presence/size is checked, not artistic quality or WebGL rendering. Screenshots need human review. API 401 responses from anonymous pages are expected. Not a penetration test or full OpenAPI schema validation."
+  "scope": "Pre-release web build with anonymous API checks on the live site. The browser uses read-only requests and never submits a form.",
+  "limitations": "The suite checks canvas presence and size. Screenshots need human review. Anonymous requests can return 401. Scope excludes penetration testing and complete OpenAPI validation."
 }

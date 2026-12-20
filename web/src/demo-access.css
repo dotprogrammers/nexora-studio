@@ -1,9 +1,9 @@
 .demo-access,
 .demo-banner {
-  --demo-copper: #ffae78;
+  --demo-violet: #c4b5fd;
   --demo-mint: #9ae4c3;
-  --demo-ink: #fbf6f1;
-  --demo-muted: #cac4c0;
+  --demo-ink: #f1f5ff;
+  --demo-muted: #b8c0d6;
   --demo-edge: #ffffff21;
   container-type: inline-size;
   box-sizing: border-box;
@@ -20,9 +20,9 @@
 .demo-access {
   container-name: demo-access;
   padding: clamp(14px, 2vw, 22px);
-  border: 1px solid #ff9c593f;
+  border: 1px solid #c4b5fd3f;
   border-radius: 20px;
-  background: radial-gradient(ellipse at 0 0, #7C3AED10, transparent 64%), #1d1c20;
+  background: radial-gradient(ellipse at 0 0, #7C3AED10, transparent 64%), #11172b;
 }
 
 .demo-access .demo-access__head,
@@ -68,13 +68,13 @@
 }
 
 .demo-access .demo-access__role {
-  --demo-role: var(--demo-copper);
+  --demo-role: var(--demo-violet);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 5px;
   padding: 6px;
-  background: #141417;
+  background: #0b1021;
   border: 1px solid var(--demo-edge);
   border-radius: 15px;
 }
@@ -106,7 +106,7 @@
 .demo-access .demo-access__tag svg { width: 14px; height: 14px; }
 .demo-access .demo-access__quick {
   justify-content: flex-start;
-  color: #1d1816;
+  color: #050816;
   background: var(--demo-role);
   border-color: transparent;
 }
@@ -152,7 +152,7 @@
 .demo-access .demo-access__copy svg { width: 15px; height: 15px; }
 .demo-access button:disabled { opacity: .62; cursor: default; }
 .demo-access button:focus-visible,
-.demo-banner button:focus-visible { outline: 3px solid #ffcc88; outline-offset: 2px; }
+.demo-banner button:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
 .demo-access .demo-access__status:not(:empty),
 .demo-access .demo-access__error {
   margin-top: 10px;
@@ -178,7 +178,7 @@
 .demo-banner .demo-banner__message > div { margin-top: 3px; }
 .demo-banner .demo-banner__actions { gap: 8px; }
 .demo-banner .demo-banner__actions button { font-size: 14px; }
-.demo-banner .demo-banner__actions button:last-child { color: var(--demo-copper); }
+.demo-banner .demo-banner__actions button:last-child { color: var(--demo-violet); }
 
 @container demo-access (min-width: 740px) {
   .demo-access .demo-access__roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

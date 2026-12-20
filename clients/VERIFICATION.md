@@ -20,7 +20,7 @@ The macOS workstation also produced an unsigned x64 Windows NSIS installer and x
 - `npm run pack:mac`: **pass**, macOS arm64 app bundle, version 0.1.0. Code signing was skipped because no valid signing identity was present.
 - `node --check desktop/main.cjs`, `node --check scripts/build-native.cjs`: **pass**.
 - `plutil -lint` on iOS Info.plist and Xcode project: **pass**.
-- Desktop screenshot visually inspected: branded charcoal/ember connection screen, readable heading and reconnect button.
+- The original desktop check covered the connection screen, heading and reconnect button.
 
 Toolchain: Node 26.10.0, npm 11.19.1, Capacitor 9.2.0, Electron 45.7.0, Electron Builder 26.18.0. All installed JavaScript packages and downloaded desktop runtime are project-local.
 
