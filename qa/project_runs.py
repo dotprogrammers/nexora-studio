@@ -8,6 +8,7 @@ import json
 parser = ArgumentParser()
 parser.add_argument("--origin", default="http://127.0.0.1:5217")
 parser.add_argument("--browser", choices=["chrome","webkit"], default="chrome")
+parser.add_argument("--network-timeout-ms", type=int, default=60000, help="Limit for page loads, playback startup and downloads")
 args = parser.parse_args()
 origin = args.origin.rstrip("/")
 root = Path(__file__).resolve().parents[1]
@@ -21,6 +22,7 @@ with sync_playwright() as pw:
                if args.browser == "chrome" else pw.webkit.launch())
     page = browser.new_page(viewport={"width":1440,"height":940}, service_workers="block")
     page.set_default_timeout(20000)
+    page.set_default_navigation_timeout(args.network_timeout_ms)
     page.on("pageerror", lambda error: errors.append((str(error),error.stack)))
     page.on("requestfailed",lambda req:print("Module request failed",req.url,req.failure,flush=True)
             if req.resource_type=="script" else None)
@@ -68,14 +70,20 @@ with sync_playwright() as pw:
         page.locator(".project-link").click()
         video = page.locator(".run-recording video")
         video.evaluate("async v=>{v.muted=true;v.textTracks[0].mode='showing';await v.play()}")
-        page.wait_for_timeout(850)
+        # play() can resolve before the first decoded frame advances on a slow connection.
+        page.wait_for_function("""() => {
+          const v=document.querySelector('.run-recording video')
+          return v.readyState>=2 && v.currentTime>.3 && v.querySelector('track').track.cues?.length
+        }""", timeout=args.network_timeout_ms)
+        opening = video.evaluate("v=>v.querySelector('track').track.cues[0].text")
+        assert "Nexora Studio" in " ".join(opening.split()), (key,opening)
         obs = video.evaluate("""v=>{v.pause();return [v.currentTime,v.duration,v.textTracks[0].cues?.length]}""")
         print(args.browser,key,"playback",obs,"3D" if not stage.locator(".floor-poster").count() else "static fallback",flush=True)
         assert obs[0]>0 and 15<obs[1]<23 and obs[2]==5, obs
         links = page.locator(".run-page a[download]").evaluate_all("a=>a.map(x=>x.getAttribute('href'))")
         assert len(links)==4
         for url in links + [f"/runs/{key}.jpg"]:
-            response=page.request.get(origin+url,timeout=60000)
+            response=page.request.get(origin+url,timeout=args.network_timeout_ms)
             assert response.ok and sha256(response.body()).digest()==sha256((assets/url[1:]).read_bytes()).digest(),url
         page.evaluate("window.scrollTo(0,0)")
     page.goto(origin+"/project-runs?case=sow",wait_until="domcontentloaded")

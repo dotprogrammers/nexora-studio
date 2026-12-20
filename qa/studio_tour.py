@@ -7,6 +7,7 @@ here=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--origin',default='https://studio.cuteadmoa.site')
 parser.add_argument('--browser',choices=('chrome','webkit'),default='chrome')
+parser.add_argument('--network-timeout-ms',type=int,default=60000,help='Limit for loading the page, film and caption track')
 args=parser.parse_args()
 meta=json.loads((here/'web/src/tour-chapters.json').read_text())
 roles=json.loads((here/'web/src/catalog.json').read_text())['roles']
@@ -20,6 +21,7 @@ with sync_playwright() as playwright:
     ctx=browser.new_context(viewport={'width':1440,'height':980},reduced_motion='reduce',service_workers='block')
     p=ctx.new_page()
     p.set_default_timeout(45000)
+    p.set_default_navigation_timeout(args.network_timeout_ms)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('response',lambda r:errors.append(str(r.status)) if r.status>=400 else None)
@@ -56,9 +58,11 @@ with sync_playwright() as playwright:
     video=p.locator('.guided-tour video')
     video.evaluate('v=>{v.muted=true}')
     p.locator('.guided-tour select').select_option(index=16)
-    p.wait_for_function('''t=>{const v=document.querySelector('.guided-tour video');return !v.seeking&&v.currentTime>t&&v.readyState>=2}''',arg=meta[16]['start'])
+    p.wait_for_function('''t=>{const v=document.querySelector('.guided-tour video');return !v.seeking&&v.currentTime>t&&v.readyState>=2}''',arg=meta[16]['start'],timeout=args.network_timeout_ms)
     video.evaluate('v=>v.pause()')
-    p.wait_for_function('''count=>{const track=document.querySelector('.guided-tour track').track;return track.mode==='showing'&&track.cues?.length===count}''',arg=cue_count)
+    p.wait_for_function('''count=>{const track=document.querySelector('.guided-tour track').track;return track.mode==='showing'&&track.cues?.length===count}''',arg=cue_count,timeout=args.network_timeout_ms)
+    opening=video.evaluate("v=>v.querySelector('track').track.cues[0].text")
+    assert 'Welcome to Nexora Studio.' in ' '.join(opening.split()),opening
     cc=p.get_by_role('button',name='English captions')
     expect(cc).to_have_attribute('aria-pressed','true')
     cc.click()

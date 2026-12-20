@@ -1,6 +1,6 @@
 {
   "origin": "https://studio.cuteadmoa.site",
-  "generated_at": "2026-12-20T01:56:00.433609+00:00",
+  "generated_at": "2026-12-20T02:18:00.252637+00:00",
   "passed": true,
   "total": 155,
   "failed": 0,
@@ -73,7 +73,7 @@
     {
       "name": "desktop / content",
       "passed": true,
-      "detail": "Visible text characters: 4635"
+      "detail": "Visible text characters: 4629"
     },
     {
       "name": "desktop / site identity",
@@ -313,7 +313,7 @@
     {
       "name": "mobile / content",
       "passed": true,
-      "detail": "Visible text characters: 4583"
+      "detail": "Visible text characters: 4577"
     },
     {
       "name": "mobile / site identity",
@@ -553,7 +553,7 @@
     {
       "name": "narrow / content",
       "passed": true,
-      "detail": "Visible text characters: 4583"
+      "detail": "Visible text characters: 4577"
     },
     {
       "name": "narrow / site identity",
@@ -987,6 +987,6 @@
       "screenshot": "narrow-project-runs.png"
     }
   ],
-  "scope": "Pre-release web build with anonymous API checks on the live site. The browser uses read-only requests and never submits a form.",
+  "scope": "Anonymous visitors only. The browser uses read-only requests and never submits a form.",
   "limitations": "The suite checks canvas presence and size. Screenshots need human review. Anonymous requests can return 401. Scope excludes penetration testing and complete OpenAPI validation."
 }
