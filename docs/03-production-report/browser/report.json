@@ -1,8 +1,8 @@
 {
   "origin": "https://studio.cuteadmoa.site",
-  "generated_at": "2026-12-20T02:18:00.252637+00:00",
+  "generated_at": "2026-12-20T17:14:55.230363+00:00",
   "passed": true,
-  "total": 155,
+  "total": 167,
   "failed": 0,
   "checks": [
     {
@@ -73,7 +73,7 @@
     {
       "name": "desktop / content",
       "passed": true,
-      "detail": "Visible text characters: 4629"
+      "detail": "Visible text characters: 2727"
     },
     {
       "name": "desktop / site identity",
@@ -81,9 +81,29 @@
       "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
-      "name": "desktop / landing canvas",
+      "name": "desktop / project brief",
       "passed": true,
-      "detail": "Require at least one visible, nonzero-size canvas."
+      "detail": "Show a clear customer benefit and a sample brief."
+    },
+    {
+      "name": "desktop / public actions",
+      "passed": true,
+      "detail": "Offer the sample demo and sign-in."
+    },
+    {
+      "name": "desktop / project examples",
+      "passed": true,
+      "detail": "Offer the three project examples and paired source and output downloads."
+    },
+    {
+      "name": "desktop / guided tour",
+      "passed": true,
+      "detail": "Keep the approved video, captions and chapter navigation."
+    },
+    {
+      "name": "desktop / customer focus",
+      "passed": true,
+      "detail": "Exclude internal diagrams, directories, simulations and technical links."
     },
     {
       "name": "desktop / horizontal overflow",
@@ -133,7 +153,7 @@
     {
       "name": "desktop /login content",
       "passed": true,
-      "detail": "Visible text characters: 472"
+      "detail": "Visible text characters: 461"
     },
     {
       "name": "desktop /login site identity",
@@ -193,7 +213,7 @@
     {
       "name": "desktop /admin content",
       "passed": true,
-      "detail": "Visible text characters: 479"
+      "detail": "Visible text characters: 468"
     },
     {
       "name": "desktop /admin site identity",
@@ -253,7 +273,7 @@
     {
       "name": "desktop /project-runs content",
       "passed": true,
-      "detail": "Visible text characters: 1685"
+      "detail": "Visible text characters: 1680"
     },
     {
       "name": "desktop /project-runs site identity",
@@ -313,7 +333,7 @@
     {
       "name": "mobile / content",
       "passed": true,
-      "detail": "Visible text characters: 4577"
+      "detail": "Visible text characters: 2685"
     },
     {
       "name": "mobile / site identity",
@@ -321,9 +341,29 @@
       "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
-      "name": "mobile / landing canvas",
+      "name": "mobile / project brief",
       "passed": true,
-      "detail": "Require at least one visible, nonzero-size canvas."
+      "detail": "Show a clear customer benefit and a sample brief."
+    },
+    {
+      "name": "mobile / public actions",
+      "passed": true,
+      "detail": "Offer the sample demo and sign-in."
+    },
+    {
+      "name": "mobile / project examples",
+      "passed": true,
+      "detail": "Offer the three project examples and paired source and output downloads."
+    },
+    {
+      "name": "mobile / guided tour",
+      "passed": true,
+      "detail": "Keep the approved video, captions and chapter navigation."
+    },
+    {
+      "name": "mobile / customer focus",
+      "passed": true,
+      "detail": "Exclude internal diagrams, directories, simulations and technical links."
     },
     {
       "name": "mobile / horizontal overflow",
@@ -373,7 +413,7 @@
     {
       "name": "mobile /login content",
       "passed": true,
-      "detail": "Visible text characters: 420"
+      "detail": "Visible text characters: 414"
     },
     {
       "name": "mobile /login site identity",
@@ -433,7 +473,7 @@
     {
       "name": "mobile /admin content",
       "passed": true,
-      "detail": "Visible text characters: 427"
+      "detail": "Visible text characters: 421"
     },
     {
       "name": "mobile /admin site identity",
@@ -553,7 +593,7 @@
     {
       "name": "narrow / content",
       "passed": true,
-      "detail": "Visible text characters: 4577"
+      "detail": "Visible text characters: 2685"
     },
     {
       "name": "narrow / site identity",
@@ -561,9 +601,29 @@
       "detail": "Expected the Nexora Studio name in the title or on the page."
     },
     {
-      "name": "narrow / landing canvas",
+      "name": "narrow / project brief",
       "passed": true,
-      "detail": "Require at least one visible, nonzero-size canvas."
+      "detail": "Show a clear customer benefit and a sample brief."
+    },
+    {
+      "name": "narrow / public actions",
+      "passed": true,
+      "detail": "Offer the sample demo and sign-in."
+    },
+    {
+      "name": "narrow / project examples",
+      "passed": true,
+      "detail": "Offer the three project examples and paired source and output downloads."
+    },
+    {
+      "name": "narrow / guided tour",
+      "passed": true,
+      "detail": "Keep the approved video, captions and chapter navigation."
+    },
+    {
+      "name": "narrow / customer focus",
+      "passed": true,
+      "detail": "Exclude internal diagrams, directories, simulations and technical links."
     },
     {
       "name": "narrow / horizontal overflow",
@@ -613,7 +673,7 @@
     {
       "name": "narrow /login content",
       "passed": true,
-      "detail": "Visible text characters: 420"
+      "detail": "Visible text characters: 414"
     },
     {
       "name": "narrow /login site identity",
@@ -673,7 +733,7 @@
     {
       "name": "narrow /admin content",
       "passed": true,
-      "detail": "Visible text characters: 427"
+      "detail": "Visible text characters: 421"
     },
     {
       "name": "narrow /admin site identity",
@@ -988,5 +1048,5 @@
     }
   ],
   "scope": "Anonymous visitors only. The browser uses read-only requests and never submits a form.",
-  "limitations": "The suite checks canvas presence and size. Screenshots need human review. Anonymous requests can return 401. Scope excludes penetration testing and complete OpenAPI validation."
+  "limitations": "The suite checks landing content and links. Screenshots need human review. Anonymous requests can return 401. Scope excludes penetration testing and complete OpenAPI validation."
 }

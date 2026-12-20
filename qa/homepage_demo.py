@@ -88,11 +88,12 @@ def protect(context, args, demo, case):
         # Keep redirects in the same allowlist. A local server must never forward a probe elsewhere.
         try:
             response = route.fetch(max_redirects=0, timeout=20000)
-            if 300 <= response.status < 400:
-                return blocked("blocked HTTP redirect", route)
-            route.fulfill(response=response)
         except Exception:
-            blocked("local resource failed", route)
+            return blocked("local resource failed", route)
+        if 300 <= response.status < 400:
+            return blocked("blocked HTTP redirect", route)
+        # A handled route cannot be aborted a second time.
+        route.fulfill(response=response)
 
     context.route(re.compile(r"^https?://", re.I), intercept)
     context.route_web_socket("**/*", lambda ws: (case["errors"].append("blocked WebSocket"), ws.close()))
@@ -133,8 +134,10 @@ class Probe:
         self.check(not page.evaluate(EXPOSURE, DEMO_VALUES), name + " safe display and browser state")
         require(not self.case["errors"], "stopped before screenshot after browser or network error")
         if self.case["route"] == "demo":
+            # Only local prompt attachments are supported. All demo API calls and writes stay blocked.
             self.check(not page.locator('a[href^="/app"],a[href^="/admin"],a[href^="/profile"],a[href^="/login"],'
-                                        'input[type=file],form[action^="/api/"]').count(), name + " no private links/uploads")
+                                        'input[type=file]:not(#project-details .pc-attach input[aria-label="Attach files"]),'
+                                        'form[action^="/api/"]').count(), name + " no private links/uploads")
         shot = self.prefix + "-" + name + ".png"
         self.step = "capture " + name
         page.screenshot(path=str(self.a.output / shot), timeout=60000)
@@ -321,7 +324,7 @@ class Probe:
 
     def profile(self):
         self.step = "local profile navigation"
-        menu = button(self.p, "Toggle menu")
+        menu = self.p.locator('button[aria-controls="dash-nav"],button[aria-label="Toggle menu"]')
         if menu.is_visible():
             menu.focus()
             menu.press("Enter")
@@ -358,6 +361,9 @@ class Probe:
         self.check(not self.p.get_by_role("region", name="Projects", exact=True).count(), "logout clears project access")
         if urlsplit(self.p.url).path != "/demo/login":
             self.goto("/demo/login")
+        # Wait for the lazy entry and styles before the next case tears down this page.
+        button(self.p, "Demo user").wait_for()
+        self.p.evaluate("document.fonts.ready")
 
     def demo(self):
         p = self.p
