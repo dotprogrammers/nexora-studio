@@ -16,6 +16,8 @@ from playwright.sync_api import sync_playwright
 PAGES = ("/", "/login", "/admin", "/project-runs")
 VIEWPORTS = (("desktop", 1440, 900), ("mobile", 390, 844), ("narrow", 320, 740))
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+# The published film and the chapter menu come from the same list.
+CHAPTERS = len(json.loads((Path(__file__).resolve().parents[1]/"web/src/tour-chapters.json").read_text()))
 
 
 def validate_origin(value, allow_http=False):
@@ -157,7 +159,7 @@ class Suite:
                            "Offer the three project examples and paired source and output downloads.")
                 self.check(prefix + " guided tour", page.locator('#tour video[src="/studio-tour.mp4"]').is_visible()
                            and page.locator('#tour track[src="/studio-tour.vtt"]').count() == 1
-                           and page.locator('#tour option').count() == 28,
+                           and page.locator('#tour option').count() == CHAPTERS,
                            "Keep the approved video, captions and chapter navigation.")
                 hidden = page.locator('#architecture,#team,.full-office,.architecture-map,.team-floor,'
                                       'a[href*="architecture"],a[href*="engineering"],a[href*="swagger"],'

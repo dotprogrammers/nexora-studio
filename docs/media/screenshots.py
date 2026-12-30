@@ -51,7 +51,7 @@ def pictures(browser):
         page.wait_for_timeout(1550)
         page.locator('.office-stage canvas').first.screenshot(
             path=PUBLIC/'office.jpg', quality=92,
-            style='body *{visibility:hidden!important}.office-stage canvas{visibility:visible!important}')
+            style='body *{visibility:hidden!important;transition:none!important}.office-stage canvas{visibility:visible!important}')
         page.set_viewport_size({'width':390, 'height':844})
         studio.goto('/office','.fo-badge')
         page.wait_for_function("!!document.querySelector('.fo-stage canvas')")
@@ -82,10 +82,10 @@ def main():
             browser.close()
     report = ROOT/'docs/03-production-report'
     date = datetime.now(timezone.utc).strftime('%d %B %Y')
-    gallery = [(views['office'], 'The Nexora Studio office has 29 desks across seven departments.'),
+    gallery = [(views['office'], 'The Nexora building has seven storeys. Its 29 desks belong to seven departments.'),
                (views['specialist'], 'Selecting a desk shows the specialist’s role, current task and skills.'),
                (views['desk'], 'The camera can zoom in after a desk is selected.'),
-               (views['phone'], 'The same office in a 390-pixel viewport.')]
+               (views['phone'], 'The same building in a 390-pixel viewport.')]
     update(report/'office.html', gallery, date)
     update(report/'responsive.html', [
         (views['phone'],'Virtual office'),

@@ -59,30 +59,6 @@ export function screenTexture(index) {
   });
 }
 
-export function skylineTexture() {
-  return canvasTexture(2048,512,(c,w,h)=>{
-    const sky=c.createLinearGradient(0,0,0,430);
-    sky.addColorStop(0,'#64bff5');sky.addColorStop(.6,'#bfe5fa');sky.addColorStop(1,'#fff1d8');
-    c.fillStyle=sky;c.fillRect(0,0,w,h);
-    for(let i=0;i<11;i++){
-      const x=i*203,y=40+(i*73)%148;
-      const cloud=c.createRadialGradient(x,y,2,x,y,145);
-      cloud.addColorStop(0,'#ffffffaa');cloud.addColorStop(1,'#ffffff00');
-      c.fillStyle=cloud;c.fillRect(x-150,y-150,300,300);
-    }
-    for(let row=0;row<3;row++)for(let i=0;i<32;i++){
-      const x=i*71-row*24,y=118+row*83+(i*2213+row*53)%142, bw=32+(i*17)%45;
-      c.fillStyle=['#accbdc','#86adc6','#617f97'][row];c.fillRect(x,y,bw,h-y);
-      c.fillStyle='#ffffff63';c.fillRect(x,y,bw*.3,h-y);
-      c.fillStyle='#5e859a88';c.fillRect(x+6,y-9,bw*.54,9);
-      for(let j=y+5;j<h;j+=13) {
-        c.fillStyle='#def3ff99';
-        for(let q=x+6;q<x+bw-3;q+=10) c.fillRect(q,j,5,6);
-      }
-    }
-  });
-}
-
 export function timberTexture() {
   return canvasTexture(512, 512, (c, w, h) => {
     c.fillStyle = '#e5d2b5';
@@ -211,31 +187,42 @@ function drawNexoraMark(c, x, y, size) {
   c.restore();
 }
 
-export function signTexture() {
-  return canvasTexture(1024, 288, (c, w, h) => {
-    const panel = c.createLinearGradient(0, 0, 0, h);
-    panel.addColorStop(0, '#0f1533');
-    panel.addColorStop(1, '#080b1d');
-    c.fillStyle = panel;
+// Soft radial light for halos on walls, floors and signs. Used with additive blending.
+export function glowTexture() {
+  return canvasTexture(128, 128, (c, w, h) => {
+    const gradient = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    gradient.addColorStop(0, '#ffffffd0');
+    gradient.addColorStop(.35, '#ffffff58');
+    gradient.addColorStop(1, '#ffffff00');
+    c.fillStyle = gradient;
     c.fillRect(0, 0, w, h);
-    const strip = c.createLinearGradient(0, 0, w, 0);
-    strip.addColorStop(0, '#7C3AED');
-    strip.addColorStop(.55, '#06B6D4');
-    strip.addColorStop(1, '#EC4899');
-    c.fillStyle = strip;
-    c.fillRect(0, h - 12, w, 12);
-    // Centre mark + wordmark; the mark's visible extent is x 48..464 of its 512 box.
-    const markSize = 214, scale = markSize / 512, markWidth = 416 * scale, gap = 40;
-    c.font = '700 120px system-ui, sans-serif';
-    const word = Math.min(c.measureText('NEXORA').width, 620);
-    const left = Math.max(24, (w - markWidth - gap - word) / 2);
-    drawNexoraMark(c, left - 48 * scale, 150 - 240 * scale, markSize);
-    const textX = left + markWidth + gap;
-    c.textBaseline = 'alphabetic';
-    c.fillStyle = '#f5f3ff';
-    c.fillText('NEXORA', textX, 160, w - textX - 28);
-    c.fillStyle = '#67e8f9';
-    c.font = '600 48px system-ui, sans-serif';
-    c.fillText('S T U D I O', textX + 4, 224, w - textX - 32);
   });
+}
+
+// Pale polished stone with fine veins for lobbies, counters and the forecourt.
+export function stoneTexture() {
+  const texture = canvasTexture(512, 512, (c, w, h) => {
+    c.fillStyle = '#ece8e1';
+    c.fillRect(0, 0, w, h);
+    let seed = 11;
+    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 2600; i++) {
+      c.fillStyle = i % 3 ? '#ffffff' : '#c9c2b6';
+      c.globalAlpha = .05 + random() * .12;
+      c.fillRect(random() * w, random() * h, 1 + random() * 3, 1 + random() * 3);
+    }
+    for (let i = 0; i < 16; i++) {
+      c.globalAlpha = .10 + random() * .13;
+      c.strokeStyle = i % 4 ? '#a39a8c' : '#8d8496';
+      c.lineWidth = .5 + random() * 1.3;
+      const y = random() * h;
+      c.beginPath();
+      c.moveTo(-10, y);
+      c.bezierCurveTo(w * .3, y + (random() - .5) * 190, w * .6, y + (random() - .5) * 190, w + 10, y + (random() - .5) * 150);
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  });
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  return texture;
 }

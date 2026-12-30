@@ -1,5 +1,5 @@
 """Responsive and interaction checks. Private fixtures are restricted to loopback."""
-import argparse, json, csv, io, datetime, threading
+import argparse, json, csv, io, datetime, re, threading
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
@@ -69,7 +69,8 @@ def open_route(path,selector):
 def screen_set(name):
     for width,height in [(320,700),(390,844),(768,1024),(844,390),(1024,768),(1440,900)]:
         page.set_viewport_size(dict(width=width,height=height))
-        page.wait_for_timeout(135)
+        # The side menu of the private pages slides away in .22 s, and its buttons fade after it.
+        page.wait_for_timeout(600 if page.locator('.dash-side').count() else 135)
         if name=='office':
             # Responsive repacking and head projection follow the WebGL resize.
             # Require the new aspect ratio and all markers before testing the layout.
@@ -84,7 +85,8 @@ def screen_set(name):
         bad=page.evaluate("""()=>{
           const list=[...document.querySelectorAll('a,button,textarea,select,input,summary,video,.tools,.pager,article')].filter(n=>{
             const r=n.getBoundingClientRect()
-            if(!r.width||!r.height||n.closest('.opblock-body,.table-container,pre'))return false
+            // The closed side menu waits outside the screen. It is hidden, so nobody can reach it by accident.
+            if(!r.width||!r.height||getComputedStyle(n).visibility==='hidden'||n.closest('.opblock-body,.table-container,pre'))return false
             return r.left< -1||r.right>innerWidth+1
           }).map(n=>[n.tagName,n.className,(n.getAttribute('aria-label')||n.textContent).slice(0,25)])
           if(document.documentElement.scrollWidth>innerWidth+1) list.unshift(document.documentElement.scrollWidth)
@@ -160,6 +162,9 @@ with sync_playwright() as w:
     if local:
         for pattern in ('**/api/site','**/api/admin/control','**/api/session','**/api/projects?*','**/api/admin?*','**/api/profile'):
             page.route(pattern,route_api)
+        # A project page opens its prompt sessions. One empty session is enough here.
+        page.route(re.compile(r'/api/projects/[^/]+/sessions(/sample)?$'),lambda route:route.fulfill(
+            json={'id':'sample','model':'Test model','messages':[]} if route.request.url.endswith('/sample') else [{'id':'sample','model':'Test model'}]))
     else:page.route('**/api/**',route_api)
     try:
         open_route('/office','.fo-badge')
@@ -210,7 +215,8 @@ with sync_playwright() as w:
         check(page.locator('#place').inner_text()=='2 / '+str((page.locator('.roles details').count()+7)//8),'Offline architecture directory pagination')
         page.locator('#filter').fill('Connector')
         check(page.locator('.roles details:visible').count()>0,'Architecture search')
-        open_route('/progress','#rows article')
+        # The live checklist is hidden. Its downloadable copy keeps the same rows and filter.
+        open_route('/requirements-review.html','#rows article')
         screen_set('progress')
         page.locator('#milestone-filter').select_option('verified')
         check(page.locator('#rows article:visible').count()==page.locator('#rows .verified').count(),'Milestone filter')

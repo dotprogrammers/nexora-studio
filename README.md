@@ -10,7 +10,7 @@ The [interactive architecture](https://studio.cuteadmoa.site/architecture) is al
 
 The [homepage](https://studio.cuteadmoa.site/) introduces customer outcomes, three sample projects with downloadable source files and results, and the original video tour. Its navigation leads to examples, the tour, the demo and sign-in. The technical pages remain accessible by direct URL. This separation concerns presentation and does not change permissions.
 
-The [virtual office](https://studio.cuteadmoa.site/office) opens the detailed 29-person simulation. Select a desk or open **Roster** to search, filter and page through the seven departments. Use **Walkthrough** to visit each room, or rotate, zoom and reset the camera. The legacy office selector is retired. Stored layouts retain their branding.
+The [virtual office](https://studio.cuteadmoa.site/office) simulates a 29-person team across seven storeys. Choose **Walkthrough** for a guided tour of 27 stops from the main gate to the roof terrace. Use **Rooms** to jump to a stop or **Walk freely** to explore with the map and elevators. Open **Roster** to find a teammate and view their desk. See the [building guide](docs/building.md) for the floor plan and preview tools.
 
 ### Test a role
 
@@ -31,7 +31,7 @@ The production build also creates a [single-file offline office](https://studio.
 
 ## Access and walkthrough
 
-[Watch the narrated tour](https://studio.cuteadmoa.site/#tour) with 28 chapters and [English captions](https://studio.cuteadmoa.site/studio-tour.vtt). It shows a synthetic workspace. Admins can open [frontend settings](https://studio.cuteadmoa.site/admin#site), [Cindy policy](https://studio.cuteadmoa.site/admin#cindy), [connector drafts](https://studio.cuteadmoa.site/admin#integrations), [audit history](https://studio.cuteadmoa.site/admin#audit) and [activity](https://studio.cuteadmoa.site/admin#reports). Connector drafts do not execute third-party operations.
+[Watch the narrated tour](https://studio.cuteadmoa.site/#tour) with 35 chapters and [English captions](https://studio.cuteadmoa.site/studio-tour.vtt). It shows a synthetic workspace. Admins can open [frontend settings](https://studio.cuteadmoa.site/admin#site), [Cindy policy](https://studio.cuteadmoa.site/admin#cindy), [connector drafts](https://studio.cuteadmoa.site/admin#integrations), [audit history](https://studio.cuteadmoa.site/admin#audit) and [activity](https://studio.cuteadmoa.site/admin#reports). Connector drafts do not execute third-party operations.
 
 The owner can run `python3 docs/studio-access.py /path/outside/repository/owner-guide.html` on the original computer. The guide links to its private sign-in record without reading or embedding it. Keep the guide local.
 
@@ -84,7 +84,7 @@ Serve web/dist and pass only /api/ requests to Laravel on the same origin. Run t
 ## Artifacts
 
 - web/public/architecture.html is the self-contained animated map. Regenerate it with the web build.
-- [The media workflow](docs/media/README.md) records all 28 tour chapters and three replays in isolated browser sessions. Piper and FFmpeg generate the narration, chapter markers and captions. The same local voice reads the three downloadable briefings.
+- [The media workflow](docs/media/README.md) records all 35 tour chapters and three replays in isolated browser sessions. Piper and FFmpeg generate the narration, chapter markers and captions. The same local voice reads the three downloadable briefings.
 - clients contains Capacitor and Electron projects. See clients/VERIFICATION.md for target-specific checks, signing gaps and the Android CI run. Local packages are under clients/dist and intentionally excluded from Git.
 - harness/pack includes the curated licenses and upstream file digests. The review adapter accepts only known role IDs.
 - Update a public milestone using infra/progress.py, commit progress.json, and deploy it. The report refreshes every 30 seconds. It never reads customer workspace data.

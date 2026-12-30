@@ -24,7 +24,7 @@ If Python Playwright is missing, install `qa/requirements.txt` into a project vi
 - Anonymous GET `/api/projects`: HTTP **401**, JSON object. Requests explicitly accept JSON, so an HTML login redirect is not accepted.
 - GET `/api/openapi.json`: HTTP 200, JSON OpenAPI 3.x version, `info` object, nonempty `paths`. This catches accidental SPA fallback HTML; it is not complete schema validation.
 - `/`, `/login`, `/admin`, `/project-runs`: HTTP 200 after any redirects, meaningful visible text, and route-related text. Admin can render a login prompt or redirect to login; protected workflow correctness is outside this anonymous suite.
-- Landing page checks cover the customer benefits, demo and sign-in links, three sample projects, the 28-chapter video and captions, and the absence of the office, system diagrams and technical links.
+- Landing page checks cover the customer benefits, demo and sign-in links, three sample projects, the video with its chapters and captions, and the absence of the office, system diagrams and technical links.
 - Desktop **1440×900**, mobile **390×844**, narrow mobile **320×740**: horizontal document/body overflow sampled at the top, middle, and bottom; full-page screenshot of every route (12 total).
 - Page exceptions, console errors, failed network requests, HTTP errors, attempted mutations, and insecure resource URLs. Anonymous API **401** responses and their automatic browser console messages are expected; other errors fail.
 - HTTPS required for production, certificate verification enabled, same-origin final responses required. No HTTPS certificate bypass. `--allow-http` is restricted to localhost/loopback fixtures.

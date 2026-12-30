@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from PIL import Image, ImageChops
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from acceptance import validate_origin
 
@@ -139,6 +139,138 @@ def scene_snapshot(hero):
     }""")
 
 
+def check_building(page, hero, check, capture):
+    """Exercise the real scene through the same controls in both browser suites."""
+    def camera(action):
+        hero.locator(f'[data-camera="{action}"]').click()
+
+    def stop(name):
+        expect(hero.locator(".fo-stops strong")).to_have_text(name, timeout=20000)
+
+    canvas = hero.locator("canvas[data-people]")
+    picker = hero.locator(".fo-storeys")
+    levels = picker.locator("[data-level]").evaluate_all("rows => rows.map(row => row.dataset.level)")
+    check("roof, numbered floors and ground in descending order",
+          len(levels) >= 7 and levels == ["R"] + [str(n) for n in range(len(levels) - 2, 0, -1)] + ["G"])
+    ground = picker.locator('[data-level="G"]')
+    ground.click()
+    expect(hero).to_have_attribute("data-mode", "level", timeout=15000)
+    expect(canvas).to_have_attribute("data-level", "G")
+    expect(hero.locator('.fo-room-sign[data-room="cafe"]')).to_be_visible(timeout=15000)
+    check("ground floor has room labels without department signs",
+          ground.get_attribute("aria-pressed") == "true" and not hero.locator(".fo-sign").count())
+    rooms = hero.get_by_role("button", name="Rooms", exact=True)
+    directory = hero.get_by_role("dialog", name="Room directory")
+    rooms.click()
+    search = directory.get_by_role("searchbox")
+    expect(search).to_be_focused()
+    names = directory.locator("[data-room]").all_text_contents()
+    check("room directory groups the tour stops by floor", directory.locator("h3").count() == len(levels)
+          and names[:3] == ["Main gate", "Forecourt", "Grand hall"] and names[-1] == "Sky terrace"
+          and DEPARTMENTS <= set(names) and {"CEO office", "Server hall", "Coffee lounge", "Gaming arena"} <= set(names))
+    games_floor = directory.locator('section:has([data-room="gaming"])').get_attribute("data-level")
+    search.press("0")
+    expect(hero).to_have_attribute("data-mode", "level")
+    page.keyboard.press("Escape")
+    expect(directory).to_be_hidden()
+    expect(rooms).to_be_focused()
+    rooms.click()
+    search.fill("CEO")
+    expect(directory.locator("[data-room]")).to_have_count(1)
+    directory.get_by_role("button", name="CEO office", exact=True).click()
+    stop("CEO office")
+    check("search opens a guided room visit", not directory.is_visible() and hero.get_attribute("data-mode") == "tour")
+    camera("walkStop")
+    expect(hero).to_have_attribute("data-mode", "building", timeout=15000)
+    camera("walkStart")
+    stop("Main gate")
+    check("walkthrough starts at the main gate", hero.get_attribute("data-walkthrough") == "true"
+          and canvas.get_attribute("data-room") == "gate")
+    if hero.get_attribute("data-reduced-motion") == "false":
+        camera("walkPause")
+        expect(hero.locator('[data-camera="walkPlay"]')).to_be_enabled()
+        camera("walkPlay")
+        expect(hero.locator('[data-camera="walkPause"]')).to_be_enabled()
+        check("automatic walkthrough resumes", hero.get_attribute("data-mode") == "tour")
+    camera("walkNext")
+    stop("Forecourt")
+    check("next stop shows the forecourt description", "fountain" in hero.locator(".fo-caption").inner_text().lower())
+    # The room name updates at departure. Let the view catch up for the screenshot.
+    if hero.get_attribute("data-reduced-motion") == "false":
+        page.wait_for_timeout(1200)
+    capture("walkthrough")
+    camera("walkPrev")
+    stop("Main gate")
+    check("walkthrough returns to the main gate", hero.locator('[data-camera="walkPrev"]').is_disabled())
+    camera("walkStop")
+    expect(hero).to_have_attribute("data-mode", "building", timeout=15000)
+    camera("freeStart")
+    floor_map = hero.locator(".fo-map")
+    expect(floor_map).to_be_visible(timeout=15000)
+    check("walk freely opens the map", hero.get_attribute("data-mode") == "walk" and floor_map.locator(".fo-map-plan svg").count() == 1)
+    hero.get_by_role("button", name="Hide map").click()
+    expect(floor_map.locator(".fo-map-plan")).to_be_hidden()
+    hero.get_by_role("button", name="Show map").click()
+    expect(floor_map.locator(".fo-map-plan")).to_be_visible()
+    if hero.get_attribute("data-reduced-motion") == "true":
+        # The reduced-motion ride changes floors without waiting for the car.
+        picker.locator(f'[data-level="{games_floor}"]').click()
+        expect(canvas).to_have_attribute("data-level", games_floor, timeout=15000)
+        expect(hero.locator(".fo-elevator")).to_be_visible()
+        floor_map.get_by_role("button", name="Walk to Gaming arena", exact=True).click()
+        expect(canvas).to_have_attribute("data-room", "gaming", timeout=15000)
+        check("elevator and map reach the gaming arena", hero.get_attribute("data-mode") == "walk")
+    else:
+        page.wait_for_timeout(2200)
+    capture("free-walk")
+    page.keyboard.press("Escape")
+    expect(floor_map).to_be_hidden()
+    check("Escape leaves free walk", hero.get_attribute("data-mode") != "walk")
+    camera("reset")
+
+
+def check_access(page, hero, check):
+    """The keyboard names the person it opens, and a new motion setting stops a running tour."""
+    canvas = hero.locator("canvas[data-people]")
+    floors = hero.locator(".fo-storeys")
+    people = lambda: hero.locator(".fo-badge[data-employee]").evaluate_all("tags => tags.map(tag => tag.dataset.employee)")
+    named = []
+    for floor in ("1", "2"):
+        floors.locator(f'[data-level="{floor}"]').click()
+        expect(canvas).to_have_attribute("data-level", floor, timeout=15000)
+        expect(canvas).to_have_attribute("data-still", "true", timeout=15000)
+        canvas.focus()
+        name = canvas.get_attribute("aria-description").split(",")[0]
+        page.keyboard.press("Enter")
+        chosen = hero.locator('.fo-badge[aria-pressed="true"]')
+        expect(chosen).to_have_count(1)
+        person = chosen.get_attribute("data-employee")
+        row = hero.locator(f'.fo-roster [data-seat-id="{person}"] .fo-name').evaluate("item => item.firstChild.textContent.trim()")
+        named.append([floor, name, row, person in people()])
+        drawer = hero.locator("dialog.fo-drawer")
+        if drawer.is_visible():
+            page.keyboard.press("Escape")
+            drawer.wait_for(state="hidden")
+    check("keyboard opens the person it names on every floor", all(name == row and seen for _, name, row, seen in named), named)
+    hero.locator('[data-camera="reset"]').click()
+    if hero.get_attribute("data-reduced-motion") == "true":
+        return
+    hero.locator('[data-camera="walkStart"]').click()
+    expect(canvas).to_have_attribute("data-room", "gate", timeout=20000)
+    expect(canvas).to_have_attribute("data-still", "true", timeout=20000)
+    page.emulate_media(reduced_motion="reduce")
+    expect(hero).to_have_attribute("data-reduced-motion", "true")
+    page.wait_for_timeout(700)
+    first = pixels(canvas)
+    page.wait_for_timeout(900)
+    moved = sum(ImageChops.difference(first, pixels(canvas)).convert("L").histogram()[6:])
+    check("reduced motion stops a running tour", moved <= 3 and canvas.get_attribute("data-room") == "gate", moved)
+    page.emulate_media(reduced_motion="no-preference")
+    expect(hero).to_have_attribute("data-reduced-motion", "false")
+    hero.locator('[data-camera="walkStop"]').click()
+    expect(hero).to_have_attribute("data-mode", "building", timeout=15000)
+
+
 def check_scene(page, out, label, expected, departments, reduced, report):
     def check(name, condition, detail=None):
         report["checks"].append({"name": name, "passed": bool(condition), "detail": detail})
@@ -237,6 +369,13 @@ def check_scene(page, out, label, expected, departments, reduced, report):
         page.screenshot(path=str(out / (label + "-selection.png")))
     if drawer.count():
         if drawer.is_visible():
+            hero.get_by_role('button', name='View desk', exact=True).click()
+            drawer.wait_for(state='hidden')
+            expect(hero).to_have_attribute('data-mode', 'desk', timeout=15000)
+            check('view desk opens the selected desk', hero.get_attribute('data-mode') == 'desk')
+            hero.locator('[data-camera="reset"]').click()
+            expect(hero.locator('.fo-badge')).to_have_count(expected, timeout=15000)
+            hero.get_by_role('button', name='Team roster', exact=True).click()
             page.keyboard.press('Escape')
             drawer.wait_for(state='hidden')
         def camera(name):
@@ -253,16 +392,9 @@ def check_scene(page, out, label, expected, departments, reduced, report):
         camera('rotateRight')
         check('orbit changes the camera',abs(float(hero.get_attribute('data-rotation')))>1)
         camera('reset')
-        camera('walkStart')
-        stop = hero.locator('.fo-stops strong')
-        check('walkthrough first department',stop.inner_text() in rooms,stop.inner_text())
-        first_stop = stop.inner_text()
-        camera('walkNext')
-        check('walkthrough next department',stop.inner_text() in rooms and stop.inner_text()!=first_stop)
-        page.screenshot(path=str(out / (label + "-walkthrough.png")))
-        camera('walkPrev')
-        check('walkthrough previous department',stop.inner_text()==first_stop)
-        camera('walkStop')
+        check_building(page, hero, check, lambda name: page.screenshot(path=str(out / f"{label}-{name}.png")))
+        check_access(page, hero, check)
+        expect(hero.locator('.fo-badge')).to_have_count(expected, timeout=15000)
         check('exit restores full team',hero.get_attribute('data-walkthrough')=='false' and
               canvas.get_attribute('data-people')==str(expected) and hero.locator('.fo-badge').count()==expected)
     hero.get_by_role("button", name="Focus", exact=True).click()
@@ -270,7 +402,7 @@ def check_scene(page, out, label, expected, departments, reduced, report):
     page.keyboard.press("Escape")
     page.wait_for_timeout(250)
     check("Escape exits focus view", not page.locator(".full-office.fo-expanded").count())
-    check("single public floor", not page.get_by_role("button", name="Working view", exact=True).count()
+    check("single public office", not page.get_by_role("button", name="Working view", exact=True).count()
           and not page.locator(".floor-return,.team-floor").count())
 
 

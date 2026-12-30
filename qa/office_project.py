@@ -18,14 +18,20 @@ errors=[]
 def api(route):
     requested=urlsplit(route.request.url)
     if route.request.method!='GET':
-        errors.append('Unexpected write')
+        errors.append('Unexpected write '+requested.path)
         return route.abort()
     if requested.path=='/api/session':
         data={'user':{'admin':False,'name':'QA'},'settings':{'allow_ai':False}}
+    elif requested.path=='/api/site':
+        data={}
     elif requested.path=='/api/projects':
         data=[model]
+    elif requested.path.endswith('/sessions'):
+        data=[{'id':'sample','model':'Test'}]
+    elif requested.path.endswith('/sessions/sample'):
+        data={'id':'sample','model':'Test','messages':[]}
     else:
-        errors.append('Unexpected API request')
+        errors.append('Unexpected API request '+requested.path)
         return route.abort()
     route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
 

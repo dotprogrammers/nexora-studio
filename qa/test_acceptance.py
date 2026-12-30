@@ -7,7 +7,7 @@ import tempfile
 import threading
 import unittest
 
-from acceptance import Suite, validate_origin
+from acceptance import CHAPTERS, Suite, validate_origin
 
 
 class FixtureHandler(BaseHTTPRequestHandler):
@@ -53,7 +53,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
                            '<a download href="/source">Source</a><a download href="/output">Results</a></section>'
                            '<section id="tour"><video style="width:240px" src="/studio-tour.mp4" preload="none">'
                            '<track kind="captions" src="/studio-tour.vtt"></video><select>'
-                           + '<option>Chapter</option>' * 28 + '</select></section>')
+                           + '<option>Chapter</option>' * CHAPTERS + '</select></section>')
                 if bad:
                     landing += '<a href="/architecture">Architecture</a>'
             body = ("<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"

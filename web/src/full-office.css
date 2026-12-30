@@ -48,11 +48,11 @@
   background: var(--fo-surface); box-shadow: 0 15px 42px #05050520;
 }
 .full-office .fo-toolbar {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 8px; padding: 7px max(2.5%, (100% - 1840px) / 2); align-items: center;
-  background: linear-gradient(105deg, #202225, #181a1e 45%, #202022); border-bottom: 1px solid var(--fo-line);
+  background: linear-gradient(105deg, #191e33, #12182b 45%, #1b1f37); border-bottom: 1px solid var(--fo-line);
 }
-.fo-scope, .fo-camera, .fo-walk, .fo-stops, .fo-stops > div, .fo-drawer-bar { display: flex; align-items: center; gap: 7px }
+.fo-scope, .fo-camera, .fo-walk, .fo-drawer-bar { display: flex; align-items: center; gap: 7px }
 .fo-walk { justify-self: end }
 .fo-toolbar button { min-height: 44px; white-space: nowrap; font-size: 13px }
 .fo-toolbar button[aria-pressed=true] { color: #c4b5fd; background: #a78bfa18; border-color: #a78bfa53 }
@@ -60,16 +60,11 @@
 .fo-toolbar .fo-tour { color: #ddd6fe; border-color: #c4b5fd55; background: linear-gradient(105deg, #a78bfa20, #67e8f90a); border-radius: 12px }
 .fo-toolbar .fo-tour svg, .fo-scope button:first-child svg { color: var(--fo-accent) }
 .fo-toolbar button > svg { width: 17px; height: 17px }
-.fo-camera { gap: 1px; border-radius: 12px; padding: 2px; border: 1px solid #ffffff1c; background: #0b1021; box-shadow: inset 0 1px 4px #0003 }
+.fo-camera { justify-self: center; gap: 1px; border-radius: 12px; padding: 2px; border: 1px solid #ffffff1c; background: #0b1021; box-shadow: inset 0 1px 4px #0003 }
 .fo-camera button, .fo-stops button, .fo-drawer-bar button { width: 44px; min-height: 44px; padding: 0; flex: none; background: none; border-color: transparent; border-radius: 8px }
 .fo-camera button:hover:not(:disabled), .fo-stops button:hover:not(:disabled) { color: #c4b5fd; background: #a78bfa17; border-color: transparent }
 .fo-camera i { width: 1px; height: 19px; background: var(--fo-line); margin: 0 5px }
 .fo-zoom { width: 52px; font: 500 12px/1.3 Martian, monospace; text-align: center; color: #faf6f0 }
-.fo-stops { grid-column: 1 / -1; justify-self: center; gap: 12px; max-width: 100%; min-width: 0; border-top: 1px solid #ffffff17; padding-top: 5px }
-.fo-stops > div { min-width: 0; gap: 10px; justify-content: center }
-.fo-stops span { color: #c4b5fd; font: 500 10px/1.25 Martian, monospace; white-space: nowrap }
-.fo-stops strong { font: 590 16px/1.2 Hubot, Host, system-ui; text-align: center; overflow-wrap: anywhere }
-.fo-stops button { border-color: #ffffff26; border-radius: 50% }
 .fo-transport { gap: 7px; flex: none }
 .fo-counts { gap: clamp(18px, 2.2cqw, 36px); color: #cdc8c5; font-size: 13px; line-height: 1.3 }
 .fo-counts > span { display: grid; gap: 4px; white-space: nowrap }
@@ -77,6 +72,8 @@
 .full-office .fo-counts > span:first-child, .full-office .fo-counts > span:first-child b { color: #84edc2 }
 .fo-counts > span:first-child b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px #70efbd88 }
 .fo-counts > span + span { border-left: 1px solid #ffffff25; padding-left: clamp(18px, 2.2cqw, 36px) }
+.fo-viewport { position: relative; display: flex; flex-direction: column; min-width: 0 }
+.fo-expanded .fo-viewport { flex: 1 1 0 }
 .fo-stage {
   flex: auto; min-width: 0; position: relative; isolation: isolate; overflow: hidden;
   /* Leave room for the site header, title and controls on short desktop screens. */
@@ -93,18 +90,27 @@
 .fo-scene { z-index: 1 }
 .fo-scene canvas { display: block; max-width: 100% }
 .fo-wait { display: grid; place-items: center; color: #e6ddd4; font-size: 14px }
+.fo-inactive { inset: auto auto 14px 50%; transform: translateX(-50%); padding: 9px 14px; border-radius: 10px; background: #10172bea; color: #fff; z-index: 3; pointer-events: none; white-space: nowrap }
 .fo-annotations { z-index: 2; pointer-events: none }
 .fo-annotations .fo-leaders { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #f7eccecc; stroke-width: 1.1; filter: drop-shadow(0 1px 1px #181615); overflow: visible }
-.fo-annotations .fo-badge, .fo-sign {
-  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+/* Keep the visible numbers above all neighboring touch targets. */
+.fo-annotations .fo-badge {
+  position: absolute; width: 44px; height: 44px; margin: -22px; pointer-events: auto;
+  padding: 0; border: 0; background: none;
+}
+.fo-annotations .fo-badge:hover:not(:disabled) { background: none }
+.fo-annotations .fo-number { position: relative; z-index: 2 }
+.fo-sign { position: absolute; transform: translate(-50%, -50%) }
+.fo-annotations .fo-number, .fo-sign {
+  white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   border-radius: 7px; font: 600 10px/1 Martian, ui-monospace, monospace;
   color: #fffbf4; background: #101419f5; border: 1px solid #ffffff47;
   box-shadow: 0 2px 6px #12100e45; letter-spacing: -.025em; padding: 0;
 }
-.fo-annotations .fo-badge { pointer-events: auto; border-color: color-mix(in srgb, var(--fo-state) 60%, #17191c) }
-.fo-annotations .fo-badge:hover:not(:disabled), .fo-annotations .fo-badge:focus-visible { background: #282a2d; border-color: white; z-index: 3 }
-.fo-annotations .fo-badge[aria-pressed=true] { z-index: 2; outline: 2px solid #a78bfa; outline-offset: 1px; box-shadow: 0 0 13px #7C3AED96; background: #312753 }
+.fo-annotations .fo-number { border-color: color-mix(in srgb, var(--fo-state) 60%, #17191c) }
+.fo-annotations .fo-badge:hover .fo-number, .fo-annotations .fo-badge:focus-visible .fo-number { background: #282a2d; border-color: white; z-index: 3 }
+.fo-annotations .fo-badge[aria-pressed=true] .fo-number { z-index: 2; outline: 2px solid #a78bfa; outline-offset: 1px; box-shadow: 0 0 13px #7C3AED96; background: #312753 }
 .fo-annotations .fo-badge .fo-status svg { width: 12px; height: 12px; stroke-width: 2.5 }
 .fo-annotations .fo-sign {
   background: #171b1ee8; color: var(--room); border-radius: 4px; border: 1px solid #ffffff32;
@@ -234,10 +240,9 @@
   .fo-camera i { margin: 0 3px }
   .fo-scope button, .fo-walk button { padding-inline: 10px }
 }
-@container office (max-width: 900px) {
+@container office (max-width: 960px) {
   .full-office .fo-toolbar { grid-template-columns: 1fr auto; gap: 7px; padding: 8px 2.5% }
   .fo-camera { grid-row: 2; grid-column: 1 / -1; justify-self: center; width: fit-content; max-width: 100% }
-  .fo-stops { padding-top: 6px; margin: 0 }
   .fo-playback { flex-wrap: wrap; gap: 10px }
   .fo-legend { gap: 8px 15px }
   .fo-stage { height: max(400px, 70cqw) }
@@ -250,7 +255,7 @@
   .full-office .fo-counts b { font-size: 18px }
   .fo-counts > span:first-child b::after { display: none }
   .fo-head .fo-eyeline { font-size: 9px; margin-bottom: 5px }
-  .fo-stage { height: max(340px, 78cqw) }
+  .fo-stage { height: max(400px, 78cqw) }
   .fo-legend .fo-status { font-size: 11px }
   .fo-playback { padding: 12px 3% 15px }
   .fo-stage .fo-hover { padding: 10px 12px; width: min(260px, calc(100% - 16px)) }
@@ -261,22 +266,20 @@
   .fo-playback { display: grid; grid-template-columns: minmax(0, 1fr) }
   .fo-transport { width: 100% }
   .fo-transport .fo-play { flex: auto }
-  .fo-stage { height: max(300px, 84cqw) }
+  .fo-stage { height: max(390px, 92cqw) }
   .fo-legend { gap: 8px 12px; padding-inline: 12px }
   .fo-scope { gap: 6px }
   .fo-scope button, .fo-walk button { font-size: 12px; padding: 7px 9px; gap: 5px }
 }
 @container office (max-width: 390px) {
-  .fo-scope button:first-child svg, .fo-scope button:last-child svg { display: none }
+  .fo-walk button svg { display: none }
   .full-office .fo-toolbar { padding-inline: 4px }
-  .fo-toolbar .fo-scope button, .fo-walk button { padding-inline: 8px }
+  .fo-toolbar .fo-walk button { padding-inline: 6px }
   .fo-camera { width: 100%; justify-content: space-between; gap: 0 }
   .fo-camera i { display: none }
   .fo-zoom { width: 40px; font-size: 11px }
   .fo-counts { font-size: 12px; gap: 9px }
   .fo-counts > span + span { padding-left: 9px }
-  .fo-stops { gap: 6px }
-  .fo-stops > div { gap: 6px }
 }
 @media (max-width: 739px) {
   .full-office .fo-drawer { inset: auto 0 0; margin: 0 auto; width: min(100%, 540px); height: min(96dvh, 860px); border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom) }
@@ -322,12 +325,13 @@
   .fo-directory select { appearance: auto }
 }
 @container fo-stage (max-width: 529px) {
-  .fo-annotations .fo-badge { font-size: 9px; gap: 1px; border-radius: 5px }
+  .fo-annotations .fo-number { font-size: 9px; gap: 1px; border-radius: 5px }
   .fo-annotations .fo-badge .fo-status svg { width: 9px; height: 9px }
   .fo-annotations .fo-sign { font-size: 9px; padding: 2px 3px; border-radius: 4px }
-  .fo-annotations .fo-badge[aria-pressed=true] { outline-width: 1px }
+  .fo-annotations .fo-badge[aria-pressed=true] .fo-number { outline-width: 1px }
 }
-.fo-annotations .fo-badge:focus-visible { z-index: 4; outline: 2px solid #fff; outline-offset: 1px }
+.fo-annotations .fo-badge:focus-visible { outline: none }
+.fo-annotations .fo-badge:focus-visible .fo-number { z-index: 4; outline: 2px solid #fff; outline-offset: 1px }
 .fo-inspect:focus-visible { outline-offset: -3px }
 @media (prefers-reduced-motion: reduce) {
   .full-office *, .full-office *::before, .full-office *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }

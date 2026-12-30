@@ -1,0 +1,232 @@
+.full-office {
+  --fo-glass: linear-gradient(120deg, #19213be8, #0c1227ed);
+  --fo-glass-line: 1px solid #ddd6fe42;
+  --fo-shadow: 0 8px 30px #070b1c38, inset 0 1px 0 #ffffff0a;
+}
+.fo-toolbar .fo-free { color: #a5f3fc; border-color: #67e8f947; background: #67e8f90a }
+.fo-walk button[aria-pressed=true], .fo-walk button[aria-pressed=true]:hover:not(:disabled) { color: #10172b; background: #ddd6fe }
+.fo-walk .fo-tour[aria-pressed=true] svg { color: inherit }
+.fo-storeys, .fo-guide, .fo-walk-guide, .fo-map, .full-office .fo-room-directory {
+  border: var(--fo-glass-line); border-radius: 16px; background: var(--fo-glass);
+  color: #f8faff; box-shadow: var(--fo-shadow); backdrop-filter: blur(16px);
+}
+.fo-storeys, .fo-guide, .fo-walk-guide, .fo-map, .fo-joystick { position: absolute; z-index: 3 }
+.fo-storeys {
+  top: 50%; left: 16px; transform: translateY(-50%); padding: 5px;
+  display: flex; flex-direction: column; gap: 1px; max-height: calc(100% - 24px);
+}
+.fo-storeys button, .fo-elevator button {
+  width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; background: none;
+  position: relative; font: 520 14px Martian, monospace; color: #e5e8fd;
+}
+.fo-storeys button:first-child svg { width: 20px; height: 20px }
+.fo-storeys button[aria-pressed=true], .fo-storeys button[aria-pressed=true]:hover:not(:disabled) {
+  background: linear-gradient(120deg, #d5caff, #a7edff); color: #10172b; font-weight: 730;
+  box-shadow: 0 0 12px #9de9ff2e;
+}
+.fo-storeys button span {
+  display: none; position: absolute; left: calc(100% + 12px); padding: 6px 10px;
+  border-radius: 8px; background: #10172be8; color: #fff; font: 550 12px/1.25 Host, system-ui;
+  border: var(--fo-glass-line); white-space: nowrap; pointer-events: none;
+}
+.fo-storeys button:is(:hover, :focus-visible, [aria-pressed=true]) span { display: block }
+.fo-annotations .fo-room-sign {
+  position: absolute; z-index: 1; transform: translate(-50%, -50%); height: 44px; padding: 0 7px;
+  pointer-events: auto; background: transparent; border: none; gap: 2px; font-size: 12px;
+}
+.fo-annotations .fo-room-sign::before {
+  content: ''; position: absolute; z-index: -1; inset: 8px 0; background: #0c1329ed;
+  border-radius: 8px; border: 1px solid var(--room); box-shadow: 0 1px 6px #080b1933;
+}
+.fo-annotations .fo-room-sign:hover:not(:disabled) { background: transparent }
+.fo-room-sign:hover::before, .fo-room-sign:focus-visible::before { background: #312753 }
+.fo-room-sign span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.fo-room-sign svg { color: var(--room); width: 12px }
+
+.full-office .fo-room-directory {
+  position: fixed; inset: auto; margin: 0; padding: 0; width: min(330px, 32vw);
+  max-width: calc(100vw - 24px); max-height: calc(100dvh - 16px); overflow: hidden;
+  background: linear-gradient(130deg, #1a223cf7, #0c1227fa); color-scheme: dark;
+}
+.fo-room-directory::backdrop { background: #04091842 }
+.fo-room-directory > div { display: flex; flex-direction: column; height: 100%; padding: 6px 13px 9px }
+.fo-room-directory header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 5px 4px }
+.full-office .fo-room-directory h2 { font: 630 20px/1.2 Hubot, Host, system-ui; letter-spacing: -.03em }
+.fo-room-directory header button { width: 44px; height: 44px; padding: 0; background: none; border: none }
+.fo-room-directory label { position: relative; display: flex; align-items: center; margin-bottom: 8px }
+.fo-room-directory label svg { position: absolute; left: 12px; color: #c4b5fd }
+.fo-room-directory input[type=search] {
+  width: 100%; min-width: 0; height: 44px; padding: 0 10px 0 36px; font: 460 16px Host, system-ui;
+  color: white; background: #080e20c7; border: 1px solid #ffffff32; border-radius: 10px;
+}
+.fo-room-directory input::placeholder { color: #b9bfd1 }
+.fo-room-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #626581 transparent }
+.fo-room-list section { padding: 0 4px 6px; border-top: 1px solid var(--fo-line) }
+.full-office .fo-room-list h3 { color: #c4b5fd; font: 550 11px/1.45 Martian, monospace; padding: 13px 6px 3px }
+.fo-room-list button { white-space: normal; width: 100%; min-height: 44px; justify-content: start; text-align: left; padding: 6px; background: none; border-color: transparent }
+.fo-room-list button::before { content: ''; background: var(--room); width: 4px; height: 14px; border-radius: 3px; flex: none; margin-right: 4px }
+.fo-room-list button svg { margin-left: auto; color: #aab3cc }
+.fo-room-list p { font-size: 14px; padding: 14px 5px; color: #ced3e4 }
+
+.fo-guide, .fo-walk-guide {
+  left: 50%; bottom: 16px; transform: translateX(-50%); width: fit-content;
+  max-width: calc(100% - 176px); display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+}
+.fo-guide { width: min(780px, 100% - 176px) }
+.fo-stops { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0 }
+.fo-stops > div { display: grid; gap: 4px; flex: 1; text-align: center }
+.fo-stops span { color: #c4b5fd; font: 510 10px/1.4 Martian, monospace }
+.fo-stops strong { font: 610 17px/1.2 Hubot, Host, system-ui; overflow-wrap: anywhere }
+.fo-stops button { border-radius: 50%; border-color: #ffffff36 }
+.fo-stops button:last-child { color: #67e8f9; background: #67e8f913; border-color: #67e8f944 }
+.fo-caption { flex: 1; min-width: 0; padding: 2px 0 2px 16px; border-left: 1px solid #ffffff30; font: 450 13px/1.38 Host, system-ui }
+.fo-caption b { display: block; color: #a5f3fc; font-weight: 610; margin-bottom: 3px }
+.fo-caption p, .fo-walk-guide p { color: #e1e6f8 }
+.fo-views { display: flex; margin: 1px 0 -7px -5px }
+.fo-views button { width: 30px; min-height: 28px; height: 28px; padding: 0; background: none; border: none; border-radius: 8px }
+.fo-views button::before { content: ''; width: 20px; height: 5px; border-radius: 3px; background: #ffffff45 }
+.fo-views button:hover:not(:disabled) { background: none }
+.fo-views button:hover::before { background: #c4b5fd }
+.fo-views button[aria-pressed=true]::before { background: linear-gradient(90deg, #c4b5fd, #67e8f9) }
+.fo-walk-guide { justify-content: center; flex-wrap: wrap; padding: 12px 15px; gap: 8px 15px }
+.fo-walk-guide strong { display: flex; align-items: center; gap: 6px; font: 590 15px Host, system-ui }
+.fo-walk-guide svg { color: #67e8f9 }
+.fo-walk-guide p { font: 480 13px/1.45 Host, system-ui; text-align: center }
+.fo-walk-guide p span + span { display: none }
+.fo-elevator { display: flex; align-items: center; gap: 2px; max-width: 100%; overflow: auto }
+.fo-elevator button { border-color: #ffffff24 }
+.fo-elevator button:focus-visible, .fo-storeys button:focus-visible { outline-offset: -3px; outline-color: currentColor }
+
+.fo-map { right: 14px; top: 14px; padding: 0 10px 10px; width: 286px }
+.fo-map .fo-map-toggle { width: 100%; min-height: 44px; padding: 0; background: none; border: none; color: #d3c9ff; font: 510 11px Martian, monospace }
+.fo-map-toggle[aria-expanded=true] svg:last-child { margin-left: auto }
+.fo-map-toggle:focus-visible { outline-offset: -3px }
+.fo-stage .fo-map:has([aria-expanded=false]) { width: 46px; padding: 0 }
+.fo-map-plan { position: relative }
+.fo-map-plan svg { display: block; width: 100%; height: auto; overflow: visible }
+.fo-map-plan button {
+  position: absolute; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; padding: 0;
+  background: none; border-color: transparent; font: 560 10px Host, system-ui; text-shadow: 0 1px 3px #0b1121;
+}
+.fo-map-plan text { font-family: Host, system-ui; font-weight: 640; paint-order: stroke; stroke: #10182b; stroke-width: .24 }
+.fo-map[data-outside=true] { width: 220px }
+.fo-map-plan button[aria-current] { border-bottom: 2px solid #a5f3fc }
+.fo-map-plan button:focus-visible { outline-offset: -3px }
+.fo-joystick {
+  display: none; bottom: 18px; left: 20px; width: 104px; height: 104px;
+  touch-action: none; user-select: none; border-radius: 50%; border: 1px solid #dedbff87;
+  background: radial-gradient(#0e1525a8, #131f38ab); box-shadow: var(--fo-shadow);
+}
+.fo-joystick i { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(125deg, #ddd6fe, #67e8f9); box-shadow: 0 3px 10px #0c102b87 }
+@media (any-pointer: coarse) {
+  .fo-joystick { display: grid; place-items: center }
+  .fo-walk-guide p span:first-child { display: none }
+  .fo-walk-guide p span + span { display: inline }
+}
+@container office (min-width: 821px) and (max-width: 1190px) {
+  .fo-guide, .fo-walk-guide { left: auto; right: 20px; transform: none; max-width: calc(100% - 220px) }
+}
+@container office (min-width: 621px) {
+  .fo-storeys[data-long=true] { overflow-y: auto; scrollbar-width: thin }
+  .fo-storeys[data-long=true] button:is(:hover,:focus-visible,[aria-pressed=true]) { width: auto; padding-inline: 10px }
+  .fo-storeys[data-long=true] button span { position: static; padding: 0; color: inherit; background: none; border: none }
+}
+@container office (max-width: 960px) {
+  .fo-guide { gap: 10px; padding: 10px }
+  .fo-caption { padding-inline-start: 10px; font-size: 12px }
+  .fo-stops strong { font-size: 15px }
+  .fo-joystick { left: 78px }
+}
+@container office (max-width: 820px) {
+  .full-office .fo-room-directory { width: 300px }
+  .fo-guide, .fo-walk-guide {
+    position: static; transform: none; width: 100%; max-width: none; border-radius: 0; border-inline: none;
+    border-bottom: none; backdrop-filter: none; background: #10162c;
+  }
+}
+@container office (max-width: 620px) {
+  .fo-scene { --headroom: 62px }                 /* the floor picker covers the top of the picture */
+  .fo-storeys {
+    top: 9px; left: 9px; flex-direction: row; max-width: calc(100% - 18px); transform: none;
+    overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 13px; padding: 4px;
+  }
+  .fo-storeys button { min-width: 44px; width: auto; padding: 0 9px }
+  .fo-storeys button span { position: static; padding: 0; color: inherit; background: none; border: none }
+  .fo-map[data-outside=true] { width: 178px }
+  .fo-scope button { width: 44px; padding: 0 }
+  .fo-scope span { display: none }
+  .fo-map { top: 72px; right: 9px; width: 244px; padding: 0 8px 8px }
+  .fo-joystick { left: 16px; bottom: 16px }
+  .fo-guide { flex-direction: column; gap: 6px; padding: 8px 12px 10px }
+  .fo-stops { width: 100%; gap: 4px }
+  .fo-caption { width: 100%; padding: 0; border: none; text-align: center }
+  .fo-views { justify-content: center; margin: 0 0 -6px }
+  .fo-views button { width: 40px; min-height: 34px; height: 34px }
+  .fo-views button::before { width: 26px }
+  .fo-caption b { margin-bottom: 1px }
+  .fo-walk-guide { gap: 5px; padding: 8px }
+  .fo-elevator { order: 1 }
+}
+@container office (max-width: 529px) {
+  .fo-annotations .fo-room-sign { font-size: 10px; padding: 0 4px }
+  .fo-annotations .fo-room-sign::before { inset: 10px 0 }
+  .fo-toolbar .fo-walk button { gap: 4px }
+  .fo-toolbar .fo-walk { gap: 4px }
+}
+@container office (max-width: 440px) {
+  .fo-walk button svg { display: none }
+  .fo-toolbar .fo-walk button { padding-inline: 6px }
+}
+@media (hover: none) {
+  .fo-storeys button:hover:not([aria-pressed=true],:focus-visible) span { display: none }
+}
+@container office (max-width: 480px) {
+  /* Every floor fits on a phone. The name of the open floor hangs below the row. Taller buildings scroll. */
+  .fo-storeys:not([data-long=true]) { right: 9px; gap: 0; overflow: visible }
+  .fo-storeys:not([data-long=true]) button { flex: 1 1 0; min-width: 0; padding: 0; position: static }
+  .fo-storeys:not([data-long=true]) button span {
+    position: absolute; left: 0; top: calc(100% + 6px); padding: 6px 10px; color: #fff;
+    background: #10172be8; border: var(--fo-glass-line);
+  }
+  .fo-storeys:not([data-long=true]) button:not([data-camera=level]) span { display: none }
+}
+@container office (max-width: 350px) {
+  .fo-walk-guide { padding-inline: 4px }
+  .fo-elevator { gap: 0 }
+  .fo-elevator svg { display: none }
+  .fo-toolbar .fo-walk button { padding-inline: 4px; font-size: 11px }
+  .fo-toolbar .fo-scope { gap: 3px }
+  .fo-stops strong { font-size: 14px }
+}
+/* A phone held sideways: one row of controls above, everything else over the picture. */
+@media (max-height: 550px) and (orientation: landscape) {
+  .full-office.fo-expanded .fo-toolbar { grid-template-columns: auto 1fr auto; padding: 4px 12px }
+  .full-office.fo-expanded .fo-camera { grid-area: auto; width: fit-content }
+  .fo-expanded .fo-scope button { width: 44px; padding: 0 }
+  .fo-expanded .fo-scope span { display: none }
+  .fo-expanded .fo-scene { --headroom: 0px }
+  .fo-expanded .fo-storeys, .fo-expanded .fo-storeys:not([data-long=true]) {
+    top: 8px; bottom: 8px; left: 12px; right: auto; transform: none; flex-direction: column; max-height: none; overflow: auto; scrollbar-width: none;
+  }
+  .fo-expanded .fo-storeys button, .fo-expanded .fo-storeys:not([data-long=true]) button { flex: 1 0 auto; width: 44px; min-width: 44px; height: 28px; padding: 0 }
+  .fo-expanded .fo-storeys button span, .fo-expanded .fo-storeys:not([data-long=true]) button span { display: none }
+  .fo-expanded .fo-guide, .fo-expanded .fo-walk-guide {
+    position: absolute; left: 78px; right: 12px; bottom: 8px; transform: none; width: auto; max-width: none;
+    border: var(--fo-glass-line); border-radius: 14px; background: var(--fo-glass); backdrop-filter: blur(16px);
+  }
+  .fo-expanded .fo-guide { flex-direction: row; gap: 12px; padding: 4px 12px }
+  .fo-expanded .fo-stops { width: auto; gap: 7px }
+  .fo-expanded .fo-caption { width: auto; padding: 0 0 0 12px; border-left: 1px solid #ffffff30; text-align: left }
+  .fo-expanded .fo-caption b + p, .fo-expanded .fo-walk-guide p { display: none }
+  .fo-expanded .fo-views { justify-content: start; margin: 0 0 -6px -5px }
+  .fo-expanded .fo-joystick { left: 78px; bottom: 12px }
+  .fo-expanded .fo-walk-guide { left: 196px; width: fit-content; padding: 4px 12px; min-height: 46px }
+  .fo-expanded .fo-map { top: 8px; right: 12px; width: 250px }
+  .fo-expanded .fo-map[data-outside=true] { width: 178px }
+}
+@media (max-height: 550px) and (max-width: 780px) and (orientation: landscape) {
+  .fo-expanded .fo-camera :is([data-camera=rotateLeft], [data-camera=rotateRight], i), .fo-expanded .fo-walk button svg { display: none }
+}
+@media (max-height: 550px) and (max-width: 640px) and (orientation: landscape) {
+  .fo-expanded .fo-camera > :not([data-camera=reset], button[aria-pressed]) { display: none }
+}

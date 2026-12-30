@@ -1,10 +1,12 @@
-import React, { Component, Suspense, lazy, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { Component, Suspense, lazy, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight, Check, CirclePause, CircleStop, Clock3, Coffee, CornerDownRight,
-  Crosshair, Maximize2, Minimize2, Pause, Play, Power, RotateCcw, SkipForward, Square,
-  Search, ChevronDown, Zap, Plus, Minus, RotateCw, Scan, Footprints, ChevronLeft, ChevronRight, X, ListTree,
+  Crosshair, Pause, Play, Power, RotateCcw, SkipForward, Square,
+  Search, ChevronDown, Zap, UsersRound, ChevronLeft, ChevronRight, X, ListTree,
 } from 'lucide-react'
 import './full-office.css'
+import { buildingPlan } from './department-scene/building/program.js'
+import { CameraTools, StoreyPicker, WalkGuide, WalkMap } from './BuildingControls.jsx'
 
 const DepartmentScene = lazy(() => import('./DepartmentScene.jsx'))
 const states = { Active: Zap, Idle: Coffee, Inactive: Power, Paused: CirclePause, Stopped: CircleStop, Completed: Check, Pending: Clock3 }
@@ -15,7 +17,7 @@ const shortName = person => person.name.replace(/\s+agent$/i, '')
 const beatDuration = 9000
 const deliverables = ['Routing brief','Booking rules','Calendar prototype','Reservation form','Capacity checks','Offline test notes','Access review','Waitlist test results','Store preview pack','Launch calendar','Release guide','Skill proposal','Feedback request']
 const motionPreference = '(prefers-reduced-motion: reduce)'
-const overview = { zoom: 1, rotation: 0, walkthrough: false, department: null }
+const overview = { zoom: 1, rotation: 0, mode: 'building', level: null, room: null, walkthrough: false }
 
 // This fictional booking flow only references people in the supplied directory.
 const storyboard = [
@@ -91,9 +93,10 @@ function markerOffsets(step) {
 const compactOffsets = markerOffsets(4), desktopOffsets = markerOffsets(6)
 
 // Keep callouts anchored to heads without piling up on a narrow projection.
-function annotationLayout(points, rooms, width, height, showSigns) {
+function annotationLayout(points, rooms, width, height, showSigns, floor) {
   if (!width || !height || !points.length) return { seats: [], signs: [] }
   const compact = width < 530
+  const left = width > 620 ? 76 : 0, top = width > 620 ? 0 : 68
   const w = compact ? 26 : 40, h = compact ? 16 : 22
   const occupied = [], seats = [], signs = []
   const project = new Map()
@@ -102,15 +105,18 @@ function annotationLayout(points, rooms, width, height, showSigns) {
     if (!(p.x > 0 && p.x < 100 && p.y > 0 && p.y < 100)) continue
     const point = { x: p.x * width / 100, y: p.y * height / 100 }
     project.set(p.id, point)
-    occupied.push({ ...point, w: compact ? 6 : 13, h: compact ? 6 : 13 })
+    if (!String(p.id).startsWith('room:')) occupied.push({ ...point, w: compact ? 6 : 13, h: compact ? 6 : 13 })
   }
-  const clamp = (n, size, edge) => Math.max(size / 2 + 2, Math.min(edge - size / 2 - 2, n))
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n))
   function place(x, y, bw, bh) {
-    x = clamp(x, bw, width)
-    y = clamp(y, bh, height)
+    // The visible badge can be smaller than its touch target near a stage edge.
+    const marginX = Math.max(22, bw / 2) + 2, marginY = Math.max(22, bh / 2) + 2
+    const x0 = left + marginX, x1 = width - marginX, y0 = top + marginY, y1 = height - marginY
+    x = clamp(x, x0, x1)
+    y = clamp(y, y0, y1)
     let best, score = Infinity
     function consider(cx, cy, distance) {
-      if (cx < bw / 2 + 2 || cx > width - bw / 2 - 2 || cy < bh / 2 + 2 || cy > height - bh / 2 - 2) return
+      if (cx < x0 || cx > x1 || cy < y0 || cy > y1) return
       let cost = distance
       for (const item of occupied) {
         const overlapX = (item.w + bw) / 2 + 1.5 - Math.abs(cx - item.x)
@@ -127,11 +133,11 @@ function annotationLayout(points, rooms, width, height, showSigns) {
     // Dense views can exhaust nearby slots. Place the sign in the nearest clear
     // margin with its leader, instead of covering a workstation.
     if (score >= 10000) {
-      for (let cx = bw / 2 + 2; cx <= width - bw / 2 - 2; cx += 4) {
-        for (const cy of [bh / 2 + 2, height - bh / 2 - 2]) consider(cx, cy, Math.hypot(cx - x, cy - y))
+      for (let cx = x0; cx <= x1; cx += 4) {
+        for (const cy of [y0, y1]) consider(cx, cy, Math.hypot(cx - x, cy - y))
       }
-      for (let cy = bh / 2 + 2; cy <= height - bh / 2 - 2; cy += 4) {
-        for (const cx of [bw / 2 + 2, width - bw / 2 - 2]) consider(cx, cy, Math.hypot(cx - x, cy - y))
+      for (let cy = y0; cy <= y1; cy += 4) {
+        for (const cx of [x0, x1]) consider(cx, cy, Math.hypot(cx - x, cy - y))
       }
     }
     if (!best) best = { x, y, w: bw, h: bh }
@@ -157,6 +163,16 @@ function annotationLayout(points, rooms, width, height, showSigns) {
       const pos = place(x, y, signWidth, compact ? 17 : 21)
       const anchorY = heads.reduce((sum, p) => sum + p.y, 0) / heads.length
       signs.push({ ...pos, name: room.name, color: room.color, anchorX: x, anchorY, displaced: Math.hypot(x - pos.x, y - pos.y) > 25 })
+    }
+  }
+  if (floor) {
+    for (const room of floor) {
+      const anchor = project.get('room:' + room.id)
+      if (!anchor) continue
+      const signWidth = Math.min(compact ? 128 : 174, 32 + room.name.length * (compact ? 5.5 : 6.8))
+      const pos = place(anchor.x, anchor.y, signWidth, 44)
+      signs.push({ ...pos, id: room.id, name: room.name, color: room.accent, anchorX: anchor.x, anchorY: anchor.y,
+        displaced: Math.hypot(anchor.x - pos.x, anchor.y - pos.y) > 28 })
     }
   }
   return { seats, signs }
@@ -189,19 +205,21 @@ function HoverCard({ person, seat, current, size, tooltipId }) {
   </div>
 }
 
-function SceneBadges({ rooms, byId, numbers, selectedId, inspect, showSigns, points, size, hovered, onHover, current }) {
+function SceneBadges({ rooms, byId, numbers, selectedId, inspect, showSigns, floor, points, size, hovered, onHover, current, command }) {
   const tooltipId = useId()
-  const { seats, signs } = useMemo(() => annotationLayout(points, rooms, size.width, size.height, showSigns),
-    [points, rooms, size, showSigns])
-  if (!seats.length) return null
+  const { seats, signs } = useMemo(() => annotationLayout(points, rooms, size.width, size.height, showSigns, floor),
+    [points, rooms, size, showSigns, floor])
+  if (!seats.length && !signs.length) return null
   const hoveredSeat = seats.find(s => s.id === hovered)
   return <div className="fo-annotations" aria-label="Workstation markers">
     <svg className="fo-leaders" aria-hidden="true" width={size.width} height={size.height}>
-      {signs.filter(s => s.displaced).map(s => <path key={s.name} stroke={s.color} strokeDasharray="2 3" opacity=".8"
+      {signs.filter(s => s.displaced).map(s => <path key={s.id || s.name} stroke={s.color} strokeDasharray="2 3" opacity=".8"
         d={`M${s.x},${s.y} L${s.anchorX},${s.anchorY}`}/>)}
       {seats.map(s => <line key={s.id} x1={s.x} y1={s.y} x2={s.head.x} y2={s.head.y}/>)}
     </svg>
-    {signs.map(s => <span key={s.name} className="fo-sign" title={s.name}
+    {signs.map(s => s.id ? <button type="button" key={s.id} className="fo-room-sign" data-room={s.id}
+      title={s.name} onClick={() => command('walkTo', s.id)} style={{ left: s.x, top: s.y, width: s.w, '--room': s.color }}>
+      <span>{s.name}</span><ChevronRight/></button> : <span key={s.name} className="fo-sign" title={s.name}
       style={{ left: s.x, top: s.y, width: s.w, height: s.h, '--room': s.color }}>{s.name}</span>)}
     {seats.map(s => {
       const person = byId.get(s.id)
@@ -210,8 +228,10 @@ function SceneBadges({ rooms, byId, numbers, selectedId, inspect, showSigns, poi
         aria-label={label} aria-pressed={selectedId === s.id} aria-describedby={hovered === s.id ? tooltipId : undefined}
         onPointerEnter={event => { if (event.pointerType !== 'touch') onHover(s.id) }} onPointerLeave={() => onHover(null)}
         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) onHover(s.id) }} onBlur={() => onHover(null)}
-        style={{ left: s.x, top: s.y, width: s.w, height: s.h }} onClick={() => inspect(s.id)}>
-        {number(numbers.get(s.id))}<Status value={person.status} compact/>
+        style={{ left: s.x, top: s.y }} onClick={() => inspect(s.id)}>
+        <span className="fo-number" style={{ width: s.w, height: s.h }}>
+          {number(numbers.get(s.id))}<Status value={person.status} compact/>
+        </span>
       </button>
     })}
     {hoveredSeat && <HoverCard person={byId.get(hoveredSeat.id)} seat={hoveredSeat} {...{ current, size, tooltipId }}/>}
@@ -232,44 +252,6 @@ function FloorPlan({ rooms, selectedId, numbers, inspect }) {
   </div>
 }
 
-function CameraTools({ camera, command, disabled, focus, setFocus, expand, rooms }) {
-  const focusLabel = focus ? 'Exit focus' : 'Focus'
-  const walking = camera.walkthrough
-  const stop = rooms.findIndex(room => room.name === camera.department)
-  const control = (action, label, Icon, key) => <button type="button" title={label} aria-label={label}
-    data-camera={action} aria-keyshortcuts={key} disabled={(disabled && action !== 'reset') ||
-      (action === 'walkPrev' && stop === 0) || (action === 'walkNext' && stop === rooms.length - 1)}
-    onClick={() => command(action)}><Icon aria-hidden="true"/></button>
-  return <>
-    <div className="fo-camera" role="group" aria-label="Office camera">
-      {control('zoomOut', 'Zoom out', Minus, '-')}
-      <output className="fo-zoom" aria-label="Zoom level" aria-live="off">{Math.round(camera.zoom * 100)}%</output>
-      {control('zoomIn', 'Zoom in', Plus, '+')}
-      <i aria-hidden="true"/>
-      {control('rotateLeft', 'Rotate left', RotateCcw, '[')}
-      {control('rotateRight', 'Rotate right', RotateCw, ']')}
-      <i aria-hidden="true"/>
-      {control('reset', 'Reset view', Scan, '0')}
-      <button type="button" ref={expand} aria-pressed={focus} title={focusLabel} aria-label={focusLabel}
-        onClick={() => setFocus(v => !v)}>{focus ? <Minimize2/> : <Maximize2/>}</button>
-    </div>
-    <div className="fo-walk">
-      <button type="button" className="fo-tour" disabled={disabled && !walking}
-        data-camera={walking ? 'walkStop' : 'walkStart'} aria-label={walking ? 'Stop walkthrough' : 'Start walkthrough'}
-        title={walking ? 'Stop walkthrough' : 'Tour all departments'} aria-pressed={walking}
-        onClick={() => command(walking ? 'walkStop' : 'walkStart')}>
-        {walking ? <Square/> : <Footprints/>}{walking ? 'Stop tour' : 'Walkthrough'}
-      </button>
-    </div>
-    {walking && <div className="fo-stops" role="group" aria-label="Walkthrough stops">
-      {control('walkPrev', 'Previous stop', ChevronLeft)}
-      <div aria-live="polite"><span>{stop < 0 ? 'Tour' : number(stop) + ' / ' + String(rooms.length).padStart(2, '0')}</span>
-        <strong>{camera.department || 'All departments'}</strong></div>
-      {control('walkNext', 'Next stop', ChevronRight)}
-    </div>}
-  </>
-}
-
 const initialRoster = { query: '', department: '', status: '', size: 'all', page: 0 }
 const searchable = text => text.toLowerCase().replace(/[-_/&.]+/g, ' ').trim()
 
@@ -279,6 +261,23 @@ function RosterSelect({ label, value, onChange, children }) {
     <ChevronDown aria-hidden="true"/>
   </div>
 }
+
+const Legend = memo(function Legend() {
+  return <div className="fo-legend" aria-label="Status legend">{Object.keys(states).map(value => <Status key={value} value={value}/>)}</div>
+})
+
+const Drawer = memo(function Drawer({ drawer, drawerId, closeDrawer, showDesk, person, ...props }) {
+  return <dialog className="fo-drawer" id={drawerId} ref={drawer} onClose={closeDrawer}
+    onKeyDown={event => { if (event.key === 'Escape' && event.target.type === 'search') { event.preventDefault(); drawer.current.close() } }}
+    onClick={event => { if (event.target === event.currentTarget) drawer.current.close() }} aria-label="Team roster and agent details">
+    <div className="fo-drawer-bar"><span><ListTree/>Agent details</span>
+      <button type="button" className="fo-show-desk" onClick={showDesk} disabled={!person} data-camera="desk">
+        <Crosshair/>View desk</button>
+      <button type="button" aria-label="Close roster" onClick={() => drawer.current.close()}><X/></button>
+    </div>
+    {person && <Inspector person={person} {...props}/>}
+  </dialog>
+})
 
 function Inspector({ person, byId, numbers, rooms, inspect, current, mode, stageIndex, steps, open }) {
   const parent = byId.get(person.parentId)
@@ -410,9 +409,13 @@ export default function FullOffice({ employees = [], hero, intro }) {
   const headingId = useId()
   const drawerId = useId()
   const root = useRef(null), stage = useRef(null), expand = useRef(null)
+  const joystick = useRef({ x: 0, y: 0 })
+  const plan = useMemo(() => buildingPlan(employees.map(person => person.department)), [employees])
   const drawer = useRef(null), rosterButton = useRef(null), returnFocus = useRef(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [cameraCommand, setCameraCommand] = useState(null), [camera, setCamera] = useState(overview)
+  const floor = useMemo(() => camera.mode === 'level' && plan.stops.filter(room => room.level === camera.level),
+    [camera.mode, camera.level, plan])
   const [hovered, setHovered] = useState(null)
   const [points, setPoints] = useState([]), [size, setSize] = useState({ width: 0, height: 0 })
   const [fallback, setFallback] = useState(false), [focus, setFocus] = useState(false)
@@ -448,6 +451,7 @@ export default function FullOffice({ employees = [], hero, intro }) {
   const rooms = useMemo(() => groupByRoom(people), [people])
   const working = people.filter(p => p.status === 'Active').length
   const visibleTeam = useMemo(() => activeOnly ? people.filter(p => p.status === 'Active') : people, [people, activeOnly])
+  const only = useMemo(() => activeOnly ? new Set(visibleTeam.map(person => person.id)) : null, [activeOnly, visibleTeam])
   const displayedRooms = useMemo(() => activeOnly ? groupByRoom(visibleTeam) : rooms, [rooms, visibleTeam, activeOnly])
   const displayedId = visibleTeam.some(p => p.id === selectedId) ? selectedId : visibleTeam[0]?.id
   const inspect = useCallback(id => {
@@ -463,43 +467,61 @@ export default function FullOffice({ employees = [], hero, intro }) {
       setDrawerOpen(true)
     }
   }, [inspect])
-  function closeDrawer() {
+  const closeDrawer = useCallback(() => {
     setDrawerOpen(false)
     const target = returnFocus.current
     if (target === stage.current) (target.querySelector('canvas') || target).focus({ preventScroll: true })
     else if (target?.isConnected && target !== document.body) target.focus({ preventScroll: true })
     else rosterButton.current?.focus({ preventScroll: true })
-  }
-  function showDesk() {
-    command('reset')
+  }, [])
+  const onHover = useCallback(id => {
+    if (!drawer.current?.open) setHovered(id)
+  }, [])
+  const command = useCallback((action, value) => {
+    setHovered(null)
+    if (['reset', 'walkStart', 'walkStop', 'walkTo', 'freeStart'].includes(action)) {
+      setActiveOnly(false)
+      setChosen(null)
+    }
+    setCameraCommand(prev => ({ seq: (prev?.seq || 0) + 1, action, value }))
+    if (action === 'freeStart' || action === 'elevator') {
+      stage.current?.querySelector('canvas')?.focus({ preventScroll: true })
+    }
+  }, [])
+  const onPlace = useCallback(({ level, room }) => {
+    if (room) command('walkTo', room)
+    else command('level', level)
+  }, [command])
+  const person = byId.get(displayedId || selectedId)
+  const showDesk = useCallback(() => {
+    command('desk', person.id)
     setChosen(person.id)
     returnFocus.current = stage.current
     drawer.current.close()
     stage.current.scrollIntoView({ block: 'nearest', behavior: 'instant' })
-  }
-  const onHover = useCallback(id => {
-    if (!drawer.current?.open) setHovered(id)
-  }, [])
-  const reportCamera = useCallback(({ zoom, rotation, walkthrough, department }) => {
-    // Scene reports are throttled during movement. Publish settled stops immediately,
-    // including when reduced motion means there is no following animation frame.
-    const rounded = { zoom: Math.round(zoom * 100) / 100, rotation: Math.round(rotation), walkthrough, department }
-    setCamera(prev => prev.zoom === rounded.zoom && prev.rotation === rounded.rotation &&
-      prev.walkthrough === walkthrough && prev.department === department ? prev : rounded)
-  }, [])
-  const command = useCallback(action => {
-    setHovered(null)
-    if (action === 'reset' || action === 'walkStart' || action === 'walkStop') {
-      setActiveOnly(false)
-      setChosen(null)
+  }, [command, person])
+  useLayoutEffect(() => {
+    if (!focus && (camera.mode === 'tour' || camera.mode === 'walk')) {
+      stage.current.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     }
-    setCameraCommand(prev => ({ seq: (prev?.seq || 0) + 1, action }))
-  }, [])
+  }, [camera.mode, camera.nearElevator, focus])
+  useEffect(() => {
+    if (camera.mode !== 'walk') return
+    function exitWalk(event) {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      event.stopPropagation()
+      command('freeStop')
+    }
+    document.addEventListener('keydown', exitWalk, true)
+    return () => document.removeEventListener('keydown', exitWalk, true)
+  }, [camera.mode, command])
   function cameraKeys(event) {
-    if (event.defaultPrevented || drawer.current?.open || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.defaultPrevented || drawer.current?.open || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest('dialog, input, select, textarea, [contenteditable]')) return
     if (event.key === 'Escape') { setHovered(null); return }
     const action = { '-': 'zoomOut', '+': 'zoomIn', '=': 'zoomIn', '[': 'rotateLeft', ']': 'rotateRight', 0: 'reset' }[event.key]
-    if (action && !fallback && visibleTeam.length) { event.preventDefault(); command(action) }
+    if (action && !fallback) { event.preventDefault(); command(action) }
   }
   const reportLayout = useCallback(layout => {
     // A paused first frame can arrive before the browser delivers its resize event.
@@ -514,8 +536,8 @@ export default function FullOffice({ employees = [], hero, intro }) {
   }, [])
   const handleFallback = useCallback(value => {
     setFallback(value)
-    if (value) { setHovered(null); reportCamera(overview) }
-  }, [reportCamera])
+    if (value) { setHovered(null); setCamera(overview) }
+  }, [])
 
   useEffect(() => {
     const query = window.matchMedia(motionPreference)
@@ -540,7 +562,7 @@ export default function FullOffice({ employees = [], hero, intro }) {
     document.body.style.overflow = 'hidden'
     expand.current?.focus({ preventScroll: true })
     function keys(event) {
-      if (drawer.current?.open) return
+      if (event.defaultPrevented || root.current.querySelector('dialog[open]')) return
       if (event.key === 'Escape') { setFocus(false); return }
       if (event.key !== 'Tab') return
       const controls = [...root.current.querySelectorAll('button:enabled,[tabindex="0"]')].filter(el => el.getClientRects().length)
@@ -582,16 +604,16 @@ export default function FullOffice({ employees = [], hero, intro }) {
   const ended = finished || mode === 'stopped'
   const action = ended ? 'Replay' : mode === 'running' ? 'Pause' : 'Play'
   const ActionIcon = ended ? RotateCcw : mode === 'running' ? Pause : Play
-  const person = byId.get(displayedId || selectedId)
   const currentOwner = current?.owner
   return <section id="office" ref={root} className={'full-office' + (focus ? ' fo-expanded' : '')}
     onKeyDown={cameraKeys} aria-labelledby={headingId} data-playback={finished ? 'finished' : mode} data-reduced-motion={reduce}
+    data-mode={camera.mode} data-level={camera.level} data-room={camera.room}
     data-walkthrough={camera.walkthrough} data-zoom={camera.zoom} data-rotation={camera.rotation}>
     <header className="fo-head">
       <div>
-        <div className="fo-eyeline"><span>Simulation</span>Nexora Studio</div>
+        <div className="fo-eyeline"><span>Simulation</span>Nexora Studio · {plan.levels.length} floors</div>
         <h1 id={headingId}>{hero || 'The whole studio, in motion'}</h1>
-        <p>{intro || 'Follow a sample booking project across departments. Select a numbered seat to explore a role.'}</p>
+        <p>{intro || 'Walk from the main gate to the sky terrace. Select a numbered desk to explore a role.'}</p>
       </div>
       <div className="fo-head-tools">
         <div className="fo-counts"><span><b>{working}</b> active</span><span><b>{people.length}</b> total</span><span><b>{rooms.length}</b> departments</span></div>
@@ -602,26 +624,35 @@ export default function FullOffice({ employees = [], hero, intro }) {
         <div className="fo-toolbar">
           <div className="fo-scope">
             <button type="button" ref={rosterButton} aria-controls={drawerId} aria-expanded={drawerOpen}
-              aria-haspopup="dialog" aria-label="Team roster" disabled={!person} onClick={() => openInspector()}>
-              <ListTree/>Roster</button>
-            <button type="button" aria-pressed={activeOnly} onClick={() => {
-              command('reset'); setActiveOnly(!activeOnly)
-            }}><Zap/>{activeOnly ? 'Show everyone' : 'Active only'}</button>
+              aria-haspopup="dialog" aria-label="Team roster" disabled={!person} onClick={() => openInspector()} title="Team roster">
+              <ListTree/><span>Roster</span></button>
+            <button type="button" aria-pressed={activeOnly} aria-label={activeOnly ? 'Show everyone' : 'Active only'}
+              title={activeOnly ? 'Show everyone' : 'Active only'} onClick={() => setActiveOnly(!activeOnly)}>
+              {activeOnly ? <UsersRound/> : <Zap/>}<span>{activeOnly ? 'Show everyone' : 'Active only'}</span></button>
           </div>
-          <CameraTools {...{ camera, command, focus, setFocus, expand, rooms }} disabled={fallback || !visibleTeam.length}/>
+          <CameraTools {...{ command, focus, setFocus, expand, stage, plan }} disabled={fallback}
+            mode={camera.mode} zoom={camera.zoom}/>
         </div>
-        <div className="fo-stage" ref={stage} tabIndex={-1} data-zoomed={camera.zoom !== 1} onPointerLeave={() => onHover(null)}>
-          {activeOnly && !visibleTeam.length ? <div className="fo-wait" role="status">No active agents · {finished ? 'Complete' : mode === 'paused' ? 'Paused' : 'Stopped'}</div> :
-          fallback ? <FloorPlan {...{ rooms: displayedRooms, selectedId: displayedId, numbers, inspect: openInspector }}/> :
-          people.length ? <SceneBoundary onFallback={handleFallback}>
-            <Suspense fallback={<div className="fo-wait" role="status">Preparing the studio…</div>}>
-              <div className="fo-scene"><DepartmentScene employees={visibleTeam} selectedId={displayedId} onSelect={openInspector}
-                cameraCommand={cameraCommand} onCameraChange={reportCamera} onHover={onHover} zoomed={false}
-                paused={!running || reduce} onLayout={reportLayout} onFallback={handleFallback} transfer={transfer}/></div>
-              <SceneBadges {...{ rooms: displayedRooms, byId, numbers, selectedId: displayedId, inspect: openInspector,
-                showSigns: !camera.walkthrough, points, size, hovered, onHover, current }}/>
-            </Suspense>
-          </SceneBoundary> : <div className="fo-wait" role="status">No roles configured.</div>}
+        <div className="fo-viewport">
+          <div className="fo-stage" ref={stage} tabIndex={-1} data-zoomed={camera.zoom !== 1} onPointerLeave={() => onHover(null)}>
+            {fallback ? <FloorPlan {...{ rooms: displayedRooms, selectedId: displayedId, numbers, inspect: openInspector }}/> :
+              <SceneBoundary onFallback={handleFallback}>
+                <Suspense fallback={<div className="fo-wait" role="status">Preparing the studio…</div>}>
+                  <div className="fo-scene"><DepartmentScene employees={people} only={only} selectedId={displayedId} onSelect={openInspector}
+                    cameraCommand={cameraCommand} onCameraChange={setCamera} onHover={onHover} zoomed={false}
+                    onPlace={onPlace} joystick={joystick} paused={reduce || mode === 'paused' || mode === 'stopped' || !visible}
+                    onLayout={reportLayout}
+                    onFallback={handleFallback} transfer={transfer}/></div>
+                  <SceneBadges {...{ rooms: displayedRooms, byId, numbers, selectedId: displayedId, inspect: openInspector,
+                    showSigns: camera.mode === 'building', floor,
+                    points, size, hovered, onHover, current, command }}/>
+                  <StoreyPicker {...{ plan, command }} level={camera.level} mode={camera.mode}/>
+                  {camera.mode === 'walk' && <WalkMap {...{ plan, command, camera, joystick }}/>}
+                </Suspense>
+              </SceneBoundary>}
+            {activeOnly && !visibleTeam.length && <div className="fo-wait fo-inactive" role="status">No active agents · {finished ? 'Complete' : mode === 'paused' ? 'Paused' : 'Stopped'}</div>}
+          </div>
+          {!fallback && <WalkGuide {...{ camera, plan, command, reduce }}/>}
         </div>
         <div className="fo-playback">
           <div className="fo-step">
@@ -644,16 +675,9 @@ export default function FullOffice({ employees = [], hero, intro }) {
           <div className="fo-progress" aria-hidden="true"><i ref={progress}/></div>
         </div>
       </div>
-      <dialog className="fo-drawer" id={drawerId} ref={drawer} onClose={closeDrawer}
-        onClick={event => { if (event.target === event.currentTarget) drawer.current.close() }} aria-label="Team roster and agent details">
-        <div className="fo-drawer-bar"><span><ListTree/>Agent details</span>
-          <button type="button" className="fo-show-desk" onClick={showDesk} disabled={!person}>
-            <Crosshair/>View desk</button>
-          <button type="button" aria-label="Close roster" onClick={() => drawer.current.close()}><X/></button>
-        </div>
-        {person && <Inspector {...{ person, byId, numbers, rooms, inspect, current, mode, stageIndex: index, steps, open: drawerOpen }}/>}
-      </dialog>
-      <div className="fo-legend" aria-label="Status legend">{Object.keys(states).map(value => <Status key={value} value={value}/>)}</div>
+      <Drawer {...{ drawer, drawerId, closeDrawer, showDesk, person, byId, numbers, rooms, inspect, current, mode,
+        stageIndex: index, steps, open: drawerOpen }}/>
+      <Legend/>
     </div>
     {!focus && <details className="fo-history"><summary>Simulation handoffs · {Math.max(0, Math.min(index, steps.length - 1))} of {Math.max(0, steps.length - 1)}</summary>
       <ol>{steps.slice(0,-1).map((item,i)=><li key={item.title} aria-current={index===i ? 'step' : undefined}>

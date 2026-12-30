@@ -9,7 +9,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
-from full_office import DEPARTMENTS, fixture as office_fixture, image_metrics, pixels
+from full_office import DEPARTMENTS, check_building, fixture as office_fixture, image_metrics, pixels
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "homepage-fixtures"
@@ -147,7 +147,10 @@ class Probe:
           for (const e of document.querySelectorAll('select,button,input:not([type=hidden]),[role=combobox],dialog[open],[role=listbox],nav.open')) {
             const b=e.getBoundingClientRect(),s=getComputedStyle(e);
             if(!b.width||!b.height||s.visibility==='hidden'||s.opacity==='0'||b.bottom<0||b.top>innerHeight)continue;
-            if(b.x < -2 || b.right > innerWidth+2)bad=true;
+            // Offscreen floors in the horizontal picker are reachable by scrolling the rail.
+            const rail=e.closest('.fo-storeys,.fo-elevator');
+            const bounds=rail?.getBoundingClientRect()||b;
+            if(bounds.x < -2 || bounds.right > innerWidth+2)bad=true;
             if(e.matches('dialog[open],nav.open,[role=listbox]') && (b.top< -2 || b.bottom>innerHeight+2))bad=true
           }return bad
         }""")
@@ -280,13 +283,18 @@ class Probe:
         camera("reset")
         self.check(abs(float(hero.get_attribute("data-rotation"))) < 1 and
                    abs(float(hero.get_attribute("data-zoom")) - 1) < .01, "camera reset")
-        camera("walkStart")
-        stop = hero.locator(".fo-stops strong")
-        first = stop.inner_text()
-        camera("walkNext")
-        self.check(first in DEPARTMENTS and stop.inner_text() in DEPARTMENTS and stop.inner_text() != first,
-                   "walkthrough changes departments")
-        camera("walkStop")
+        if self.a.fixture:
+            # The synthetic runner fixture models just two department stops.
+            camera("walkStart")
+            stop = hero.locator(".fo-stops strong")
+            first = stop.inner_text()
+            camera("walkNext")
+            self.check(first in DEPARTMENTS and stop.inner_text() in DEPARTMENTS and stop.inner_text() != first,
+                       "fixture changes departments")
+            camera("walkStop")
+        else:
+            self.step = "building navigation"
+            check_building(p, hero, lambda name, condition: self.check(condition, name), self.screen)
         p.wait_for_function("()=>document.querySelector('.full-office canvas')?.dataset.people==='29'")
         self.step = "roster filters"
         button(hero, "Team roster").click()
