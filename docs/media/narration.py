@@ -50,7 +50,7 @@ def cues(line, start, end):
 
 def say(voice, line):
     # Stress the middle syllable. Keep the written brand unchanged in captions.
-    spoken = line.replace('Nexora', 'Nex-ora').replace('’',"'").replace('API','A P I').replace('Dev Ops','Dev ops')
+    spoken = line.replace('Nexora', 'Nex-ora').replace('’',"'").replace('API','A P I').replace('CEO','C E O').replace('Dev Ops','Dev ops')
     config = SynthesisConfig(length_scale=1.00, noise_scale=.54, noise_w_scale=.52)
     chunks = list(voice.synthesize(spoken, syn_config=config))
     assert chunks and all(c.sample_rate==RATE for c in chunks)

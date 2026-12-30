@@ -6,8 +6,11 @@ function clock(t){
   return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 }
 
+const length = chapters.at(-1).end
+
 // Visitor-facing labels keep every chapter and its original seek time.
 const visitorChapters = {
+ office: 'Your studio building', focus: 'Meet a specialist', working: 'See who is active',
  architecture: 'What each review covers', lab: 'Compare design choices',
  plugins: 'Connect your tools', directory: 'Find a specialist',
  plan: 'Review responsibilities', blueprint: 'Review the proposed design',
@@ -47,9 +50,9 @@ export default function GuidedTour({landing=false}){
  }
  return <section className="section video guided-tour" id="tour" aria-labelledby="tour-title">
    <div>
-    <div className="eyebrow"><MonitorPlay aria-hidden="true"/>{landing ? 'Video tour · 5 min 51 sec' : '03 / Guided tour'}</div>
+    <div className="eyebrow"><MonitorPlay aria-hidden="true"/>{landing ? `Video tour · ${Math.floor(length/60)} min ${Math.floor(length%60)} sec` : '03 / Guided tour'}</div>
     <h2 id="tour-title">{landing ? 'See a project take shape.' : 'Explore Nexora Studio'}</h2>
-    <p>{landing ? 'Follow a sample project in Nexora Studio. Jump to creating a brief, requesting a change or sharing a report.' : 'Tour the virtual office, follow a sample project from intake to review, and explore the administrator controls. All project and account details are fictional.'}</p>
+    <p>{landing ? 'Walk through the Nexora building, then follow a sample project. Jump to creating a brief, requesting a change or sharing a report.' : 'Walk through the seven-floor Nexora building, follow a sample project from intake to review, and explore the administrator controls. All project and account details are fictional.'}</p>
     <label>Jump to a chapter
      <select aria-label="Walkthrough chapter" value={current} onChange={e=>jump(Number(e.target.value))}>
       {chapters.map(({id,start,title},i)=><option key={id} value={i}>{clock(start)} · {landing ? visitorChapters[id] || title : title}</option>)}

@@ -1,170 +1,212 @@
 [
   {
     "id": "office",
-    "title": "The full office",
+    "title": "The Nexora building",
     "start": 0.0,
-    "end": 11.48
+    "end": 13.8
   },
   {
-    "id": "focus",
-    "title": "People and departments",
-    "start": 11.48,
-    "end": 23.68
+    "id": "gate",
+    "title": "Main gate and forecourt",
+    "start": 13.8,
+    "end": 25.44
+  },
+  {
+    "id": "welcome",
+    "title": "Reception, café and security",
+    "start": 25.44,
+    "end": 39.32
+  },
+  {
+    "id": "elevator",
+    "title": "Glass elevators",
+    "start": 39.32,
+    "end": 49.16
+  },
+  {
+    "id": "departments",
+    "title": "Department rooms",
+    "start": 49.16,
+    "end": 63.12
+  },
+  {
+    "id": "infrastructure",
+    "title": "Server hall and operations",
+    "start": 63.12,
+    "end": 76.36
+  },
+  {
+    "id": "break",
+    "title": "Games, coffee and wellness",
+    "start": 76.36,
+    "end": 90.88
+  },
+  {
+    "id": "executive",
+    "title": "CEO office and boardroom",
+    "start": 90.88,
+    "end": 105.28
   },
   {
     "id": "walk",
-    "title": "Walk through the departments",
-    "start": 23.68,
-    "end": 33.52
+    "title": "Walk on your own",
+    "start": 105.28,
+    "end": 116.6
+  },
+  {
+    "id": "focus",
+    "title": "People and desks",
+    "start": 116.6,
+    "end": 128.56
   },
   {
     "id": "working",
     "title": "Filter the team",
-    "start": 33.52,
-    "end": 45.76
+    "start": 128.56,
+    "end": 140.8
   },
   {
     "id": "architecture",
     "title": "Delivery architecture",
-    "start": 45.76,
-    "end": 59.08
+    "start": 140.8,
+    "end": 154.12
   },
   {
     "id": "lab",
     "title": "Service architecture lab",
-    "start": 59.08,
-    "end": 70.2
+    "start": 154.12,
+    "end": 165.24
   },
   {
     "id": "plugins",
     "title": "Lifecycle and connectors",
-    "start": 70.2,
-    "end": 81.28
+    "start": 165.24,
+    "end": 176.32
   },
   {
     "id": "directory",
     "title": "Agent directory",
-    "start": 81.28,
-    "end": 93.8
+    "start": 176.32,
+    "end": 188.84
   },
   {
     "id": "replays",
     "title": "Recorded projects",
-    "start": 93.8,
-    "end": 107.08
+    "start": 188.84,
+    "end": 202.12
   },
   {
     "id": "login",
     "title": "Demo and private sign-in",
-    "start": 107.08,
-    "end": 121.4
+    "start": 202.12,
+    "end": 216.44
   },
   {
     "id": "profile",
     "title": "Profile and models",
-    "start": 121.4,
-    "end": 132.96
+    "start": 216.44,
+    "end": 228.0
   },
   {
     "id": "intake",
     "title": "Create a project",
-    "start": 132.96,
-    "end": 146.68
+    "start": 228.0,
+    "end": 241.72
   },
   {
     "id": "private",
     "title": "Project office",
-    "start": 146.68,
-    "end": 157.08
+    "start": 241.72,
+    "end": 252.12
   },
   {
     "id": "plan",
     "title": "Assignments and decisions",
-    "start": 157.08,
-    "end": 170.48
+    "start": 252.12,
+    "end": 265.52
   },
   {
     "id": "blueprint",
     "title": "Review a project blueprint",
-    "start": 170.48,
-    "end": 183.44
+    "start": 265.52,
+    "end": 278.48
   },
   {
     "id": "starter",
     "title": "Prepare starter source",
-    "start": 183.44,
-    "end": 198.88
+    "start": 278.48,
+    "end": 293.92
   },
   {
     "id": "feedback",
     "title": "Feedback and revision",
-    "start": 198.88,
-    "end": 208.04
+    "start": 293.92,
+    "end": 303.08
   },
   {
     "id": "documents",
     "title": "Documents and reports",
-    "start": 208.04,
-    "end": 224.2
+    "start": 303.08,
+    "end": 319.24
   },
   {
     "id": "admin",
     "title": "Administrator access",
-    "start": 224.2,
-    "end": 239.08
+    "start": 319.24,
+    "end": 334.12
   },
   {
     "id": "frontend",
     "title": "Frontend settings",
-    "start": 239.08,
-    "end": 251.72
+    "start": 334.12,
+    "end": 346.76
   },
   {
     "id": "cindy",
     "title": "Cindy management",
-    "start": 251.72,
-    "end": 265.96
+    "start": 346.76,
+    "end": 361.0
   },
   {
     "id": "connectors",
     "title": "Third-party services",
-    "start": 265.96,
-    "end": 275.72
+    "start": 361.0,
+    "end": 370.76
   },
   {
     "id": "stores",
     "title": "Store publishing",
-    "start": 275.72,
-    "end": 287.84
+    "start": 370.76,
+    "end": 382.88
   },
   {
     "id": "audit",
     "title": "Change history",
-    "start": 287.84,
-    "end": 299.6
+    "start": 382.88,
+    "end": 394.64
   },
   {
     "id": "members",
     "title": "Members and project settings",
-    "start": 299.6,
-    "end": 310.2
+    "start": 394.64,
+    "end": 405.24
   },
   {
     "id": "activity",
     "title": "Project reports",
-    "start": 310.2,
-    "end": 323.12
+    "start": 405.24,
+    "end": 418.16
   },
   {
     "id": "swagger",
     "title": "API documentation",
-    "start": 323.12,
-    "end": 339.36
+    "start": 418.16,
+    "end": 434.4
   },
   {
     "id": "progress",
     "title": "Requirements and next steps",
-    "start": 339.36,
-    "end": 350.88
+    "start": 434.4,
+    "end": 445.92
   }
 ]

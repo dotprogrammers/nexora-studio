@@ -23,6 +23,7 @@ Set `NEXORA_VOICE` to the local model path on another workstation. The configura
 
 - Edit `walkthrough.json` for the tour and `replays.json` for the three replay scripts. The written name stays “Nexora Studio”. The speech engine receives a pronunciation hint.
 - `scenes.py` performs the actions. `graphics.py` creates the cover and chapter bar. `record.py` uses the actual speech durations for both the chapter menu and the MP4 chapter track.
+- Scenes inside the 3D building are drawn frame by frame. `record.py` stops the page’s clock, moves it forward by one video frame and takes a picture, so the walk stays smooth on a slow computer. These scenes call `studio.hold()` first and wait with `studio.rest()`. The times in `scenes.py` are seconds of the finished video.
 - `screenshots.py` refreshes the office illustrations in the historical reports. Original pilot dates and test counts stay separate from the capture date.
 - `bundles.py` renders the PDFs, presentation, captions, video and manifest for each sample ZIP. It uses the same renderer as the private briefing worker. Edit the supplied PDF, Word or Markdown brief separately if the original project requirements change.
 
@@ -33,6 +34,8 @@ python docs/media/record.py --only office focus prd replays
 python docs/media/record.py --package
 npm --prefix web run build
 ```
+
+To package the tour without touching the finished replays, name any tour chapter: `python docs/media/record.py --package --only office`. Replays that are not named stay as they are.
 
 ## Check a release
 

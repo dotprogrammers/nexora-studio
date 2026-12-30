@@ -38,7 +38,7 @@ def fixture(stage='scope_review', key=None):
 
 
 class Studio:
-    def __init__(self, browser, height=810, artwork=None):
+    def __init__(self, browser, height=810, artwork=None, stepped=False):
         self.artwork = artwork
         self.context = browser.new_context(viewport={'width':1440,'height':height}, device_scale_factor=1,
                                           locale='en-US', timezone_id='UTC', service_workers='block')
@@ -48,6 +48,10 @@ class Studio:
         self.page = self.context.new_page()
         self.page.set_default_timeout(10000)
         self.page.on('pageerror', lambda error: self.errors.append(str(error)))
+        # A stepped page can stop its clock and move on one film frame at a time.
+        self.held = False
+        if stepped:
+            self.page.clock.install()
 
     def route(self, route):
         req = route.request
@@ -102,6 +106,32 @@ class Studio:
         self.button('Demo '+role).click()
         self.page.locator('#members' if role=='admin' else '#project-details').wait_for(state='attached')
         self.page.evaluate('document.fonts.ready')
+
+    def hold(self):
+        """Stop the page's clock. From here, only rest() and step() move timers, animations and the 3D scene."""
+        self.page.clock.pause_at(self.page.evaluate('Date.now()')/1000+.1)
+        self.held = True
+
+    def step(self,ms):
+        """Advance the page by an exact time, however long the drawing takes. CSS animations have a clock of their own."""
+        self.page.clock.run_for(ms)
+        self.page.evaluate("""ms=>{
+          const times=window.filmTimes??=new WeakMap()
+          for(const item of document.getAnimations()){
+            if(!times.has(item)){ if(item.playState!=='running')continue; times.set(item,0); item.pause() }
+            const time=times.get(item)+ms
+            times.set(item,time)
+            if(time<item.effect.getComputedTiming().endTime)item.currentTime=time
+            else item.finish()
+          }
+        }""",ms)
+
+    def rest(self,ms):
+        if self.held:
+            for _ in range(max(1,round(ms/100))):
+                self.step(100)
+        else:
+            self.page.wait_for_timeout(ms)
 
     def button(self,name):
         return self.page.get_by_role('button',name=name,exact=True).first

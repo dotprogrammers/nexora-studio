@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 from graphics import artwork
 from narration import FPS, RATE, narrate, scripts, subtitles
-from scenes import prepare
+from scenes import BUILDING, prepare
 from studio_capture import BRAND, DIST, PUBLIC, ROOT, RUNS, Studio
 
 CACHE = ROOT/'.cache/nexora'
@@ -67,11 +67,36 @@ def capture(studio, events, duration, work):
     return manifest
 
 
-def record(browser, key, index, title, frames):
-    studio=Studio(browser,910 if key in RUNS else 810,artwork=SHOTS)
+def render(studio, events, duration, work):
+    """Step the page one film frame at a time. A heavy 3D scene then moves smoothly on any computer."""
+    cdp=studio.context.new_cdp_session(studio.page)
+    pending=list(events)
+    count=round(duration*FPS)
+    started=time.monotonic()
+    with (work/'capture.ffconcat').open('w') as manifest:
+        manifest.write('ffconcat version 1.0\n')
+        for index in range(count):
+            while pending and pending[0][0]*count<=index:
+                pending.pop(0)[1]()
+            studio.step(1000/FPS)
+            name=f'{index:05d}.jpg'
+            shot=cdp.send('Page.captureScreenshot',{'format':'jpeg','quality':93})
+            (work/name).write_bytes(base64.b64decode(shot['data']))
+            manifest.write(f"file '{name}'\nduration {1/FPS:.6f}\n")
+        manifest.write(f"file '{name}'\n")
+    cdp.detach()
+    if pending or studio.errors:
+        raise RuntimeError((len(pending),studio.errors))
+    print(f'  {count} frames drawn in {time.monotonic()-started:.0f} seconds',flush=True)
+    return work/'capture.ffconcat'
+
+
+def record(browser, key, index, title, frames, total):
+    stepped=key in BUILDING
+    studio=Studio(browser,910 if key in RUNS else 810,artwork=SHOTS,stepped=stepped)
     try:
         events=prepare(studio,key)
-        artwork(browser,studio,SHOTS,key,index,title)
+        artwork(browser,studio,SHOTS,key,index,title,total)
         if key in RUNS:
             # Also replace the on-page poster so the film never contains the previous release.
             poster=base64.b64encode((SHOTS/(key+'-cover.jpg')).read_bytes()).decode()
@@ -81,7 +106,7 @@ def record(browser, key, index, title, frames):
             studio.button('Restart this run').evaluate('e=>e.click()')
         with tempfile.TemporaryDirectory(dir=SHOTS) as td:
             work=Path(td)
-            manifest=capture(studio,events,frames/FPS,work)
+            manifest=(render if stepped else capture)(studio,events,frames/FPS,work)
             inputs=['-f','concat','-safe','1','-i',manifest,'-i',SHOTS/(key+'-rail.png')]
             # The title bar is outside the recorded viewport. Do not cover controls or crop the UI.
             graph=(f'[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=1,setsar=1,format=yuv420p,pad=iw:ih+90[ui];'
@@ -91,7 +116,9 @@ def record(browser, key, index, title, frames):
                 hold=1.65 if key=='office' else 1.18
                 graph+=f'[framed];[2:v]format=yuva420p,fade=t=out:st={hold}:d=0.55:alpha=1[intro];[framed][intro]overlay=shortest=1'
             ffmpeg(*inputs,'-filter_complex',graph+'[film]','-map','[film]','-an','-frames:v',frames,
-                   '-c:v','libx264','-threads','4','-crf',20,'-pix_fmt','yuv420p','-preset','fast',
+                   # The film joins its chapters without encoding again, so all of them need the same settings.
+                   # The rate limit keeps the walk through the building small enough for the web.
+                   '-c:v','libx264','-threads','4','-crf',23,'-maxrate','2600k','-bufsize','5200k','-pix_fmt','yuv420p','-preset','slow',
                    '-g',FPS*2,'-video_track_timescale',25000,'-map_metadata','-1',work/'clip.mp4')
             (work/'clip.mp4').replace(SHOTS/(key+'.mp4'))
     finally:
@@ -147,7 +174,7 @@ def package(rows, meta, name, title, target, cover, tour=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--only',nargs='+',help='Re-record named chapter IDs and/or replay keys only.')
-    parser.add_argument('--package',action='store_true',help='Mux a complete set of existing captures.')
+    parser.add_argument('--package',action='store_true',help='Mux a complete set of existing captures. With --only, leave out replays that are not named.')
     args=parser.parse_args()
     SHOTS.mkdir(exist_ok=True,parents=True)
     if not (DIST/'index.html').is_file():
@@ -172,7 +199,7 @@ def main():
                         continue
                     print('Recording',key,title,flush=True)
                     try:
-                        record(browser,key,index,title,meta[key]['frames'])
+                        record(browser,key,index,title,meta[key]['frames'],len(scenes))
                     except Exception as error:
                         print(f'{key}: {error}',flush=True)
                         failures.append(key)
@@ -185,6 +212,8 @@ def main():
     package(scenes,meta,'studio-tour','Guided tour',PUBLIC,'tour-cover.jpg',tour=True)
     for row in rows[len(scenes):]:
         key=row[0]
+        if args.only and key not in args.only:
+            continue
         package([row],meta,key,RUNS[key]['name']+' project replay',PUBLIC/'runs',key+'.jpg')
 
 

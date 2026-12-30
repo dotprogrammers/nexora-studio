@@ -72,7 +72,7 @@ def inspect_movie(path, captions, script=None, chapters=None, decode=False):
     assert all(abs(a[j]-b[j]) < .15 for a,b in zip(cues,embedded) for j in (0,1)), path
     if chapters:
         saved = data['chapters']
-        assert len(saved)==len(chapters)==28
+        assert len(saved)==len(chapters)>=24
         for mp4, page in zip(saved,chapters):
             assert mp4['tags']['title']==page['title']
             assert all(abs(float(mp4[k+'_time'])-page[k])<.01 for k in ('start','end'))

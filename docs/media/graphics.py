@@ -9,7 +9,7 @@ def uri(file, mime):
     return 'data:'+mime+';base64,'+base64.b64encode(file.read_bytes()).decode()
 
 
-def artwork(browser, studio, folder, key, index, title):
+def artwork(browser, studio, folder, key, index, title, total):
     run = RUNS.get(key)
     height=1000 if run else 900
     page=browser.new_page(viewport={'width':1440,'height':90})
@@ -25,7 +25,7 @@ def artwork(browser, studio, folder, key, index, title):
         .brand{{display:flex;align-items:center;font-weight:650;letter-spacing:-.043em}}
         .brand img{{object-fit:contain}}
     """
-    count = key.upper()+' / REPLAY' if run else f'{index:02d} / 28'
+    count = key.upper()+' / REPLAY' if run else f'{index:02d} / {total}'
     page.set_content(f"""<!doctype html><meta charset=utf-8><style>{css}
       .rail{{display:flex;align-items:center;gap:30px;height:90px;padding:4px 39px 0;background:linear-gradient(108deg,#111532,#050816 45%,#11142c)}}
       .rail:before{{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7c3aed,#ec4899 49%,#06b6d4)}}
@@ -43,9 +43,9 @@ def artwork(browser, studio, folder, key, index, title):
         picture = stage.screenshot(type='jpeg',quality=96,
              style='body *{visibility:hidden!important} .fo-stage canvas,.office-stage canvas{visibility:visible!important}')
         source='data:image/jpeg;base64,'+base64.b64encode(picture).decode()
-        caption=(key.upper()+'  /  PROJECT REPLAY') if run else 'GUIDED TOUR  /  28 CHAPTERS'
-        main = escape(run['name']) if run else 'The virtual<br>office tour'
-        subtitle=escape(run['title']) if run else 'From the first brief to project review'
+        caption=(key.upper()+'  /  PROJECT REPLAY') if run else f'GUIDED TOUR  /  {total} CHAPTERS'
+        main = escape(run['name']) if run else 'Inside the<br>Nexora building'
+        subtitle=escape(run['title']) if run else 'Seven floors, and the work behind every door'
         page.set_viewport_size({'width':1440,'height':height})
         page.set_content(f"""<!doctype html><meta charset=utf-8><style>{css}
           html,body{{height:100%}}

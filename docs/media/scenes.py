@@ -1,5 +1,122 @@
 """Chapter choreography. Interact only with the built app and its offline demo fixtures."""
-from studio_capture import RUNS, PUBLIC, fixture
+import json
+
+from studio_capture import ROOT, RUNS, PUBLIC, fixture
+
+BUILDING = ('office','gate','welcome','elevator','departments','infrastructure','break','executive','walk','focus','working')
+
+
+def building(studio, key, move, events):
+    """Scenes inside the 3D building. Times are seconds, matched to the sentences in walkthrough.json."""
+    p, button = studio.page, studio.button
+    seconds = json.loads((ROOT/'.cache/nexora/audio'/(key+'.json')).read_text())['frames']/25
+    locator = lambda css: p.locator(css).first
+
+    def at(time, el, *action):
+        move(time/seconds, el, *action)
+
+    def settle():
+        # The camera has arrived and the storeys rest in place.
+        studio.rest(300)
+        for _ in range(200):
+            if p.evaluate("document.querySelector('.fo-stage canvas').dataset.still==='true'"):
+                break
+            studio.rest(100)
+        else:
+            raise TimeoutError('The camera did not arrive')
+        studio.rest(900)
+
+    def room(name):
+        return locator('.fo-room-list').get_by_role('button',name=name,exact=True)
+
+    def enter(name):
+        button('Rooms').click()
+        room(name).click()
+        settle()
+
+    def jump(time, name):
+        """Open the room directory and choose a room."""
+        at(time, button('Rooms'))
+        at(time+.65, room(name))
+
+    def hold(time, code, duration):
+        # Walk or turn with the keyboard, without blocking the capture.
+        events.append((time/seconds, lambda: p.evaluate("""([code,ms])=>{
+          const fire=type=>document.dispatchEvent(new KeyboardEvent(type,{code,bubbles:true}))
+          fire('keydown'); setTimeout(()=>fire('keyup'),ms)
+        }""",[code,round(duration*1000)])))
+
+    studio.hold()
+    if key not in ('office','focus','working'):
+        # The rooms fill the whole picture.
+        button('Focus').click()
+        studio.rest(700)
+
+    if key=='office':
+        at(2.9, button('Rotate right'))
+        at(4.6, button('Rotate left'))
+        at(8.6, locator('.fo-counts span'),'hover')
+        at(10.6, button('Active only'))
+        at(12.7, button('Show everyone'))
+    elif key=='gate':
+        at(.6, button('Start walkthrough'))
+        at(4.7, button('Next stop'))
+        at(8.4, button('Next stop'))
+    elif key=='welcome':
+        enter('Reception lounge')
+        at(3, button('Next stop'))
+        jump(6.7, 'Security center')
+        at(9.7, button('Next stop'))
+    elif key=='elevator':
+        button('Floor G · Welcome').click()
+        settle()
+        button('Walk freely').click()
+        settle()
+        at(1, button('Elevator to 1 · Departments'))
+    elif key=='departments':
+        at(.9, button('Floor 1 · Departments'))
+        at(4, locator('.fo-room-sign[data-room="dept-engineering"]'))
+        jump(6.5, 'Assurance')
+        at(9.1, button('Next stop'))
+    elif key=='infrastructure':
+        enter('Server hall')
+        at(.5, locator('.fo-views button:nth-child(2)'))
+        jump(3.3, 'Operations center')
+        at(9.2, button('Next stop'))
+    elif key=='break':
+        enter('Gaming arena')
+        at(2.6, button('Next stop'))
+        jump(5.4, 'Coffee lounge')
+        at(6.9, locator('.fo-views button:nth-child(2)'))
+        at(9.1, button('Next stop'))
+    elif key=='executive':
+        enter('CEO office')
+        jump(2.6, 'Boardroom')
+        jump(6.8, 'Sky terrace')
+        at(10.2, locator('.fo-views button:last-child'))
+    elif key=='walk':
+        button('Floor 4 · Games and coffee').click()
+        settle()
+        at(.6, button('Walk freely'))
+        hold(2.5, 'KeyW', 1.1)
+        hold(3.5, 'ArrowLeft', .82)
+        hold(4.4, 'KeyW', 1.4)
+        at(6.9, button('Walk to Coffee lounge'))
+        hold(9.2, 'ArrowRight', .5)
+    elif key=='focus':
+        at(1.3, locator('[data-employee="software-architect-agent"].fo-badge'))
+        at(5.9, button('View desk'))
+        at(8.4, button('Zoom in'))
+        at(9.1, button('Zoom in'))
+        at(10.5, button('Reset view'))
+    elif key=='working':
+        at(.9, button('Team roster'))
+        at(2.8, locator('[aria-label="Search roster"]'),'type','design')
+        at(5, button('Reset roster filters'))
+        at(6, locator('[aria-label="Filter by department"]'),'select',2)
+        at(8, locator('[aria-label="Employees per page"]'),'select','5')
+        at(10.3, button('Reset roster filters'))
+        at(11.5, button('Close roster'))
 
 
 def prepare(studio, key):
@@ -63,36 +180,11 @@ def prepare(studio, key):
                 raise KeyError(op)
         events.append((at,apply))
 
-    if key in ('office','focus','walk','working'):
+    if key in BUILDING:
         studio.goto('/office','.fo-badge')
         p.wait_for_function("document.querySelectorAll('.fo-badge').length===29 && !!document.querySelector('.fo-stage canvas')")
         p.wait_for_timeout(850)
-        if key=='office':
-            move(.44,locator('.fo-counts span'),'hover')
-            move(.72,button('Active only'))
-            move(.91,button('Show everyone'))
-        if key=='focus':
-            move(.11,locator('[data-employee="software-architect-agent"].fo-badge'))
-            move(.49,button('View desk'))
-            move(.635,button('Zoom in'))
-            move(.703,button('Zoom in'))
-            move(.875,button('Reset view'))
-        if key=='walk':
-            move(.083,button('Rotate right'))
-            move(.205,button('Zoom in'))
-            move(.337,button('Reset view'))
-            move(.47,button('Start walkthrough'))
-            move(.64,button('Next stop'))
-            move(.8,button('Next stop'))
-            move(.935,button('Stop walkthrough'))
-        if key=='working':
-            move(.07,button('Team roster'))
-            move(.23,locator('[aria-label="Search roster"]'),'type','design')
-            move(.41,button('Reset roster filters'))
-            move(.49,locator('[aria-label="Filter by department"]'),'select',2)
-            move(.65,locator('[aria-label="Employees per page"]'),'select','5')
-            move(.84,button('Reset roster filters'))
-            move(.94,button('Close roster'))
+        building(studio,key,move,events)
     elif key in ('architecture','plugins','directory'):
         studio.goto('/architecture','.arch-board')
         if key=='architecture':
@@ -180,7 +272,7 @@ def prepare(studio, key):
                 move(.815,locator('.look-closer'))
             elif key=='plan':
                 frame(heading('Assignments'),126)
-                move(.15,locator('[aria-label="Search Assignments"]'),'type','engineer')
+                move(.15,locator('[aria-label="Search Assignments"]'),'type','mobile')
                 move(.35,heading('Field notes'),'scroll',160)
                 move(.51,locator('#project-details .chips'),'hover')
                 move(.685,button('Hold'),'hover')
